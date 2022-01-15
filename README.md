@@ -1,1 +1,0 @@
-# intulsa-aerovision
