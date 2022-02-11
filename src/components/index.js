@@ -1,1 +1,1 @@
-// TODO: Create components and export them here
+export {default as NavBar} from './NavBar';
