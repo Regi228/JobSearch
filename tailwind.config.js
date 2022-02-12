@@ -6,7 +6,9 @@ module.exports = {
     extend: {
       colors: {
         blue: '#216BB2',
-        cyan: '#30BFD4'
+        cyan: '#30BFD4',
+        green: '#5CCC6E'
+
       },
       backgroundImage: {
         'tulsa-3': "url('./assets/images/tulsa-3.png')"
@@ -14,10 +16,13 @@ module.exports = {
       spacing: {
         '52%': '52%',
         '59%': '59%',
+        '22': '5.5rem',
         '44': '11rem',
-        '115': '57.5rem',
+        '116': '29rem',
+        '230': '57.5rem',
         '188': '47rem',
         '240': '60rem',
+        '320': '80rem',
         '346': '86.5rem',
         '400': '100rem',
         '420': '105rem',
@@ -30,6 +35,7 @@ module.exports = {
       '3xl': '5.6rem'
     },
     fontFamily: {
+      'roboto': ['Roboto', 'Helvetica', 'Arial', 'sans-serif'],
       'spaceGrotesk': ['Space Grotesk', 'Helvetica', 'Arial', 'sans-serif']
     }
   },
