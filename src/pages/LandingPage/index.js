@@ -49,6 +49,7 @@ export default function LandingPage() {
           <button className='h-28 w-80 bg-green text-xl font-bold'>Seach Now</button>
         </div>
       </section>
+      {/* Explore companies & jobs */}
     </main>
   )
 }

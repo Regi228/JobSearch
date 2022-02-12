@@ -11,7 +11,8 @@ module.exports = {
 
       },
       backgroundImage: {
-        'tulsa-3': "url('./assets/images/tulsa-3.png')"
+        'tulsa-3': "url('./assets/images/tulsa-3.png')",
+        'explore-tulsa': "url('./assets/images/explore-tulsa.png')",
       },
       spacing: {
         '52%': '52%',
