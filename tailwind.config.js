@@ -4,6 +4,9 @@ module.exports = {
   ],
   theme: {
     extend: {},
+    fontSize: {
+      xl: '2.4rem'
+    }
   },
   plugins: [],
 }
