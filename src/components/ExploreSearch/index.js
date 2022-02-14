@@ -1,20 +1,15 @@
+import searchWhite from '../../assets/images/search-white.png';
 // TODO: imnport useEffect for exporeApi
 
 export default function ExploreSearch() {
   // TODO: implement useEffect to grab initial results
   
   return (
-    <section className='bg-explore-tulsa h-230 relative'>
-      <div className='h-60 w-420 bg-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
-        <span className='font-spaceGrotesk text-white text-center font-bold text-3xl w-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
-          Connecting People To Opportunity.
-        </span>
+    <div className="flex items-center justify-evenly p-4 h-36 w-220 border-solid border-2 border-gray rounded-2xl">
+      <div className="h-24 w-24 ml-6 mr-10 bg-blue rounded-full flex justify-center items-center">
+        <img src={searchWhite} alt="search icon" />
       </div>
-      <div className='bg-white h-40 w-240 absolute left-52% top-59%'>
-        <span className='font-spaceGrotesk text-blue text-center font-bold text-2xl w-240 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
-          Find Your Next Adventure
-        </span>
-      </div>
-    </section>
+      <input type="text" placeholder="Search for companies or jobs..." className="flex-1 h-5/6 placeholder-24" />
+    </div>
   )
 }

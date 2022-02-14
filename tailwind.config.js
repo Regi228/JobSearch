@@ -7,7 +7,8 @@ module.exports = {
       colors: {
         blue: '#216BB2',
         cyan: '#30BFD4',
-        green: '#5CCC6E'
+        green: '#5CCC6E',
+        gray: '#C4C4C4'
 
       },
       backgroundImage: {
@@ -20,8 +21,9 @@ module.exports = {
         '22': '5.5rem',
         '44': '11rem',
         '116': '29rem',
-        '230': '57.5rem',
         '188': '47rem',
+        '220': '55rem',
+        '230': '57.5rem',
         '240': '60rem',
         '320': '80rem',
         '346': '86.5rem',

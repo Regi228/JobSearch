@@ -1,4 +1,5 @@
 import officeImg from '../../assets/images/tulsa-14.png';
+import ExploreSearch from '../../components/ExploreSearch';
 
 export default function LandingPage() {
   return (
@@ -49,7 +50,21 @@ export default function LandingPage() {
           <button className='h-28 w-80 bg-green text-xl font-bold'>Seach Now</button>
         </div>
       </section>
-      {/* Explore companies & jobs */}
+      {/* Explore Companies & Jobs Hero Image */}
+      <section className='bg-explore-tulsa bg-cover h-230 relative'>
+        <div className='h-60 w-420 bg-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+          <span className='font-spaceGrotesk text-white text-center font-bold text-3xl w-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+            Explore companies & jobs in Tulsa
+          </span>
+        </div>
+        <div className='bg-white h-40 w-240 absolute left-52% top-59%'>
+          <span className='font-spaceGrotesk text-blue text-center font-bold text-2xl w-240 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+            {'{{ total_jobs total_companies }}'}
+          </span>
+        </div>
+      </section>
+      {/* Explore Search Form */}
+      <ExploreSearch />
     </main>
   )
 }
