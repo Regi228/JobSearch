@@ -4,10 +4,10 @@ import calendarIcon from '../../assets/images/calendar-icon.png';
 
 export default function ResultCard( { job } ) {
   return (
-    <article className='flex items-center justify-evenly w-80% h-62 shadow-resultCardShadow rounded-2xl px-14'>
+    <article className='flex items-center justify-evenly w-80% h-62 shadow-resultCardShadow rounded-2xl px-14 py-12'>
       <img src={job.logo} alt={`${job.company} logo`} className='max-w-66 max-h-40' />
-      <div id="listing-details" className="flex flex-col items-between w-216">
-        <h3>{job.title}</h3>
+      <div id="listing-details" className="flex flex-col h-full justify-between items-between w-216">
+        <h3 className='font-bold text-xl'>{job.title}</h3>
         <div id='middle-row' className='flex justify-between'>
           <p>{job.company}</p>
           <div className='flex'>

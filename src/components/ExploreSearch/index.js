@@ -20,7 +20,7 @@ export default function ExploreSearch() {
   return (
     <div className='flex flex-col items-center -mt-16 relative'>
       <SearchBar />
-      <div id="search-results" className="flex flex-col items-center justify-center w-full">
+      <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
         {mockData.map(job => <ResultCard key={job.id} job={job} />)}
       </div>
     </div>
