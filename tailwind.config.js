@@ -4,6 +4,9 @@ module.exports = {
   ],
   theme: {
     extend: {
+      boxShadow: {
+        "resultCardShadow": "0px .4rem .4rem rgba(0, 0, 0, 0.25)",
+      },
       colors: {
         blue: '#216BB2',
         cyan: '#30BFD4',
@@ -18,11 +21,16 @@ module.exports = {
       spacing: {
         '52%': '52%',
         '59%': '59%',
+        '80%': '80%',
+        '14': '3.5rem',
         '22': '5.5rem',
         '44': '11rem',
+        '62': '15.5rem',
+        '66': '16.5rem',
         '116': '29rem',
         '188': '47rem',
         '210': '52.5rem',
+        '216': '54rem',
         '230': '57.5rem',
         '240': '60rem',
         '320': '80rem',
