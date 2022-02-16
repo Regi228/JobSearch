@@ -11,7 +11,8 @@ module.exports = {
         blue: '#216BB2',
         cyan: '#30BFD4',
         green: '#5CCC6E',
-        gray: '#C4C4C4'
+        gray: '#C4C4C4',
+        medGray: 'rgba(0, 0, 0, 0.5)',
 
       },
       backgroundImage: {
@@ -44,6 +45,7 @@ module.exports = {
       }
     },
     fontSize: {
+      md: '1.8rem',
       xl: '2.4rem',
       '2xl': '3.6rem',
       '3xl': '5.6rem'

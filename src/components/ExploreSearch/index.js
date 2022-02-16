@@ -1,4 +1,5 @@
 import SearchBar from '../SearchBar';
+import Filters from '../Filters';
 import ResultCard from '../ResultCard';
 // TODO: imnport useEffect for exporeApi
 
@@ -73,6 +74,12 @@ export default function ExploreSearch() {
   return (
     <div className='flex flex-col items-center w-340 mx-auto -mt-16 relative'>
       <SearchBar />
+      {/* Filters */}
+      <div className='flex items-center w-full'>
+        <h5 className='font-bold text-xl mb-8'>Filters:</h5>
+        <Filters />
+      </div>
+      {/* Search Results */}
       <h5 className='font-bold w-full text-xl mb-8'>Companies</h5>
       <div id="search-results" className="flex flex-col items-center justify-center py-5">
         {mockCompaniesData.map(job => <ResultCard key={job.id} job={job} />)}
