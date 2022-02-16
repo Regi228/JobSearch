@@ -75,7 +75,7 @@ export default function ExploreSearch() {
     <div className='flex flex-col items-center w-340 mx-auto -mt-16 relative'>
       <SearchBar />
       {/* Filters */}
-      <div className='flex items-center w-full'>
+      <div className='flex justify-between items-center w-full mt-30 mb-10'>
         <h5 className='font-bold text-xl mb-8'>Filters:</h5>
         <Filters />
       </div>
