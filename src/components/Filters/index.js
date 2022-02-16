@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import locationIcon from '../../assets/images/location-icon.png';
 
+// TODO: Functionality for filter choices
+
 function Filter({ filterType, choices }) {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selected, setSelected] = useState(filterType);
@@ -16,15 +18,15 @@ function Filter({ filterType, choices }) {
 
   return (
     <div className='relative ml-10'>
-      <div id='title-wrapper' onClick={toggleDropdown} className={'border-gray border-2 rounded-2xl flex items-center pl-4 h-20' + (filterType === 'Location' ? ' w-72' : ' w-56')}>
+      <div id='title-wrapper' onClick={toggleDropdown} className={'flex items-center pl-4 h-20 border-gray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
         {filterType === 'Location' && <img src={locationIcon} alt='Location' className='max-w-10 max-h-10 mr-1' />}
         <p id='title' className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
       </div>
       {showDropdown && (
-        <div id='dropdown-wrapper' className='absolute top-20'>
-          {choices.map(choice => {
+        <div id='dropdown-wrapper' className='absolute top-20 w-full border-solid border-2 border-gray rounded-b-2xl'>
+          {choices.map((choice, idx) => {
             return (
-              <div className='bg-white' onClick={() => handleChoiceClick(choice)}>
+              <div onClick={() => handleChoiceClick(choice)} className={'bg-white w-full px-1 py-1 text-medGray hover:bg-blue hover:text-white' + (idx === choices.length - 1 ? ' rounded-b-2xl' : '') } key={choice}>
                 {choice}
               </div>
             )
