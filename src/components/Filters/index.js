@@ -26,7 +26,7 @@ function Filter({ filterType, choices }) {
         <div id='dropdown-wrapper' className='absolute top-20 w-full border-solid border-2 border-gray rounded-b-2xl'>
           {choices.map((choice, idx) => {
             return (
-              <div onClick={() => handleChoiceClick(choice)} className={'bg-white w-full px-1 py-1 text-medGray hover:bg-blue hover:text-white' + (idx === choices.length - 1 ? ' rounded-b-2xl' : '') } key={choice}>
+              <div onClick={() => handleChoiceClick(choice)} className={'bg-white w-full px-1 py-1 text-medGray hover:bg-blue hover:text-white' + (idx === choices.length - 1 ? ' rounded-b-xl' : '') } key={choice}>
                 {choice}
               </div>
             )
