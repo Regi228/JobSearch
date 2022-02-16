@@ -4,7 +4,7 @@ import calendarIcon from '../../assets/images/calendar-icon.png';
 
 export default function ResultCard( { job } ) {
   return (
-    <article className='flex items-center w-full h-62 shadow-resultCardShadow rounded-2xl py-12 mb-16'>
+    <article className='flex font-roboto items-center w-full h-62 shadow-resultCardShadow rounded-2xl py-12 mb-16'>
       <div className='w-100 flex justify-center'>
         <img src={job.logo} alt={`${job.company} logo`} className='max-w-xs max-h-40' />
       </div>
