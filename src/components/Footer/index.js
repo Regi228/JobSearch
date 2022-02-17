@@ -1,3 +1,4 @@
+// TODO: REMOVE WHEN DONE
 import footerScreen from '../../assets/images/footer-screen.png';
 
 export default function Footer() {
