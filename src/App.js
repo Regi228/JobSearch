@@ -5,7 +5,7 @@ import {
   Login,
   Dashboard
 } from './pages';
-import { NavBar } from './components';
+import { NavBar, Footer } from './components';
 
 function App() {
   return (
@@ -17,6 +17,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
+      <Footer />
     </div>
   );
 }
