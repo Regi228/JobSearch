@@ -25,15 +25,15 @@ export default function Footer() {
           <ul>
             {/* TODO: Point these links to correct spots */}
             <li className='flex flex-col text-md'>
-              <a href='/' aria-current='page' className='font-bold text-blue mt-3'>HOME</a>
-              <a href='/career-seeker' className='text-slateGray mt-3'>Career Seekers</a>
-              <a href='/software-engineering' className='text-slateGray mt-3'>– Software &amp; Engineering</a>
-              <a href='/sales-business-development' className='text-slateGray mt-3'>– Sales &amp; Biz Dev</a>
-              <a href='/operations' className='text-slateGray mt-3'>–&nbsp;Operations</a>
-              <a href='/companies' className='text-slateGray mt-3'>Companies</a>
-              <a href='/about' className='text-slateGray mt-3'>About</a>
-              <a href='/life-in-tulsa' className='text-slateGray mt-3'>Life in Tulsa</a>
-              <a href='/blog' className='text-slateGray mt-3'>Blog</a>
+              <a href='/' aria-current='page' className='hover:text-blue font-bold text-blue mt-3'>HOME</a>
+              <a href='/career-seeker' className='hover:text-blue text-slateGray mt-3'>Career Seekers</a>
+              <a href='/software-engineering' className='hover:text-blue text-slateGray mt-3'>– Software &amp; Engineering</a>
+              <a href='/sales-business-development' className='hover:text-blue text-slateGray mt-3'>– Sales &amp; Biz Dev</a>
+              <a href='/operations' className='hover:text-blue text-slateGray mt-3'>–&nbsp;Operations</a>
+              <a href='/companies' className='hover:text-blue text-slateGray mt-3'>Companies</a>
+              <a href='/about' className='hover:text-blue text-slateGray mt-3'>About</a>
+              <a href='/life-in-tulsa' className='hover:text-blue text-slateGray mt-3'>Life in Tulsa</a>
+              <a href='/blog' className='hover:text-blue text-slateGray mt-3'>Blog</a>
             </li>
           </ul>
         </div>
@@ -41,17 +41,17 @@ export default function Footer() {
         <div className='flex flex-col text-md text-slateGray'>
           <ul className='mb-11'>
             <li className='flex flex-col'>
-              <a href="https://careers.intulsa.com/" className='mt-3 font-bold'>CAREERS IN TULSA</a>
-              <a href="https://careers.intulsa.com/?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer" className='mt-3'>Explore Career Openings</a>
-              <a href="https://jobs.intulsa.com/talent-network?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer" className='mt-3'>Join Our Talent Network</a>
+              <a href="https://careers.intulsa.com/" className='mt-3 hover:text-blue font-bold'>CAREERS IN TULSA</a>
+              <a href="https://careers.intulsa.com/?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer" className='mt-3 hover:text-blue'>Explore Career Openings</a>
+              <a href="https://jobs.intulsa.com/talent-network?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer" className='mt-3 hover:text-blue'>Join Our Talent Network</a>
             </li>
           </ul>
           <ul className='mb-11'>
             <li className='flex flex-col'>
-              <a href="#" className='mt-3 font-bold'>AFFILIATED PROGRAMS</a>
-              <a href="http://intulsa.com" className='mt-3'>InTulsa</a>
-              <a href="http://tulsaremote.com" className='mt-3'>Tulsa Remote</a>
-              <a href="http://campustulsa.com" className='mt-3'>Campus Tulsa </a>
+              <a href="#" className='mt-3 hover:text-blue font-bold'>AFFILIATED PROGRAMS</a>
+              <a href="http://intulsa.com" className='mt-3 hover:text-blue'>InTulsa</a>
+              <a href="http://tulsaremote.com" className='mt-3 hover:text-blue'>Tulsa Remote</a>
+              <a href="http://campustulsa.com" className='mt-3 hover:text-blue'>Campus Tulsa </a>
             </li>
           </ul>
         </div>
