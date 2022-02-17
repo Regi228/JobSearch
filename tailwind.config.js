@@ -11,9 +11,11 @@ module.exports = {
         blue: '#216BB2',
         cyan: '#30BFD4',
         green: '#5CCC6E',
-        gray: '#C4C4C4',
-        medGray: 'rgba(0, 0, 0, 0.5)',
-
+        lightGray: '#C4C4C4',
+        gray: '#919191',
+        medGray: '#7F7F7F',
+        slateGray: '#3C3C4A',
+        darkGray: '#292938'
       },
       backgroundImage: {
         'tulsa-3': "url('./assets/images/tulsa-3.png')",
@@ -46,6 +48,7 @@ module.exports = {
       }
     },
     fontSize: {
+      sm: '1.2rem',
       md: '1.8rem',
       xl: '2.4rem',
       '2xl': '3.6rem',
