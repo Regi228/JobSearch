@@ -1,4 +1,4 @@
-import inTulsaLogo from '../../assets/images/inTulsa-logo.svg';
+import inTulsaLogo from '../../assets/images/inTulsa-logo-text.svg';
 import linkedInIcon from '../../assets/images/linkedin.svg';
 import twitterIcon from '../../assets/images/twitter.svg';
 import facebookIcon from '../../assets/images/facebook.svg';
