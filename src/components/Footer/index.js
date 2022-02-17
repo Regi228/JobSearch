@@ -86,7 +86,7 @@ export default function Footer() {
       {/* Copyright / Privacy Policy / TOS */}
       <div className='flex justify-center bg-darkGray h-28'>
         {/* TODO: Change anchor tag links to correct Privacy Policy and TOS links */}
-        <p className='text-gray w-1/2 text-sm font-bold m-auto'>© 2022 Talent inTulsa initiatives, LLC. All rights reserved | <a href='/' className='text-blue'>Privacy Policy</a> | <a href='/' className='text-blue'>Terms of Service</a></p>
+        <p className='text-gray w-1/2 text-sm font-bold m-auto'>© 2022 Talent inTulsa initiatives, LLC. All rights reserved | <a href='/' className='text-blue hover:underline'>Privacy Policy</a> | <a href='/' className='text-blue hover:underline'>Terms of Service</a></p>
       </div>
     </div>
   )
