@@ -64,24 +64,24 @@ export default function Footer() {
         <div className='flex justify-between w-full px-50 py-24'>
           {/* Links Container */}
           <div className='flex'>
-            <a href='https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16' target='_blank'>
+            <a href='https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank'>
               <img src={linkedInIcon} alt="linkedIn" />
             </a>
-            <a href='https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16' target='_blank'>
+            <a href='https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank'>
               <img src={twitterIcon} alt="twitter" />
             </a>
-            <a href='https://www.facebook.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16' target='_blank'>
+            <a href='https://www.facebook.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank'>
               <img src={facebookIcon} alt="facebook" />
             </a>
-            <a href='https://www.instagram.com/talentintulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16' target='_blank'>
+            <a href='https://www.instagram.com/talentintulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank'>
               <img src={instagramIcon} alt="instagram" />
             </a>
-            <a href='https://www.youtube.com/channel/UCkIjDMz9QaOBZgXVgwYoyNA/videos' target='_blank'>
+            <a href='https://www.youtube.com/channel/UCkIjDMz9QaOBZgXVgwYoyNA/videos' target='_blank' className='hover:-translate-y-1'>
               <img src={youtubeIcon} alt="youtube" />
             </a>
           </div>
           {/* Back to Top */}
-          <a href='#navbar' className='w-72 h-19 border-white border-2 border-solid rounded-full py-3 bg-darkGray'>
+          <a href='#navbar' className='w-72 h-19 border-white border-2 border-solid rounded-full py-3 bg-darkGray transition-transform duration-300 hover:-translate-y-1.5'>
             <p className='text-white text-md text-center'>BACK TO TOP</p>
           </a>
         </div>
