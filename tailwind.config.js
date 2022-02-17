@@ -14,7 +14,7 @@ module.exports = {
         lightGray: '#C4C4C4',
         gray: '#919191',
         medGray: '#7F7F7F',
-        slateGray: '#3C3C4A',
+        slateGray: '#3c3c4b',
         darkGray: '#292938'
       },
       backgroundImage: {
@@ -26,11 +26,14 @@ module.exports = {
         '59%': '59%',
         '80%': '80%',
         '14': '3.5rem',
+        '19': '4.75rem',
         '22': '5.5rem',
         '30': '7.5rem',
         '44': '11rem',
+        '50': '12.5rem',
         '62': '15.5rem',
         '66': '16.5rem',
+        '76': '19rem',
         '100': '25rem',
         '116': '29rem',
         '160': '40rem',
