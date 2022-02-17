@@ -18,8 +18,8 @@ export default function LandingPage() {
         </div>
       </section>
       {/* About Our Talent Network */}
-      <section className='flex justify-between items-center w-660 mx-auto mt-44'>
-        <article className='w-346'>
+      <section className='flex justify-evenly items-center mx-auto mt-44'>
+        <article className='w-240'>
           <h3 className='font-bold text-2xl'>About Our Talent Network</h3>
           <p className='font-roboto font-semibold mt-10 text-xl'>
             Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
