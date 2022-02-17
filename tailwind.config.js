@@ -16,7 +16,8 @@ module.exports = {
         gray: '#919191',
         medGray: '#7F7F7F',
         slateGray: '#3c3c4b',
-        darkGray: '#292938'
+        darkGray: '#292938',
+        charcoalGray: '#333332'
       },
       backgroundImage: {
         'tulsa-3': "url('./assets/images/tulsa-3.png')",

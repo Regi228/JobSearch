@@ -10,39 +10,77 @@ import youtubeIcon from '../../assets/images/youtube.svg';
 
 export default function Footer() {
   return (
-    <div id='footer' className='flex flex-col'>
+    <div id='footer' className='flex flex-col font-roboto'>
       {/* Bottom Nav */}
-      <div className='flex justify-center px-26 py-54 bg-smokeGray'>
-          <div className='flex flex-col'>
-            <img src={inTulsaLogo} alt="logo" />
-            <a href='https://www.google.com/maps/place/36+E+Cameron+St,+Tulsa,+OK+74103,+USA' target='_blank' className=''>
-              36 E Cameron St, <br />Tulsa, OK 74103
-            </a>
-          </div>
-          <div className='flex flex-col'></div>
-          <div className='flex flex-col'></div>
+      <div className='flex justify-evenly px-26 py-40 bg-smokeGray'>
+        {/* Left Column */}
+        <div className='flex flex-col'>
+          <img src={inTulsaLogo} alt="logo" className='-ml-4 mb-3' />
+          <a href='https://www.google.com/maps/place/36+E+Cameron+St,+Tulsa,+OK+74103,+USA' target='_blank' className='text-slateGray leading-7 mb-10 hover:underline hover:decoration-cyan'>
+            36 E Cameron St, <br />Tulsa, OK 74103, USA
+          </a>
+          <a href='mailto:info@intulsa.com?subject=Message%20from%20Talent%20InTulsa%20website' target='_blank' className='text-cyan hover:underline hover:text-blue hover:decoration-blue'>
+            info@intulsa.com
+          </a>
+        </div>
+        {/* Middle Column */}
+        <div>
+          <ul>
+            {/* TODO: Point these links to correct spots */}
+            <li className='flex flex-col text-md'>
+              <a href='/' aria-current='page' className='font-bold text-blue mt-3'>HOME</a>
+              <a href='/career-seeker' className='text-slateGray mt-3'>Career Seekers</a>
+              <a href='/software-engineering' className='text-slateGray mt-3'>– Software &amp; Engineering</a>
+              <a href='/sales-business-development' className='text-slateGray mt-3'>– Sales &amp; Biz Dev</a>
+              <a href='/operations' className='text-slateGray mt-3'>–&nbsp;Operations</a>
+              <a href='/companies' className='text-slateGray mt-3'>Companies</a>
+              <a href='/about' className='text-slateGray mt-3'>About</a>
+              <a href='/life-in-tulsa' className='text-slateGray mt-3'>Life in Tulsa</a>
+              <a href='/blog' className='text-slateGray mt-3'>Blog</a>
+            </li>
+          </ul>
+        </div>
+        {/* Right Column */}
+        <div className='flex flex-col text-md text-slateGray'>
+          <ul className='mb-11'>
+            <li className='flex flex-col'>
+              <a href="https://careers.intulsa.com/" className='mt-3 font-bold'>CAREERS IN TULSA</a>
+              <a href="https://careers.intulsa.com/?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer" className='mt-3'>Explore Career Openings</a>
+              <a href="https://jobs.intulsa.com/talent-network?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer" className='mt-3'>Join Our Talent Network</a>
+            </li>
+          </ul>
+          <ul className='mb-11'>
+            <li className='flex flex-col'>
+              <a href="#" className='mt-3 font-bold'>AFFILIATED PROGRAMS</a>
+              <a href="http://intulsa.com" className='mt-3'>InTulsa</a>
+              <a href="http://tulsaremote.com" className='mt-3'>Tulsa Remote</a>
+              <a href="http://campustulsa.com" className='mt-3'>Campus Tulsa </a>
+            </li>
+          </ul>
+        </div>
       </div>
-      <img src={footerScreen} alt="logo" />
       {/* Social Links */}
       <div className='bg-slateGray flex justify-center items-center'>
         <div className='flex justify-between w-full px-50 py-24'>
+          {/* Links Container */}
           <div className='flex'>
-            <a href='https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16'  target='_blank'>
+            <a href='https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16' target='_blank'>
               <img src={linkedInIcon} alt="linkedIn" />
             </a>
-            <a href='https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16'  target='_blank'>
+            <a href='https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16' target='_blank'>
               <img src={twitterIcon} alt="twitter" />
             </a>
-            <a href='https://www.facebook.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16'  target='_blank'>
+            <a href='https://www.facebook.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16' target='_blank'>
               <img src={facebookIcon} alt="facebook" />
             </a>
-            <a href='https://www.instagram.com/talentintulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16'  target='_blank'>
+            <a href='https://www.instagram.com/talentintulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16' target='_blank'>
               <img src={instagramIcon} alt="instagram" />
             </a>
             <a href='https://www.youtube.com/channel/UCkIjDMz9QaOBZgXVgwYoyNA/videos' target='_blank'>
               <img src={youtubeIcon} alt="youtube" />
             </a>
           </div>
+          {/* Back to Top */}
           <a href='#navbar' className='w-72 h-19 border-white border-2 border-solid rounded-full py-3 bg-darkGray'>
             <p className='text-white text-md text-center'>BACK TO TOP</p>
           </a>
@@ -51,7 +89,7 @@ export default function Footer() {
       {/* Copyright / Privacy Policy / TOS */}
       <div className='flex justify-center bg-darkGray h-28'>
         {/* TODO: Change anchor tag links to correct Privacy Policy and TOS links */}
-        <p className='text-gray w-1/2 text-sm font-bold m-auto'>© 2022 Talent inTulsa initiatives, LLC. All rights reserved | <a href='/' className='text-blue'>Privacy Policy</a> | <a href='/' className='text-blue'>Terms of Service</a></p> 
+        <p className='text-gray w-1/2 text-sm font-bold m-auto'>© 2022 Talent inTulsa initiatives, LLC. All rights reserved | <a href='/' className='text-blue'>Privacy Policy</a> | <a href='/' className='text-blue'>Terms of Service</a></p>
       </div>
     </div>
   )
