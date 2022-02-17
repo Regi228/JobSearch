@@ -3,7 +3,7 @@ import inTulsaLogo from '../../assets/images/inTulsa-logo.svg';
 
 export default function NavBar() {
   return (
-    <nav className='flex justify-between px-20 py-5'>
+    <nav id="navbar" className='flex justify-between px-20 py-5'>
       <img src={inTulsaLogo} alt="logo" />
       <div>
         <button className='h-20 w-56 text-cyan text-xl font-semibold mr-2.5'>Login</button>
