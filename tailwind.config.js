@@ -8,8 +8,9 @@ module.exports = {
         "resultCardShadow": "0px .4rem .4rem rgba(0, 0, 0, 0.25)",
       },
       colors: {
-        blue: '#216BB2',
         cyan: '#30BFD4',
+        blue: '#216BB2',
+        darkBlue: '#001B3C',
         green: '#5CCC6E',
         smokeGray: '#EDEDED',
         lightGray: '#C4C4C4',
