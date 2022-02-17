@@ -1,6 +1,3 @@
-// TODO: REMOVE WHEN DONE
-import footerScreen from '../../assets/images/footer-screen.png';
-
 import inTulsaLogo from '../../assets/images/inTulsa-logo.svg';
 import linkedInIcon from '../../assets/images/linkedin.svg';
 import twitterIcon from '../../assets/images/twitter.svg';
