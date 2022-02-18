@@ -14,26 +14,27 @@ function MobileNav() {
         <div id='line3' className='w-12 h-0 border-white border-solid border mt-2.5'></div>
       </div>
       {/* Logo */}
-      <a href='#'>
+      <a href='/'>
         <img src={inTulsaLogo} alt='logo' />
       </a>
       {/* Account Icon */}
       <a href='#' className='flex items-center justify-center w-12 h-12'>
         <img src={accountIcon} alt='account icon' />
       </a>
+      {/* TODO: Login/Join menu under account icon */}
     </nav>
   )
 }
 
 function DesktopNav() {
   return (
-    <nav id="navbar" className='flex justify-between px-20 py-5'>
+    <nav id="navbar" className='flex justify-between items-center px-20 py-5'>
       {/* Logo */}
       <img src={inTulsaLogoText} alt='logo' />
       {/* Login / Join */}
-      <div>
-        <button className='h-20 w-56 text-cyan text-xl font-semibold mr-2.5'>Login</button>
-        <button className='h-20 w-56 bg-cyan text-xl text-white font-semibold ml-2.5'>Join</button>
+      <div className='flex'>
+        <a href='/login' className='block h-20 w-56 text-center text-cyan text-xl font-semibold mr-2.5 py-2'>Login</a>
+        <a href='/signup' className='block h-20 w-56 text-center bg-cyan text-xl text-white font-semibold ml-2.5 py-2'>Join</a>
       </div>
     </nav>
   )
