@@ -11,7 +11,7 @@ export default function LandingPage() {
             Connecting People To Opportunity.
           </span>
         </div>
-        <div className='bg-white h-10 w-80 xs:h-15 xs:w-80 md:h-20 md:w-120 lg:h-30 lg:w-180 xl:h-40 xl:w-240 absolute left-40% xs:left-55% top-55% lg:top-57% xl:top-59%'>
+        <div className='bg-white h-10 w-80 xs:h-15 xs:w-80 md:h-20 md:w-120 lg:h-30 lg:w-180 xl:h-40 xl:w-240 absolute left-40% xs:left-52% top-55% lg:top-57% xl:top-59%'>
           <span className='font-spaceGrotesk text-blue text-center font-bold text-sm xs:text-base lg:text-xl xl:text-2xl w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
             Find Your Next Adventure
           </span>
@@ -34,31 +34,31 @@ export default function LandingPage() {
         <img src={officeImg} alt="Workers in an office" className='xl:w-40%' />
       </section>
       {/* For Companies/Jobseekers */}
-      <section className='flex justify-evenly font-spaceGrotesk text-white mt-32 mb-22'>
-        <div className='flex flex-col justify-between items-start w-320 h-116 px-22 py-12 bg-blue'>
+      <section className='flex flex-col md:flex-row items-center justify-evenly font-spaceGrotesk text-white mt-32'>
+        <div className='flex flex-col justify-between items-start w-80% md:w-46% h-110 md:h-90 ml:h-110 xl:h-116 mb-22 px-22 py-12 bg-blue'>
           <div>
-            <h3 className='text-2xl font-bold'>For Companies</h3>
-            <p className='text-xl font-bold'>Find Candidates</p>
+            <h3 className='text-xl ml:text-2xl font-bold'>For Companies</h3>
+            <p className='text-md ml:text-xl font-bold'>Find Candidates</p>
           </div>
-          <button className='h-28 w-80 bg-green text-xl font-bold'>Seach Now</button>
+          <button className='h-24 ml:h-28 w-80 bg-green text-md ml:text-xl font-bold'>Seach Now</button>
         </div>
-        <div className='flex flex-col justify-between items-start w-320 h-116 px-22 py-12 bg-blue'>
+        <div className='flex flex-col justify-between items-start w-80% md:w-46% h-110 md:h-90 ml:h-110 xl:h-116 mb-22 px-22 py-12 bg-blue'>
           <div>
-            <h3 className='text-2xl font-bold'>For Candidates</h3>
-            <p className='text-xl font-bold'>Find Jobs</p>
+            <h3 className='text-xl ml:text-2xl font-bold'>For Candidates</h3>
+            <p className='text-md ml:text-xl font-bold'>Find Jobs</p>
           </div>
-          <button className='h-28 w-80 bg-green text-xl font-bold'>Seach Now</button>
+          <button className='h-24 ml:h-28 w-80 bg-green text-md ml:text-xl font-bold'>Seach Now</button>
         </div>
       </section>
       {/* Explore Companies & Jobs Hero Image */}
-      <section className='bg-explore-tulsa bg-cover h-230 relative'>
-        <div className='h-60 w-420 bg-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
-          <span className='font-spaceGrotesk text-white text-center font-bold text-3xl w-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+      <section className='bg-explore-tulsa bg-cover h-100 xs:h-110 md:h-120 lg:h-180 xl:h-230 relative'>
+        <div className='h-15 w-105 xs:h-22 xs:w-160 md:h-30 md:w-210 lg:h-45 lg:w-315 xl:h-60 xl:w-420 bg-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+          <span className='font-spaceGrotesk text-white text-center font-bold text-sm xs:text-md md:text-xl lg:text-2xl xl:text-3xl w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
             Explore companies & jobs in Tulsa
           </span>
         </div>
-        <div className='bg-white h-40 w-240 absolute left-52% top-59%'>
-          <span className='font-spaceGrotesk text-blue text-center font-bold text-2xl w-240 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+        <div className='bg-white h-10 w-80 xs:h-15 xs:w-80 md:h-20 md:w-120 lg:h-30 lg:w-180 xl:h-40 xl:w-240 absolute left-40% xs:left-52% top-55% lg:top-57% xl:top-59%'>
+          <span className='font-spaceGrotesk text-blue text-center font-bold text-sm xs:text-base lg:text-xl xl:text-2xl w-full  absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
             {'{{ total_jobs total_companies }}'}
           </span>
         </div>
