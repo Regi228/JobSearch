@@ -2,7 +2,7 @@ import React from 'react'
 import inTulsaLogo from '../../assets/images/inTulsa-logo.png';
 import inTulsaLogoText from '../../assets/images/inTulsa-logo-text.svg';
 import accountIcon from '../../assets/images/account-icon.svg';
-import useWindowDimensions from '../../utils/windowDimensions';
+import useWindowDimensions from '../../hooks/windowDimensions';
 
 function MobileNav() {
   return (
