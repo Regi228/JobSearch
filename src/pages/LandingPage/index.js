@@ -40,14 +40,14 @@ export default function LandingPage() {
             <h3 className='text-xl ml:text-2xl font-bold'>For Companies</h3>
             <p className='text-md ml:text-xl font-bold'>Find Candidates</p>
           </div>
-          <button className='h-24 ml:h-28 w-80 bg-green text-md ml:text-xl font-bold'>Seach Now</button>
+          <button className='h-24 ml:h-28 w-80 bg-green text-md ml:text-xl font-bold'>Search Now</button>
         </div>
         <div className='flex flex-col justify-between items-start w-80% md:w-46% h-110 md:h-90 ml:h-110 xl:h-116 mb-22 px-22 py-12 bg-blue'>
           <div>
             <h3 className='text-xl ml:text-2xl font-bold'>For Candidates</h3>
             <p className='text-md ml:text-xl font-bold'>Find Jobs</p>
           </div>
-          <button className='h-24 ml:h-28 w-80 bg-green text-md ml:text-xl font-bold'>Seach Now</button>
+          <button className='h-24 ml:h-28 w-80 bg-green text-md ml:text-xl font-bold'>Search Now</button>
         </div>
       </section>
       {/* Explore Companies & Jobs Hero Image */}
