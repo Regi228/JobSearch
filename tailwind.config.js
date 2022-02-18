@@ -70,6 +70,8 @@ module.exports = {
       sm: '1.2rem',
       base: '1.4rem',
       md: '1.8rem',
+      ml: '2rem',
+      lg: '2.2rem',
       xl: '2.4rem',
       '2xl': '3.6rem',
       '3xl': '5.6rem'
@@ -79,6 +81,7 @@ module.exports = {
       'spaceGrotesk': ['Space Grotesk', 'Helvetica', 'Arial', 'sans-serif']
     },     
     screens: {
+      '2xs': '400px',
       'xs': '480px',
       'sm': '640px',
       'md': '768px',

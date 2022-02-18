@@ -19,15 +19,15 @@ export default function LandingPage() {
       </section>
       {/* About Our Talent Network */}
       <section className='flex flex-col xl:flex-row justify-evenly items-center mx-auto mt-44 xl:px-0'>
-        <article className='px-10% xl:w-40%'>
-          <h3 className='font-bold text-md lg:text-2xl'>About Our Talent Network</h3>
-          <p className='font-roboto font-semibold mt-10 lg:text-xl'>
+        <article className='flex flex-col items-center xl:items-start px-10% mb-40 xl:mb-0 xl:px-0 xl:w-40%'>
+          <h3 className='font-bold text-ml 2xs:text-xl xs:text-2xl w-full'>About Our Talent Network</h3>
+          <p className='font-roboto font-semibold mt-10 text-base 2xs:text-md md:text-xl'>
             Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
           </p>
-          <p className='font-roboto font-semibold mt-6 mb-24 lg:text-xl'>
+          <p className='font-roboto font-semibold mt-6 mb-24 text-base 2xs:text-md md:text-xl'>
             It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
           </p>
-          <button className='font-spaceGrotesk h-28 w-188 bg-cyan text-white text-xl font-bold'>
+          <button className='font-spaceGrotesk h-28 text-md md:w-188 bg-cyan text-white sm:text-xl font-bold px-4'>
             Join The Talent Network
           </button>
         </article>
