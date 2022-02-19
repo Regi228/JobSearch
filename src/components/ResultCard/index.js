@@ -1,17 +1,18 @@
 import moneyIcon from '../../assets/images/money-icon.png';
 import remoteIcon from '../../assets/images/wifi-icon.png';
 import calendarIcon from '../../assets/images/calendar-icon.png';
+import useWindowDimensions from '../../hooks/windowDimensions';
 
-export default function ResultCard( { job } ) {
+function DesktopCard({ job }) {
   return (
     <article className='flex font-roboto items-center w-full h-62 shadow-resultCardShadow rounded-2xl py-12 mb-16'>
-      <div className='w-100 flex justify-center'>
-        <img src={job.logo} alt={`${job.company} logo`} className='max-w-xs max-h-40' />
+      <div className='w-30% flex justify-center'>
+        <img src={job.logo} alt={`${job.company} logo`} className='max-w-85% max-h-40' />
       </div>
-      <div id="listing-details" className="flex flex-col h-full justify-between items-between w-240">
+      <div id="listing-details" className="flex flex-col h-full justify-between items-between w-70%">
         <h3 className='font-bold text-xl'>{job.title}</h3>
         <div id='middle-row' className='flex justify-between'>
-          <p className='w-1/4'>{job.company}</p>
+          <p className='w-1/4 hidden md:block'>{job.company}</p>
           <div className='w-1/4 flex'>
             <img src={moneyIcon} alt='money icon' className='max-w-10 max-h-10' />
             <p>{job.salaryRange}</p>
@@ -29,4 +30,25 @@ export default function ResultCard( { job } ) {
       </div>
     </article>
   )
+}
+
+function MobileCard({ job }) {
+  return (
+    <article className='flex font-roboto items-center w-full h-44 shadow-resultCardShadow rounded-2xl py-12 mb-16'>
+      <div className='w-25% flex justify-center'>
+        <img src={job.logo} alt={`${job.company} logo`} className='max-w-85% max-h-30' />
+      </div>
+      <div className='font-bold'>
+        <h4 className='text-md'>{job.company}, {job.location}</h4>
+        <h3 className='text-lg'>{job.title}</h3>
+        <h4 className='text-md'>{job.salaryRange} | {job.listingAge}</h4>
+      </div>
+    </article>
+  )
+}
+
+export default function ResultCard( { job } ) {
+  const { width } = useWindowDimensions();
+
+  return width < 640 ? <MobileCard job={job} /> : <DesktopCard job={job} />
 }
