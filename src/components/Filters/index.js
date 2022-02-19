@@ -17,7 +17,7 @@ function Filter({ filterType, choices }) {
   };
 
   return (
-    <div className='relative ml-10'>
+    <div className='relative ml-10 mb-4'>
       <div id='title-wrapper' onClick={toggleDropdown} className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
         {filterType === 'Location' && <img src={locationIcon} alt='Location' className='max-w-10 max-h-10 mr-1' />}
         <p id='title' className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
@@ -57,7 +57,7 @@ export default function Filters() {
   ];
 
   return (
-    <div className='flex w-full'>
+    <div className='flex flex-wrap md:flex-nowrap w-full'>
       <Filter filterType='Location' choices={locationChoices} />
       <Filter filterType='Specialty' choices={specialtyChoices} />
       <Filter filterType='Listing Age' choices={listingAgeChoices} />
