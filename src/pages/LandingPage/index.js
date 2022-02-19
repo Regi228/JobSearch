@@ -57,7 +57,7 @@ export default function LandingPage() {
             Explore companies & jobs in Tulsa
           </span>
         </div>
-        <div className='bg-white h-10 w-80 xs:h-15 xs:w-80 md:h-20 md:w-120 lg:h-30 lg:w-180 xl:h-40 xl:w-240 absolute left-40% xs:left-52% top-55% lg:top-57% xl:top-59%'>
+        <div className='bg-white h-10 w-80 xs:h-15 xs:w-80 md:h-20 md:w-120 lg:h-30 lg:w-180 xl:h-40 xl:w-240 absolute left-40% xs:left-52% sm:left-55% lg:left-52% top-55% lg:top-57% xl:top-59%'>
           <span className='font-spaceGrotesk text-blue text-center font-bold text-sm xs:text-base lg:text-xl xl:text-2xl w-full  absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
             {'{{ total_jobs total_companies }}'}
           </span>
