@@ -1,74 +1,94 @@
+import { useEffect, useState } from 'react';
 import SearchBar from '../SearchBar';
 import Filters from '../Filters';
 import ResultCard from '../ResultCard';
 import { BsChevronDown } from 'react-icons/bs';
-// TODO: imnport useEffect for exporeApi
+// TODO: import API
+
+const mockCompaniesData = [
+  {
+    id: '3b7bf6bc-16de-4014-92d6-d1cbee1bc4d5',
+    title: 'Kum N Go',
+    company: 'Kum N Go',
+    logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/kumgo_2_eqbzbl.webp',
+    location: 'Tulsa, OK',
+    jobs_count: 12,
+    linkedin_url: 'https://www.linkedin.com/company/kum-&-go/',
+    specialty: 'Technology'
+  },
+  {
+    id: 'a5fa075b-90c3-4dad-97ef-87d6c2cc0922',
+    title: 'GitWit',
+    company: 'GitWit',
+    logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/gitwit_2_vwj7ap.webp',
+    location: 'Tulsa, OK',
+    jobs_count: 10,
+    linkedin_url: 'https://www.linkedin.com/company/gitwit/',
+    specialty: 'Technology'
+  },
+  {
+    id: '36534b9b-c225-4a59-9286-8d4203d582db',
+    title: 'Holberton',
+    company: 'Holberton',
+    logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/holberton_clipped_rev_1_2_oefmoi.webp',
+    location: 'Tulsa, OK',
+    jobs_count: 8,
+    linkedin_url: 'https://www.linkedin.com/company/holberton-school-tulsa/',
+    specialty: 'Technology'
+  },
+]
+
+const mockJobsData = [
+  {
+    id: '1ea36da6-8819-4617-8c09-5df46f1e4d07',
+    title: 'Data Scientist',
+    company: 'Hobby Lobby',
+    logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/hobbylobby_2_mqj2jl.webp',
+    salaryRange: '$80k-$90k',
+    location: 'Remote',
+    listingAge: '1 month',
+    specialty: 'Technology'
+  },
+  {
+    id: '2cb874e2-0510-405e-9491-183d2e0e26d7',
+    title: 'UI / UX Designer',
+    company: 'OSU',
+    logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/osu-logo_clipped_rev_1_3_kkpczy.webp',
+    salaryRange: '$80k-$90k',
+    location: 'Remote',
+    listingAge: '1 month',
+    specialty: 'Technology'
+  },
+  {
+    id: 'aa5a95d0-9222-45a2-aec1-0a8772e97a92',
+    title: 'Outside Sales Executive',
+    company: 'Paycom',
+    logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/paycom_3_luhlrq.webp',
+    salaryRange: '$80k-$90k',
+    location: 'Remote',
+    listingAge: '1 month',
+    specialty: 'Sales & Biz Dev'
+  },
+]
 
 export default function ExploreSearch() {
-  // TODO: implement useEffect to grab initial results
-  const mockCompaniesData = [
-    {
-      id: '3b7bf6bc-16de-4014-92d6-d1cbee1bc4d5',
-      title: 'Kum N Go',
-      company: 'Kum N Go',
-      logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/kumgo_2_eqbzbl.webp',
-      location: 'Tulsa, OK',
-      linkedin_url: 'https://www.linkedin.com/company/kum-&-go/',
-      specialty: 'Technology'
-    },
-    {
-      id: 'a5fa075b-90c3-4dad-97ef-87d6c2cc0922',
-      title: 'GitWit',
-      company: 'GitWit',
-      logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/gitwit_2_vwj7ap.webp',
-      location: 'Tulsa, OK',
-      linkedin_url: 'https://www.linkedin.com/company/gitwit/',
-      specialty: 'Technology'
-    },
-    {
-      id: '36534b9b-c225-4a59-9286-8d4203d582db',
-      title: 'Holberton',
-      company: 'Holberton',
-      logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/holberton_clipped_rev_1_2_oefmoi.webp',
-      location: 'Tulsa, OK',
-      linkedin_url: 'https://www.linkedin.com/company/holberton-school-tulsa/',
-      specialty: 'Technology'
-    },
-  ]
+  const [companies, setCompanies] = useState([]);
+  const [jobs, setJobs] = useState([]);
+  const [search, setSearch] = useState({
 
-  const mockJobsData = [
-    {
-      id: '1ea36da6-8819-4617-8c09-5df46f1e4d07',
-      title: 'Data Scientist',
-      company: 'Hobby Lobby',
-      logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/hobbylobby_2_mqj2jl.webp',
-      salaryRange: '$80k-$90k',
-      location: 'Remote',
-      listingAge: '1 month',
-      specialty: 'Technology'
-    },
-    {
-      id: '2cb874e2-0510-405e-9491-183d2e0e26d7',
-      title: 'UI / UX Designer',
-      company: 'OSU',
-      logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/osu-logo_clipped_rev_1_3_kkpczy.webp',
-      salaryRange: '$80k-$90k',
-      location: 'Remote',
-      listingAge: '1 month',
-      specialty: 'Technology'
-    },
-    {
-      id: 'aa5a95d0-9222-45a2-aec1-0a8772e97a92',
-      title: 'Outside Sales Executive',
-      company: 'Paycom',
-      logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/paycom_3_luhlrq.webp',
-      salaryRange: '$80k-$90k',
-      location: 'Remote',
-      listingAge: '1 month',
-      specialty: 'Sales & Biz Dev'
-    },
-  ]
-  
+  });
+  const [loading, setLoading] = useState(true);
+
+  // TODO: implement useEffect to grab initial results
+  useEffect(() => {
+    setCompanies(mockCompaniesData);
+    setJobs(mockJobsData);
+    setLoading(false);
+  }, [])
+
+  if (loading) {
+    return <div>Loading...</div>
+  }
   return (
     <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
       <SearchBar />
@@ -83,11 +103,11 @@ export default function ExploreSearch() {
       {/* Search Results */}
       <h5 className='font-bold w-full text-xl mb-8'>Jobs</h5>
       <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
-        {mockJobsData.map(job => <ResultCard key={job.id} job={job} />)}
+        {jobs.map(job => <ResultCard key={job.id} type="job" data={job} />)}
       </div>
       <h5 className='font-bold w-full text-xl mb-8'>Companies</h5>
       <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
-        {mockCompaniesData.map(job => <ResultCard key={job.id} job={job} />)}
+        {companies.map(company => <ResultCard key={company.id} type="company" data={company} />)}
       </div>
     </div>
   )
