@@ -74,27 +74,30 @@ const mockJobsData = [
 export default function ExploreSearch() {
   const [companies, setCompanies] = useState([]);
   const [jobs, setJobs] = useState([]);
-  const [search, setSearch] = useState({
-    searchTerm: '',
-    location: '',
-    specialty: '',
-    listingAge: ''
-  });
+  const [filteredJobs, setFilteredJobs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // TODO: implement useEffect to grab initial results
+  // TODO: implement API to grab initial results
   useEffect(() => {
     setCompanies(mockCompaniesData);
     setJobs(mockJobsData);
+    setFilteredJobs(mockJobsData);
     setLoading(false);
   }, []);
 
+  function handleSearchChange(searchTerm) {
+    console.log(searchTerm)
+    const filteredJobs = jobs.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
+    setFilteredJobs(filteredJobs);
+  }
+  
+  
   if (loading) {
     return <div>Loading...</div>
   }
   return (
     <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
-      <SearchBar />
+      <SearchBar handleSearchChange={handleSearchChange} />
       {/* Filters */}
       <div className='flex flex-col md:flex-row justify-between items-center w-full mt-30 mb-10'>
         <div  className='flex justify-between w-full items-center pr-6 md:pr-0'>
@@ -106,7 +109,7 @@ export default function ExploreSearch() {
       {/* Search Results */}
       <h5 className='font-bold w-full text-xl mb-8'>Jobs</h5>
       <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
-        {jobs.map(job => <ResultCard key={job.id} type="job" data={job} />)}
+        {filteredJobs.map(job => <ResultCard key={job.id} type="job" data={job} />)}
       </div>
       <h5 className='font-bold w-full text-xl mb-8'>Companies</h5>
       <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
