@@ -12,9 +12,8 @@ export default function ExploreSearch() {
       title: 'Kum N Go',
       company: 'Kum N Go',
       logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/kumgo_2_eqbzbl.webp',
-      salaryRange: '$80k-$90k',
-      location: 'Remote',
-      listingAge: '1 month',
+      location: 'Tulsa, OK',
+      linkedin_url: 'https://www.linkedin.com/company/kum-&-go/',
       specialty: 'Technology'
     },
     {
@@ -22,9 +21,8 @@ export default function ExploreSearch() {
       title: 'GitWit',
       company: 'GitWit',
       logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/gitwit_2_vwj7ap.webp',
-      salaryRange: '$80k-$90k',
-      location: 'Remote',
-      listingAge: '2 days',
+      location: 'Tulsa, OK',
+      linkedin_url: 'https://www.linkedin.com/company/gitwit/',
       specialty: 'Technology'
     },
     {
@@ -32,9 +30,8 @@ export default function ExploreSearch() {
       title: 'Holberton',
       company: 'Holberton',
       logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/holberton_clipped_rev_1_2_oefmoi.webp',
-      salaryRange: '$80k-$90k',
-      location: 'Remote',
-      listingAge: '3 weeks',
+      location: 'Tulsa, OK',
+      linkedin_url: 'https://www.linkedin.com/company/holberton-school-tulsa/',
       specialty: 'Technology'
     },
   ]
@@ -84,13 +81,13 @@ export default function ExploreSearch() {
         <Filters />
       </div>
       {/* Search Results */}
-      <h5 className='font-bold w-full text-xl mb-8'>Companies</h5>
-      <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
-        {mockCompaniesData.map(job => <ResultCard key={job.id} job={job} />)}
-      </div>
       <h5 className='font-bold w-full text-xl mb-8'>Jobs</h5>
       <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
         {mockJobsData.map(job => <ResultCard key={job.id} job={job} />)}
+      </div>
+      <h5 className='font-bold w-full text-xl mb-8'>Companies</h5>
+      <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
+        {mockCompaniesData.map(job => <ResultCard key={job.id} job={job} />)}
       </div>
     </div>
   )
