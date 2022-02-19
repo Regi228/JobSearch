@@ -34,14 +34,14 @@ function DesktopCard({ job }) {
 
 function MobileCard({ job }) {
   return (
-    <article className='flex font-roboto items-center w-full h-44 shadow-resultCardShadow rounded-2xl py-12 mb-16'>
-      <div className='w-25% flex justify-center'>
-        <img src={job.logo} alt={`${job.company} logo`} className='max-w-85% max-h-30' />
+    <article className='flex items-center w-full h-44 shadow-resultCardShadow rounded-2xl py-8 px-6 mb-16'>
+      <div className='w-25% h-full flex justify-center mr-6'>
+        <img src={job.logo} alt={`${job.company} logo`} className='object-contain' />
       </div>
       <div className='font-bold'>
-        <h4 className='text-md'>{job.company}, {job.location}</h4>
+        <h4 className='text-md text-black70%'>{job.company}, {job.location}</h4>
         <h3 className='text-lg'>{job.title}</h3>
-        <h4 className='text-md'>{job.salaryRange} | {job.listingAge}</h4>
+        <h4 className='text-md text-black70%'>{job.salaryRange}<span className='mx-5'>|</span>{job.listingAge}</h4>
       </div>
     </article>
   )

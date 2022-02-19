@@ -73,7 +73,7 @@ export default function ExploreSearch() {
   ]
   
   return (
-    <div className='flex flex-col items-center w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
+    <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
       <SearchBar />
       {/* Filters */}
       <div className='flex flex-col md:flex-row justify-between items-center w-full mt-30 mb-10'>
