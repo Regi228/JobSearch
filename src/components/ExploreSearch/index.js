@@ -1,6 +1,7 @@
 import SearchBar from '../SearchBar';
 import Filters from '../Filters';
 import ResultCard from '../ResultCard';
+import { BsChevronDown } from 'react-icons/bs';
 // TODO: imnport useEffect for exporeApi
 
 export default function ExploreSearch() {
@@ -72,20 +73,23 @@ export default function ExploreSearch() {
   ]
   
   return (
-    <div className='flex flex-col items-center w-340 mx-auto -mt-16 relative'>
+    <div className='flex flex-col items-center w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
       <SearchBar />
       {/* Filters */}
-      <div className='flex justify-between items-center w-full mt-30 mb-10'>
-        <h5 className='font-bold text-xl mb-8'>Filters:</h5>
+      <div className='flex flex-col md:flex-row justify-between items-center w-full mt-30 mb-10'>
+        <div  className='flex justify-between w-full items-center pr-6 md:pr-0'>
+          <h5 className='font-bold text-xl mb-8'>Filters:</h5>
+          <BsChevronDown className='md:hidden' />
+        </div>
         <Filters />
       </div>
       {/* Search Results */}
       <h5 className='font-bold w-full text-xl mb-8'>Companies</h5>
-      <div id="search-results" className="flex flex-col items-center justify-center py-5">
+      <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
         {mockCompaniesData.map(job => <ResultCard key={job.id} job={job} />)}
       </div>
       <h5 className='font-bold w-full text-xl mb-8'>Jobs</h5>
-      <div id="search-results" className="flex flex-col items-center justify-center py-5">
+      <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
         {mockJobsData.map(job => <ResultCard key={job.id} job={job} />)}
       </div>
     </div>

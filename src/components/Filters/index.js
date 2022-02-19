@@ -57,7 +57,7 @@ export default function Filters() {
   ];
 
   return (
-    <div className='flex'>
+    <div className='flex w-full'>
       <Filter filterType='Location' choices={locationChoices} />
       <Filter filterType='Specialty' choices={specialtyChoices} />
       <Filter filterType='Listing Age' choices={listingAgeChoices} />
