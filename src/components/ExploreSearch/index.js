@@ -36,7 +36,7 @@ const mockCompaniesData = [
     linkedin_url: 'https://www.linkedin.com/company/holberton-school-tulsa/',
     specialty: 'Technology'
   },
-]
+];
 
 const mockJobsData = [
   {
@@ -69,13 +69,16 @@ const mockJobsData = [
     listingAge: '1 month',
     specialty: 'Sales & Biz Dev'
   },
-]
+];
 
 export default function ExploreSearch() {
   const [companies, setCompanies] = useState([]);
   const [jobs, setJobs] = useState([]);
   const [search, setSearch] = useState({
-
+    searchTerm: '',
+    location: '',
+    specialty: '',
+    listingAge: ''
   });
   const [loading, setLoading] = useState(true);
 
@@ -84,7 +87,7 @@ export default function ExploreSearch() {
     setCompanies(mockCompaniesData);
     setJobs(mockJobsData);
     setLoading(false);
-  }, [])
+  }, []);
 
   if (loading) {
     return <div>Loading...</div>
