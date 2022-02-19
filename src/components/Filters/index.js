@@ -10,19 +10,19 @@ function Filter({ filterType, choices, handleFilterChange }) {
   const menuRef = useRef(null);
   const [listening, setListening] = useState(false);
 
-  const toggle = () => setShowDropdown(!showDropdown);
-
+  // TODO: Get filter to work with listing age
   const handleChoiceClick = (choice) => {
     setShowDropdown(false);
     setSelected(choice);
     handleFilterChange(filterType, choice);
   };
 
+  // Used to close dropdown when clicking outside of it
   useEffect(listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown), [showDropdown]);
 
   return (
     <div ref={menuRef} className='relative ml-10 mb-4'>
-      <div id='title-wrapper' onClick={toggle} className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
+      <div id='title-wrapper' onClick={() => setShowDropdown(!showDropdown)} className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
         {filterType === 'Location' && <img src={locationIcon} alt='Location' className='max-w-10 max-h-10 mr-1' />}
         <p id='title' className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
       </div>
