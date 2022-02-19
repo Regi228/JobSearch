@@ -1,24 +1,28 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import locationIcon from '../../assets/images/location-icon.png';
+import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
 // TODO: Functionality for filter choices
 
-function Filter({ filterType, choices }) {
+function Filter({ filterType, choices, handleFilterChange }) {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selected, setSelected] = useState(filterType);
+  const menuRef = useRef(null);
+  const [listening, setListening] = useState(false);
 
-  const toggleDropdown = () => {
-    setShowDropdown(!showDropdown);
-  };
+  const toggle = () => setShowDropdown(!showDropdown);
 
   const handleChoiceClick = (choice) => {
     setShowDropdown(false);
     setSelected(choice);
+    handleFilterChange(filterType, choice);
   };
 
+  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown), [showDropdown]);
+
   return (
-    <div className='relative ml-10 mb-4'>
-      <div id='title-wrapper' onClick={toggleDropdown} className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
+    <div ref={menuRef} className='relative ml-10 mb-4'>
+      <div id='title-wrapper' onClick={toggle} className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
         {filterType === 'Location' && <img src={locationIcon} alt='Location' className='max-w-10 max-h-10 mr-1' />}
         <p id='title' className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
       </div>
@@ -58,9 +62,9 @@ export default function Filters({ handleFilterChange }) {
 
   return (
     <div className='flex flex-wrap md:flex-nowrap w-full'>
-      <Filter filterType='Location' choices={locationChoices} />
-      <Filter filterType='Specialty' choices={specialtyChoices} />
-      <Filter filterType='Listing Age' choices={listingAgeChoices} />
+      <Filter filterType='Location' choices={locationChoices} handleFilterChange={handleFilterChange} />
+      <Filter filterType='Specialty' choices={specialtyChoices} handleFilterChange={handleFilterChange} />
+      <Filter filterType='Listing Age' choices={listingAgeChoices} handleFilterChange={handleFilterChange} />
     </div>
   )
 }
