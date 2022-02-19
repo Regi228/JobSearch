@@ -94,7 +94,6 @@ export default function ExploreSearch() {
   function handleFilterChange(filterType, choice) {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
-    console.log(filterType, choice);
     if ( choice === 'Any' ) {
       setFilteredJobs(jobs);
     } else {
