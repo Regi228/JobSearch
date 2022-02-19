@@ -37,7 +37,7 @@ function Filter({ filterType, choices }) {
   )
 }
 
-export default function Filters() {
+export default function Filters({ handleFilterChange }) {
   const locationChoices = [
     'Any',
     'Remote',
