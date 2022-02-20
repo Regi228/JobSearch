@@ -32,7 +32,8 @@ export default function LandingPage() {
             Join The Talent Network
           </button>
         </article>
-        <img src={officeImg}
+        <img
+          src={officeImg}
           alt="Workers in an office"
           className='xl:w-40%' />
       </section>

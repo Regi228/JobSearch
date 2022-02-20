@@ -21,23 +21,29 @@ function Filter({ filterType, choices, handleFilterChange }) {
   useEffect(listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown), [showDropdown]);
 
   return (
-    <div ref={menuRef}
+    <div
+      ref={menuRef}
       className='relative ml-10 mb-4'>
-      <div id='title-wrapper'
+      <div
+        id='title-wrapper'
         onClick={() => setShowDropdown(!showDropdown)}
         className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
-        {filterType === 'Location' && <img src={locationIcon}
+        {filterType === 'Location' && <img
+          src={locationIcon}
           alt='Location'
           className='max-w-10 max-h-10 mr-1' />}
-        <p id='title'
+        <p
+          id='title'
           className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
       </div>
       {showDropdown && (
-        <div id='dropdown-wrapper'
+        <div
+          id='dropdown-wrapper'
           className='absolute top-20 w-full border-solid border-2 border-lightGray rounded-b-2xl'>
           {choices.map((choice, idx) => {
             return (
-              <div onClick={() => handleChoiceClick(choice)}
+              <div
+                onClick={() => handleChoiceClick(choice)}
                 className={'bg-white w-full px-1 py-1 text-medGray hover:bg-blue hover:text-white' + (idx === choices.length - 1 ? ' rounded-b-xl' : '') }
                 key={choice}>
                 {choice}
@@ -71,13 +77,16 @@ export default function Filters({ handleFilterChange }) {
 
   return (
     <div className='flex flex-wrap md:flex-nowrap w-full'>
-      <Filter filterType='Location'
+      <Filter
+        filterType='Location'
         choices={locationChoices}
         handleFilterChange={handleFilterChange} />
-      <Filter filterType='Specialty'
+      <Filter
+        filterType='Specialty'
         choices={specialtyChoices}
         handleFilterChange={handleFilterChange} />
-      <Filter filterType='Listing Age'
+      <Filter
+        filterType='Listing Age'
         choices={listingAgeChoices}
         handleFilterChange={handleFilterChange} />
     </div>

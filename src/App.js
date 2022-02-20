@@ -12,13 +12,17 @@ function App() {
     <div className="App">
       <NavBar />
       <Routes>
-        <Route path="/"
+        <Route
+          path="/"
           element={<LandingPage />} />
-        <Route path="/signup"
+        <Route
+          path="/signup"
           element={<SignUp />} />
-        <Route path="/login"
+        <Route
+          path="/login"
           element={<Login />} />
-        <Route path="/dashboard"
+        <Route
+          path="/dashboard"
           element={<Dashboard />} />
       </Routes>
       <Footer />
