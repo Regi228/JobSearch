@@ -26,7 +26,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
       className='relative ml-10 mb-4'>
       <div
         id='title-wrapper'
-        onClick={() => setShowDropdown(!showDropdown)}
+        onClick={() => setShowDropdown(showDropdown => !showDropdown)}
         className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
         {filterType === 'Location' && <img
           src={locationIcon}
