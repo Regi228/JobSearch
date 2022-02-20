@@ -1,4 +1,4 @@
-const axios = require('axios');
+import axios from 'axios';
 
 // TODO: Fill in API details
 const api = axios.create();

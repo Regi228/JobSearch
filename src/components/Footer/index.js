@@ -13,10 +13,10 @@ export default function Footer() {
         {/* Left Column */}
         <div className='flex flex-col'>
           <img src={inTulsaLogo} alt="logo" className='-ml-4 mb-3' />
-          <a href='https://www.google.com/maps/place/36+E+Cameron+St,+Tulsa,+OK+74103,+USA' target='_blank' className='text-slateGray leading-7 mb-10 hover:underline hover:decoration-cyan'>
+          <a href='https://www.google.com/maps/place/36+E+Cameron+St,+Tulsa,+OK+74103,+USA' target='_blank' className='text-slateGray leading-7 mb-10 hover:underline hover:decoration-cyan' rel="noreferrer">
             36 E Cameron St, <br />Tulsa, OK 74103, USA
           </a>
-          <a href='mailto:info@intulsa.com?subject=Message%20from%20Talent%20InTulsa%20website' target='_blank' className='text-cyan hover:underline hover:text-blue hover:decoration-blue'>
+          <a href='mailto:info@intulsa.com?subject=Message%20from%20Talent%20InTulsa%20website' target='_blank' className='text-cyan hover:underline hover:text-blue hover:decoration-blue' rel="noreferrer">
             info@intulsa.com
           </a>
         </div>
@@ -61,19 +61,19 @@ export default function Footer() {
         <div className='flex justify-between w-full px-50 py-24'>
           {/* Links Container */}
           <div className='flex'>
-            <a href='https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank'>
+            <a href='https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank' rel="noreferrer">
               <img src={linkedInIcon} alt="linkedIn" />
             </a>
-            <a href='https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank'>
+            <a href='https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank' rel="noreferrer">
               <img src={twitterIcon} alt="twitter" />
             </a>
-            <a href='https://www.facebook.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank'>
+            <a href='https://www.facebook.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank' rel="noreferrer">
               <img src={facebookIcon} alt="facebook" />
             </a>
-            <a href='https://www.instagram.com/talentintulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank'>
+            <a href='https://www.instagram.com/talentintulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu' className='mr-16 hover:-translate-y-1' target='_blank' rel="noreferrer">
               <img src={instagramIcon} alt="instagram" />
             </a>
-            <a href='https://www.youtube.com/channel/UCkIjDMz9QaOBZgXVgwYoyNA/videos' target='_blank' className='hover:-translate-y-1'>
+            <a href='https://www.youtube.com/channel/UCkIjDMz9QaOBZgXVgwYoyNA/videos' target='_blank' className='hover:-translate-y-1' rel="noreferrer">
               <img src={youtubeIcon} alt="youtube" />
             </a>
           </div>

@@ -15,7 +15,7 @@ function DesktopCard({ type, data }) {
         <h3 className='font-bold text-xl'>{data.title}</h3>
         <div id='middle-row' className='flex justify-between'>
           {type === 'job' ?
-             <> 
+            <> 
               <p className='w-1/4 hidden md:block'>{data.company}</p>
               <div className='w-1/4 flex'>
                 <img src={moneyIcon} alt='money icon' className='max-w-10 max-h-10' />

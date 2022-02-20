@@ -1,11 +1,12 @@
+// eslint-disable-next-line no-undef
 module.exports = {
   content: [
-    "./src/**/*.{js,jsx,ts,tsx}",
+    './src/**/*.{js,jsx,ts,tsx}',
   ],
   theme: {
     extend: {
       boxShadow: {
-        "resultCardShadow": "0px .4rem .4rem rgba(0, 0, 0, 0.25)",
+        'resultCardShadow': '0px .4rem .4rem rgba(0, 0, 0, 0.25)',
       },
       colors: {
         cyan: '#30BFD4',
@@ -22,8 +23,8 @@ module.exports = {
         'black70%': '#000000b3',
       },
       backgroundImage: {
-        'tulsa-3': "url('./assets/images/tulsa-3.png')",
-        'explore-tulsa': "url('./assets/images/explore-tulsa.png')",
+        'tulsa-3': 'url(\'./assets/images/tulsa-3.png\')',
+        'explore-tulsa': 'url(\'./assets/images/explore-tulsa.png\')',
       },
       spacing: {
         '10%': '10%',
