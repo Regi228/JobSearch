@@ -118,12 +118,18 @@ export default function ExploreSearch() {
       </div>
       {/* Search Results */}
       <h5 className='font-bold w-full text-xl mb-8'>Jobs</h5>
-      <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
-        {filteredJobs.map(job => <ResultCard key={job.id} type="job" data={job} />)}
+      <div id="search-results"
+        className="flex flex-col items-center justify-center w-full py-5">
+        {filteredJobs.map(job => <ResultCard key={job.id}
+          type="job"
+          data={job} />)}
       </div>
       <h5 className='font-bold w-full text-xl mb-8'>Companies</h5>
-      <div id="search-results" className="flex flex-col items-center justify-center w-full py-5">
-        {companies.map(company => <ResultCard key={company.id} type="company" data={company} />)}
+      <div id="search-results"
+        className="flex flex-col items-center justify-center w-full py-5">
+        {companies.map(company => <ResultCard key={company.id}
+          type="company"
+          data={company} />)}
       </div>
     </div>
   )

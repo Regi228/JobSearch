@@ -30,6 +30,9 @@
         "quotes": [
             "warn",
             "single"
+        ],
+        "react/jsx-max-props-per-line": [
+            "warn"
         ]
     },
     "settings": {
