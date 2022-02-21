@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import ROUTES from '../../routes';
 import inTulsaLogo from '../../assets/images/inTulsa-logo.png';
 import inTulsaLogoText from '../../assets/images/inTulsa-logo-text.svg';
 import accountIcon from '../../assets/images/account-icon.svg';
@@ -25,19 +27,18 @@ function MobileNav() {
       </div>
       {/* TODO: Menu for hamburger menu */}
       {/* Logo */}
-      <a href='/'>
+      <Link to={ROUTES.root}>
         <img
           src={inTulsaLogo}
           alt='logo' />
-      </a>
+      </Link>
       {/* Account Icon */}
-      <a
-        href='#'
+      <div
         className='flex items-center justify-center w-12 h-12'>
         <img
           src={accountIcon}
           alt='account icon' />
-      </a>
+      </div>
       {/* TODO: Login/Join menu under account icon */}
     </nav>
   )
@@ -49,19 +50,19 @@ function DesktopNav() {
       id="navbar"
       className='flex justify-between items-center px-20 py-5'>
       {/* Logo */}
-      <a href='/'>
+      <Link to={ROUTES.root}>
         <img
           src={inTulsaLogoText}
           alt='logo' />
-      </a>
+      </Link>
       {/* Login / Join */}
       <div className='flex'>
-        <a
-          href='/login'
-          className={buttonStyle + ' mr-2.5 text-cyan'}>Login</a>
-        <a
-          href='/signup'
-          className={buttonStyle + ' ml-2.5 text-white bg-cyan'}>Join</a>
+        <Link
+          to={ROUTES.login}
+          className={buttonStyle + ' mr-2.5 text-cyan'}>Login</Link>
+        <Link
+          to={ROUTES.signup}
+          className={buttonStyle + ' ml-2.5 text-white bg-cyan'}>Join</Link>
       </div>
     </nav>
   )

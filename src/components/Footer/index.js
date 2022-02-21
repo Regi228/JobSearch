@@ -41,7 +41,7 @@ export default function Footer() {
         {/* Middle Column */}
         <div>
           <ul>
-            {/* TODO: Point these links to correct spots */}
+            {/* TODO: Point these links to correct spots and use Link from react-router */}
             <li className='flex flex-col text-md'>
               <a
                 href='/'
