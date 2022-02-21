@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import locationIcon from '../../assets/images/location-icon.png';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
+import Dropdown from '../Dropdown';
 
 // TODO: Functionality for filter choices
 
@@ -38,20 +39,10 @@ function Filter({ filterType, choices, handleFilterChange }) {
           className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
       </div>
       {showDropdown && (
-        <div
-          id='dropdown-wrapper'
-          className='absolute top-20 w-full border-solid border-2 border-lightGray rounded-b-2xl'>
-          {choices.map((choice, idx) => {
-            return (
-              <div
-                onClick={() => handleChoiceClick(choice)}
-                className={'bg-white w-full px-1 py-1 text-medGray hover:bg-blue hover:text-white' + (idx === choices.length - 1 ? ' rounded-b-xl' : '') }
-                key={choice}>
-                {choice}
-              </div>
-            )
-          })}
-        </div>
+        <Dropdown 
+          choices={choices} 
+          handleChoiceClick={handleChoiceClick} 
+        />
       )}
     </div>
   )
@@ -59,7 +50,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
 
 Filter.propTypes = {
   filterType: PropTypes.string.isRequired,
-  choices: PropTypes.array.isRequired,
+  choices: PropTypes.arrayOf(PropTypes.string).isRequired,
   handleFilterChange: PropTypes.func.isRequired
 }
 
