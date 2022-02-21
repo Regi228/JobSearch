@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import * as ROUTES from '../../routes';
 import inTulsaLogo from '../../assets/images/inTulsa-logo-text.svg';
 import linkedInIcon from '../../assets/images/linkedin-circle.svg';
 import twitterIcon from '../../assets/images/twitter-circle.svg';
@@ -24,14 +26,14 @@ export default function Footer() {
             alt="logo"
             className='-ml-4 mb-3' />
           <a
-            href='https://www.google.com/maps/place/36+E+Cameron+St,+Tulsa,+OK+74103,+USA'
+            href={ROUTES.gMapsIntulsa}
             target='_blank'
             className='text-slateGray leading-7 mb-10 hover:underline hover:decoration-cyan'
             rel="noreferrer">
             36 E Cameron St, <br />Tulsa, OK 74103, USA
           </a>
           <a
-            href='mailto:info@intulsa.com?subject=Message%20from%20Talent%20InTulsa%20website'
+            href={ROUTES.mailToIntulsa}
             target='_blank'
             className='text-cyan hover:underline hover:text-blue hover:decoration-blue'
             rel="noreferrer">
@@ -43,34 +45,34 @@ export default function Footer() {
           <ul>
             {/* TODO: Point these links to correct spots and use Link from react-router */}
             <li className='flex flex-col text-md'>
-              <a
-                href='/'
+              <Link
+                to={ROUTES.root}
                 aria-current='page'
-                className={linkStyles + 'font-bold text-blue'}>HOME</a>
-              <a
-                href='/career-seeker'
-                className={linkStyles + linkColor}>Career Seekers</a>
-              <a
-                href='/software-engineering'
-                className={linkStyles + linkColor}>– Software &amp; Engineering</a>
-              <a
-                href='/sales-business-development'
-                className={linkStyles + linkColor}>– Sales &amp; Biz Dev</a>
-              <a
-                href='/operations'
-                className={linkStyles + linkColor}>–&nbsp;Operations</a>
-              <a
-                href='/companies'
-                className={linkStyles + linkColor}>Companies</a>
-              <a
-                href='/about'
-                className={linkStyles + linkColor}>About</a>
-              <a
-                href='/life-in-tulsa'
-                className={linkStyles + linkColor}>Life in Tulsa</a>
-              <a
-                href='/blog'
-                className={linkStyles + linkColor}>Blog</a>
+                className={linkStyles + 'font-bold text-blue'}>HOME</Link>
+              <Link
+                to={ROUTES.careerSeekers}
+                className={linkStyles + linkColor}>Career Seekers</Link>
+              <Link
+                to={ROUTES.softwareEngineering}
+                className={linkStyles + linkColor}>– Software &amp; Engineering</Link>
+              <Link
+                to={ROUTES.salesBizDev}
+                className={linkStyles + linkColor}>– Sales &amp; Biz Dev</Link>
+              <Link
+                to={ROUTES.operations}
+                className={linkStyles + linkColor}>–&nbsp;Operations</Link>
+              <Link
+                to={ROUTES.companies}
+                className={linkStyles + linkColor}>Companies</Link>
+              <Link
+                to={ROUTES.about}
+                className={linkStyles + linkColor}>About</Link>
+              <Link
+                to={ROUTES.lifeInTulsa}
+                className={linkStyles + linkColor}>Life in Tulsa</Link>
+              <Link
+                to={ROUTES.blog}
+                className={linkStyles + linkColor}>Blog</Link>
             </li>
           </ul>
         </div>
@@ -79,13 +81,13 @@ export default function Footer() {
           <ul className='mb-11'>
             <li className='flex flex-col'>
               <a
-                href="https://careers.intulsa.com/"
+                href={ROUTES.careersInTulsa}
                 className={linkStyles + 'font-bold'}>CAREERS IN TULSA</a>
               <a
-                href="https://careers.intulsa.com/?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer"
+                href={ROUTES.exploreCareers}
                 className={linkStyles}>Explore Career Openings</a>
               <a
-                href="https://jobs.intulsa.com/talent-network?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer"
+                href={ROUTES.joinTalentNetwork}
                 className={linkStyles}>Join Our Talent Network</a>
             </li>
           </ul>
@@ -95,13 +97,13 @@ export default function Footer() {
                 href="#"
                 className={linkStyles + 'font-bold'}>AFFILIATED PROGRAMS</a>
               <a
-                href="http://intulsa.com"
+                href={ROUTES.intulsa}
                 className={linkStyles}>InTulsa</a>
               <a
-                href="http://tulsaremote.com"
+                href={ROUTES.tulsaRemote}
                 className={linkStyles}>Tulsa Remote</a>
               <a
-                href="http://campustulsa.com"
+                href={ROUTES.campusTulsa}
                 className={linkStyles}>Campus Tulsa </a>
             </li>
           </ul>
@@ -113,7 +115,7 @@ export default function Footer() {
           {/* Links Container */}
           <div className='flex'>
             <a
-              href='https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu'
+              href={ROUTES.linkedin}
               className={hoverTranslate + socialLinkMargin}
               target='_blank'
               rel="noreferrer">
@@ -122,7 +124,7 @@ export default function Footer() {
                 alt="linkedIn" />
             </a>
             <a
-              href='https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu'
+              href={ROUTES.twitter}
               className={hoverTranslate + socialLinkMargin}
               target='_blank'
               rel="noreferrer">
@@ -131,7 +133,7 @@ export default function Footer() {
                 alt="twitter" />
             </a>
             <a
-              href='https://www.facebook.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu'
+              href={ROUTES.facebook}
               className={hoverTranslate + socialLinkMargin}
               target='_blank'
               rel="noreferrer">
@@ -140,7 +142,7 @@ export default function Footer() {
                 alt="facebook" />
             </a>
             <a
-              href='https://www.instagram.com/talentintulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu'
+              href={ROUTES.instagram}
               className={hoverTranslate + socialLinkMargin}
               target='_blank'
               rel="noreferrer">
@@ -149,7 +151,7 @@ export default function Footer() {
                 alt="instagram" />
             </a>
             <a
-              href='https://www.youtube.com/channel/UCkIjDMz9QaOBZgXVgwYoyNA/videos'
+              href={ROUTES.youtube}
               target='_blank'
               className={hoverTranslate}
               rel="noreferrer">
@@ -172,13 +174,13 @@ export default function Footer() {
         <div className='text-gray w-1/2 text-sm font-bold m-auto'>
           <span>© 2022 Talent inTulsa initiatives, LLC. All rights reserved | </span>
           <a
-            href='/'
+            href={ROUTES.privacyPolicy}
             className='text-blue hover:underline'>
               Privacy Policy
           </a>
           <span> | </span>
           <a
-            href='/'
+            href={ROUTES.termsOfService}
             className='text-blue hover:underline'>
               Terms of Service
           </a>
