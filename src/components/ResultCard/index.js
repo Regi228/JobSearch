@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import moneyIcon from '../../assets/images/money-icon.png';
 import remoteIcon from '../../assets/images/wifi-icon.png';
 import calendarIcon from '../../assets/images/calendar-icon.png';
@@ -77,6 +78,11 @@ function DesktopCard({ type, data }) {
   )
 }
 
+DesktopCard.propTypes = {
+  type: PropTypes.string.isRequired,
+  data: PropTypes.object.isRequired
+}
+
 function MobileCard({ type, data }) {
   return (
     <article className='flex items-center w-full h-44 shadow-resultCardShadow rounded-2xl py-8 px-6 mb-16'>
@@ -122,6 +128,11 @@ function MobileCard({ type, data }) {
   )
 }
 
+MobileCard.propTypes = {
+  type: PropTypes.string.isRequired,
+  data: PropTypes.object.isRequired
+}
+
 export default function ResultCard( { type, data } ) {
   const { width } = useWindowDimensions();
 
@@ -130,4 +141,9 @@ export default function ResultCard( { type, data } ) {
     data={data} /> : <DesktopCard
     type={type}
     data={data} />
+}
+
+ResultCard.propTypes = {
+  type: PropTypes.string.isRequired,
+  data: PropTypes.object.isRequired
 }

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 import locationIcon from '../../assets/images/location-icon.png';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
@@ -56,6 +57,12 @@ function Filter({ filterType, choices, handleFilterChange }) {
   )
 }
 
+Filter.propTypes = {
+  filterType: PropTypes.string.isRequired,
+  choices: PropTypes.array.isRequired,
+  handleFilterChange: PropTypes.func.isRequired
+}
+
 export default function Filters({ handleFilterChange }) {
   const locationChoices = [
     'Any',
@@ -91,4 +98,8 @@ export default function Filters({ handleFilterChange }) {
         handleFilterChange={handleFilterChange} />
     </div>
   )
+}
+
+Filters.propTypes = {
+  handleFilterChange: PropTypes.func.isRequired
 }
