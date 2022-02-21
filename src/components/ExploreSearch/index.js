@@ -71,6 +71,10 @@ const mockJobsData = [
   },
 ];
 
+// Styles
+const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
+const resultsContainerStyles = 'flex flex-col items-center justify-center w-full py-5 ';
+
 export default function ExploreSearch() {
   const [companies, setCompanies] = useState([]);
   const [jobs, setJobs] = useState([]);
@@ -117,19 +121,19 @@ export default function ExploreSearch() {
         <Filters handleFilterChange={handleFilterChange} />
       </div>
       {/* Search Results */}
-      <h5 className='font-bold w-full text-xl mb-8'>Jobs</h5>
+      <h5 className={resultsHeaderStyles}>Jobs</h5>
       <div
         id="search-results"
-        className="flex flex-col items-center justify-center w-full py-5">
+        className={resultsContainerStyles}>
         {filteredJobs.map(job => <ResultCard
           key={job.id}
           type="job"
           data={job} />)}
       </div>
-      <h5 className='font-bold w-full text-xl mb-8'>Companies</h5>
+      <h5 className={resultsHeaderStyles}>Companies</h5>
       <div
         id="search-results"
-        className="flex flex-col items-center justify-center w-full py-5">
+        className={resultsContainerStyles}>
         {companies.map(company => <ResultCard
           key={company.id}
           type="company"

@@ -3,6 +3,9 @@ import inTulsaLogoText from '../../assets/images/inTulsa-logo-text.svg';
 import accountIcon from '../../assets/images/account-icon.svg';
 import useWindowDimensions from '../../hooks/windowDimensions';
 
+const lineStyle = 'h-0 border-white border-solid border mt-2.5';
+const buttonStyle = 'block h-20 w-56 text-center text-xl font-semibold py-2';
+
 function MobileNav() {
   return (
     <nav
@@ -12,13 +15,13 @@ function MobileNav() {
       <div className='hover:cursor-pointer'>
         <div
           id='line1'
-          className='w-12 h-0 border-white border-solid border mt-2.5'></div>
+          className={'w-12 ' + lineStyle}></div>
         <div
           id='line2'
-          className='w-10 h-0 border-white border-solid border mt-2.5'></div>
+          className={'w-10 ' + lineStyle}></div>
         <div
           id='line3'
-          className='w-12 h-0 border-white border-solid border mt-2.5'></div>
+          className={'w-12 ' + lineStyle}></div>
       </div>
       {/* TODO: Menu for hamburger menu */}
       {/* Logo */}
@@ -55,10 +58,10 @@ function DesktopNav() {
       <div className='flex'>
         <a
           href='/login'
-          className='block h-20 w-56 text-center text-cyan text-xl font-semibold mr-2.5 py-2'>Login</a>
+          className={buttonStyle + ' mr-2.5 text-cyan'}>Login</a>
         <a
           href='/signup'
-          className='block h-20 w-56 text-center bg-cyan text-xl text-white font-semibold ml-2.5 py-2'>Join</a>
+          className={buttonStyle + ' ml-2.5 text-white bg-cyan'}>Join</a>
       </div>
     </nav>
   )

@@ -6,6 +6,14 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 - TailwindCSS for styling
     - Base `rem` is set to 10px for easy calculation
     - Custom styles, breakpoints, etc are stored in `tailwind.config.js`
+    - Declare variables for reused styles
+        - Leave trailing spaces for chaining styles
+            ```
+            const linkStyles = 'hover:text-blue mt-3 ';
+            const linkColor = 'text-slateGray ';
+
+            className={linkStyles + linkColorHeader} instead of className={linkStyles + ' ' + linkColorHeader}
+            ```
 - Conditional rendering should be done in a separate function ( i.e.: { renderComponent(showComponent) } instead of {showComponent && <Component />} )
 
 ## Available Scripts

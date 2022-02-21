@@ -5,6 +5,11 @@ import facebookIcon from '../../assets/images/facebook-circle.svg';
 import instagramIcon from '../../assets/images/instagram-circle.svg';
 import youtubeIcon from '../../assets/images/youtube-circle.svg';
 
+const linkStyles = 'hover:text-blue mt-3 ';
+const linkColor = 'text-slateGray ';
+const hoverTranslate = 'hover:-translate-y-1 ';
+const socialLinkMargin = 'mr-16 ';
+
 export default function Footer() {
   return (
     <div
@@ -41,31 +46,31 @@ export default function Footer() {
               <a
                 href='/'
                 aria-current='page'
-                className='hover:text-blue font-bold text-blue mt-3'>HOME</a>
+                className={linkStyles + 'font-bold text-blue'}>HOME</a>
               <a
                 href='/career-seeker'
-                className='hover:text-blue text-slateGray mt-3'>Career Seekers</a>
+                className={linkStyles + linkColor}>Career Seekers</a>
               <a
                 href='/software-engineering'
-                className='hover:text-blue text-slateGray mt-3'>– Software &amp; Engineering</a>
+                className={linkStyles + linkColor}>– Software &amp; Engineering</a>
               <a
                 href='/sales-business-development'
-                className='hover:text-blue text-slateGray mt-3'>– Sales &amp; Biz Dev</a>
+                className={linkStyles + linkColor}>– Sales &amp; Biz Dev</a>
               <a
                 href='/operations'
-                className='hover:text-blue text-slateGray mt-3'>–&nbsp;Operations</a>
+                className={linkStyles + linkColor}>–&nbsp;Operations</a>
               <a
                 href='/companies'
-                className='hover:text-blue text-slateGray mt-3'>Companies</a>
+                className={linkStyles + linkColor}>Companies</a>
               <a
                 href='/about'
-                className='hover:text-blue text-slateGray mt-3'>About</a>
+                className={linkStyles + linkColor}>About</a>
               <a
                 href='/life-in-tulsa'
-                className='hover:text-blue text-slateGray mt-3'>Life in Tulsa</a>
+                className={linkStyles + linkColor}>Life in Tulsa</a>
               <a
                 href='/blog'
-                className='hover:text-blue text-slateGray mt-3'>Blog</a>
+                className={linkStyles + linkColor}>Blog</a>
             </li>
           </ul>
         </div>
@@ -75,29 +80,29 @@ export default function Footer() {
             <li className='flex flex-col'>
               <a
                 href="https://careers.intulsa.com/"
-                className='mt-3 hover:text-blue font-bold'>CAREERS IN TULSA</a>
+                className={linkStyles + 'font-bold'}>CAREERS IN TULSA</a>
               <a
                 href="https://careers.intulsa.com/?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer"
-                className='mt-3 hover:text-blue'>Explore Career Openings</a>
+                className={linkStyles}>Explore Career Openings</a>
               <a
                 href="https://jobs.intulsa.com/talent-network?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer"
-                className='mt-3 hover:text-blue'>Join Our Talent Network</a>
+                className={linkStyles}>Join Our Talent Network</a>
             </li>
           </ul>
           <ul className='mb-11'>
             <li className='flex flex-col'>
               <a
                 href="#"
-                className='mt-3 hover:text-blue font-bold'>AFFILIATED PROGRAMS</a>
+                className={linkStyles + 'font-bold'}>AFFILIATED PROGRAMS</a>
               <a
                 href="http://intulsa.com"
-                className='mt-3 hover:text-blue'>InTulsa</a>
+                className={linkStyles}>InTulsa</a>
               <a
                 href="http://tulsaremote.com"
-                className='mt-3 hover:text-blue'>Tulsa Remote</a>
+                className={linkStyles}>Tulsa Remote</a>
               <a
                 href="http://campustulsa.com"
-                className='mt-3 hover:text-blue'>Campus Tulsa </a>
+                className={linkStyles}>Campus Tulsa </a>
             </li>
           </ul>
         </div>
@@ -109,7 +114,7 @@ export default function Footer() {
           <div className='flex'>
             <a
               href='https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu'
-              className='mr-16 hover:-translate-y-1'
+              className={hoverTranslate + socialLinkMargin}
               target='_blank'
               rel="noreferrer">
               <img
@@ -118,7 +123,7 @@ export default function Footer() {
             </a>
             <a
               href='https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu'
-              className='mr-16 hover:-translate-y-1'
+              className={hoverTranslate + socialLinkMargin}
               target='_blank'
               rel="noreferrer">
               <img
@@ -127,7 +132,7 @@ export default function Footer() {
             </a>
             <a
               href='https://www.facebook.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu'
-              className='mr-16 hover:-translate-y-1'
+              className={hoverTranslate + socialLinkMargin}
               target='_blank'
               rel="noreferrer">
               <img
@@ -136,7 +141,7 @@ export default function Footer() {
             </a>
             <a
               href='https://www.instagram.com/talentintulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu'
-              className='mr-16 hover:-translate-y-1'
+              className={hoverTranslate + socialLinkMargin}
               target='_blank'
               rel="noreferrer">
               <img
@@ -146,7 +151,7 @@ export default function Footer() {
             <a
               href='https://www.youtube.com/channel/UCkIjDMz9QaOBZgXVgwYoyNA/videos'
               target='_blank'
-              className='hover:-translate-y-1'
+              className={hoverTranslate}
               rel="noreferrer">
               <img
                 src={youtubeIcon}
@@ -164,11 +169,20 @@ export default function Footer() {
       {/* Copyright / Privacy Policy / TOS */}
       <div className='flex justify-center bg-darkGray h-28'>
         {/* TODO: Change anchor tag links to correct Privacy Policy and TOS links */}
-        <p className='text-gray w-1/2 text-sm font-bold m-auto'>© 2022 Talent inTulsa initiatives, LLC. All rights reserved | <a
-          href='/'
-          className='text-blue hover:underline'>Privacy Policy</a> | <a
-          href='/'
-          className='text-blue hover:underline'>Terms of Service</a></p>
+        <div className='text-gray w-1/2 text-sm font-bold m-auto'>
+          <span>© 2022 Talent inTulsa initiatives, LLC. All rights reserved | </span>
+          <a
+            href='/'
+            className='text-blue hover:underline'>
+              Privacy Policy
+          </a>
+          <span> | </span>
+          <a
+            href='/'
+            className='text-blue hover:underline'>
+              Terms of Service
+          </a>
+        </div>
       </div>
     </div>
   )
