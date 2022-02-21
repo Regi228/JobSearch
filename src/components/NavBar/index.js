@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import ROUTES from '../../routes';
+import * as ROUTES from '../../routes';
 import inTulsaLogo from '../../assets/images/inTulsa-logo.png';
 import inTulsaLogoText from '../../assets/images/inTulsa-logo-text.svg';
 import accountIcon from '../../assets/images/account-icon.svg';
