@@ -1,6 +1,12 @@
-# Getting Started with Create React App
+# InTulsa Client
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+## Style Guide
+- TailwindCSS for styling
+    - Base `rem` is set to 10px for easy calculation
+    - Custom styles, breakpoints, etc are stored in `tailwind.config.js`
+- Conditional rendering should be done in a separate function ( i.e.: { renderComponent(showComponent) } instead of {showComponent && <Component />} )
 
 ## Available Scripts
 
@@ -28,6 +34,10 @@ The build is minified and the filenames include the hashes.\
 Your app is ready to be deployed!
 
 See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+
+### `npm run lint`
+
+Runs ESLint in the `src` directory. Configuration for ESLint is contained in `.eslintrc.json`
 
 ### `npm run eject`
 
