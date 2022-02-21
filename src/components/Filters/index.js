@@ -13,11 +13,24 @@ function Filter({ filterType, choices, handleFilterChange }) {
   const [listening, setListening] = useState(false);
 
   // TODO: Get filter to work with listing age
-  const handleChoiceClick = (choice) => {
+  function handleChoiceClick(choice) {
     setShowDropdown(false);
     setSelected(choice);
     handleFilterChange(filterType, choice);
-  };
+  }
+
+  function renderDropdown({ showDropdown }) {
+    if ( !showDropdown ) {
+      return null
+    }
+  
+    return (
+      <Dropdown 
+        choices={choices} 
+        handleChoiceClick={handleChoiceClick} 
+      />
+    )
+  }
 
   // Used to close dropdown when clicking outside of it
   useEffect(listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown), [showDropdown]);
@@ -38,12 +51,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
           id='title'
           className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
       </div>
-      {showDropdown && (
-        <Dropdown 
-          choices={choices} 
-          handleChoiceClick={handleChoiceClick} 
-        />
-      )}
+      { renderDropdown( showDropdown ) }
     </div>
   )
 }
