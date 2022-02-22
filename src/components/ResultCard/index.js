@@ -107,7 +107,16 @@ function CardContent({ type, data, isMobile }) {
 
 CardContent.propTypes = {
   type: PropTypes.string.isRequired,
-  data: PropTypes.object.isRequired,
+  data: PropTypes.shape({
+    title: PropTypes.string,
+    salaryRange: PropTypes.string,
+    listingAge: PropTypes.string,
+    linkedin_url: PropTypes.string,
+    jobs_count: PropTypes.number,
+    company: PropTypes.string,
+    location: PropTypes.string,
+    specialty: PropTypes.string
+  }).isRequired,
   isMobile: PropTypes.bool.isRequired
 }
 
@@ -137,5 +146,10 @@ export default function ResultCard( { type, data } ) {
 
 ResultCard.propTypes = {
   type: PropTypes.string.isRequired,
-  data: PropTypes.object.isRequired
+  data: PropTypes.shape({
+    logo: PropTypes.string,
+    company: PropTypes.string,
+    location: PropTypes.string,
+    title: PropTypes.string,
+  }).isRequired
 }
