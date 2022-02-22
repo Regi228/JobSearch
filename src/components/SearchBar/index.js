@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import searchWhite from '../../assets/images/search-white.webp';
+import searchWhite from './assets/search-white.webp';
 import useWindowDimensions from '../../hooks/windowDimensions'; // Need because placeholder text in Tailwind isn't responsive for some reason?
 
 export default function SearchBar({ handleSearchChange }) {

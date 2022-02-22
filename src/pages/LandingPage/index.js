@@ -1,4 +1,4 @@
-import officeImg from '../../assets/images/tulsa-14.webp';
+import officeImg from './assets/tulsa-14.webp';
 import ExploreSearch from '../../components/ExploreSearch';
 
 // Styles

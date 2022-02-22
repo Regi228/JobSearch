@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
-import moneyIcon from '../../assets/images/money-icon.webp';
-import remoteIcon from '../../assets/images/wifi-icon.webp';
-import calendarIcon from '../../assets/images/calendar-icon.webp';
-import jobIcon from '../../assets/images/job-icon.webp';
-import linkedinIcon from '../../assets/images/linkedIn-black.webp';
+import moneyIcon from './assets/money-icon.webp';
+import remoteIcon from './assets/wifi-icon.webp';
+import calendarIcon from './assets/calendar-icon.webp';
+import jobIcon from './assets/job-icon.webp';
+import linkedinIcon from './assets/linkedIn-black.webp';
 import useWindowDimensions from '../../hooks/windowDimensions';
 
 function CardContent({ type, data, isMobile }) {

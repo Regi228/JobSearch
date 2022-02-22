@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import * as ROUTES from '../../routes';
 import inTulsaLogo from '../../assets/images/inTulsa-logo-text.svg';
-import linkedInIcon from '../../assets/images/linkedin-circle.svg';
-import twitterIcon from '../../assets/images/twitter-circle.svg';
-import facebookIcon from '../../assets/images/facebook-circle.svg';
-import instagramIcon from '../../assets/images/instagram-circle.svg';
-import youtubeIcon from '../../assets/images/youtube-circle.svg';
+import linkedInIcon from './assets/linkedin-circle.svg';
+import twitterIcon from './assets/twitter-circle.svg';
+import facebookIcon from './assets/facebook-circle.svg';
+import instagramIcon from './assets/instagram-circle.svg';
+import youtubeIcon from './assets/youtube-circle.svg';
 
 const linkStyles = 'hover:text-blue mt-3 ';
 const linkColor = 'text-slateGray ';
