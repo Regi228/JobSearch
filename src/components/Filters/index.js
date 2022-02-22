@@ -19,7 +19,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
     handleFilterChange(filterType, choice);
   }
 
-  function renderDropdown({ showDropdown }) {
+  function renderDropdown( showDropdown ) {
     if ( !showDropdown ) {
       return null
     }
