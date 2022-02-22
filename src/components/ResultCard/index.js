@@ -6,19 +6,45 @@ import jobIcon from '../../assets/images/job-icon.png';
 import linkedinIcon from '../../assets/images/linkedIn-black.png';
 import useWindowDimensions from '../../hooks/windowDimensions';
 
-function DesktopCard({ type, data }) {
-  return (
-    <article className='flex font-roboto items-center w-full h-62 shadow-resultCardShadow rounded-2xl py-12 mb-16'>
-      <div className='w-30% flex justify-center'>
-        <img
-          src={data.logo}
-          alt={`${data.company} logo`}
-          className='max-w-85% max-h-40' />
-      </div>
-      <div
-        id="listing-details"
-        className="flex flex-col h-full justify-between items-between w-70%">
-        <h3 className='font-bold text-xl'>{data.title}</h3>
+function CardContent({ type, data, isMobile }) {
+
+  if ( isMobile ) {
+    return (
+      <>
+        <h3 className='text-lg'>{data.title}</h3>
+        <h4 className='text-md text-black70%'>
+          {type === 'job' ?
+            <>
+              <span>{data.salaryRange}<span className='mx-5'>|</span>{data.listingAge}</span>
+            </>
+            :
+            <>
+              <div className='flex justify-between xs:justify-start'>
+                <a
+                  className='flex xs:w-59%'
+                  href={data.linkedin_url}>
+                  <img
+                    src={jobIcon}
+                    alt='job icon'
+                    className='max-w-9 max-h-9 mr-2' />
+                  <p className='font-bold'>{data.jobs_count} Active Jobs</p>
+                </a>
+                <div className='flex'>
+                  <span className='ml-3 mr-5'>|</span>
+                  <img
+                    src={linkedinIcon}
+                    alt='linkedIn icon'
+                    className='max-w-10 max-h-10 mr-2' />
+                </div>
+              </div>
+            </>
+          }
+        </h4>
+      </>
+    )
+  } else {
+    return (
+      <>
         <div
           id='middle-row'
           className='flex justify-between'>
@@ -72,75 +98,41 @@ function DesktopCard({ type, data }) {
         </div>
         <p>Career Specialty: <a
           href='#'
-          className='text-cyan'>{data.specialty}</a></p>
-      </div>
-    </article>
-  )
+          className='text-cyan'>{data.specialty}</a>
+        </p>
+      </>
+    )
+  }
 }
 
-DesktopCard.propTypes = {
+CardContent.propTypes = {
   type: PropTypes.string.isRequired,
-  data: PropTypes.object.isRequired
+  data: PropTypes.object.isRequired,
+  isMobile: PropTypes.bool.isRequired
 }
 
-function MobileCard({ type, data }) {
+export default function ResultCard( { type, data } ) {
+  const { width } = useWindowDimensions();
+  const isMobile = width < 640;
+
   return (
-    <article className='flex items-center w-full h-44 shadow-resultCardShadow rounded-2xl py-8 px-6 mb-16'>
-      <div className='w-25% h-full flex justify-center mr-6'>
+    <article className='flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl py-8 sm:py-12 px-6 mb-16'>
+      <div className='w-25% flex h-full justify-center mr-6'>
         <img
           src={data.logo}
           alt={`${data.company} logo`}
           className='object-contain' />
       </div>
-      <div className='font-bold w-70%'>
-        <h4 className='text-md text-black70%'>{data.company}, {data.location}</h4>
-        <h3 className='text-lg'>{data.title}</h3>
-        <h4 className='text-md text-black70%'>
-          {type === 'job' ?
-            <>
-              <span>{data.salaryRange}<span className='mx-5'>|</span>{data.listingAge}</span>
-            </>
-            :
-            <>
-              <div className='flex justify-between xs:justify-start'>
-                <a
-                  className='flex xs:w-59%'
-                  href={data.linkedin_url}>
-                  <img
-                    src={jobIcon}
-                    alt='job icon'
-                    className='max-w-9 max-h-9 mr-2' />
-                  <p className='font-bold'>{data.jobs_count} Active Jobs</p>
-                </a>
-                <div className='flex'>
-                  <span className='ml-3 mr-5'>|</span>
-                  <img
-                    src={linkedinIcon}
-                    alt='linkedIn icon'
-                    className='max-w-10 max-h-10 mr-2' />
-                </div>
-              </div>
-            </>
-          }
-        </h4>
+      <div className='w-70% font-bold sm:font-normal sm:flex sm:flex-col sm:h-full sm:justify-between'>
+        <h4 className='text-md text-black70% sm:font-bold sm:text-xl'>{isMobile ? `${data.company}, ${data.location}`: data.title }</h4>
+        <CardContent
+          type={type}
+          data={data}
+          isMobile={isMobile}
+        />
       </div>
     </article>
   )
-}
-
-MobileCard.propTypes = {
-  type: PropTypes.string.isRequired,
-  data: PropTypes.object.isRequired
-}
-
-export default function ResultCard( { type, data } ) {
-  const { width } = useWindowDimensions();
-
-  return width < 640 ? <MobileCard
-    type={type}
-    data={data} /> : <DesktopCard
-    type={type}
-    data={data} />
 }
 
 ResultCard.propTypes = {
