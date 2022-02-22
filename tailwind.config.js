@@ -23,8 +23,8 @@ module.exports = {
         'black70%': '#000000b3',
       },
       backgroundImage: {
-        'tulsa-3': 'url(\'./assets/images/tulsa-3.png\')',
-        'explore-tulsa': 'url(\'./assets/images/explore-tulsa.png\')',
+        'tulsa-3': 'url(\'./assets/images/tulsa-3.webp\')',
+        'explore-tulsa': 'url(\'./assets/images/explore-tulsa.webp\')',
       },
       spacing: {
         '10%': '10%',

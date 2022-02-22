@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import * as ROUTES from '../../routes';
-import inTulsaLogo from '../../assets/images/inTulsa-logo.png';
+import inTulsaLogo from '../../assets/images/inTulsa-logo.webp';
 import inTulsaLogoText from '../../assets/images/inTulsa-logo-text.svg';
 import accountIcon from '../../assets/images/account-icon.svg';
 import useWindowDimensions from '../../hooks/windowDimensions';
