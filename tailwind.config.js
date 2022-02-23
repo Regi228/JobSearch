@@ -84,14 +84,18 @@ module.exports = {
       }
     },
     fontSize: {
-      sm: '1.2rem',
-      base: '1.4rem',
+      xs: '1.2rem',
+      sm: '1.4rem',
       md: '1.8rem',
       ml: '2rem',
       lg: '2.2rem',
       xl: '2.4rem',
-      '2xl': '3.6rem',
-      '3xl': '5.6rem'
+      'h6': '2.8rem',
+      'h5': '3.2rem',
+      'h4': '3.6rem',
+      'h3': '4.2rem',
+      'h2': '4.8rem',
+      'h1': '5.6rem'
     },
     fontFamily: {
       'roboto': ['Roboto', 'Helvetica', 'Arial', 'sans-serif'],

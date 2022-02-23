@@ -171,7 +171,7 @@ export default function Footer() {
       {/* Copyright / Privacy Policy / TOS */}
       <div className='flex justify-center bg-darkGray h-28'>
         {/* TODO: Change anchor tag links to correct Privacy Policy and TOS links */}
-        <div className='text-gray w-1/2 text-sm font-bold m-auto'>
+        <div className='text-gray w-1/2 text-xs font-bold m-auto'>
           <span>© 2022 Talent inTulsa initiatives, LLC. All rights reserved | </span>
           <a
             href={ROUTES.privacyPolicy}
