@@ -1,21 +1,32 @@
 import { Routes, Route } from 'react-router-dom';
+import * as ROUTES from './routes';
 import {
-  HomePage,
+  LandingPage,
   SignUp,
   Login,
   Dashboard
 } from './pages';
+import { NavBar, Footer } from './components';
 
 function App() {
   return (
     <div className="App">
-      <nav>I am a navbar</nav>
+      <NavBar />
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/signup" element={<SignUp />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route
+          path={ROUTES.root}
+          element={<LandingPage />} />
+        <Route
+          path={ROUTES.signup}
+          element={<SignUp />} />
+        <Route
+          path={ROUTES.login}
+          element={<Login />} />
+        <Route
+          path={ROUTES.dashboard}
+          element={<Dashboard />} />
       </Routes>
+      <Footer />
     </div>
   );
 }

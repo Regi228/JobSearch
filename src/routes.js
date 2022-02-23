@@ -1,0 +1,33 @@
+// Internal Routes
+export const root = '/';
+export const blog = '/blog';
+export const about = '/about';
+export const login = '/login';
+export const signup = '/signup';
+export const dashboard = '/dashboard';
+export const careerSeekers = '/career-seeker';
+export const softwareEngineering = '/software-engineering';
+export const salesBizDev = '/sales-business-development';
+export const operations = '/operations';
+export const companies = '/companies';
+export const lifeInTulsa = '/life-in-tulsa';
+
+// External Links
+export const gMapsIntulsa = 'https://www.google.com/maps/place/36+E+Cameron+St,+Tulsa,+OK+74103,+USA';
+export const mailToIntulsa = 'mailto:info@intulsa.com?subject=Message%20from%20Talent%20InTulsa%20website';
+export const careersInTulsa = 'https://careers.intulsa.com/';
+export const exploreCareers = 'https://careers.intulsa.com/?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer';
+export const joinTalentNetwork = 'https://jobs.intulsa.com/talent-network?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer';
+export const intulsa = 'http://intulsa.com';
+export const tulsaRemote = 'http://tulsaremote.com';
+export const campusTulsa = 'http://campustulsa.com';
+// Social Links
+export const linkedin = 'https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
+export const twitter = 'https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
+export const facebook = 'https://www.facebook.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
+export const instagram = 'https://www.instagram.com/talentintulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
+export const youtube = 'https://www.youtube.com/channel/UCkIjDMz9QaOBZgXVgwYoyNA/videos';
+// Privacy Policy and TOS
+// TODO: Add correct privacy policy and TOS links
+export const privacyPolicy = 'https://www.intulsa.com/privacy-policy';
+export const termsOfService = 'https://www.intulsa.com/terms-of-service';

@@ -1,0 +1,78 @@
+import { Link } from 'react-router-dom';
+import * as ROUTES from '../../routes';
+import inTulsaLogo from '../../assets/images/inTulsa-logo.webp';
+import inTulsaLogoText from '../../assets/images/inTulsa-logo-text.svg';
+import accountIcon from '../../assets/images/account-icon.svg';
+import useWindowDimensions from '../../hooks/windowDimensions';
+
+const lineStyle = 'h-0 border-white border-solid border mt-2.5';
+const buttonStyle = 'block h-20 w-56 text-center text-xl font-semibold py-2';
+
+function MobileNav() {
+  return (
+    <nav
+      id="navbar"
+      className='flex justify-between items-center bg-darkBlue px-5'>
+      {/* Hamburger Menu */}
+      <div className='hover:cursor-pointer'>
+        <div
+          id='line1'
+          className={'w-12 ' + lineStyle}></div>
+        <div
+          id='line2'
+          className={'w-10 ' + lineStyle}></div>
+        <div
+          id='line3'
+          className={'w-12 ' + lineStyle}></div>
+      </div>
+      {/* TODO: Menu for hamburger menu */}
+      {/* Logo */}
+      <Link to={ROUTES.root}>
+        <img
+          src={inTulsaLogo}
+          alt='logo' 
+        />
+      </Link>
+      {/* Account Icon */}
+      <div
+        className='flex items-center justify-center w-12 h-12'>
+        <img
+          src={accountIcon}
+          alt='account icon' 
+        />
+      </div>
+      {/* TODO: Login/Join menu under account icon */}
+    </nav>
+  )
+}
+
+function DesktopNav() {
+  return (
+    <nav
+      id="navbar"
+      className='flex justify-between items-center px-20 py-5'>
+      {/* Logo */}
+      <Link to={ROUTES.root}>
+        <img
+          src={inTulsaLogoText}
+          alt='logo'
+        />
+      </Link>
+      {/* Login / Join */}
+      <div className='flex'>
+        <Link
+          to={ROUTES.login}
+          className={buttonStyle + ' mr-2.5 text-cyan'}>Login</Link>
+        <Link
+          to={ROUTES.signup}
+          className={buttonStyle + ' ml-2.5 text-white bg-cyan'}>Join</Link>
+      </div>
+    </nav>
+  )
+}
+
+export default function NavBar() {
+  const { width } = useWindowDimensions();
+
+  return width < 768 ? <MobileNav /> : <DesktopNav />;
+}

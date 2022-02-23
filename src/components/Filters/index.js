@@ -1,0 +1,107 @@
+import { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
+import locationIcon from './assets/location-icon.webp';
+import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
+import Dropdown from '../Dropdown';
+
+// TODO: Functionality for filter choices
+
+function Filter({ filterType, choices, handleFilterChange }) {
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [selected, setSelected] = useState(filterType);
+  const [listening, setListening] = useState(false);
+
+  const menuRef = useRef(null);
+
+  // TODO: Get filter to work with listing age
+  function handleChoiceClick(choice) {
+    setShowDropdown(false);
+    setSelected(choice);
+    handleFilterChange(filterType, choice);
+  }
+
+  function renderDropdown( showDropdown ) {
+    if ( !showDropdown ) {
+      return null
+    }
+  
+    return (
+      <Dropdown 
+        choices={choices} 
+        handleChoiceClick={handleChoiceClick} 
+      />
+    )
+  }
+
+  // Used to close dropdown when clicking outside of it
+  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown), [showDropdown]);
+
+  return (
+    <div
+      ref={menuRef}
+      className='relative ml-10 mb-4'>
+      <div
+        id='title-wrapper'
+        onClick={() => setShowDropdown(showDropdown => !showDropdown)}
+        className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
+        {filterType === 'Location' && 
+          <img
+            src={locationIcon}
+            alt='Location'
+            className='max-w-10 max-h-10 mr-1' 
+          />}
+        <p
+          id='title'
+          className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
+      </div>
+      { renderDropdown( showDropdown ) }
+    </div>
+  )
+}
+
+Filter.propTypes = {
+  filterType: PropTypes.string.isRequired,
+  choices: PropTypes.arrayOf(PropTypes.string).isRequired,
+  handleFilterChange: PropTypes.func.isRequired
+}
+
+export default function Filters({ handleFilterChange }) {
+  const locationChoices = [
+    'Any',
+    'Remote',
+    'Tulsa, OK'
+  ];
+  const specialtyChoices = [
+    'Any',
+    'Technology',
+    'Sales & Biz Dev'
+  ];
+  const listingAgeChoices = [
+    'Any',
+    'Last 7 days',
+    'Last 14 days',
+    'Last 30 days',
+    'Last 90 days'
+  ];
+
+  return (
+    <div className='flex flex-wrap md:flex-nowrap w-full'>
+      <Filter
+        filterType='Location'
+        choices={locationChoices}
+        handleFilterChange={handleFilterChange} />
+      <Filter
+        filterType='Specialty'
+        choices={specialtyChoices}
+        handleFilterChange={handleFilterChange} />
+      <Filter
+        filterType='Listing Age'
+        choices={listingAgeChoices}
+        handleFilterChange={handleFilterChange} />
+    </div>
+  )
+}
+
+Filters.propTypes = {
+  handleFilterChange: PropTypes.func.isRequired
+}
