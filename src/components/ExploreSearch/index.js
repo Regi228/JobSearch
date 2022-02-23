@@ -125,19 +125,25 @@ export default function ExploreSearch() {
       <div
         id="search-results"
         className={resultsContainerStyles}>
-        {filteredJobs.map(job => <ResultCard
-          key={job.id}
-          type="job"
-          data={job} />)}
+        {filteredJobs.map(job => 
+          <ResultCard
+            key={job.id}
+            type="job"
+            data={job} 
+          />
+        )}
       </div>
       <h5 className={resultsHeaderStyles}>Companies</h5>
       <div
         id="search-results"
         className={resultsContainerStyles}>
-        {companies.map(company => <ResultCard
-          key={company.id}
-          type="company"
-          data={company} />)}
+        {companies.map(company => 
+          <ResultCard
+            key={company.id}
+            type="company"
+            data={company} 
+          />
+        )}
       </div>
     </div>
   )
