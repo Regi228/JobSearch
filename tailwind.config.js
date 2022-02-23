@@ -24,6 +24,7 @@ module.exports = {
       },
       backgroundImage: {
         'tulsa-3': 'url(\'./assets/images/tulsa-3.webp\')',
+        'tulsa-3-vert': 'url(\'./assets/images/tulsa-3-vert.webp\')',
         'explore-tulsa': 'url(\'./assets/images/explore-tulsa.webp\')',
       },
       spacing: {
@@ -81,6 +82,9 @@ module.exports = {
         '400': '100rem',
         '420': '105rem',
         '660': '165rem'
+      },
+      borderWidth: {
+        '3': '3px',
       }
     },
     fontSize: {
