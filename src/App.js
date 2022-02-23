@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
+import * as ROUTES from './routes';
 import {
   LandingPage,
   SignUp,
@@ -13,16 +14,16 @@ function App() {
       <NavBar />
       <Routes>
         <Route
-          path="/"
+          path={ROUTES.root}
           element={<LandingPage />} />
         <Route
-          path="/signup"
+          path={ROUTES.signup}
           element={<SignUp />} />
         <Route
-          path="/login"
+          path={ROUTES.login}
           element={<Login />} />
         <Route
-          path="/dashboard"
+          path={ROUTES.dashboard}
           element={<Dashboard />} />
       </Routes>
       <Footer />
