@@ -47,7 +47,8 @@ export default function LandingPage() {
         <img
           src={officeImg}
           alt="Workers in an office"
-          className='xl:w-40%' />
+          className='xl:w-40%' 
+        />
       </section>
       {/* For Companies/Jobseekers */}
       <section className='flex flex-col md:flex-row items-center justify-evenly font-spaceGrotesk text-white mt-32'>

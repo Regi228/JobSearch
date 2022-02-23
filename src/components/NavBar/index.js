@@ -30,14 +30,16 @@ function MobileNav() {
       <Link to={ROUTES.root}>
         <img
           src={inTulsaLogo}
-          alt='logo' />
+          alt='logo' 
+        />
       </Link>
       {/* Account Icon */}
       <div
         className='flex items-center justify-center w-12 h-12'>
         <img
           src={accountIcon}
-          alt='account icon' />
+          alt='account icon' 
+        />
       </div>
       {/* TODO: Login/Join menu under account icon */}
     </nav>
@@ -53,7 +55,8 @@ function DesktopNav() {
       <Link to={ROUTES.root}>
         <img
           src={inTulsaLogoText}
-          alt='logo' />
+          alt='logo'
+        />
       </Link>
       {/* Login / Join */}
       <div className='flex'>

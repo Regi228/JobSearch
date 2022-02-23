@@ -121,7 +121,8 @@ export default function Footer() {
               rel="noreferrer">
               <img
                 src={linkedInIcon}
-                alt="linkedIn" />
+                alt="linkedIn" 
+              />
             </a>
             <a
               href={ROUTES.twitter}
@@ -130,7 +131,8 @@ export default function Footer() {
               rel="noreferrer">
               <img
                 src={twitterIcon}
-                alt="twitter" />
+                alt="twitter" 
+              />
             </a>
             <a
               href={ROUTES.facebook}
@@ -139,7 +141,8 @@ export default function Footer() {
               rel="noreferrer">
               <img
                 src={facebookIcon}
-                alt="facebook" />
+                alt="facebook" 
+              />
             </a>
             <a
               href={ROUTES.instagram}
@@ -148,7 +151,8 @@ export default function Footer() {
               rel="noreferrer">
               <img
                 src={instagramIcon}
-                alt="instagram" />
+                alt="instagram" 
+              />
             </a>
             <a
               href={ROUTES.youtube}
@@ -157,7 +161,8 @@ export default function Footer() {
               rel="noreferrer">
               <img
                 src={youtubeIcon}
-                alt="youtube" />
+                alt="youtube"
+              />
             </a>
           </div>
           {/* Back to Top */}

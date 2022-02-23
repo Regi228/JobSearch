@@ -9,8 +9,9 @@ import Dropdown from '../Dropdown';
 function Filter({ filterType, choices, handleFilterChange }) {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selected, setSelected] = useState(filterType);
-  const menuRef = useRef(null);
   const [listening, setListening] = useState(false);
+
+  const menuRef = useRef(null);
 
   // TODO: Get filter to work with listing age
   function handleChoiceClick(choice) {
@@ -43,10 +44,12 @@ function Filter({ filterType, choices, handleFilterChange }) {
         id='title-wrapper'
         onClick={() => setShowDropdown(showDropdown => !showDropdown)}
         className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
-        {filterType === 'Location' && <img
-          src={locationIcon}
-          alt='Location'
-          className='max-w-10 max-h-10 mr-1' />}
+        {filterType === 'Location' && 
+          <img
+            src={locationIcon}
+            alt='Location'
+            className='max-w-10 max-h-10 mr-1' 
+          />}
         <p
           id='title'
           className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>

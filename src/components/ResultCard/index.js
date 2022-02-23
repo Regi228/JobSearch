@@ -55,21 +55,24 @@ function CardContent({ type, data, isMobile }) {
                 <img
                   src={moneyIcon}
                   alt='money icon'
-                  className='max-w-10 max-h-10' />
+                  className='max-w-10 max-h-10' 
+                />
                 <p>{data.salaryRange}</p>
               </div>
               <div className='w-1/4 flex'>
                 <img
                   src={remoteIcon}
                   alt='remote icon'
-                  className='max-w-10 max-h-10 mr-2' />
+                  className='max-w-10 max-h-10 mr-2' 
+                />
                 <p>{data.location}</p>
               </div>
               <div className='w-1/4 flex'>
                 <img
                   src={calendarIcon}
                   alt='calendar icon'
-                  className='max-w-10 max-h-10 mr-2' />
+                  className='max-w-10 max-h-10 mr-2' 
+                />
                 <p>{data.listingAge}</p>
               </div>
             </>
@@ -82,7 +85,8 @@ function CardContent({ type, data, isMobile }) {
                 <img
                   src={jobIcon}
                   alt='job icon'
-                  className='max-w-9 max-h-9 mr-2' />
+                  className='max-w-9 max-h-9 mr-2' 
+                />
                 <p className='font-bold'>{data.jobs_count} Active Jobs</p>
               </a>
               <a
@@ -91,14 +95,17 @@ function CardContent({ type, data, isMobile }) {
                 <img
                   src={linkedinIcon}
                   alt='linkedIn icon'
-                  className='max-w-10 max-h-10 mr-2' />
+                  className='max-w-10 max-h-10 mr-2' 
+                />
               </a>
             </>
           }
         </div>
-        <p>Career Specialty: <a
-          href='#'
-          className='text-cyan'>{data.specialty}</a>
+        <p>Career Specialty: 
+          <a
+            href='#'
+            className='text-cyan'>{data.specialty}
+          </a>
         </p>
       </>
     )
@@ -121,7 +128,8 @@ export default function ResultCard( { type, data } ) {
         <img
           src={data.logo}
           alt={`${data.company} logo`}
-          className='object-contain' />
+          className='object-contain' 
+        />
       </div>
       <div className='w-70% font-bold sm:font-normal sm:flex sm:flex-col sm:h-full sm:justify-between'>
         <h4 className='text-md text-black70% sm:font-bold sm:text-xl'>{isMobile ? `${data.company}, ${data.location}`: data.title }</h4>
