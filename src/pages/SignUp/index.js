@@ -23,7 +23,8 @@ export default function SignUp() {
     console.log(fullName, email, expertise, yearsExperience, settingPref, linkedin_url, referredBy, password, verifyPassword);
   };
 
-  const inputStyles = 'placeholder-blue font-bold w-full h-20 border-blue border-3 py-2 pl-2 sm:pl-4 mb-16 border-solid';
+  const inputStyles = 'placeholder-blue font-bold w-full h-20 border-blue border-3 py-2 pl-2 sm:pl-6 mb-16 border-solid';
+
   return (
     <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex justify-center pt-24 pb-76'>
       <div className='w-full sm:w-210 bg-white flex justify-center'>
