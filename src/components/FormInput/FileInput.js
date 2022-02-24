@@ -2,13 +2,19 @@ import PropTypes from 'prop-types';
 
 export default function FileInput({type, name, placeholder, onChange, baseStyles}) {
   return (
-    <input 
-      type={type}
-      name={name}
-      className={baseStyles}
-      placeholder={placeholder}
-      onChange={(e) => onChange(e.target.files[0])}
-    />
+    <label 
+      htmlFor={name} 
+      className={'flex items-center ' + baseStyles}>
+      <span className='text-blue'>{placeholder}</span>
+      <input 
+        className='hidden'
+        type={type}
+        id={name}
+        name={name}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.files[0])}
+      />
+    </label>
   )
 }
 
