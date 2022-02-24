@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as ROUTES from '../../routes';
+import FormInput from '../../components/FormInput';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -12,7 +13,6 @@ export default function Login() {
     console.log(email, password);
   };
 
-  const inputStyles = 'placeholder-blue font-bold w-full h-20 border-blue border-3 py-2 pl-2 sm:pl-4 mb-16 border-solid';
   return (
     <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex flex-col items-center pt-24 pb-76'>
       <div className='w-full sm:w-210 bg-white flex justify-center'>
@@ -21,27 +21,23 @@ export default function Login() {
           onSubmit={(e) => handleSubmit(e)}
         >
           <h2 className='w-full text-h4 sm:text-h2 text-blue font-bold my-16 text-center'>Hello, again!</h2>
-          <input 
-            type='text'
+          <FormInput 
             name='email'
-            className={inputStyles}
             placeholder='Email'
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={setEmail}
           />
-          <input 
-            type='text'
+          <FormInput 
             name='password'
-            className={inputStyles}
             placeholder='Password'
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={setPassword}
           />
           <button 
             className='w-full h-20 bg-blue text-center text-white mb-14'
             type='submit'
           >
-            Join
+            Login
           </button>
           <Link 
             to={ROUTES.recovery} 
