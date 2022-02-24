@@ -51,7 +51,11 @@ export default function Login() {
         </form>
       </div>
       <div className='bg-lightGray w-3/4 sm:w-210 h-24 flex justify-center items-center'>
-        <p className='text-blue font-bold text-sm'>For help, please contact: help@intulsa.com</p>
+        <p className='text-blue font-bold text-sm'>For help, please contact: 
+          <a
+            href='mailto:help@intulsa.com'
+            className='ml-2'>help@intulsa.com</a>
+        </p>
       </div>
     </main>
   )
