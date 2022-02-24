@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import * as ROUTES from '../../routes';
 import inTulsaLogo from '../../assets/images/inTulsa-logo.webp';
 import inTulsaLogoText from '../../assets/images/inTulsa-logo-text.svg';
@@ -8,7 +9,8 @@ import useWindowDimensions from '../../hooks/windowDimensions';
 const lineStyle = 'h-0 border-white border-solid border mt-2.5';
 const buttonStyle = 'block h-20 w-56 text-center text-xl font-semibold py-2';
 
-function MobileNav() {
+function MobileNav({ route }) {
+  console.log(route);
   return (
     <nav
       id="navbar"
@@ -46,7 +48,37 @@ function MobileNav() {
   )
 }
 
-function DesktopNav() {
+MobileNav.propTypes = {
+  route: PropTypes.string.isRequired
+}
+
+function DesktopNav({ route }) {
+  function renderDsktpAuthBtns(pathname) {
+    // Only render both buttons if not on login or signup page
+    if (pathname === ROUTES.signup) {
+      return (
+        <Link
+          to={ROUTES.login}
+          className={buttonStyle + ' mr-2.5 text-cyan'}>Login</Link>
+      )
+    } else if (pathname === ROUTES.login) {
+      return (
+        <Link
+          to={ROUTES.signup}
+          className={buttonStyle + ' ml-2.5 text-white bg-cyan'}>Join</Link>
+      )
+    } else {
+      return (<>
+        <Link
+          to={ROUTES.login}
+          className={buttonStyle + ' mr-2.5 text-cyan'}>Login</Link>
+        <Link
+          to={ROUTES.signup}
+          className={buttonStyle + ' ml-2.5 text-white bg-cyan'}>Join</Link>
+      </>)
+    }
+  }
+
   return (
     <nav
       id="navbar"
@@ -60,19 +92,18 @@ function DesktopNav() {
       </Link>
       {/* Login / Join */}
       <div className='flex'>
-        <Link
-          to={ROUTES.login}
-          className={buttonStyle + ' mr-2.5 text-cyan'}>Login</Link>
-        <Link
-          to={ROUTES.signup}
-          className={buttonStyle + ' ml-2.5 text-white bg-cyan'}>Join</Link>
+        { renderDsktpAuthBtns(route) }
       </div>
     </nav>
   )
 }
+DesktopNav.propTypes = {
+  route: PropTypes.string.isRequired
+}
 
 export default function NavBar() {
   const { width } = useWindowDimensions();
+  const location = useLocation();
 
-  return width < 768 ? <MobileNav /> : <DesktopNav />;
+  return width < 768 ? <MobileNav route={location.pathname} /> : <DesktopNav route={location.pathname} />;
 }

@@ -24,6 +24,7 @@ module.exports = {
       },
       backgroundImage: {
         'tulsa-3': 'url(\'./assets/images/tulsa-3.webp\')',
+        'tulsa-3-vert': 'url(\'./assets/images/tulsa-3-vert.webp\')',
         'explore-tulsa': 'url(\'./assets/images/explore-tulsa.webp\')',
       },
       spacing: {
@@ -81,17 +82,24 @@ module.exports = {
         '400': '100rem',
         '420': '105rem',
         '660': '165rem'
+      },
+      borderWidth: {
+        '3': '3px',
       }
     },
     fontSize: {
-      sm: '1.2rem',
-      base: '1.4rem',
+      xs: '1.2rem',
+      sm: '1.4rem',
       md: '1.8rem',
       ml: '2rem',
       lg: '2.2rem',
       xl: '2.4rem',
-      '2xl': '3.6rem',
-      '3xl': '5.6rem'
+      'h6': '2.8rem',
+      'h5': '3.2rem',
+      'h4': '3.6rem',
+      'h3': '4.2rem',
+      'h2': '4.8rem',
+      'h1': '5.6rem'
     },
     fontFamily: {
       'roboto': ['Roboto', 'Helvetica', 'Arial', 'sans-serif'],
