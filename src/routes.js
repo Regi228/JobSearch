@@ -4,6 +4,7 @@ export const blog = '/blog';
 export const about = '/about';
 export const login = '/login';
 export const signup = '/signup';
+export const recovery = '/account-recovery';
 export const dashboard = '/dashboard';
 export const careerSeekers = '/career-seeker';
 export const softwareEngineering = '/software-engineering';
