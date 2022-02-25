@@ -1,6 +1,19 @@
 import { useState } from 'react';
 import FormInput from '../../components/FormInput';
 
+const expertiseChoices = [
+  'Technology',
+  'Sales & Biz Dev',
+];
+const roleChoices = [
+  'Finance',
+  'Marketing',
+  'Operations',
+  'Other',
+  'Software and Engineering',
+  'Sales & Biz Dev',
+];
+
 export default function SignUp() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -14,11 +27,6 @@ export default function SignUp() {
   const [resumeFile, setResumeFile] = useState({});
   const [password, setPassword] = useState('');
   const [verifyPassword, setVerifyPassword] = useState('');
-
-  const expertiseChoices = [
-    'Technology',
-    'Sales & Biz Dev',
-  ]
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -56,11 +64,12 @@ export default function SignUp() {
           />
           {/* Dropdown with typeahead?¿?¿?¿ */}
           <FormInput
-            type='typeahead'
+            type='multi-select'
             name='roles'
             placeholder='What Roles Are You Interested In?' 
             value={roles}
             onChange={setRoles}
+            choices={roleChoices}
           />
           {/* Dropdown with typeahead */}
           <FormInput

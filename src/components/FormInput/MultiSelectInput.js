@@ -4,7 +4,7 @@ import checkmarkIcon from '../../assets/images/checkmark.png';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
 function renderActiveIcon(choice, currentChosen) {
-  if (choice === currentChosen) {
+  if (currentChosen.includes(choice)) {
     return(
       <img 
         src={checkmarkIcon} 
@@ -52,8 +52,11 @@ export default function Dropdown({ name, placeholder, choices, currentChosen, on
   const menuRef = useRef(null);
 
   const handleClick = (choice) => {
-    setIsOpen(false);
-    onChange(choice);
+    if (currentChosen.includes(choice)) {
+      onChange(currentChosen.filter(item => item !== choice));
+    } else {
+      onChange([...currentChosen, choice]);
+    }
   }
 
   useEffect(listenForOutsideClicks(listening, setListening, menuRef, setIsOpen), [isOpen]);
@@ -68,7 +71,7 @@ export default function Dropdown({ name, placeholder, choices, currentChosen, on
         className={baseStyles + 'text-blue mb-0 flex items-center cursor-pointer'}
         onClick={() => setIsOpen(true)}
       >
-        {currentChosen ? currentChosen : placeholder}
+        {currentChosen.length > 0 ? currentChosen.join(', ') : placeholder}
       </div>
       { renderChoice(choices, currentChosen, isOpen, handleClick) }
     </div>
@@ -78,7 +81,7 @@ export default function Dropdown({ name, placeholder, choices, currentChosen, on
 Dropdown.propTypes = {
   name: PropTypes.string.isRequired,
   choices: PropTypes.arrayOf(PropTypes.string).isRequired,
-  currentChosen: PropTypes.string.isRequired,
+  currentChosen: PropTypes.arrayOf(PropTypes.string).isRequired,
   onChange: PropTypes.func.isRequired,
   placeholder: PropTypes.string.isRequired,
   baseStyles: PropTypes.string.isRequired
