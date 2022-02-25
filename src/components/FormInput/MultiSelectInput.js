@@ -1,13 +1,10 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types'
 
-function renderHorizontalRule(choice, idx, arrLength) {
+function renderHorizontalRule(idx, arrLength) {
   if (idx !== arrLength - 1) {
     return (
-      <hr 
-        className='border-blue border-1.5 border-solid my-4' 
-        key={choice + '-hr'}
-      />
+      <hr className='border-blue border-1.5 border-solid my-4' />
     )
   }
 }
@@ -17,16 +14,15 @@ function renderChoice(choices, isOpen, handleClick) {
     return (
       <div className='absolute top-[calc(100%_+_2px)] -left-[3px] w-[calc(100%_+_6px)] bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow'>
         {choices.map((choice, idx) => {
-          return (<>
+          return (<div key={choice + '-container'}>
             <div 
-              key={choice} 
               onClick={() => handleClick(choice)}
               className='cursor-pointer'
             >
               {choice}
             </div>
             { renderHorizontalRule(choice, idx, choices.length) }
-          </>)
+          </div>)
         })}
       </div>
     )
