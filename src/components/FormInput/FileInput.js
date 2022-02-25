@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 
 export default function FileInput({type, name, placeholder, value, onChange, baseStyles}) {
-  console.log(value.name);
   return (
     <label 
       htmlFor={name} 
