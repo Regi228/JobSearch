@@ -30,7 +30,7 @@ export default function FormInput({type, name, placeholder, value, onChange, cho
       return <MultiSelectInput
         name={name}
         placeholder={placeholder}
-        value={value}
+        currentChosen={value}
         onChange={onChange}
         choices={choices}
         baseStyles={inputStyles}

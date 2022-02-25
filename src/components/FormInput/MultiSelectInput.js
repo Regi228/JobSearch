@@ -21,7 +21,7 @@ function renderChoice(choices, isOpen, handleClick) {
             >
               {choice}
             </div>
-            { renderHorizontalRule(choice, idx, choices.length) }
+            { renderHorizontalRule(idx, choices.length) }
           </div>)
         })}
       </div>
@@ -31,11 +31,12 @@ function renderChoice(choices, isOpen, handleClick) {
   }
 }
 
-export default function Dropdown({ name, placeholder, choices, onChange, baseStyles }) {
+export default function Dropdown({ name, placeholder, choices, currentChosen, onChange, baseStyles }) {
   const [isOpen, setIsOpen] = useState(false);
 
+  console.log('currentChosen: ', currentChosen);
   const handleClick = (choice) => {
-    console.log(choice);
+    console.log('Choice clicked: ', choice);
     setIsOpen(false);
     onChange(choice);
   }
@@ -48,7 +49,7 @@ export default function Dropdown({ name, placeholder, choices, onChange, baseSty
       onClick={() => setIsOpen(true)}
     >
       <span className='text-blue'>
-        {placeholder}
+        {currentChosen ? currentChosen : placeholder}
       </span>
       { renderChoice(choices, isOpen, handleClick) }
     </div>
@@ -57,7 +58,8 @@ export default function Dropdown({ name, placeholder, choices, onChange, baseSty
 
 Dropdown.propTypes = {
   name: PropTypes.string.isRequired,
-  choices: PropTypes.array.isRequired,
+  choices: PropTypes.arrayOf(PropTypes.string).isRequired,
+  currentChosen: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
   placeholder: PropTypes.string.isRequired,
   baseStyles: PropTypes.string.isRequired
