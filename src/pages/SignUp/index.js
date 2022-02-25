@@ -47,7 +47,7 @@ export default function SignUp() {
             onChange={setEmail}
           />
           <FormInput
-            type='multiselect'
+            type='single-select'
             name='expertise'
             placeholder='Expertise' 
             value={expertise}
