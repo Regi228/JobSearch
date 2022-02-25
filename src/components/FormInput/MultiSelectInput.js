@@ -1,7 +1,18 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types'
 
-function renderDropdown(choices, isOpen, handleClick) {
+function renderHorizontalRule(choice, idx, arrLength) {
+  if (idx !== arrLength - 1) {
+    return (
+      <hr 
+        className='border-blue border-1.5 border-solid my-4' 
+        key={choice + '-hr'}
+      />
+    )
+  }
+}
+
+function renderChoice(choices, isOpen, handleClick) {
   if ( isOpen ) {
     return (
       <div className='absolute top-[calc(100%_+_2px)] -left-[3px] w-[calc(100%_+_6px)] bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow'>
@@ -14,7 +25,7 @@ function renderDropdown(choices, isOpen, handleClick) {
             >
               {choice}
             </div>
-            {idx !== choices.length - 1 && <hr className='border-blue border-1.5 border-solid my-4' />}
+            { renderHorizontalRule(choice, idx, choices.length) }
           </>)
         })}
       </div>
@@ -33,7 +44,7 @@ export default function Dropdown({ name, placeholder, choices, onChange, baseSty
     onChange(choice);
   }
 
-  console.log(isOpen);
+  console.log('isOpen: ', isOpen);
   return (
     <div 
       id={name}
@@ -43,7 +54,7 @@ export default function Dropdown({ name, placeholder, choices, onChange, baseSty
       <span className='text-blue'>
         {placeholder}
       </span>
-      { renderDropdown(choices, isOpen, handleClick) }
+      { renderChoice(choices, isOpen, handleClick) }
     </div>
   )
 }
