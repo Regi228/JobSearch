@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import checkmarkIcon from '../../assets/images/checkmark.png';
+import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
 function renderActiveIcon(choice, currentChosen) {
   if (choice === currentChosen) {
@@ -47,15 +48,20 @@ function renderChoice(choices, currentChosen, isOpen, handleClick) {
 
 export default function Dropdown({ name, placeholder, choices, currentChosen, onChange, baseStyles }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [listening, setListening] = useState(false);
+  const menuRef = useRef(null);
 
   const handleClick = (choice) => {
     setIsOpen(false);
     onChange(choice);
   }
 
+  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setIsOpen), [isOpen]);
+  
   return (
     <div 
       id={name}
+      ref={menuRef}
       className={'flex items-center relative mb-16 h-20'}
     >
       <div
