@@ -15,6 +15,11 @@ export default function SignUp() {
   const [password, setPassword] = useState('');
   const [verifyPassword, setVerifyPassword] = useState('');
 
+  const expertiseChoices = [
+    'Technology',
+    'Sales & Biz Dev',
+  ]
+
   const handleSubmit = (event) => {
     event.preventDefault();
     console.log(fullName, email, expertise, yearsExperience, settingPref, linkedin_url, referredBy, resumeFile, password, verifyPassword);
@@ -42,11 +47,12 @@ export default function SignUp() {
             onChange={setEmail}
           />
           <FormInput
-            type='text'
+            type='multiselect'
             name='expertise'
             placeholder='Expertise' 
             value={expertise}
             onChange={setExpertise}
+            choices={expertiseChoices}
           />
           {/* Dropdown with typeahead?¿?¿?¿ */}
           <FormInput
