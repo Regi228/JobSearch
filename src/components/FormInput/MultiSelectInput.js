@@ -12,7 +12,7 @@ function renderHorizontalRule(idx, arrLength) {
 function renderChoice(choices, isOpen, handleClick) {
   if ( isOpen ) {
     return (
-      <div className='absolute top-[calc(100%_+_2px)] -left-[3px] w-[calc(100%_+_6px)] bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow'>
+      <div className='absolute top-full w-full bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow'>
         {choices.map((choice, idx) => {
           return (<div key={choice + '-container'}>
             <div 
@@ -34,23 +34,22 @@ function renderChoice(choices, isOpen, handleClick) {
 export default function Dropdown({ name, placeholder, choices, currentChosen, onChange, baseStyles }) {
   const [isOpen, setIsOpen] = useState(false);
 
-  console.log('currentChosen: ', currentChosen);
   const handleClick = (choice) => {
-    console.log('Choice clicked: ', choice);
     setIsOpen(false);
     onChange(choice);
   }
 
-  console.log('isOpen: ', isOpen);
   return (
     <div 
       id={name}
-      className={baseStyles + 'flex items-center relative'}
-      onClick={() => setIsOpen(true)}
+      className={'flex items-center relative mb-16 h-20'}
     >
-      <span className='text-blue'>
+      <div
+        className={baseStyles + 'text-blue mb-0 flex items-center cursor-pointer'}
+        onClick={() => setIsOpen(true)}
+      >
         {currentChosen ? currentChosen : placeholder}
-      </span>
+      </div>
       { renderChoice(choices, isOpen, handleClick) }
     </div>
   )
