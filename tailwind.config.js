@@ -84,6 +84,7 @@ module.exports = {
         '660': '165rem'
       },
       borderWidth: {
+        '1.5': '1.5px',
         '3': '3px',
       }
     },
