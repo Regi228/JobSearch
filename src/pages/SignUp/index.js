@@ -5,11 +5,7 @@ export default function SignUp() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [expertise, setExpertise] = useState('');
-  // TODO: Remove
-  // eslint-disable-next-line no-unused-vars
   const [roles, setRoles] = useState([]);
-  // TODO: Remove
-  // eslint-disable-next-line no-unused-vars
   const [skills, setSkills] = useState([]);
   const [yearsExperience, setYearsExperience] = useState('');
   const [settingPref, setSettingPref] = useState('');
@@ -101,6 +97,7 @@ export default function SignUp() {
             type='file'
             name='resumeFile'
             placeholder='Upload Resume'
+            value={resumeFile}
             onChange={setResumeFile}
           />
           <FormInput
