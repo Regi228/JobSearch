@@ -1,5 +1,17 @@
 import { useState } from 'react';
-import PropTypes from 'prop-types'
+import PropTypes from 'prop-types';
+import checkmarkIcon from '../../assets/images/checkmark.png';
+
+function renderActiveIcon(choice, currentChosen) {
+  if (choice === currentChosen) {
+    return(
+      <img 
+        src={checkmarkIcon} 
+        alt="checkmark" 
+        className="w-8 h-8 mr-2" />
+    )
+  }
+}
 
 function renderHorizontalRule(idx, arrLength) {
   if (idx !== arrLength - 1) {
@@ -9,7 +21,8 @@ function renderHorizontalRule(idx, arrLength) {
   }
 }
 
-function renderChoice(choices, isOpen, handleClick) {
+function renderChoice(choices, currentChosen, isOpen, handleClick) {
+  
   if ( isOpen ) {
     return (
       <div className='absolute top-full w-full bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow'>
@@ -17,9 +30,10 @@ function renderChoice(choices, isOpen, handleClick) {
           return (<div key={choice + '-container'}>
             <div 
               onClick={() => handleClick(choice)}
-              className='cursor-pointer'
+              className='cursor-pointer flex items-center justify-between'
             >
-              {choice}
+              <span className='font-bold'>{choice}</span>
+              {renderActiveIcon(choice, currentChosen)}
             </div>
             { renderHorizontalRule(idx, choices.length) }
           </div>)
@@ -50,7 +64,7 @@ export default function Dropdown({ name, placeholder, choices, currentChosen, on
       >
         {currentChosen ? currentChosen : placeholder}
       </div>
-      { renderChoice(choices, isOpen, handleClick) }
+      { renderChoice(choices, currentChosen, isOpen, handleClick) }
     </div>
   )
 }
