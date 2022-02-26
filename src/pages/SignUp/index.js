@@ -1,25 +1,17 @@
 import { useState } from 'react';
 import FormInput from '../../components/FormInput';
-
-const expertiseChoices = [
-  'Technology',
-  'Sales & Biz Dev',
-];
-const roleChoices = [
-  'Finance',
-  'Marketing',
-  'Operations',
-  'Other',
-  'Software and Engineering',
-  'Sales & Biz Dev',
-];
+import { 
+  expertises as expertiseChoices, 
+  roles as roleChoices,
+  skills as skillChoices,
+} from '../../utils/skillHierarchyMap';
 
 export default function SignUp() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [expertise, setExpertise] = useState('');
   const [roles, setRoles] = useState([]);
-  const [skills, setSkills] = useState([]);
+  const [skills, setSkills] = useState([]); // TODO: Input validation: Minimum 3
   const [yearsExperience, setYearsExperience] = useState('');
   const [settingPref, setSettingPref] = useState('');
   const [linkedin_url, setLinkedin_url] = useState('');
@@ -71,13 +63,14 @@ export default function SignUp() {
             onChange={setRoles}
             choices={roleChoices}
           />
-          {/* Dropdown with typeahead */}
+          {/* TODO: Dropdown with typeahead */}
           <FormInput
-            type='typeahead'
+            type='multi-select'
             name='skills'
             placeholder='Please select at least 3 skills' 
             value={skills}
             onChange={setSkills}
+            choices={skillChoices}
           />
           <FormInput
             type='text'
