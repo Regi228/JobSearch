@@ -58,6 +58,11 @@ export default function Dropdown({ name, placeholder, choices, currentChosen, on
 
   useEffect(listenForOutsideClicks(listening, setListening, menuRef, setIsOpen), [isOpen]);
   
+  const suffix = (name) => {
+    if (name === 'yearsExperience') { return ' years of experience'}
+    else { return ''}
+  }
+
   return (
     <div 
       id={name}
@@ -68,7 +73,7 @@ export default function Dropdown({ name, placeholder, choices, currentChosen, on
         className={baseStyles + 'text-blue mb-0 flex items-center cursor-pointer'}
         onClick={() => setIsOpen(isOpen => !isOpen)}
       >
-        {currentChosen ? currentChosen : placeholder}
+        {currentChosen ? currentChosen + suffix(name) : placeholder}
       </div>
       { renderChoice(choices, currentChosen, isOpen, handleClick) }
     </div>
