@@ -26,7 +26,7 @@ function renderChoice(choices, currentChosen, isOpen, handleClick) {
   
   if ( isOpen ) {
     return (
-      <div className='absolute top-full w-full bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow'>
+      <div className='absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow'>
         {choices.map((choice, idx) => {
           return (<div key={choice + '-container'}>
             <div 
