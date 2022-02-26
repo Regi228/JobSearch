@@ -45,7 +45,8 @@ export default function FormInput({type, name, placeholder, value, onChange, cho
         // TODO: choices={choices}
         baseStyles={inputStyles}
       />
-    default: // type == 'text' or fallback
+    case 'password':
+    default: // type == 'text' || 'password', otherwise fallback
       return <TextInput 
         type={type} 
         name={name} 

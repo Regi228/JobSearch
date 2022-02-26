@@ -6,6 +6,14 @@ import {
   skills as skillChoices,
 } from '../../utils/skillHierarchyMap';
 
+const referralChoices = [
+  'LinkedIn',
+  'Indeed',
+  'Google',
+  'Friend',
+  'Other',
+];
+
 export default function SignUp() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -22,6 +30,17 @@ export default function SignUp() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    // Validation
+    // TODO: Change to modal
+    if (password !== verifyPassword) {
+      alert('Passwords do not match');
+      return;
+    }
+    if (skills.length < 3 ) {
+      alert('Please select at least 3 skills');
+      return;
+    }
+
     console.log(fullName, email, expertise, yearsExperience, settingPref, linkedin_url, referredBy, resumeFile, password, verifyPassword);
   };
 
@@ -73,18 +92,25 @@ export default function SignUp() {
             choices={skillChoices}
           />
           <FormInput
-            type='text'
+            type='single-select'
             name='yearsExperience'
             placeholder='Years of Experience' 
             value={yearsExperience}
             onChange={setYearsExperience}
+            choices={[
+              '0-1',
+              '2-4',
+              '5-10',
+              '11+'
+            ]}
           />
           <FormInput
-            type='text'
+            type='single-select'
             name='settingPref'
             placeholder='Work Setting Preference (Remote, Office)' 
             value={settingPref}
             onChange={setSettingPref}
+            choices={['Any', 'Remote', 'Office']}
           />
           <FormInput
             type='text'
@@ -94,11 +120,12 @@ export default function SignUp() {
             onChange={setLinkedin_url}
           />
           <FormInput
-            type='text'
+            type='single-select'
             name='referredBy'
             placeholder='How did you hear about us?' 
             value={referredBy}
             onChange={setReferredBy}
+            choices={referralChoices}
           />
           {/* File input for resume */}
           <FormInput
@@ -109,14 +136,14 @@ export default function SignUp() {
             onChange={setResumeFile}
           />
           <FormInput
-            type='text'
+            type='password'
             name='password'
             placeholder='Password' 
             value={password}
             onChange={setPassword}
           />
           <FormInput
-            type='text'
+            type='password'
             name='verifyPassword'
             placeholder='Verify Password' 
             value={verifyPassword}
