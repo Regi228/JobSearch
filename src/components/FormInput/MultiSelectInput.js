@@ -69,7 +69,7 @@ export default function Dropdown({ name, placeholder, choices, currentChosen, on
     >
       <div
         className={baseStyles + 'text-blue mb-0 flex items-center cursor-pointer'}
-        onClick={() => setIsOpen(true)}
+        onClick={() => setIsOpen(isOpen => !isOpen)}
       >
         {currentChosen.length > 0 ? currentChosen.join(', ') : placeholder}
       </div>
