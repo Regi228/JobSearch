@@ -4,7 +4,7 @@ import checkmarkIcon from '../../assets/images/checkmark.png';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
 function renderActiveIcon(choice, currentChosen) {
-  if (currentChosen.includes(choice)) {
+  if (choice === currentChosen || currentChosen.includes(choice)) {
     return(
       <img 
         src={checkmarkIcon} 
@@ -46,21 +46,41 @@ function renderChoice(choices, currentChosen, isOpen, handleClick) {
   }
 }
 
-export default function Dropdown({ name, placeholder, choices, currentChosen, onChange, baseStyles }) {
+export default function Dropdown({ type, name, placeholder, choices, currentChosen, onChange, baseStyles }) {
   const [isOpen, setIsOpen] = useState(false);
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
 
   const handleClick = (choice) => {
-    if (currentChosen.includes(choice)) {
-      onChange(currentChosen.filter(item => item !== choice));
-    } else {
-      onChange([...currentChosen, choice]);
+    if ( type === 'multi-select' ) {
+      if (currentChosen.includes(choice)) {
+        onChange(currentChosen.filter(item => item !== choice));
+      } else {
+        onChange([...currentChosen, choice]);
+      }
+    } else { // single select
+      setIsOpen(false);
+      onChange(choice);
     }
   }
 
   useEffect(listenForOutsideClicks(listening, setListening, menuRef, setIsOpen), [isOpen]);
   
+  const renderValue = (type, name, currentChosen, placeholder) => {
+    if (type === 'multi-select' && currentChosen.length > 0) {
+      return currentChosen.join(', ');
+    } else if ( type === 'single-select' && currentChosen !== '' ) {
+      return currentChosen + suffix(name);
+    } else {
+      return placeholder;
+    }
+  }
+
+  const suffix = (name) => {
+    if (name === 'yearsExperience') { return ' years of experience'}
+    else { return ''}
+  }
+
   return (
     <div 
       id={name}
@@ -71,7 +91,7 @@ export default function Dropdown({ name, placeholder, choices, currentChosen, on
         className={baseStyles + 'text-blue mb-0 flex items-center cursor-pointer'}
         onClick={() => setIsOpen(isOpen => !isOpen)}
       >
-        {currentChosen.length > 0 ? currentChosen.join(', ') : placeholder}
+        { renderValue(type, name, currentChosen, placeholder) }
       </div>
       { renderChoice(choices, currentChosen, isOpen, handleClick) }
     </div>
@@ -79,9 +99,13 @@ export default function Dropdown({ name, placeholder, choices, currentChosen, on
 }
 
 Dropdown.propTypes = {
+  type: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
   choices: PropTypes.arrayOf(PropTypes.string).isRequired,
-  currentChosen: PropTypes.arrayOf(PropTypes.string).isRequired,
+  currentChosen: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.arrayOf(PropTypes.string)
+  ]).isRequired,
   onChange: PropTypes.func.isRequired,
   placeholder: PropTypes.string.isRequired,
   baseStyles: PropTypes.string.isRequired
