@@ -9,6 +9,7 @@ import AuthService from '../../services/auth';
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -18,14 +19,19 @@ export default function Login() {
         password,
       }
     });
+    
     if ( res.data.result ) {
       AuthService.login(res.data.token);
     } else {
-      // TODO: Render message about login failture
-      console.log('Login failed!');
-      console.log('Error: ', res.data.error);
+      setError(res.data.error);
     }
   };
+
+  const renderError = () => {
+    if ( error ) {
+      return ( <div className='text-red-500 text-center mb-10'>{error}</div> )
+    }
+  }
 
   return (
     <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex flex-col items-center pt-24 pb-76'>
@@ -55,6 +61,7 @@ export default function Login() {
           >
             Login
           </button>
+          { renderError() }
           <Link 
             to={ROUTES.recovery} 
             className='w-full text-blue flex justify-center items-center mb-15'>
