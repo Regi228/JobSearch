@@ -41,7 +41,7 @@ export default function SignUp() {
       return;
     }
 
-    console.log(fullName, email, expertise, yearsExperience, settingPref, linkedin_url, referredBy, resumeFile, password, verifyPassword);
+    console.log({fullName, email, expertise, yearsExperience, settingPref, linkedin_url, referredBy, resumeFile, password, verifyPassword});
   };
 
   return (
@@ -80,7 +80,7 @@ export default function SignUp() {
             placeholder='What Roles Are You Interested In?' 
             value={roles}
             onChange={setRoles}
-            choices={roleChoices}
+            choices={expertise ? roleChoices[expertise] : []}
           />
           {/* TODO: Dropdown with typeahead */}
           <FormInput
