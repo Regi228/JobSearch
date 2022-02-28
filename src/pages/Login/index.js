@@ -3,14 +3,26 @@ import { Link } from 'react-router-dom';
 import * as ROUTES from '../../routes';
 import FormInput from '../../components/FormInput';
 
+import API from '../../services/axios';
+
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     // TODO: Send data to API
-    console.log(email, password);
+    const res = await API.get('/login', {
+      params: {
+        email,
+        password,
+      }
+    });
+    if ( res.data.result ) {
+      console.log('Login successful!');
+    } else {
+      console.log('Login failed!');
+    }
   };
 
   return (
@@ -22,12 +34,14 @@ export default function Login() {
         >
           <h2 className='w-full text-h4 sm:text-h2 text-blue font-bold my-16 text-center'>Hello, again!</h2>
           <FormInput 
+            type='text'
             name='email'
             placeholder='Email'
             value={email}
             onChange={setEmail}
           />
           <FormInput 
+            type='password'
             name='password'
             placeholder='Password'
             value={password}
