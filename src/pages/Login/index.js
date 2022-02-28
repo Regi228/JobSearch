@@ -72,7 +72,10 @@ export default function Login() {
       <div className='bg-lightGray w-3/4 sm:w-210 h-24 flex justify-center items-center'>
         <a
           href='mailto:help@intulsa.com'
-          className='text-blue font-bold text-sm'>For help, please contact: help@intulsa.com</a>
+          className='text-blue font-bold text-sm'
+        >
+          For help, please contact: help@intulsa.com
+        </a>
       </div>
     </main>
   )
