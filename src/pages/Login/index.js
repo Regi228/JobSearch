@@ -4,6 +4,7 @@ import * as ROUTES from '../../routes';
 import FormInput from '../../components/FormInput';
 
 import API from '../../services/axios';
+import AuthService from '../../services/auth';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -11,7 +12,6 @@ export default function Login() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    // TODO: Send data to API
     const res = await API.get('/login', {
       params: {
         email,
@@ -19,9 +19,11 @@ export default function Login() {
       }
     });
     if ( res.data.result ) {
-      console.log('Login successful!');
+      AuthService.login(res.data.token);
     } else {
+      // TODO: Render message about login failture
       console.log('Login failed!');
+      console.log('Error: ', res.data.error);
     }
   };
 
