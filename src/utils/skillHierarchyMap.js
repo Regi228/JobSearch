@@ -1,9 +1,4 @@
 export const expertises = [
-  'Technology',
-  'Sales & Biz Dev',
-];
-
-export const roles = [
   'Finance',
   'Marketing',
   'Operations',
@@ -12,7 +7,7 @@ export const roles = [
   'Sales & Biz Dev',
 ];
 
-export const roleSubcategories = {
+export const roles = {
   'Finance': [
     'Accounting & Financial Planning',
     'Accounts & Payroll',
