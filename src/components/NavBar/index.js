@@ -9,6 +9,8 @@ import useWindowDimensions from '../../hooks/windowDimensions';
 const lineStyle = 'h-0 border-white border-solid border mt-2.5';
 const buttonStyle = 'block h-20 w-56 text-center text-xl font-semibold py-2';
 
+// TODO: Logged In Nav (see Figma Candidate View - Logged In - Dashboard)
+
 function MobileNav({ route }) {
   console.log(route);
   return (
