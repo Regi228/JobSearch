@@ -14,12 +14,14 @@ const referralChoices = [
   'Other',
 ];
 
+// TODO: Terms of Service?
+// TODO: Errors array in state, check if input name is in errors when rendering input to highlight error (error={errors.includes(name)})
 export default function SignUp() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [expertise, setExpertise] = useState('');
   const [roles, setRoles] = useState([]);
-  const [skills, setSkills] = useState([]); // TODO: Input validation: Minimum 3
+  const [skills, setSkills] = useState([]);
   const [yearsExperience, setYearsExperience] = useState('');
   const [settingPref, setSettingPref] = useState('');
   const [linkedin_url, setLinkedin_url] = useState('');
@@ -31,7 +33,7 @@ export default function SignUp() {
   const handleSubmit = (event) => {
     event.preventDefault();
     // Validation
-    // TODO: Change to modal
+    // TODO: Change errors to modal (or snackbar?)
     if (password !== verifyPassword) {
       alert('Passwords do not match');
       return;
