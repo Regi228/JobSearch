@@ -4,8 +4,11 @@ import FileInput from './FileInput';
 import Dropdown from './Dropdown';
 import TypeaheadDropdown from './TypeaheadDropdown';
 
-const inputStyles = 'placeholder-blue text-sm font-bold w-full h-20 border-blue border-3 py-2 pl-2 sm:pl-6 mb-16 border-solid ';
-export default function FormInput({type, name, placeholder, value, onChange, choices}) {
+const inputStyles = 'placeholder-blue text-sm font-bold w-full h-20 py-2 pl-2 sm:pl-6 mb-16 border-3 border-solid ';
+const regularBorder = 'border-blue ';
+const errorBorder = 'border-rose-500 ';
+export default function FormInput({type, name, placeholder, value, onChange, choices, error}) {
+  const componentStyles = inputStyles + (error ? errorBorder : regularBorder);
   switch (type) {
     case 'file':
       return <FileInput 
@@ -14,7 +17,7 @@ export default function FormInput({type, name, placeholder, value, onChange, cho
         placeholder={placeholder} 
         value={value} 
         onChange={onChange} 
-        baseStyles={inputStyles}
+        baseStyles={componentStyles}
       />
     case 'single-select': // fall through
     case 'multi-select':
@@ -25,7 +28,7 @@ export default function FormInput({type, name, placeholder, value, onChange, cho
         currentChosen={value}
         onChange={onChange}
         choices={choices}
-        baseStyles={inputStyles}
+        baseStyles={componentStyles}
       />
     case 'typeahead':
       return <TypeaheadDropdown 
@@ -35,7 +38,7 @@ export default function FormInput({type, name, placeholder, value, onChange, cho
         value={value} 
         onChange={onChange} 
         // TODO: choices={choices}
-        baseStyles={inputStyles}
+        baseStyles={componentStyles}
       />
     case 'password': // fall through to default
     default: // type == 'text' || 'password'
@@ -45,7 +48,7 @@ export default function FormInput({type, name, placeholder, value, onChange, cho
         placeholder={placeholder} 
         value={value} 
         onChange={onChange} 
-        baseStyles={inputStyles}
+        baseStyles={componentStyles}
       />
   }
 }
@@ -60,5 +63,6 @@ FormInput.propTypes = {
     PropTypes.object
   ]),
   onChange: PropTypes.func.isRequired,
-  choices: PropTypes.array
+  choices: PropTypes.array,
+  error: PropTypes.bool
 }

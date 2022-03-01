@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import FormInput from '../../components/FormInput';
 import { 
   expertises as expertiseChoices, 
@@ -29,21 +30,28 @@ export default function SignUp() {
   const [resumeFile, setResumeFile] = useState({});
   const [password, setPassword] = useState('');
   const [verifyPassword, setVerifyPassword] = useState('');
+  const [errors, setErrors] = useState([]);
 
+  const navigate = useNavigate();
   const handleSubmit = (event) => {
     event.preventDefault();
     // Validation
     // TODO: Change errors to modal (or snackbar?)
+    const newErrors = [];
     if (password !== verifyPassword) {
-      alert('Passwords do not match');
-      return;
+      newErrors.push('password', 'verifyPassword');
     }
     if (skills.length < 3 ) {
-      alert('Please select at least 3 skills');
-      return;
+      newErrors.push('skills');
     }
 
-    console.log({fullName, email, expertise, yearsExperience, settingPref, linkedin_url, referredBy, resumeFile, password, verifyPassword});
+    if ( newErrors.length > 0 ) {
+      setErrors(newErrors);
+      return; 
+    }
+    const dataToSubmit = {fullName, email, expertise, yearsExperience, settingPref, linkedin_url, referredBy, resumeFile, password, verifyPassword};
+    localStorage.setItem('userData', JSON.stringify(dataToSubmit));
+    return navigate('/dashboard');
   };
 
   return (
@@ -59,6 +67,7 @@ export default function SignUp() {
             placeholder='Full name' 
             value={fullName}
             onChange={setFullName}
+            error={errors.includes('fullName')}
           />
           <FormInput
             type='text'
@@ -66,6 +75,7 @@ export default function SignUp() {
             placeholder='Email' 
             value={email}
             onChange={setEmail}
+            error={errors.includes('email')}
           />
           <FormInput
             type='single-select'
@@ -74,6 +84,7 @@ export default function SignUp() {
             value={expertise}
             onChange={setExpertise}
             choices={expertiseChoices}
+            error={errors.includes('expertise')}
           />
           {/* Dropdown with typeahead?¿?¿?¿ */}
           <FormInput
@@ -83,6 +94,7 @@ export default function SignUp() {
             value={roles}
             onChange={setRoles}
             choices={expertise ? roleChoices[expertise] : []}
+            error={errors.includes('roles')}
           />
           {/* TODO: Dropdown with typeahead */}
           <FormInput
@@ -92,6 +104,7 @@ export default function SignUp() {
             value={skills}
             onChange={setSkills}
             choices={skillChoices}
+            error={errors.includes('skills')}
           />
           <FormInput
             type='single-select'
@@ -105,6 +118,7 @@ export default function SignUp() {
               '5-10',
               '11+'
             ]}
+            error={errors.includes('yearsExperience')}
           />
           <FormInput
             type='single-select'
@@ -113,6 +127,7 @@ export default function SignUp() {
             value={settingPref}
             onChange={setSettingPref}
             choices={['Any', 'Remote', 'Office']}
+            error={errors.includes('settingPref')}
           />
           <FormInput
             type='text'
@@ -120,6 +135,7 @@ export default function SignUp() {
             placeholder='LinkedIn URL' 
             value={linkedin_url}
             onChange={setLinkedin_url}
+            error={errors.includes('linkedin_url')}
           />
           <FormInput
             type='single-select'
@@ -128,6 +144,7 @@ export default function SignUp() {
             value={referredBy}
             onChange={setReferredBy}
             choices={referralChoices}
+            error={errors.includes('referredBy')}
           />
           {/* File input for resume */}
           <FormInput
@@ -136,6 +153,7 @@ export default function SignUp() {
             placeholder='Upload Resume'
             value={resumeFile}
             onChange={setResumeFile}
+            error={errors.includes('resumeFile')}
           />
           <FormInput
             type='password'
@@ -143,6 +161,7 @@ export default function SignUp() {
             placeholder='Password' 
             value={password}
             onChange={setPassword}
+            error={errors.includes('password')}
           />
           <FormInput
             type='password'
@@ -150,6 +169,7 @@ export default function SignUp() {
             placeholder='Verify Password' 
             value={verifyPassword}
             onChange={setVerifyPassword}
+            error={errors.includes('verifyPassword')}
           />
           <button 
             className='w-full h-20 bg-blue text-center text-white mb-28'
