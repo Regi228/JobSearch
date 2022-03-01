@@ -18,7 +18,8 @@ const referralChoices = [
 // TODO: Terms of Service?
 // TODO: Errors array in state, check if input name is in errors when rendering input to highlight error (error={errors.includes(name)})
 export default function SignUp() {
-  const [fullName, setFullName] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [expertise, setExpertise] = useState('');
   const [roles, setRoles] = useState([]);
@@ -49,7 +50,7 @@ export default function SignUp() {
       setErrors(newErrors);
       return; 
     }
-    const dataToSubmit = {fullName, email, expertise, yearsExperience, settingPref, linkedin_url, referredBy, resumeFile, password, verifyPassword};
+    const dataToSubmit = {firstName, lastName, email, expertise, yearsExperience, settingPref, linkedin_url, referredBy, resumeFile, password, verifyPassword};
     localStorage.setItem('userData', JSON.stringify(dataToSubmit));
     return navigate('/dashboard');
   };
@@ -63,11 +64,19 @@ export default function SignUp() {
           <h2 className='w-full text-h4 sm:text-h2 text-blue font-bold my-16 text-center'>Let&apos;s create your account</h2>
           <FormInput
             type='text'
-            name='fullName'
-            placeholder='Full name' 
-            value={fullName}
-            onChange={setFullName}
-            error={errors.includes('fullName')}
+            name='firstName'
+            placeholder='First name' 
+            value={firstName}
+            onChange={setFirstName}
+            error={errors.includes('firstName')}
+          />
+          <FormInput
+            type='text'
+            name='lastName'
+            placeholder='Last name' 
+            value={lastName}
+            onChange={setLastName}
+            error={errors.includes('lastName')}
           />
           <FormInput
             type='text'
