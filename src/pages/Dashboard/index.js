@@ -1,9 +1,12 @@
 import AuthService from '../../services/auth';
+import ExploreSearch from '../../components/ExploreSearch';
 
 export default function Dashboard() {
   
   AuthService.protectedRoute();
   return (
-    <div>Dashboard</div>
+    <main className='mt-30'>
+      <ExploreSearch />
+    </main>
   )
 }

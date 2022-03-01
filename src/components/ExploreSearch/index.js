@@ -3,6 +3,8 @@ import SearchBar from '../SearchBar';
 import Filters from '../Filters';
 import ResultCard from '../ResultCard';
 import { BsChevronDown } from 'react-icons/bs';
+// TODO: Add "View Job" button if logged in
+import AuthService from '../../services/auth';
 // TODO: import API
 
 const mockCompaniesData = [
@@ -80,6 +82,7 @@ export default function ExploreSearch() {
   const [jobs, setJobs] = useState([]);
   const [filteredJobs, setFilteredJobs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const loggedIn = AuthService.loggedIn();
 
   // TODO: implement API to grab initial results
   useEffect(() => {
@@ -142,6 +145,7 @@ export default function ExploreSearch() {
             key={company.id}
             type="company"
             data={company} 
+            loggedIn={loggedIn}
           />
         )}
       </div>
