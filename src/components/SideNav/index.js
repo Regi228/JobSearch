@@ -1,55 +1,27 @@
-import { useLocation } from 'react-router-dom';
-import { MdOutlineHome as DashboardIcon } from 'react-icons/md';
-import { MdOutlineNotificationsActive as AlertIcon } from 'react-icons/md';
-import { ImProfile as ApplicationIcon } from 'react-icons/im';
-import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
-import { BsBuilding as CompanyIcon } from 'react-icons/bs';
+import {
+  candidateChoices,
+  companyChoices,
+  coordinatorChoices,
+  findSelectedFromPath
+} from './utils';
 
-// Map choices to appropriate icons
-const candidateChoices = {
-  'Dashboard': DashboardIcon,
-  'Applications': ApplicationIcon,
-  'Saved Careers': CareerIcon,
-  'Saved Companies': CompanyIcon,
-  'Alerts': AlertIcon,
-};
-const companyChoices = {
-  'Dashboard': DashboardIcon,
-  'Saved Candidates': ApplicationIcon,
-  'Active Careers': CareerIcon,
-  'Alerts': AlertIcon,
-};
-const coordinatorChoices = {
-  'Dashboard': DashboardIcon,
-  'Candidates': ApplicationIcon,
-  'Careers': CareerIcon,
-  'Companies': CompanyIcon,
-  'Alerts': AlertIcon,
-};
+function renderChoice(choice, Icon, selected, idx, choicesLength) {
+  const selectedChoice = choice === selected;
+  let selectedClass = 'bg-blue text-white ';
+  if (idx === 0) selectedClass += 'rounded-t-2xl'; // round top card if selected
+  if (idx === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
 
-function findSelectedFromPath() {
-  const path = useLocation().pathname;
-  switch (path.split('/')[1]) {
-    case 'dashboard':
-      return 'Dashboard';
-    case 'applications':
-      return 'Applications';
-    case 'saved-careers':
-      return 'Saved Careers';
-    case 'saved-companies':
-      return 'Saved Companies';
-    case 'saved-candidates':
-      return 'Saved Candidates';
-    case 'active-careers':
-      return 'Active Careers';
-    case 'careers':
-      return 'Careers';
-    case 'companies':
-      return 'Companies';
-    case 'alerts': //fall-through
-    default:
-      return 'Alerts';
-  }
+  return (
+    <div 
+      className={'w-full h-32 flex items-center cursor-pointer ' + (selectedChoice ? selectedClass : '')}
+      key={choice}
+    >
+      <Icon 
+        color={selectedChoice ? 'white' : 'black'} 
+        className='w-14 h-14 mx-9' />
+      <p className='font-bold text-xl'>{choice}</p>
+    </div>
+  )
 }
 
 function renderChoices(userType) {
@@ -60,25 +32,6 @@ function renderChoices(userType) {
   return (<>
     {Object.entries(choicesToRender).map(([choice, Icon], idx) => renderChoice(choice, Icon, selected, idx, choicesLength))}
   </>)
-}
-
-function renderChoice(choice, Icon, selected, idx, choicesLength) {
-  const selectedChoice = choice === selected;
-  let selectedClass = 'bg-blue text-white ';
-  if (idx === 0) selectedClass += 'rounded-t-2xl';
-  if (idx === choicesLength - 1) selectedClass += 'rounded-b-2xl';
-
-  return (
-    <div 
-      className={'w-full h-32 flex items-center ' + (selectedChoice ? selectedClass : '')}
-      key={choice}
-    >
-      <Icon 
-        color={selectedChoice ? 'white' : 'black'} 
-        className='w-14 h-14 mx-9' />
-      <p className='font-bold text-xl'>{choice}</p>
-    </div>
-  )
 }
 
 export default function SideNav() {

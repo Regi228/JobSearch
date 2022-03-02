@@ -1,0 +1,53 @@
+import { useLocation } from 'react-router-dom';
+import { MdOutlineHome as DashboardIcon } from 'react-icons/md';
+import { MdOutlineNotificationsActive as AlertIcon } from 'react-icons/md';
+import { ImProfile as ApplicationIcon } from 'react-icons/im';
+import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
+import { BsBuilding as CompanyIcon } from 'react-icons/bs';
+
+// Map choices to appropriate icons
+export const candidateChoices = {
+  'Dashboard': DashboardIcon,
+  'Applications': ApplicationIcon,
+  'Saved Careers': CareerIcon,
+  'Saved Companies': CompanyIcon,
+  'Alerts': AlertIcon,
+};
+export const companyChoices = {
+  'Dashboard': DashboardIcon,
+  'Saved Candidates': ApplicationIcon,
+  'Active Careers': CareerIcon,
+  'Alerts': AlertIcon,
+};
+export const coordinatorChoices = {
+  'Dashboard': DashboardIcon,
+  'Candidates': ApplicationIcon,
+  'Careers': CareerIcon,
+  'Companies': CompanyIcon,
+  'Alerts': AlertIcon,
+};
+
+export function findSelectedFromPath() {
+  const path = useLocation().pathname;
+  switch (path.split('/')[1]) {
+    case 'dashboard':
+      return 'Dashboard';
+    case 'applications':
+      return 'Applications';
+    case 'saved-careers':
+      return 'Saved Careers';
+    case 'saved-companies':
+      return 'Saved Companies';
+    case 'saved-candidates':
+      return 'Saved Candidates';
+    case 'active-careers':
+      return 'Active Careers';
+    case 'careers':
+      return 'Careers';
+    case 'companies':
+      return 'Companies';
+    case 'alerts': //fall-through
+    default:
+      return 'Alerts';
+  }
+}
