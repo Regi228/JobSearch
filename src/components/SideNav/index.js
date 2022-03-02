@@ -40,7 +40,7 @@ export default function SideNav() {
   const userType = 'candidate';
 
   return (
-    <div className='w-120 h-full bg-white mx-3.5% rounded-2xl shadow-resultCardShadow'>
+    <div className='w-120 h-full bg-white rounded-2xl shadow-resultCardShadow'>
       { renderChoices(userType) }
     </div>
   )

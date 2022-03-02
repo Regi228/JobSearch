@@ -89,7 +89,7 @@ export default function ExploreSearch() {
     return <div>Loading...</div>
   }
   return (
-    <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto relative'>
+    <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 relative'>
       {/* Filters */}
       <Filters handleFilterChange={handleFilterChange} />
       {/* Search Results */}
