@@ -37,6 +37,7 @@ export default function SignUp() {
   const handleSubmit = (event) => {
     event.preventDefault();
     // Validation
+    // TODO: Finish input validation
     // TODO: Change errors to modal (or snackbar?)
     const newErrors = [];
     if (password !== verifyPassword) {
