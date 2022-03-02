@@ -12,6 +12,7 @@ function renderChoice(choice, Icon, selected, idx, choicesLength) {
   if (idx === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
 
   return (
+    // TODO: add onClick handler (or wrap in Link?)
     <div 
       className={'w-full h-32 flex items-center cursor-pointer ' + (selectedChoice ? selectedClass : '')}
       key={choice}
