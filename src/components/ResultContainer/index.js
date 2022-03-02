@@ -15,7 +15,6 @@ export default function ResultContainer({header, results, type}) {
     <div>
       { renderHeader() }
       <div
-        id="search-results"
         className={resultsContainerStyles}>
         {results.map(result => 
           <ResultCard
