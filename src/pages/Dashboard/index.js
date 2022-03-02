@@ -1,5 +1,5 @@
 import AuthService from '../../services/auth';
-import ExploreSearch from '../../components/ExploreSearch';
+import DashboardSearch from '../../components/DashboardSearch';
 import SideNav from '../../components/SideNav';
 
 export default function Dashboard() {
@@ -8,7 +8,7 @@ export default function Dashboard() {
   return (
     <main className='mt-30 flex'>
       <SideNav />
-      <ExploreSearch />
+      <DashboardSearch />
     </main>
   )
 }
