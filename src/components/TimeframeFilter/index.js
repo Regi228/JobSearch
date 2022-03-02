@@ -4,17 +4,14 @@ import Dropdown from '../Dropdown';
 import { BiChevronDown } from 'react-icons/bi';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
-export default function TimeframeFilter({ choices, handleFilterChange }) {
+export default function TimeframeFilter({ choices, timeframe, handleFilterChange }) {
   const [showDropdown, setShowDropdown] = useState(false);
-  const [selected, setSelected] = useState(choices[3]);
   const [listening, setListening] = useState(false);
 
   const menuRef = useRef(null);
 
-  // TODO: Get filter to work with listing age
   function handleChoiceClick(choice) {
     setShowDropdown(false);
-    setSelected(choice);
     handleFilterChange(choice);
   }
 
@@ -45,7 +42,7 @@ export default function TimeframeFilter({ choices, handleFilterChange }) {
         className={'flex justify-between items-center pl-8 h-16 border-blue w-70 cursor-pointer' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl')}>
         <p
           id='title'
-          className='font-spaceGrotesk font-bold text-md text-blue'>{ selected }</p>
+          className='font-spaceGrotesk font-bold text-md text-blue'>{ timeframe }</p>
         <BiChevronDown className='w-10 h-10 mr-4 fill-blue' />
       </div>
       { renderDropdown( showDropdown ) }
@@ -55,5 +52,6 @@ export default function TimeframeFilter({ choices, handleFilterChange }) {
 
 TimeframeFilter.propTypes = {
   choices: PropTypes.arrayOf(PropTypes.string).isRequired,
+  timeframe: PropTypes.string.isRequired,
   handleFilterChange: PropTypes.func.isRequired
 }
