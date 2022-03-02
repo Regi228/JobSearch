@@ -86,7 +86,7 @@ export default function Filters({ handleFilterChange }) {
   ];
 
   return (
-    <div className='flex flex-col md:flex-row justify-between items-center w-full mt-30 mb-10'>
+    <div className='flex flex-col md:flex-row justify-between items-center w-full mb-10'>
       <div  className='flex justify-between w-full items-center pr-6 md:pr-0'>
         <h5 className='font-bold text-xl mb-8'>Filters:</h5>
         <BsChevronDown className='md:hidden' />
