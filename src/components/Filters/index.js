@@ -30,6 +30,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
       <Dropdown 
         choices={choices} 
         handleChoiceClick={handleChoiceClick} 
+        color='lightGray'
       />
     )
   }
@@ -44,7 +45,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
       <div
         id='title-wrapper'
         onClick={() => setShowDropdown(showDropdown => !showDropdown)}
-        className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
+        className={'flex items-center pl-4 h-20 border-lightGray cursor-pointer' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
         {filterType === 'Location' && 
           <img
             src={locationIcon}
