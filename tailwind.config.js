@@ -28,6 +28,7 @@ module.exports = {
         'explore-tulsa': 'url(\'./assets/images/explore-tulsa.webp\')',
       },
       spacing: {
+        '3.5%': '3.5%',
         '10%': '10%',
         '20%': '20%',
         '25%': '25%',
