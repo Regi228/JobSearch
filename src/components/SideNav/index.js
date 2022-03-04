@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import {
   candidateChoices,
   companyChoices,
@@ -40,13 +41,14 @@ function renderChoices(userType) {
   </>)
 }
 
-export default function SideNav() {
-  // TODO: Get user type from AuthService
-  const userType = 'candidate';
-
+export default function SideNav({ userType }) {
   return (
     <div className='w-120 h-full bg-white rounded-2xl shadow-resultCardShadow'>
       { renderChoices(userType) }
     </div>
   )
+}
+
+SideNav.propTypes = {
+  userType: PropTypes.string.isRequired
 }
