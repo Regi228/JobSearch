@@ -4,7 +4,46 @@ import PropTypes from 'prop-types';
 import universityIcon from '../assets/university-icon.webp';
 import jobIcon from '../assets/job-icon.webp';
 import linkedinIcon from '../assets/linkedIn-black.webp';
+import greenCheckmark from '../assets/green-check.webp';
+import warmIcon from '../assets/bullseye.webp';
 import locationIcon from '../../../assets/images/location-icon.webp';
+
+function renderActiveOrWarm(isLooking, isWarm) {
+  function renderActive() {
+    if ( isLooking ) {
+      return (
+        <div className='flex items-center'>
+          <img
+            src={greenCheckmark}
+            alt='checkmark'
+            className='max-w-12 max-h-12 mx-2' 
+          />
+          <p className='font-bold text-sm text-darkGreen'>Actively Looking</p>
+        </div>
+      )
+    }
+  }
+  function renderWarm() {
+    if ( isWarm ) {
+      return (
+        <div className='flex items-center'>
+          <img
+            src={warmIcon}
+            alt='warm lead'
+            className='max-w-12 max-h-12 mx-2' 
+          />
+          <p className='font-bold text-sm text-cyan'>Warm Lead</p>
+        </div>
+      )
+    }
+  }
+  return (
+    <div className='flex flex-col absolute left-2/3'>
+      {renderActive()}
+      {renderWarm()}
+    </div>
+  )
+}
 
 export default function CandidateCardContent({ type, data, isMobile }) {
   console.log('CandidateCardContent');
@@ -45,20 +84,23 @@ export default function CandidateCardContent({ type, data, isMobile }) {
   } else {
     return (
       <>
-        <div>
-          <h4 className='flex items-center text-md sm:font-bold sm:text-xl'>
-            { data.firstName + ' ' + data.lastName }
+        <div className='flex relative'>
+          <div className='flex w-2/3'>
+            <h4 className='flex max-w-[calc(100%_-_4rem)] items-center text-md sm:font-bold sm:text-xl truncate mr-4'>
+              { data.firstName + ' ' + data.lastName }
+            </h4>
             <a
-              className='w-1/3 flex'
+              className='flex w-12 h-12'
               href={data.linkedin_url}>
               <img
                 src={linkedinIcon}
                 alt='linkedIn icon'
-                className='max-w-12 max-h-12 ml-4' 
+                className='w-12 h-12' 
               />
             </a>
-          </h4>
+          </div>
           { /* Actively Looking or Warm Lead image */ }
+          { renderActiveOrWarm(data.isLooking, data.isWarm)}
         </div>
         <p className='hidden md:block font-bold text-md text-black70%'>{data.occupation + ' @ ' + data.companyName}</p>
         <div className='flex justify-between items-start text-black70%'>
@@ -66,7 +108,7 @@ export default function CandidateCardContent({ type, data, isMobile }) {
             <img
               src={locationIcon}
               alt='location icon'
-              className='max-w-10 max-h-10' 
+              className='max-w-10 max-h-10 mr-1' 
             />
             <p className='font-bold text-sm'>{data.address_city + ', ' + data.address_state}</p>
           </div>
@@ -98,7 +140,9 @@ CandidateCardContent.propTypes = {
     address_city: PropTypes.string,
     address_state: PropTypes.string,
     skillSet: PropTypes.string,
-    school: PropTypes.string
+    school: PropTypes.string,
+    isLooking: PropTypes.bool,
+    isWarm: PropTypes.bool
   }).isRequired,
   isMobile: PropTypes.bool.isRequired
 }

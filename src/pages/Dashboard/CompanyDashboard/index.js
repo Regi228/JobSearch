@@ -7,7 +7,7 @@ const mockCandidateData = [
   {
     id: 'cb4f35ed-db88-410f-beb0-a6a449135f75',
     firstName: 'Zach',
-    lastName: 'Alvstad',
+    lastName: 'Alvstadasdasfsakjhdfbajsvfakjshdvaskjdhvasjkdhva',
     linkedin_url: 'https://www.linkedin.com/',
     profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/zach_3_t1naqe.webp', // Missing from Bullhorn Schema
     occupation: 'Software Engineer',
@@ -17,7 +17,7 @@ const mockCandidateData = [
     skillSet: 'JavaScript, React, PHP, SQL',
     school: 'Oklahoma State',
     isLooking: true,
-    isWarm: false,
+    isWarm: true,
   },
   {
     id: 'b5a00114-1d3d-40f3-afb9-fc542fa22af6',
