@@ -5,7 +5,7 @@ import ResultContainer from '../../../components/ResultContainer';
 
 const mockCandidateData = [
   {
-    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    id: 'cb4f35ed-db88-410f-beb0-a6a449135f75',
     firstName: 'Zach',
     lastName: 'Alvstad',
     linkedin_url: 'https://www.linkedin.com/',
@@ -19,7 +19,7 @@ const mockCandidateData = [
     isWarm: false,
   },
   {
-    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    id: 'b5a00114-1d3d-40f3-afb9-fc542fa22af6',
     firstName: 'Lee',
     lastName: 'Easton',
     linkedin_url: 'https://www.linkedin.com/',
@@ -33,7 +33,7 @@ const mockCandidateData = [
     isWarm: true,
   },
   {
-    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    id: '53dde141-ac80-4eee-af38-5497ee1c85d5',
     firstName: 'Rachel',
     lastName: 'McAlpin',
     linkedin_url: 'https://www.linkedin.com/',
@@ -47,7 +47,7 @@ const mockCandidateData = [
     isWarm: false,
   },
   {
-    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    id: '04bd7f2a-2bcf-4d37-9f9b-3dbb8dd91672',
     firstName: 'Curtis',
     lastName: 'Kline',
     linkedin_url: 'https://www.linkedin.com/',
@@ -61,7 +61,7 @@ const mockCandidateData = [
     isWarm: false,
   },
   {
-    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    id: 'ec0d90fb-f73c-4d4c-9e13-d720a14440f5',
     firstName: 'Donnie',
     lastName: 'Kim',
     linkedin_url: 'https://www.linkedin.com/',
@@ -129,7 +129,7 @@ export default function CompanyDashboard() {
         <ResultContainer
           header={'Candidates'}
           results={filteredCandidates}
-          type={'job'} />
+          type={'candidate'} />
       </div>
     </>
   )
