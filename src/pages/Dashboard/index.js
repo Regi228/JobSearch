@@ -1,3 +1,5 @@
+import { Routes, Route } from 'react-router-dom';
+import * as ROUTES from '../../routes';
 import AuthService from '../../services/auth';
 import SideNav from '../../components/SideNav';
 import DashboardSearch from '../../components/DashboardSearch';
@@ -11,6 +13,11 @@ export default function Dashboard() {
     <main className='mt-30 px-20 flex'>
       <SideNav />
       <div className='ml-24'>
+        <Routes>
+          <Route
+            path={ROUTES.dashboard}
+            element={<Stats headerStyles={headerStyles} />} />
+        </Routes>
         <Stats headerStyles={headerStyles} />
         <h2 className={headerStyles + 'mb-12'}>Recommended for you</h2>
         <DashboardSearch />

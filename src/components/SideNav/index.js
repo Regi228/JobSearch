@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import {
   candidateChoices,
   companyChoices,
@@ -11,9 +12,13 @@ function renderChoice(choice, Icon, selected, idx, choicesLength) {
   if (idx === 0) selectedClass += 'rounded-t-2xl'; // round top card if selected
   if (idx === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
 
+  let choiceLink = '/';
+  choiceLink += choice.toLowerCase().replace(' ', '-');
+
   return (
     // TODO: add onClick handler (or wrap in Link?)
-    <div 
+    <Link 
+      to={choiceLink}
       className={'w-full h-32 flex items-center cursor-pointer ' + (selectedChoice ? selectedClass : '')}
       key={choice}
     >
@@ -21,7 +26,7 @@ function renderChoice(choice, Icon, selected, idx, choicesLength) {
         color={selectedChoice ? 'white' : 'black'} 
         className='w-14 h-14 mx-9' />
       <p className='font-bold text-xl'>{choice}</p>
-    </div>
+    </Link>
   )
 }
 
