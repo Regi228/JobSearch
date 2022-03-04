@@ -3,7 +3,7 @@ import Stats from '../../../components/Stats';
 
 export default function CandidateDashboard() {
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
-
+  console.log('CoordinatorDashboard');
   return (
     <>
       <Stats headerStyles={headerStyles} />
