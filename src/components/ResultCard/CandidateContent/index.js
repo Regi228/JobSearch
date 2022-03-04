@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 // import moneyIcon from '../assets/money-icon.webp';
-import remoteIcon from '../assets/wifi-icon.webp';
-import calendarIcon from '../assets/calendar-icon.webp';
+// import remoteIcon from '../assets/wifi-icon.webp';
+import universityIcon from '../assets/university-icon.webp';
 import jobIcon from '../assets/job-icon.webp';
 import linkedinIcon from '../assets/linkedIn-black.webp';
 import locationIcon from '../../../assets/images/location-icon.webp';
@@ -46,7 +46,7 @@ export default function CandidateCardContent({ type, data, isMobile }) {
     return (
       <>
         <div>
-          <h4 className='text-md text-black70% sm:font-bold sm:text-xl'>
+          <h4 className='flex items-center text-md sm:font-bold sm:text-xl'>
             { data.firstName + ' ' + data.lastName }
             <a
               className='w-1/3 flex'
@@ -54,40 +54,32 @@ export default function CandidateCardContent({ type, data, isMobile }) {
               <img
                 src={linkedinIcon}
                 alt='linkedIn icon'
-                className='max-w-10 max-h-10 mr-2' 
+                className='max-w-12 max-h-12 ml-4' 
               />
             </a>
           </h4>
           { /* Actively Looking or Warm Lead image */ }
         </div>
-        <div
-          id='middle-row'
-          className='flex justify-between'
-        >
-          <p className='w-1/4 hidden md:block'>{data.occupation + ' @ ' + data.companyName}</p>
+        <p className='hidden md:block font-bold text-md text-black70%'>{data.occupation + ' @ ' + data.companyName}</p>
+        <div className='flex justify-between items-start text-black70%'>
           <div className='w-1/4 flex'>
             <img
               src={locationIcon}
               alt='location icon'
               className='max-w-10 max-h-10' 
             />
-            <p>{}</p>
+            <p className='font-bold text-sm'>{data.address_city + ', ' + data.address_state}</p>
+          </div>
+          <div className='w-1/2 flex'>
+            <p className='text-sm font-bold'>Skills: <span className='text-cyan'>{data.skillSet}</span></p>
           </div>
           <div className='w-1/4 flex'>
             <img
-              src={remoteIcon}
-              alt='remote icon'
+              src={universityIcon}
+              alt='university icon'
               className='max-w-10 max-h-10 mr-2' 
             />
-            <p>{}</p>
-          </div>
-          <div className='w-1/4 flex'>
-            <img
-              src={calendarIcon}
-              alt='calendar icon'
-              className='max-w-10 max-h-10 mr-2' 
-            />
-            <p>{}</p>
+            <p className='text-sm font-bold'>{data.school}</p>
           </div>
         </div>
       </>
@@ -103,6 +95,10 @@ CandidateCardContent.propTypes = {
     linkedin_url: PropTypes.string,
     occupation: PropTypes.string,
     companyName: PropTypes.string,
+    address_city: PropTypes.string,
+    address_state: PropTypes.string,
+    skillSet: PropTypes.string,
+    school: PropTypes.string
   }).isRequired,
   isMobile: PropTypes.bool.isRequired
 }
