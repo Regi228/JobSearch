@@ -50,7 +50,7 @@ export default function Stats({ headerStyles }) {
   }, [timeframe])
 
   return (
-    <div>
+    <div className='mb-30'>
       <div className='flex items-center mb-12'>
         <h2 className={headerStyles}>Stats</h2>
         <div 
