@@ -10,9 +10,19 @@ import CoordinatorDashboard from './CoordinatorDashboard';
 
 function DashboardRoutes({ userType, handleTypeChange }) {
   let dashboardType = null;
-  if (userType === 'candidate') { dashboardType = <CandidateDashboard handleTypeChange={handleTypeChange} />}
-  else if (userType === 'company') { dashboardType = <CompanyDashboard handleTypeChange={handleTypeChange} />}
-  else if (userType === 'coordinator') { dashboardType = <CoordinatorDashboard handleTypeChange={handleTypeChange} />}
+  if (userType === 'candidate') { 
+    dashboardType = <CandidateDashboard 
+      handleTypeChange={handleTypeChange} 
+      userType={userType} />
+  } else if (userType === 'company') { 
+    dashboardType = <CompanyDashboard 
+      handleTypeChange={handleTypeChange} 
+      userType={userType} />
+  } else if (userType === 'coordinator') { 
+    dashboardType = <CoordinatorDashboard 
+      handleTypeChange={handleTypeChange} 
+      userType={userType} />
+  }
 
   return (
     <div className='relative'> {/* TODO: AFTER DEMO: Remove div, only need routes once buttons are gone */}

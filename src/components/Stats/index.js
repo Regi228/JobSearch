@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import TimeframeFilter from '../TimeframeFilter';
 import { GoArrowDown, GoArrowUp } from 'react-icons/go';
 // TODO: ASK: Filter through applications on front end or back end?
-import mockStats from '../../temp/mockStats';
+import { mockCandidateStats, mockCoordinatorStats } from '../../temp/mockStats';
 
 const statFilterChoices = [
   'Today',
@@ -12,8 +12,6 @@ const statFilterChoices = [
   'Last 30 Days',
   'Last 90 Days'
 ];
-
-const defaultState = { ...mockStats };
 
 function renderDeviation(count, prevCount) {
   const deviationPercentage = Math.trunc((count - prevCount) / prevCount * 100);
@@ -31,22 +29,31 @@ function renderDeviation(count, prevCount) {
     </div>
   )
 }
-export default function Stats({ headerStyles }) {
+export default function Stats({ headerStyles, userType }) {
   const [timeframe, setTimeframe] = useState(statFilterChoices[3]);
-  const [stats, setStats] = useState(defaultState);
-
+  const [stats, setStats] = useState(userType === 'candidate' ? {...mockCandidateStats} : {...mockCoordinatorStats});
+  
   function handleFilterChange(choice) {
     setTimeframe(choice);
   }
 
   useEffect(() => {
-    const filteredStats = {
-      'Applications': { ...defaultState.Applications[timeframe] },
-      'Invitations': { ...defaultState.Invitations[timeframe] },
-      'Jobs Saved': { ...defaultState['Jobs Saved'][timeframe] },
-      'Companies Saved': { ...defaultState['Companies Saved'][timeframe] },
+    if (userType === 'candidate') {
+      setStats({
+        'Applications': { ...mockCandidateStats.Applications[timeframe] },
+        'Invitations': { ...mockCandidateStats.Invitations[timeframe] },
+        'Jobs Saved': { ...mockCandidateStats['Jobs Saved'][timeframe] },
+        'Companies Saved': { ...mockCandidateStats['Companies Saved'][timeframe] },
+      })
+    } else {
+      setStats({
+        'New Companies': { ...mockCoordinatorStats['New Companies'][timeframe] },
+        'New Users': { ...mockCoordinatorStats['New Users'][timeframe] },
+        'Total Careers': { ...mockCoordinatorStats['Total Careers'][timeframe] },
+        'Total New Careers': { ...mockCoordinatorStats['Total New Careers'][timeframe] },
+        'Alert Subscriptions': { ...mockCoordinatorStats['Alert Subscriptions'][timeframe] },
+      })
     }
-    setStats(filteredStats)
   }, [timeframe])
 
   return (
@@ -84,6 +91,11 @@ export default function Stats({ headerStyles }) {
   )
 }
 
+Stats.defaultProps = {
+  userType: 'candidate',
+}
+
 Stats.propTypes = {
-  headerStyles: PropTypes.string.isRequired
+  headerStyles: PropTypes.string.isRequired,
+  userType: PropTypes.string.isRequired,
 }
