@@ -1,7 +1,7 @@
 import DashboardSearch from '../../../components/DashboardSearch';
 import Stats from '../../../components/Stats';
 
-export default function CandidateDashboard() {
+export default function CoordinatorDashboard() {
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
   console.log('CoordinatorDashboard');
   return (
