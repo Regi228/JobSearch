@@ -9,15 +9,15 @@ export const recovery = '/account-recovery';
 // Dashboard routes
 export const dashboard = '/dashboard';
 // Candidate Dashboard
-export const applications = '/dashboard/applications';
-export const savedCareers = '/dashboard/saved-careers';
-export const savedCompanies = '/dashboard/saved-companies';
+export const applications = '/applications';
+export const savedCareers = '/saved-careers';
+export const savedCompanies = '/saved-companies';
 // Company Dashboard
-export const candidates = '/dashboard/candidates';
-export const activeCareers = '/dashboard/active-careers';
+export const candidates = '/candidates';
+export const activeCareers = '/active-careers';
 // Coordinator Dashboard
-// TODO: ASK: /dashboard/coor-candidates? /dashboard/candidates exists above
-export const alerts = '/dashboard/alerts';
+// TODO: ASK: /coor-candidates? /candidates exists above
+export const alerts = '/alerts';
 
 export const careerSeekers = '/career-seeker';
 export const softwareEngineering = '/software-engineering';
