@@ -1,14 +1,136 @@
-import DashboardSearch from '../../../components/DashboardSearch';
-import Stats from '../../../components/Stats';
+import { useEffect, useState } from 'react';
+import Filters from '../../../components/Filters';
+import ResultContainer from '../../../components/ResultContainer';
+// TODO: import API
 
-export default function CandidateDashboard() {
+const mockCandidateData = [
+  {
+    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    firstName: 'Zach',
+    lastName: 'Alvstad',
+    linkedin_url: 'https://www.linkedin.com/',
+    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/zach_3_t1naqe.webp', // Missing from Bullhorn Schema
+    occupation: 'Software Engineer',
+    companyName: 'Aerovision',
+    address_city: 'Tulsa',
+    skillSet: 'JavaScript, React, PHP, SQL',
+    school: 'Oklahoma State',
+    isLooking: true,
+    isWarm: false,
+  },
+  {
+    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    firstName: 'Lee',
+    lastName: 'Easton',
+    linkedin_url: 'https://www.linkedin.com/',
+    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/lee_5_swk4qj.webp', // Missing from Bullhorn Schema
+    occupation: 'Owner / President',
+    companyName: 'Aerovision',
+    address_city: 'Tulsa',
+    skillSet: 'JavaScript, React, PHP, SQL',
+    school: 'Oklahoma State',
+    isLooking: false,
+    isWarm: true,
+  },
+  {
+    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    firstName: 'Rachel',
+    lastName: 'McAlpin',
+    linkedin_url: 'https://www.linkedin.com/',
+    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/rachel_2_fekvfg.webp', // Missing from Bullhorn Schema
+    occupation: 'Project Manager',
+    companyName: 'Aerovision',
+    address_city: 'Tulsa',
+    skillSet: 'JavaScript, React, PHP, SQL',
+    school: 'Oklahoma',
+    isLooking: false,
+    isWarm: false,
+  },
+  {
+    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    firstName: 'Curtis',
+    lastName: 'Kline',
+    linkedin_url: 'https://www.linkedin.com/',
+    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/curtis_2_qs35yb.webp', // Missing from Bullhorn Schema
+    occupation: 'Tech Consultant',
+    companyName: 'Aerovision',
+    address_city: 'Tulsa',
+    skillSet: 'JavaScript, React, PHP, SQL',
+    school: 'Oklahoma State',
+    isLooking: true,
+    isWarm: false,
+  },
+  {
+    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    firstName: 'Donnie',
+    lastName: 'Kim',
+    linkedin_url: 'https://www.linkedin.com/',
+    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/donnie_1_l00n0o.webp', // Missing from Bullhorn Schema
+    occupation: 'Softwware Engineer',
+    companyName: 'Aerovision',
+    address_city: 'Tulsa',
+    skillSet: 'JavaScript, React, PHP, SQL',
+    school: 'Oklahoma State',
+    isLooking: false,
+    isWarm: false,
+  },
+  {
+    id: '1ea36da6-8819-4617-8c09-5df46f1reg78',
+    firstName: 'Lawrence',
+    lastName: 'MacAlpine',
+    linkedin_url: 'https://www.linkedin.com/',
+    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/lawrence_1_szacre.webp', // Missing from Bullhorn Schema
+    occupation: 'Compliance',
+    companyName: 'Apline Strategies',
+    address_city: 'Tulsa',
+    skillSet: 'JavaScript, React, PHP, SQL',
+    school: 'Oklahoma State',
+    isLooking: false,
+    isWarm: false,
+  },
+];
+
+export default function CompanyDashboard() {
+  const [candidates, setCandidates] = useState([]);
+  const [filteredCandidates, setFilteredCandidates] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // TODO: implement API to grab initial results
+  useEffect(() => {
+    setCandidates(mockCandidateData);
+    setFilteredCandidates(mockCandidateData);
+    setLoading(false);
+  }, []);
+
+  // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
+  function handleFilterChange(filterType, choice) {
+    filterType = filterType.replace(' ', '');
+    filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
+    if ( choice === 'Any' ) {
+      setFilteredCandidates(candidates);
+    } else {
+      const filteredCandidates = candidates.filter(candidate => candidate[filterType].includes(choice));
+      setFilteredCandidates(filteredCandidates);
+    }
+  }
+  
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
-  console.log('CompanyDashboard');
+
+  if (loading) {
+    return <div>Loading...</div>
+  }
   return (
     <>
-      <Stats headerStyles={headerStyles} />
-      <h2 className={headerStyles + 'mb-12'}>Recommended for you</h2>
-      <DashboardSearch />
+      <h2 className={headerStyles + 'mb-12'}>Candidate Recommendations for you</h2>
+      <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 relative'>
+        {/* Filters */}
+        <Filters handleFilterChange={handleFilterChange} />
+        {/* Search Results */}
+        <ResultContainer
+          header={'Candidates'}
+          results={filteredCandidates}
+          type={'job'} />
+      </div>
     </>
   )
 }
