@@ -6,10 +6,12 @@ import jobIcon from '../assets/job-icon.webp';
 import linkedinIcon from '../assets/linkedIn-black.webp';
 
 export default function JobCompanyCardContent({ type, data, isMobile }) {
+  const header = <h4 className='text-md text-black70% sm:font-bold sm:text-xl'>{isMobile ? `${data.company}, ${data.location}`: data.title }</h4>
 
   if ( isMobile ) {
     return (
       <>
+        {header}
         <h3 className='text-lg'>{data.title}</h3>
         <h4 className='text-md text-black70%'>
           {type === 'job' ?
@@ -44,6 +46,7 @@ export default function JobCompanyCardContent({ type, data, isMobile }) {
   } else {
     return (
       <>
+        {header}
         <div
           id='middle-row'
           className='flex justify-between'>
