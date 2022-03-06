@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import FormInput from '../../components/FormInput';
+import ChoiceTag from '../../components/ChoiceTag';
 import { 
   expertises as expertiseChoices, 
   roles as roleChoices,
@@ -116,7 +117,18 @@ export default function SignUp() {
             error={errors.includes('skills')}
           />
           <div>
-            <p className='text-blue text-lg'>Chosen Skills</p>
+            <p className='text-blue text-lg mt-4'>Chosen Skills</p>
+            <hr className='border-solid border-blue border-1.5 mb-4' />
+            <div className='flex flex-wrap mb-16'>
+              {skills.length > 0 ? skills.map(skill => 
+                <ChoiceTag
+                  key={skill}
+                  label={skill}
+                  isActive={true}
+                  handleClick={() => setSkills(skills.filter(s => s !== skill))}
+                />
+              ) : <p className='text-blue text-md'>No skills selected</p>}
+            </div>
           </div>
           <FormInput
             type='single-select'

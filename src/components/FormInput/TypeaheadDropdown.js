@@ -1,33 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
-
-function Choice({ label, isActive, handleClick }) {
-  let choiceStyles = 'inline-block px-4 py-2 m-1 rounded-2xl cursor-pointer ';
-  isActive ? choiceStyles += 'bg-blue text-white' : choiceStyles += 'bg-gray text-white';
-
-  return (
-    <div 
-      key={label + '-container'}
-      className={'multi-select-choice ' + choiceStyles}
-      onClick={() => handleClick(label)}
-    >
-      <span className='multi-select-choice'>{label}</span>
-    </div>
-  )
-}
-
-Choice.propTypes = {
-  label: PropTypes.string.isRequired,
-  isActive: PropTypes.bool.isRequired,
-  handleClick: PropTypes.func.isRequired
-}
+import ChoiceTag from '../ChoiceTag';
 
 function renderChosen(currentChosen, handleClick) {
   return (
     <div>
       {currentChosen.map(choice => 
-        <Choice 
+        <ChoiceTag 
           label={choice} 
           isActive={currentChosen.includes(choice)} 
           handleClick={() => handleClick(choice)}
@@ -45,7 +25,7 @@ function renderDropdown(dropdownOpen, choices, currentChosen, handleClick) {
       <div className='absolute scrollbar-hide flex flex-wrap overflow-y-auto top-19 left-0 w-full h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10'>
         { renderChosen(currentChosen, handleClick) }
         {filteredChoices.map(choice => 
-          <Choice 
+          <ChoiceTag 
             label={choice} 
             isActive={false} 
             handleClick={handleClick}
@@ -78,7 +58,7 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
 
   return (
     <div 
-      className={baseStyles + 'relative mb-10'}
+      className={baseStyles + 'relative mb-2'}
       ref={menuRef}  
     >
       <input 
