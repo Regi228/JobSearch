@@ -35,9 +35,9 @@ export default function FormInput({type, name, placeholder, value, onChange, cho
         type={type} 
         name={name} 
         placeholder={placeholder} 
-        value={value} 
+        currentChosen={value}
         onChange={onChange} 
-        // TODO: choices={choices}
+        choices={choices}
         baseStyles={componentStyles}
       />
     case 'password': // fall through to default
