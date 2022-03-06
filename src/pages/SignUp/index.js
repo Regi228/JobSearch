@@ -107,7 +107,7 @@ export default function SignUp() {
           />
           {/* TODO: Dropdown with typeahead */}
           <FormInput
-            type='multi-select'
+            type='typeahead'
             name='skills'
             placeholder='Please select at least 3 skills' 
             value={skills}
