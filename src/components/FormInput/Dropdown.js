@@ -22,7 +22,7 @@ function renderHorizontalRule(idx, arrLength) {
   }
 }
 
-function renderChoice(choices, currentChosen, isOpen, handleClick) {
+function renderChoices(choices, currentChosen, isOpen, handleClick) {
   
   if ( isOpen ) {
     return (
@@ -93,7 +93,7 @@ export default function Dropdown({ type, name, placeholder, choices, currentChos
       >
         { renderValue(type, name, currentChosen, placeholder) }
       </div>
-      { renderChoice(choices, currentChosen, isOpen, handleClick) }
+      { renderChoices(choices, currentChosen, isOpen, handleClick) }
     </div>
   )
 }
