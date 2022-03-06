@@ -17,10 +17,21 @@ function renderChosen(currentChosen) {
   )
 }
 
-function renderDropdown(dropdownOpen) {
+function renderDropdown(dropdownOpen, choices) {
   if (dropdownOpen) {
     return (
-      <div className='absolute top-20 left-0 w-full h-full bg-white rounded-b-2xl shadow-resultCardshadow z-10'>Bark</div>
+      <div className='absolute scrollbar-hide flex flex-wrap overflow-y-auto top-20 left-0 w-full h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10'>
+        {choices.map(choice => {
+          return (
+            <div 
+              key={choice + '-container'}
+              className='inline-block px-4 py-2 m-1 bg-blue text-white rounded-2xl cursor-pointer'
+            >
+              <span>{choice}</span>
+            </div>
+          )
+        })}
+      </div>
     )
   }
 }
