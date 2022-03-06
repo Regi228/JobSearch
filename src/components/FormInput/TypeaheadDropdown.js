@@ -30,7 +30,7 @@ function renderChosen(currentChosen, handleClick) {
         <Choice 
           label={choice} 
           isActive={currentChosen.includes(choice)} 
-          handleClick={handleClick}
+          handleClick={() => handleClick(choice)}
           key={choice} />
       )}
     </div>
@@ -58,7 +58,7 @@ function renderDropdown(dropdownOpen, choices, currentChosen, handleClick) {
 
 export default function TypeaheadDropdown({type, name, placeholder, choices, currentChosen, onChange, baseStyles}) {
   const [inputValue, setInputValue] = useState('');
-  const [dropdownOpen, setDropdownOpen] = useState(true);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
 
@@ -74,13 +74,11 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
     }
   }
 
-  useEffect(() => {
-    listenForOutsideClicks(listening, setListening, menuRef, setDropdownOpen)
-  }, [dropdownOpen]);
+  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setDropdownOpen), [dropdownOpen]);
 
   return (
     <div 
-      className={baseStyles + 'relative'}
+      className={baseStyles + 'relative mb-10'}
       ref={menuRef}  
     >
       <input 

@@ -115,6 +115,9 @@ export default function SignUp() {
             choices={skillChoices}
             error={errors.includes('skills')}
           />
+          <div>
+            <p className='text-blue text-lg'>Chosen Skills</p>
+          </div>
           <FormInput
             type='single-select'
             name='yearsExperience'
