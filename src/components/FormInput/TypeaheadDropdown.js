@@ -2,12 +2,14 @@ import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
-function Choice(label, isChosen, handleClick) {
-  isChosen; //!
+function Choice({ label, isActive, handleClick }) {
+  let choiceStyles = 'inline-block px-4 py-2 m-1 rounded-2xl cursor-pointer ';
+  isActive ? choiceStyles += 'bg-blue text-white' : choiceStyles += 'bg-gray text-white';
+
   return (
     <div 
       key={label + '-container'}
-      className='inline-block px-4 py-2 m-1 bg-blue text-white rounded-2xl cursor-pointer'
+      className={choiceStyles}
       onClick={() => handleClick(label)}
     >
       <span>{label}</span>
@@ -17,26 +19,35 @@ function Choice(label, isChosen, handleClick) {
 
 Choice.propTypes = {
   label: PropTypes.string.isRequired,
-  isChosen: PropTypes.bool.isRequired,
+  isActive: PropTypes.bool.isRequired,
   handleClick: PropTypes.func.isRequired
 }
 
-function renderChosen(currentChosen) {
+function renderChosen(currentChosen, handleClick) {
   return (
-    <div className='grow'>
-      <span>{ currentChosen.join(', ') }</span>
+    <div>
+      {currentChosen.map(choice => 
+        <Choice 
+          label={choice} 
+          isActive={currentChosen.includes(choice)} 
+          handleClick={handleClick}
+          key={choice} />
+      )}
     </div>
   )
 }
 
 function renderDropdown(dropdownOpen, choices, currentChosen, handleClick) {
+  const filteredChoices = choices.filter(choice => !currentChosen.includes(choice));
+
   if (dropdownOpen) {
     return (
-      <div className='absolute scrollbar-hide flex flex-wrap overflow-y-auto top-20 left-0 w-full h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10'>
-        {choices.map(choice => 
+      <div className='absolute scrollbar-hide flex flex-wrap overflow-y-auto top-19 left-0 w-full h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10'>
+        { renderChosen(currentChosen, handleClick) }
+        {filteredChoices.map(choice => 
           <Choice 
             label={choice} 
-            isActive={currentChosen.includes(choice)} 
+            isActive={false} 
             handleClick={handleClick}
             key={choice} />
         )}
@@ -47,7 +58,7 @@ function renderDropdown(dropdownOpen, choices, currentChosen, handleClick) {
 
 export default function TypeaheadDropdown({type, name, placeholder, choices, currentChosen, onChange, baseStyles}) {
   const [inputValue, setInputValue] = useState('');
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(true);
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
 
@@ -56,7 +67,6 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
   // }
 
   function handleClick(choice) {
-    console.log(choice);
     if (!currentChosen.includes(choice)) {
       onChange([...currentChosen, choice]);
     } else {
@@ -64,27 +74,24 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
     }
   }
 
-  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setDropdownOpen), [dropdownOpen]);
+  useEffect(() => {
+    listenForOutsideClicks(listening, setListening, menuRef, setDropdownOpen)
+  }, [dropdownOpen]);
 
   return (
     <div 
       className={baseStyles + 'relative'}
       ref={menuRef}  
     >
-      <div
-        className='flex items-center'
-        onClick={() => setDropdownOpen(dropdownOpen => !dropdownOpen)}
-      >
-        { renderChosen(currentChosen) }
-        <input 
-          type={type}
-          name={name}
-          placeholder={currentChosen.length > 0 ? '' : placeholder}
-          value={inputValue}
-          className='shrink text-blue placeholder-blue font-bold py-2'
-          onChange={(e) => setInputValue(e.target.value)}
-        />
-      </div>
+      <input 
+        type={type}
+        name={name}
+        placeholder={placeholder}
+        value={inputValue}
+        className='w-full h-full text-blue placeholder-blue font-bold'
+        onFocus={() => setDropdownOpen(true)}
+        onChange={(e) => setInputValue(e.target.value)}
+      />
       { renderDropdown(dropdownOpen, choices, currentChosen, handleClick) }
     </div>
   )
