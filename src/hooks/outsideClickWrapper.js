@@ -5,8 +5,9 @@ export default function listenForOutsideClicks(listening, setListening, menuRef,
     setListening(true);
     ['click', 'touchstart'].forEach(() => {
       document.addEventListener('click', function outsideClickListener(evt) {
-        if (!menuRef.current) return document.removeEventListener('click', outsideClickListener); // TODO: This should preferably be removing the event listener 
+        if (!menuRef.current) return document.removeEventListener('click', outsideClickListener); 
         if (menuRef.current.contains(evt.target)) return;
+        if (evt.target.classList[0] === 'list-choice') return;
         setIsOpen(false);
       });
     });

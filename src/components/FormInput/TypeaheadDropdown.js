@@ -12,7 +12,7 @@ function Choice({ label, isActive, handleClick }) {
       className={choiceStyles}
       onClick={() => handleClick(label)}
     >
-      <span>{label}</span>
+      <span className='list-choice'>{label}</span>
     </div>
   )
 }
@@ -74,7 +74,7 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
     }
   }
 
-  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setDropdownOpen), [dropdownOpen]);
+  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setDropdownOpen, ), [dropdownOpen]);
 
   return (
     <div 
