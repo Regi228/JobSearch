@@ -9,10 +9,10 @@ function Choice({ label, isActive, handleClick }) {
   return (
     <div 
       key={label + '-container'}
-      className={choiceStyles}
+      className={'multi-select-choice ' + choiceStyles}
       onClick={() => handleClick(label)}
     >
-      <span className='list-choice'>{label}</span>
+      <span className='multi-select-choice'>{label}</span>
     </div>
   )
 }
