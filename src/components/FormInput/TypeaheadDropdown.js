@@ -55,7 +55,11 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
     }
   }
 
-  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setDropdownOpen, ), [dropdownOpen]);
+  useEffect(() => {
+    listenForOutsideClicks(listening, setListening, menuRef, setDropdownOpen);
+    if (!dropdownOpen) setInputValue('');
+  }, [dropdownOpen]);
+  
   useEffect(() => {
     setFilteredChoices(choices.filter(choice => choice.toLowerCase().includes(inputValue.toLowerCase())));
   }, [inputValue]);
