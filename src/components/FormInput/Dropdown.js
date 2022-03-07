@@ -64,7 +64,9 @@ export default function Dropdown({ type, name, placeholder, choices, currentChos
     }
   }
 
-  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setIsOpen), [isOpen]);
+  useEffect(() => {
+    listenForOutsideClicks(listening, setListening, menuRef, setIsOpen);
+  }, [isOpen]);
   
   const renderValue = (type, name, currentChosen, placeholder) => {
     if (type === 'multi-select' && currentChosen.length > 0) {
