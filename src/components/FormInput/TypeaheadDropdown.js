@@ -22,7 +22,7 @@ function renderDropdown(dropdownOpen, choices, currentChosen, handleClick) {
 
   if (dropdownOpen) {
     return (
-      <div className='absolute scrollbar-hide flex flex-wrap overflow-y-auto top-19 left-0 w-full h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10'>
+      <div className='absolute scrollbar-hide flex flex-wrap overflow-y-auto top-19 left-0 w-full max-h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10'>
         { renderChosen(currentChosen, handleClick) }
         {filteredChoices.map(choice => 
           <ChoiceTag 
@@ -38,6 +38,7 @@ function renderDropdown(dropdownOpen, choices, currentChosen, handleClick) {
 
 export default function TypeaheadDropdown({type, name, placeholder, choices, currentChosen, onChange, baseStyles}) {
   const [inputValue, setInputValue] = useState('');
+  const [filteredChoices, setFilteredChoices] = useState(choices);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
@@ -55,6 +56,9 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
   }
 
   useEffect(listenForOutsideClicks(listening, setListening, menuRef, setDropdownOpen, ), [dropdownOpen]);
+  useEffect(() => {
+    setFilteredChoices(choices.filter(choice => choice.toLowerCase().includes(inputValue.toLowerCase())));
+  }, [inputValue]);
 
   return (
     <div 
@@ -70,7 +74,7 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
         onFocus={() => setDropdownOpen(true)}
         onChange={(e) => setInputValue(e.target.value)}
       />
-      { renderDropdown(dropdownOpen, choices, currentChosen, handleClick) }
+      { renderDropdown(dropdownOpen, filteredChoices, currentChosen, handleClick) }
     </div>
   )
 }
