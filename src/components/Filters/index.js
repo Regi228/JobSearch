@@ -5,8 +5,27 @@ import locationIcon from './assets/location-icon.webp';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../Dropdown';
 
-// TODO: Functionality for filter choices
+function renderDropdown( showDropdown, choices, handleChoiceClick ) {
+  if ( !showDropdown ) {
+    return null
+  }
 
+  const additionalStyles = {
+    color: 'lightGray ',
+    textColor: 'medGray ',
+    topDistance: 'top-20 ',
+  }
+
+  return (
+    <Dropdown 
+      choices={choices} 
+      handleChoiceClick={handleChoiceClick} 
+      additionalStyles={additionalStyles}
+    />
+  )
+}
+
+// TODO: Functionality for filter choices
 function Filter({ filterType, choices, handleFilterChange }) {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selected, setSelected] = useState(filterType);
@@ -21,30 +40,13 @@ function Filter({ filterType, choices, handleFilterChange }) {
     handleFilterChange(filterType, choice);
   }
 
-  function renderDropdown( showDropdown ) {
-    if ( !showDropdown ) {
-      return null
-    }
-  
-    const additionalStyles = {
-      color: 'lightGray ',
-      textColor: 'medGray ',
-      topDistance: 'top-20 ',
-    }
-
-    return (
-      <Dropdown 
-        choices={choices} 
-        handleChoiceClick={handleChoiceClick} 
-        additionalStyles={additionalStyles}
-      />
-    )
-  }
-
   // Used to close dropdown when clicking outside of it
   useEffect(() => {
     listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown);
   }, [showDropdown]);
+
+  const dropdownBorder = showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl';
+  const filterWidth = filterType === 'Location' ? ' w-72' : ' w-56';
 
   return (
     <div
@@ -53,7 +55,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
       <div
         id='title-wrapper'
         onClick={() => setShowDropdown(showDropdown => !showDropdown)}
-        className={'flex items-center pl-4 h-20 border-lightGray cursor-pointer' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
+        className={'flex items-center pl-4 h-20 border-lightGray cursor-pointer' + dropdownBorder + filterWidth}>
         {filterType === 'Location' && 
           <img
             src={locationIcon}
@@ -64,7 +66,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
           id='title'
           className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
       </div>
-      { renderDropdown( showDropdown ) }
+      { renderDropdown( showDropdown, choices, handleChoiceClick ) }
     </div>
   )
 }
