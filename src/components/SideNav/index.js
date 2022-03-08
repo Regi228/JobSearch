@@ -31,7 +31,17 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
 }
 
 function renderChoices(userType) {
-  const choicesToRender = userType === 'coordinator' ? coordinatorChoices : userType === 'company' ? companyChoices : candidateChoices; // fall back to candidate choices
+  let choicesToRender;
+  if ( userType === 'coordinator' ) {
+    choicesToRender = coordinatorChoices 
+  }
+  else if ( userType === 'company' ) {
+    choicesToRender = companyChoices
+  }
+  else { // fall back to candidate choices
+    choicesToRender = candidateChoices
+  }
+  
   const choicesLength = Object.keys(choicesToRender).length;
   const selected = findSelectedFromPath();
 
