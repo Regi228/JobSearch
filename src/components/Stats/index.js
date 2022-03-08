@@ -17,17 +17,29 @@ const defaultState = { ...mockStats };
 
 function renderDeviation(count, prevCount) {
   const deviationPercentage = Math.trunc((count - prevCount) / prevCount * 100);
+
+  function renderStyledDeviation(deviationPercentage) {
+    const textStyles = 'font-spaceGrotesk font-bold text-md mr-2 ';
+    if ( deviationPercentage > 0 ) {
+      return (<>
+        <GoArrowUp 
+          className='w-10 h-10'
+          color='green' />
+        <p className={textStyles + 'text-darkGreen'}>{Math.abs(deviationPercentage)}%</p>
+      </>)
+    } else {
+      return (<>
+        <GoArrowDown 
+          className='w-10 h-10'
+          color='red' />
+        <p className={textStyles + 'text-red-600'}>{Math.abs(deviationPercentage)}%</p>
+      </>)
+    }
+  }
   
   return (
     <div className='flex justify-evenly items-center w-30 h-14 bg-lightGray rounded-2xl'>
-      { deviationPercentage > 0 ? 
-        <GoArrowUp 
-          className='w-10 h-10'
-          color='green' /> : 
-        <GoArrowDown 
-          className='w-10 h-10'
-          color='red' /> }
-      <p className={'font-spaceGrotesk font-bold text-md mr-2 ' + (deviationPercentage > 0 ? 'text-darkGreen' : 'text-red-600')}>{Math.abs(deviationPercentage)}%</p>
+      { renderStyledDeviation(deviationPercentage) }
     </div>
   )
 }
