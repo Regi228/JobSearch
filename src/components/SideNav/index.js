@@ -6,11 +6,11 @@ import {
   findSelectedFromPath
 } from './utils';
 
-function renderChoice(choice, Icon, selected, idx, choicesLength) {
+function renderChoice(choice, Icon, selected, index, choicesLength) {
   const selectedChoice = choice === selected;
   let selectedClass = 'bg-blue text-white ';
-  if (idx === 0) selectedClass += 'rounded-t-2xl'; // round top card if selected
-  if (idx === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
+  if (index === 0) selectedClass += 'rounded-t-2xl'; // round top card if selected
+  if (index === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
 
   let choiceLink = '/';
   choiceLink += choice.toLowerCase().replace(' ', '-');
@@ -36,7 +36,7 @@ function renderChoices(userType) {
   const selected = findSelectedFromPath();
 
   return (<>
-    {Object.entries(choicesToRender).map(([choice, Icon], idx) => renderChoice(choice, Icon, selected, idx, choicesLength))}
+    {Object.entries(choicesToRender).map(([choice, Icon], index) => renderChoice(choice, Icon, selected, index, choicesLength))}
   </>)
 }
 
