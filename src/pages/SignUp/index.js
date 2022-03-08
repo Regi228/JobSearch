@@ -17,8 +17,8 @@ const referralChoices = [
 ];
 
 // TODO: Terms of Service?
-// TODO: Errors array in state, check if input name is in errors when rendering input to highlight error (error={errors.includes(name)})
 export default function SignUp() {
+  //! Change to big ol object
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
@@ -39,6 +39,7 @@ export default function SignUp() {
     event.preventDefault();
     // Validation
     // TODO: Change errors to modal (or snackbar?)
+    // ! Separate validation into its own function
     const newErrors = [];
     if (password !== verifyPassword) {
       newErrors.push('password', 'verifyPassword');
