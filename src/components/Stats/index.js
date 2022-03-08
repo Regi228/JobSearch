@@ -43,6 +43,21 @@ function renderDeviation(count, prevCount) {
     </div>
   )
 }
+
+function renderStatCard(stat, value) {
+  return (
+    <div 
+      key={stat} 
+      className='flex flex-col justify-between h-64 w-70 mr-5 shadow-resultCardShadow rounded-2xl pl-4 pb-4 pt-8'
+    >
+      <div className='font-spaceGrotesk font-bold ml-4'>
+        <p className='text-sm'>{stat}</p>
+        <h4 className='text-h4'>{value.count}</h4>
+      </div>
+      { renderDeviation(value.count, value.prevCount) }
+    </div>
+  )
+}
 export default function Stats({ headerStyles }) {
   const [timeframe, setTimeframe] = useState(statFilterChoices[3]);
   const [stats, setStats] = useState(defaultState);
@@ -78,18 +93,7 @@ export default function Stats({ headerStyles }) {
       </div>
       <div className='flex'>
         {Object.entries(stats).map(([stat, value]) => {
-          return (
-            <div 
-              key={stat} 
-              className='flex flex-col justify-between h-64 w-70 mr-5 shadow-resultCardShadow rounded-2xl pl-4 pb-4 pt-8'
-            >
-              <div className='font-spaceGrotesk font-bold ml-4'>
-                <p className='text-sm'>{stat}</p>
-                <h4 className='text-h4'>{value.count}</h4>
-              </div>
-              { renderDeviation(value.count, value.prevCount) }
-            </div>
-          )
+          return renderStatCard(stat, value);
         })}
       </div>
     </div>
