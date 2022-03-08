@@ -44,7 +44,7 @@ function renderDeviation(count, prevCount) {
   )
 }
 
-function renderStatCard(stat, value) {
+function StatCard({ stat, value }) {
   return (
     <div 
       key={stat} 
@@ -57,6 +57,14 @@ function renderStatCard(stat, value) {
       { renderDeviation(value.count, value.prevCount) }
     </div>
   )
+}
+
+StatCard.propTypes = {
+  stat: PropTypes.string.isRequired,
+  value: PropTypes.shape({
+    count: PropTypes.number.isRequired,
+    prevCount: PropTypes.number.isRequired
+  }).isRequired
 }
 export default function Stats({ headerStyles }) {
   const [timeframe, setTimeframe] = useState(statFilterChoices[3]);
@@ -93,7 +101,10 @@ export default function Stats({ headerStyles }) {
       </div>
       <div className='flex'>
         {Object.entries(stats).map(([stat, value]) => {
-          return renderStatCard(stat, value);
+          return <StatCard 
+            stat={stat} 
+            value={value} 
+            key={stat} />;
         })}
       </div>
     </div>
