@@ -8,7 +8,11 @@ export default function ResultContainer({header, results, type}) {
   const resultsContainerStyles = 'flex flex-col items-center justify-center w-full py-5 ';
 
   function renderHeader() {
-    return header ? <h5 className={resultsHeaderStyles}>{header}</h5> : null;
+    if ( !header ) {
+      return null;
+    }
+    
+    return <h5 className={resultsHeaderStyles}>{header}</h5>;
   }
 
   return (
