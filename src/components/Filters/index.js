@@ -26,17 +26,25 @@ function Filter({ filterType, choices, handleFilterChange }) {
       return null
     }
   
+    const additionalStyles = {
+      color: 'lightGray ',
+      textColor: 'medGray ',
+      topDistance: 'top-20 ',
+    }
+
     return (
       <Dropdown 
         choices={choices} 
         handleChoiceClick={handleChoiceClick} 
-        color='lightGray'
+        additionalStyles={additionalStyles}
       />
     )
   }
 
   // Used to close dropdown when clicking outside of it
-  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown), [showDropdown]);
+  useEffect(() => {
+    listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown);
+  }, [showDropdown]);
 
   return (
     <div

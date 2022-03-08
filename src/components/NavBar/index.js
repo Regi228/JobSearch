@@ -55,7 +55,7 @@ MobileNav.propTypes = {
 }
 
 function DesktopNav({ route }) {
-  function renderDsktpAuthBtns(pathname) {
+  function renderDesktopAuthButtons(pathname) {
     // Only render both buttons if not on login or signup page
     if (pathname === ROUTES.signup) {
       return (
@@ -94,7 +94,7 @@ function DesktopNav({ route }) {
       </Link>
       {/* Login / Join */}
       <div className='flex'>
-        { renderDsktpAuthBtns(route) }
+        { renderDesktopAuthButtons(route) }
       </div>
     </nav>
   )

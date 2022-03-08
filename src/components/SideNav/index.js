@@ -7,11 +7,11 @@ import {
   findSelectedFromPath
 } from './utils';
 
-function renderChoice(choice, Icon, selected, idx, choicesLength) {
+function renderChoice(choice, Icon, selected, index, choicesLength) {
   const selectedChoice = choice === selected;
   let selectedClass = 'bg-blue text-white ';
-  if (idx === 0) selectedClass += 'rounded-t-2xl'; // round top card if selected
-  if (idx === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
+  if (index === 0) selectedClass += 'rounded-t-2xl'; // round top card if selected
+  if (index === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
 
   let choiceLink = '/';
   choiceLink += choice.toLowerCase().replace(' ', '-');
@@ -32,12 +32,22 @@ function renderChoice(choice, Icon, selected, idx, choicesLength) {
 }
 
 function renderChoices(userType) {
-  const choicesToRender = userType === 'coordinator' ? coordinatorChoices : userType === 'company' ? companyChoices : candidateChoices; // fall back to candidate choices
+  let choicesToRender;
+  if ( userType === 'coordinator' ) {
+    choicesToRender = coordinatorChoices 
+  }
+  else if ( userType === 'company' ) {
+    choicesToRender = companyChoices
+  }
+  else { // fall back to candidate choices
+    choicesToRender = candidateChoices
+  }
+  
   const choicesLength = Object.keys(choicesToRender).length;
   const selected = findSelectedFromPath();
 
   return (<>
-    {Object.entries(choicesToRender).map(([choice, Icon], idx) => renderChoice(choice, Icon, selected, idx, choicesLength))}
+    {Object.entries(choicesToRender).map(([choice, Icon], index) => renderChoice(choice, Icon, selected, index, choicesLength))}
   </>)
 }
 

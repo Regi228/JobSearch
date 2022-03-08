@@ -20,17 +20,25 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
       return null
     }
   
+    const additionalStyles = {
+      color: 'blue ',
+      textColor: 'blue ',
+      topDistance: 'top-16 ',
+    }
+  
     return (
       <Dropdown 
         choices={choices} 
         handleChoiceClick={handleChoiceClick} 
-        color='blue'
+        additionalStyles={additionalStyles}
       />
     )
   }
 
   // Used to close dropdown when clicking outside of it
-  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown), [showDropdown]);
+  useEffect(() => {
+    listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown);
+  }, [showDropdown]);
 
   return (
     <div

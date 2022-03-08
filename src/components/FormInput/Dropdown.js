@@ -14,20 +14,20 @@ function renderActiveIcon(choice, currentChosen) {
   }
 }
 
-function renderHorizontalRule(idx, arrLength) {
-  if (idx !== arrLength - 1) {
+function renderHorizontalRule(index, arrayLength) {
+  if (index !== arrayLength - 1) {
     return (
       <hr className='border-blue border-1.5 border-solid my-4' />
     )
   }
 }
 
-function renderChoice(choices, currentChosen, isOpen, handleClick) {
+function renderChoices(choices, currentChosen, isOpen, handleClick) {
   
   if ( isOpen ) {
     return (
       <div className='absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow'>
-        {choices.map((choice, idx) => {
+        {choices.map((choice, index) => {
           return (<div key={choice + '-container'}>
             <div 
               onClick={() => handleClick(choice)}
@@ -36,7 +36,7 @@ function renderChoice(choices, currentChosen, isOpen, handleClick) {
               <span className='font-bold'>{choice}</span>
               {renderActiveIcon(choice, currentChosen)}
             </div>
-            { renderHorizontalRule(idx, choices.length) }
+            { renderHorizontalRule(index, choices.length) }
           </div>)
         })}
       </div>
@@ -64,7 +64,9 @@ export default function Dropdown({ type, name, placeholder, choices, currentChos
     }
   }
 
-  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setIsOpen), [isOpen]);
+  useEffect(() => {
+    listenForOutsideClicks(listening, setListening, menuRef, setIsOpen);
+  }, [isOpen]);
   
   const renderValue = (type, name, currentChosen, placeholder) => {
     if (type === 'multi-select' && currentChosen.length > 0) {
@@ -93,7 +95,7 @@ export default function Dropdown({ type, name, placeholder, choices, currentChos
       >
         { renderValue(type, name, currentChosen, placeholder) }
       </div>
-      { renderChoice(choices, currentChosen, isOpen, handleClick) }
+      { renderChoices(choices, currentChosen, isOpen, handleClick) }
     </div>
   )
 }
