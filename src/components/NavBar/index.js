@@ -107,5 +107,9 @@ export default function NavBar() {
   const { width } = useWindowDimensions();
   const location = useLocation();
 
-  return width < 768 ? <MobileNav route={location.pathname} /> : <DesktopNav route={location.pathname} />;
+  if ( width < 768 ) {
+    return <MobileNav route={location.pathname} />;
+  } else {
+    return <DesktopNav route={location.pathname} />;
+  }
 }
