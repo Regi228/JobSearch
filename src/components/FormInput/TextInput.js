@@ -8,7 +8,7 @@ export default function TextInput({type, name, placeholder, value, onChange, bas
       className={baseStyles}
       placeholder={placeholder}
       value={value}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(e) => onChange(name, e.target.value)}
     />
   )
 }
