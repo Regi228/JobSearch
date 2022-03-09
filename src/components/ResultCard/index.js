@@ -9,7 +9,7 @@ export default function ResultCard( { type, data } ) {
 
   return (
     <article className={'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl px-6 mb-16 ' + (type === 'candidate' ? 'sm:py-8' : 'sm:py-12')}>
-      <div className={'flex h-full justify-center mr-6 ' + (type === 'candidate' ? 'w-25%' : 'w-25%')}>
+      <div className='flex h-full justify-center mr-6 w-25%'>
         <img
           src={data.logo || data.profile_img}
           alt={`${data.company} logo`}

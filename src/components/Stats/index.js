@@ -46,7 +46,7 @@ function StatCard({ stat, value }) {
   return (
     <div 
       key={stat} 
-      className='flex flex-col justify-between h-64 w-70 mr-5 shadow-resultCardShadow rounded-2xl pl-4 pb-4 pt-8'
+      className='flex flex-col justify-between h-64 w-70 mr-5 mb-5 shadow-resultCardShadow rounded-2xl pl-4 pb-4 pt-8'
     >
       <div className='font-spaceGrotesk font-bold ml-4'>
         <p className='text-sm'>{stat}</p>
@@ -106,7 +106,7 @@ export default function Stats({ headerStyles, userType }) {
           />
         </div>
       </div>
-      <div className='flex'>
+      <div className='flex flex-wrap'>
         {Object.entries(stats).map(([stat, value]) => {
           return <StatCard 
             stat={stat} 
