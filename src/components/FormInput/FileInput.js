@@ -12,7 +12,7 @@ export default function FileInput({type, name, placeholder, value, onChange, bas
         id={name}
         name={name}
         placeholder={placeholder}
-        onChange={(e) => onChange(e.target.files[0])}
+        onChange={(e) => onChange(name, e.target.files[0])}
       />
     </label>
   )
