@@ -4,12 +4,12 @@ import ExploreSearch from '../../components/ExploreSearch';
 // Styles
 const heroStyles = 'h-100 xs:h-110 md:h-120 lg:h-180 xl:h-230 relative bg-cover ';
 const heroMainBlockStyles = 'h-15 w-105 xs:h-22 xs:w-160 md:h-30 md:w-210 lg:h-45 lg:w-315 xl:h-60 xl:w-420 bg-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
-const heroMainTextStyles = 'font-spaceGrotesk text-white text-center font-bold text-sm xs:text-md md:text-xl lg:text-2xl xl:text-3xl w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
+const heroMainTextStyles = 'font-spaceGrotesk text-white text-center font-bold text-xs xs:text-md md:text-xl lg:text-h4 xl:text-h1 w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
 const heroSubBlockStyles = 'bg-white h-10 w-80 xs:h-15 xs:w-100 md:h-20 md:w-120 lg:h-30 lg:w-180 xl:h-40 xl:w-240 absolute left-40% ';
-const heroSubTextStyles = 'font-spaceGrotesk text-blue text-center font-bold text-sm xs:text-base lg:text-xl xl:text-2xl w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
-const talentTextStyles = 'font-roboto font-semibold text-base 2xs:text-md md:text-xl ';
+const heroSubTextStyles = 'font-spaceGrotesk text-blue text-center font-bold text-xs xs:text-sm lg:text-xl xl:text-h4 w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
+const talentTextStyles = 'font-roboto font-semibold text-sm 2xs:text-md md:text-xl ';
 const bigBlueBoxStyles = 'flex flex-col justify-between items-start w-80% md:w-46% h-110 md:h-90 ml:h-110 xl:h-116 mb-22 px-22 py-12 bg-blue ';
-const bbbHeaderStyles = 'text-xl ml:text-2xl font-bold ';
+const bbbHeaderStyles = 'text-xl ml:text-h4 font-bold ';
 const bbbSubtextStyles = 'text-md ml:text-xl font-bold ';
 const bbbButtonStyles = 'h-24 ml:h-28 w-80 bg-green text-md ml:text-xl font-bold ';
 
@@ -32,7 +32,7 @@ export default function LandingPage() {
       {/* About Our Talent Network */}
       <section className='flex flex-col xl:flex-row justify-evenly items-center mx-auto mt-44 xl:px-0'>
         <article className='flex flex-col items-center xl:items-start px-10% mb-40 xl:mb-0 xl:px-0 xl:w-40%'>
-          <h3 className='font-bold text-ml 2xs:text-xl xs:text-2xl w-full'>About Our Talent Network</h3>
+          <h3 className='font-bold text-ml 2xs:text-xl xs:text-h4 w-full'>About Our Talent Network</h3>
           <p className={talentTextStyles + 'mt-10'}>
             {/* eslint-disable-next-line react/no-unescaped-entities*/}
             Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.

@@ -1,10 +1,24 @@
-// Internal Routes
+// INTERNAL ROUTES
 export const root = '/';
 export const blog = '/blog';
 export const about = '/about';
 export const login = '/login';
 export const signup = '/signup';
+export const recovery = '/account-recovery';
+
+// Dashboard routes
 export const dashboard = '/dashboard';
+// Candidate Dashboard
+export const applications = '/dashboard/applications';
+export const savedCareers = '/dashboard/saved-careers';
+export const savedCompanies = '/dashboard/saved-companies';
+// Company Dashboard
+export const candidates = '/dashboard/candidates';
+export const activeCareers = '/dashboard/active-careers';
+// Coordinator Dashboard
+// TODO: ASK: /dashboard/coor-candidates? /dashboard/candidates exists above
+export const alerts = '/dashboard/alerts';
+
 export const careerSeekers = '/career-seeker';
 export const softwareEngineering = '/software-engineering';
 export const salesBizDev = '/sales-business-development';
@@ -12,7 +26,7 @@ export const operations = '/operations';
 export const companies = '/companies';
 export const lifeInTulsa = '/life-in-tulsa';
 
-// External Links
+// EXTERNAL LINKS
 export const gMapsIntulsa = 'https://www.google.com/maps/place/36+E+Cameron+St,+Tulsa,+OK+74103,+USA';
 export const mailToIntulsa = 'mailto:info@intulsa.com?subject=Message%20from%20Talent%20InTulsa%20website';
 export const careersInTulsa = 'https://careers.intulsa.com/';

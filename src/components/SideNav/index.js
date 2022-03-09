@@ -1,0 +1,62 @@
+import { Link } from 'react-router-dom';
+import {
+  candidateChoices,
+  companyChoices,
+  coordinatorChoices,
+  findSelectedFromPath
+} from './utils';
+
+function renderChoice(choice, Icon, selected, index, choicesLength) {
+  const selectedChoice = choice === selected;
+  let selectedClass = 'bg-blue text-white ';
+  if (index === 0) selectedClass += 'rounded-t-2xl'; // round top card if selected
+  if (index === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
+
+  let choiceLink = '/';
+  choiceLink += choice.toLowerCase().replace(' ', '-');
+
+  return (
+    // TODO: add onClick handler (or wrap in Link?)
+    <Link 
+      to={choiceLink}
+      className={'w-full h-32 flex items-center cursor-pointer ' + (selectedChoice ? selectedClass : '')}
+      key={choice}
+    >
+      <Icon 
+        color={selectedChoice ? 'white' : 'black'} 
+        className='w-14 h-14 mx-9' />
+      <p className='font-bold text-xl'>{choice}</p>
+    </Link>
+  )
+}
+
+function renderChoices(userType) {
+  let choicesToRender;
+  if ( userType === 'coordinator' ) {
+    choicesToRender = coordinatorChoices 
+  }
+  else if ( userType === 'company' ) {
+    choicesToRender = companyChoices
+  }
+  else { // fall back to candidate choices
+    choicesToRender = candidateChoices
+  }
+  
+  const choicesLength = Object.keys(choicesToRender).length;
+  const selected = findSelectedFromPath();
+
+  return (<>
+    {Object.entries(choicesToRender).map(([choice, Icon], index) => renderChoice(choice, Icon, selected, index, choicesLength))}
+  </>)
+}
+
+export default function SideNav() {
+  // TODO: Get user type from AuthService
+  const userType = 'candidate';
+
+  return (
+    <div className='w-120 h-full bg-white rounded-2xl shadow-resultCardShadow'>
+      { renderChoices(userType) }
+    </div>
+  )
+}

@@ -1,4 +1,6 @@
-// eslint-disable-next-line no-undef
+/* eslint-disable no-undef */
+const plugin = require('tailwindcss/plugin')
+
 module.exports = {
   content: [
     './src/**/*.{js,jsx,ts,tsx}',
@@ -13,6 +15,7 @@ module.exports = {
         blue: '#216BB2',
         darkBlue: '#001B3C',
         green: '#5CCC6E',
+        darkGreen: '#008000',
         smokeGray: '#EDEDED',
         lightGray: '#C4C4C4',
         gray: '#919191',
@@ -24,9 +27,11 @@ module.exports = {
       },
       backgroundImage: {
         'tulsa-3': 'url(\'./assets/images/tulsa-3.webp\')',
+        'tulsa-3-vert': 'url(\'./assets/images/tulsa-3-vert.webp\')',
         'explore-tulsa': 'url(\'./assets/images/explore-tulsa.webp\')',
       },
       spacing: {
+        '3.5%': '3.5%',
         '10%': '10%',
         '20%': '20%',
         '25%': '25%',
@@ -55,6 +60,7 @@ module.exports = {
         '54': '13rem',
         '62': '15.5rem',
         '66': '16.5rem',
+        '70': '17.5rem',
         '76': '19rem',
         '90': '22.5rem',
         '100': '25rem',
@@ -81,17 +87,25 @@ module.exports = {
         '400': '100rem',
         '420': '105rem',
         '660': '165rem'
+      },
+      borderWidth: {
+        '1.5': '1.5px',
+        '3': '3px',
       }
     },
     fontSize: {
-      sm: '1.2rem',
-      base: '1.4rem',
+      xs: '1.2rem',
+      sm: '1.4rem',
       md: '1.8rem',
       ml: '2rem',
       lg: '2.2rem',
       xl: '2.4rem',
-      '2xl': '3.6rem',
-      '3xl': '5.6rem'
+      'h6': '2.8rem',
+      'h5': '3.2rem',
+      'h4': '3.6rem',
+      'h3': '4.2rem',
+      'h2': '4.8rem',
+      'h1': '5.6rem'
     },
     fontFamily: {
       'roboto': ['Roboto', 'Helvetica', 'Arial', 'sans-serif'],
@@ -113,5 +127,23 @@ module.exports = {
       'xl': '1280px',
     }
   },
-  plugins: [],
+  plugins: [
+    plugin(function ({ addUtilities }) {
+      addUtilities({
+        '.scrollbar-hide': {
+          /* IE and Edge */
+          '-ms-overflow-style': 'none',
+
+          /* Firefox */
+          'scrollbar-width': 'none',
+
+          /* Safari and Chrome */
+          '&::-webkit-scrollbar': {
+            display: 'none'
+          }
+        }
+      }
+      )
+    })
+  ],
 }

@@ -1,11 +1,30 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
+import { BsChevronDown } from 'react-icons/bs';
 import locationIcon from './assets/location-icon.webp';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../Dropdown';
 
-// TODO: Functionality for filter choices
+function renderDropdown( showDropdown, choices, handleChoiceClick ) {
+  if ( !showDropdown ) {
+    return null
+  }
 
+  const additionalStyles = {
+    color: 'lightGray ',
+    textColor: 'medGray ',
+  }
+
+  return (
+    <Dropdown 
+      choices={choices} 
+      handleChoiceClick={handleChoiceClick} 
+      additionalStyles={additionalStyles}
+    />
+  )
+}
+
+// TODO: Functionality for filter choices
 function Filter({ filterType, choices, handleFilterChange }) {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selected, setSelected] = useState(filterType);
@@ -20,21 +39,13 @@ function Filter({ filterType, choices, handleFilterChange }) {
     handleFilterChange(filterType, choice);
   }
 
-  function renderDropdown( showDropdown ) {
-    if ( !showDropdown ) {
-      return null
-    }
-  
-    return (
-      <Dropdown 
-        choices={choices} 
-        handleChoiceClick={handleChoiceClick} 
-      />
-    )
-  }
-
   // Used to close dropdown when clicking outside of it
-  useEffect(listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown), [showDropdown]);
+  useEffect(() => {
+    listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown);
+  }, [showDropdown]);
+
+  const dropdownBorder = showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl';
+  const filterWidth = filterType === 'Location' ? ' w-72' : ' w-56';
 
   return (
     <div
@@ -43,7 +54,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
       <div
         id='title-wrapper'
         onClick={() => setShowDropdown(showDropdown => !showDropdown)}
-        className={'flex items-center pl-4 h-20 border-lightGray' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl') + (filterType === 'Location' ? ' w-72' : ' w-56')}>
+        className={'flex items-center pl-4 h-20 border-lightGray cursor-pointer' + dropdownBorder + filterWidth}>
         {filterType === 'Location' && 
           <img
             src={locationIcon}
@@ -54,7 +65,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
           id='title'
           className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
       </div>
-      { renderDropdown( showDropdown ) }
+      { renderDropdown( showDropdown, choices, handleChoiceClick ) }
     </div>
   )
 }
@@ -85,19 +96,25 @@ export default function Filters({ handleFilterChange }) {
   ];
 
   return (
-    <div className='flex flex-wrap md:flex-nowrap w-full'>
-      <Filter
-        filterType='Location'
-        choices={locationChoices}
-        handleFilterChange={handleFilterChange} />
-      <Filter
-        filterType='Specialty'
-        choices={specialtyChoices}
-        handleFilterChange={handleFilterChange} />
-      <Filter
-        filterType='Listing Age'
-        choices={listingAgeChoices}
-        handleFilterChange={handleFilterChange} />
+    <div className='flex flex-col md:flex-row justify-between items-center w-full mb-10'>
+      <div  className='flex justify-between w-full items-center pr-6 md:pr-0'>
+        <h5 className='font-bold text-xl mb-8'>Filters:</h5>
+        <BsChevronDown className='md:hidden' />
+      </div>
+      <div className='flex flex-wrap md:flex-nowrap w-full'>
+        <Filter
+          filterType='Location'
+          choices={locationChoices}
+          handleFilterChange={handleFilterChange} />
+        <Filter
+          filterType='Specialty'
+          choices={specialtyChoices}
+          handleFilterChange={handleFilterChange} />
+        <Filter
+          filterType='Listing Age'
+          choices={listingAgeChoices}
+          handleFilterChange={handleFilterChange} />
+      </div>
     </div>
   )
 }

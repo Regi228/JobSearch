@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import SearchBar from '../SearchBar';
 import Filters from '../Filters';
-import ResultCard from '../ResultCard';
-import { BsChevronDown } from 'react-icons/bs';
+import ResultContainer from '../ResultContainer';
 // TODO: import API
 
 const mockCompaniesData = [
@@ -71,10 +70,6 @@ const mockJobsData = [
   },
 ];
 
-// Styles
-const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
-const resultsContainerStyles = 'flex flex-col items-center justify-center w-full py-5 ';
-
 export default function ExploreSearch() {
   const [companies, setCompanies] = useState([]);
   const [jobs, setJobs] = useState([]);
@@ -113,38 +108,16 @@ export default function ExploreSearch() {
     <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
       <SearchBar handleSearchChange={handleSearchChange} />
       {/* Filters */}
-      <div className='flex flex-col md:flex-row justify-between items-center w-full mt-30 mb-10'>
-        <div  className='flex justify-between w-full items-center pr-6 md:pr-0'>
-          <h5 className='font-bold text-xl mb-8'>Filters:</h5>
-          <BsChevronDown className='md:hidden' />
-        </div>
-        <Filters handleFilterChange={handleFilterChange} />
-      </div>
+      <Filters handleFilterChange={handleFilterChange} />
       {/* Search Results */}
-      <h5 className={resultsHeaderStyles}>Jobs</h5>
-      <div
-        id="search-results"
-        className={resultsContainerStyles}>
-        {filteredJobs.map(job => 
-          <ResultCard
-            key={job.id}
-            type="job"
-            data={job} 
-          />
-        )}
-      </div>
-      <h5 className={resultsHeaderStyles}>Companies</h5>
-      <div
-        id="search-results"
-        className={resultsContainerStyles}>
-        {companies.map(company => 
-          <ResultCard
-            key={company.id}
-            type="company"
-            data={company} 
-          />
-        )}
-      </div>
+      <ResultContainer
+        header={'Jobs'}
+        results={filteredJobs}
+        type={'job'} />
+      <ResultContainer
+        header={'Companies'}
+        results={companies}
+        type={'company'} />
     </div>
   )
 }

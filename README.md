@@ -15,6 +15,7 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
             className={linkStyles + linkColorHeader} instead of className={linkStyles + ' ' + linkColorHeader}
             ```
 - Conditional rendering should be done in a separate function ( i.e.: { renderComponent(showComponent) } instead of {showComponent && <Component />} )
+- No ternary operators
 
 ## Available Scripts
 

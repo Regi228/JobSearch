@@ -21,11 +21,13 @@
     "rules": {
         "indent": [
             "warn",
-            2
+            2,
+            { "SwitchCase": 1 }
         ],
         "quotes": [
             "warn",
-            "single"
+            "single",
+            { "allowTemplateLiterals": true }
         ],
         "react/jsx-max-props-per-line": [
             "warn"

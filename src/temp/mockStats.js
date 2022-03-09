@@ -1,0 +1,92 @@
+const mockStats = {
+  'Applications': {
+    'Today': {
+      count: 2,
+      prevCount: 1
+    },
+    'Last 7 Days': {
+      count: 3,
+      prevCount: 2
+    },
+    'Last 14 Days': {
+      count: 4,
+      prevCount: 3
+    },
+    'Last 30 Days': {
+      count: 5,
+      prevCount: 4
+    },
+    'Last 90 Days': {
+      count: 6,
+      prevCount: 7
+    }
+  },
+  'Invitations': {
+    'Today': {
+      count: 3,
+      prevCount: 2
+    },
+    'Last 7 Days': {
+      count: 4,
+      prevCount: 2
+    },
+    'Last 14 Days': {
+      count: 4,
+      prevCount: 2
+    },
+    'Last 30 Days': {
+      count: 3,
+      prevCount: 6
+    },
+    'Last 90 Days': {
+      count: 6,
+      prevCount: 4
+    }
+  },
+  'Jobs Saved': {
+    'Today': {
+      count: 3,
+      prevCount: 1
+    },
+    'Last 7 Days': {
+      count: 3,
+      prevCount: 5
+    },
+    'Last 14 Days': {
+      count: 2,
+      prevCount: 4
+    },
+    'Last 30 Days': {
+      count: 4,
+      prevCount: 2
+    },
+    'Last 90 Days': {
+      count: 4,
+      prevCount: 2
+    }
+  },
+  'Companies Saved': {
+    'Today': {
+      count: 4,
+      prevCount: 1
+    },
+    'Last 7 Days': {
+      count: 2,
+      prevCount: 2
+    },
+    'Last 14 Days': {
+      count: 5,
+      prevCount: 3
+    },
+    'Last 30 Days': {
+      count: 1,
+      prevCount: 4
+    },
+    'Last 90 Days': {
+      count: 4,
+      prevCount: 7
+    }
+  },
+}
+
+export default mockStats;
