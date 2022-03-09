@@ -13,7 +13,6 @@ function renderDropdown( showDropdown, choices, handleChoiceClick ) {
   const additionalStyles = {
     color: 'lightGray ',
     textColor: 'medGray ',
-    topDistance: 'top-20 ',
   }
 
   return (

@@ -23,7 +23,6 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
     const additionalStyles = {
       color: 'blue ',
       textColor: 'blue ',
-      topDistance: 'top-16 ',
     }
   
     return (
@@ -47,7 +46,7 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
       <div
         id='title-wrapper'
         onClick={() => setShowDropdown(showDropdown => !showDropdown)}
-        className={'flex justify-between items-center pl-8 h-16 border-blue w-70 cursor-pointer' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl')}>
+        className={'flex justify-between items-center pl-8 h-20 border-blue w-70 cursor-pointer' + (showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl')}>
         <p
           id='title'
           className='font-spaceGrotesk font-bold text-md text-blue'>{ timeframe }</p>
