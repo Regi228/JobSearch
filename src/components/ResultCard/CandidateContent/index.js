@@ -1,8 +1,5 @@
 import PropTypes from 'prop-types';
-// import moneyIcon from '../assets/money-icon.webp';
-// import remoteIcon from '../assets/wifi-icon.webp';
 import universityIcon from '../assets/university-icon.webp';
-import jobIcon from '../assets/job-icon.webp';
 import linkedinIcon from '../assets/linkedIn-black.webp';
 import greenCheckmark from '../assets/green-check.webp';
 import warmIcon from '../assets/bullseye.webp';
@@ -45,39 +42,15 @@ function renderActiveOrWarm(isLooking, isWarm) {
   )
 }
 
-export default function CandidateCardContent({ type, data, isMobile }) {
-  console.log('CandidateCardContent');
+export default function CandidateCardContent({ data, isMobile }) {
   if ( isMobile ) {
     return (
       <>
-        <h3 className='text-lg'>{}</h3>
+        <h3 className='flex max-w-[calc(100%_-_4rem)] items-center text-md sm:font-bold sm:text-xl truncate mr-4'>
+          { data.firstName + ' ' + data.lastName }
+        </h3>
         <h4 className='text-md text-black70%'>
-          {type === 'job' ?
-            <>
-              <span>{}<span className='mx-5'>|</span>{}</span>
-            </>
-            :
-            <>
-              <div className='flex justify-between xs:justify-start'>
-                <a
-                  className='flex xs:w-59%'
-                  href={data.linkedin_url}>
-                  <img
-                    src={jobIcon}
-                    alt='job icon'
-                    className='max-w-9 max-h-9 mr-2' />
-                  <p className='font-bold'>{} Active Jobs</p>
-                </a>
-                <div className='flex'>
-                  <span className='ml-3 mr-5'>|</span>
-                  <img
-                    src={linkedinIcon}
-                    alt='linkedIn icon'
-                    className='max-w-10 max-h-10 mr-2' />
-                </div>
-              </div>
-            </>
-          }
+          { data.occupation + ' @ ' + data.companyName }
         </h4>
       </>
     )

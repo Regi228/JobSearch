@@ -10,7 +10,7 @@ import CoordinatorDashboard from './CoordinatorDashboard';
 
 function DashboardRoutes({ userType, handleTypeChange }) {
   let dashboardType = null;
-  let containerStyles = 'flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 relative';
+  let containerStyles = 'flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-300 xl:w-320 2xl:w-340 relative';
   if (userType === 'candidate') { 
     dashboardType = <CandidateDashboard 
       handleTypeChange={handleTypeChange} 
@@ -76,7 +76,7 @@ export default function Dashboard() {
 
   AuthService.protectedRoute();
   return (
-    <main className='mt-30 px-20 flex'>
+    <main className='mt-30 px-20 xl:flex'>
       <SideNav userType={userType} />
       <div className='ml-24'>
         <DashboardRoutes
