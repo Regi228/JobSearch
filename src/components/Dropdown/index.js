@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
 
 export default function Dropdown({ choices, handleChoiceClick, additionalStyles }) {
-  const { topDistance, color, textColor } = additionalStyles;
+  const { color, textColor } = additionalStyles;
   return (
     <div
       id='dropdown-wrapper'
-      className={'absolute w-full border-solid border-2 rounded-b-2xl cursor-pointer border-' + color + topDistance}>
+      className={'absolute top-20 w-full border-solid border-2 rounded-b-2xl cursor-pointer border-' + color}>
       {choices.map((choice, index) => {
         return (
           <div
