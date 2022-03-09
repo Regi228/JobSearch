@@ -54,13 +54,13 @@ export default function Dropdown({ type, name, placeholder, choices, currentChos
   const handleClick = (choice) => {
     if ( type === 'multi-select' ) {
       if (currentChosen.includes(choice)) {
-        onChange(currentChosen.filter(item => item !== choice));
+        onChange(name, currentChosen.filter(item => item !== choice));
       } else {
-        onChange([...currentChosen, choice]);
+        onChange(name, [...currentChosen, choice]);
       }
     } else { // single select
       setIsOpen(false);
-      onChange(choice);
+      onChange(name, choice);
     }
   }
 

@@ -17,44 +17,67 @@ const referralChoices = [
 ];
 
 // TODO: Terms of Service?
-// TODO: Errors array in state, check if input name is in errors when rendering input to highlight error (error={errors.includes(name)})
 export default function SignUp() {
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [email, setEmail] = useState('');
-  const [expertise, setExpertise] = useState('');
-  const [roles, setRoles] = useState([]);
-  const [skills, setSkills] = useState([]);
-  const [yearsExperience, setYearsExperience] = useState('');
-  const [settingPref, setSettingPref] = useState('');
-  const [linkedin_url, setLinkedin_url] = useState('');
-  const [referredBy, setReferredBy] = useState('');
-  const [resumeFile, setResumeFile] = useState({});
-  const [password, setPassword] = useState('');
-  const [verifyPassword, setVerifyPassword] = useState('');
+  //! Change to big ol object
+  const [formObj, setFormObj] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    expertise: '',
+    roles: [],
+    skills: [],
+    yearsExperience: '',
+    settingPreference: '',
+    linkedin_url: '',
+    referredBy: '',
+    resumeFile: {},
+    password: '',
+    verifyPassword: '',
+  });
   const [errors, setErrors] = useState([]);
 
   const navigate = useNavigate();
+
   const handleSubmit = (event) => {
     event.preventDefault();
     // Validation
     // TODO: Finish input validation
     // TODO: Change errors to modal (or snackbar?)
+    // ! Separate validation into its own function
     const newErrors = [];
-    if (password !== verifyPassword) {
+
+    Object.entries(formObj).forEach(([key, value]) => {
+      // If value is empty string or empty array, add to errors
+      if (value === '' || (Array.isArray(value) && value.length === 0)) {
+        newErrors.push(key);
+      }
+    });
+    if ( !(formObj.resumeFile instanceof File) ) {
+      newErrors.push('resumeFile');
+    }
+    if (formObj.password !== formObj.verifyPassword) {
       newErrors.push('password', 'verifyPassword');
     }
-    if (skills.length < 3 ) {
+    if (formObj.skills.length < 3 ) {
       newErrors.push('skills');
     }
 
+    // Return and Re-render with errors if any are found
     if ( newErrors.length > 0 ) {
       setErrors(newErrors);
       return; 
     }
-    const dataToSubmit = {firstName, lastName, email, expertise, yearsExperience, settingPref, linkedin_url, referredBy, resumeFile, password, verifyPassword};
+
+    const dataToSubmit = {...formObj};
     localStorage.setItem('userData', JSON.stringify(dataToSubmit));
     return navigate('/dashboard');
+  };
+
+  const handleChange = (name, value) => {
+    setFormObj({
+      ...formObj,
+      [name]: value,
+    });
   };
 
   return (
@@ -68,32 +91,32 @@ export default function SignUp() {
             type='text'
             name='firstName'
             placeholder='First name' 
-            value={firstName}
-            onChange={setFirstName}
+            value={formObj.firstName}
+            onChange={handleChange}
             error={errors.includes('firstName')}
           />
           <FormInput
             type='text'
             name='lastName'
             placeholder='Last name' 
-            value={lastName}
-            onChange={setLastName}
+            value={formObj.lastName}
+            onChange={handleChange}
             error={errors.includes('lastName')}
           />
           <FormInput
             type='text'
             name='email'
             placeholder='Email' 
-            value={email}
-            onChange={setEmail}
+            value={formObj.email}
+            onChange={handleChange}
             error={errors.includes('email')}
           />
           <FormInput
             type='single-select'
             name='expertise'
             placeholder='Expertise' 
-            value={expertise}
-            onChange={setExpertise}
+            value={formObj.expertise}
+            onChange={handleChange}
             choices={expertiseChoices}
             error={errors.includes('expertise')}
           />
@@ -102,9 +125,9 @@ export default function SignUp() {
             type='multi-select'
             name='roles'
             placeholder='What Roles Are You Interested In?' 
-            value={roles}
-            onChange={setRoles}
-            choices={expertise ? roleChoices[expertise] : []}
+            value={formObj.roles}
+            onChange={handleChange}
+            choices={formObj.expertise ? roleChoices[formObj.expertise] : []}
             error={errors.includes('roles')}
           />
           {/* TODO: Dropdown with typeahead */}
@@ -112,8 +135,8 @@ export default function SignUp() {
             type='typeahead'
             name='skills'
             placeholder='Please select at least 3 skills' 
-            value={skills}
-            onChange={setSkills}
+            value={formObj.skills}
+            onChange={handleChange}
             choices={skillChoices}
             error={errors.includes('skills')}
           />
@@ -121,12 +144,12 @@ export default function SignUp() {
             <p className='text-blue text-lg mt-4'>Chosen Skills</p>
             <hr className='border-solid border-blue border-1.5 mb-4' />
             <div className='flex flex-wrap mb-16'>
-              {skills.length > 0 ? skills.map(skill => 
+              {formObj.skills.length > 0 ? formObj.skills.map(skill => 
                 <ChoiceTag
                   key={skill}
                   label={skill}
                   isActive={true}
-                  handleClick={() => setSkills(skills.filter(s => s !== skill))}
+                  handleClick={() => handleChange('skills', formObj.skills.filter(s => s !== skill))}
                 />
               ) : <p className='text-blue text-md'>No skills selected</p>}
             </div>
@@ -135,8 +158,8 @@ export default function SignUp() {
             type='single-select'
             name='yearsExperience'
             placeholder='Years of Experience' 
-            value={yearsExperience}
-            onChange={setYearsExperience}
+            value={formObj.yearsExperience}
+            onChange={handleChange}
             choices={[
               '0-1',
               '2-4',
@@ -147,27 +170,27 @@ export default function SignUp() {
           />
           <FormInput
             type='single-select'
-            name='settingPref'
+            name='settingPreference'
             placeholder='Work Setting Preference (Remote, Office)' 
-            value={settingPref}
-            onChange={setSettingPref}
+            value={formObj.settingPreference}
+            onChange={handleChange}
             choices={['Any', 'Remote', 'Office']}
-            error={errors.includes('settingPref')}
+            error={errors.includes('settingPreference')}
           />
           <FormInput
             type='text'
             name='linkedin_url'
             placeholder='LinkedIn URL' 
-            value={linkedin_url}
-            onChange={setLinkedin_url}
+            value={formObj.linkedin_url}
+            onChange={handleChange}
             error={errors.includes('linkedin_url')}
           />
           <FormInput
             type='single-select'
             name='referredBy'
             placeholder='How did you hear about us?' 
-            value={referredBy}
-            onChange={setReferredBy}
+            value={formObj.referredBy}
+            onChange={handleChange}
             choices={referralChoices}
             error={errors.includes('referredBy')}
           />
@@ -176,24 +199,24 @@ export default function SignUp() {
             type='file'
             name='resumeFile'
             placeholder='Upload Resume'
-            value={resumeFile}
-            onChange={setResumeFile}
+            value={formObj.resumeFile}
+            onChange={handleChange}
             error={errors.includes('resumeFile')}
           />
           <FormInput
             type='password'
             name='password'
             placeholder='Password' 
-            value={password}
-            onChange={setPassword}
+            value={formObj.password}
+            onChange={handleChange}
             error={errors.includes('password')}
           />
           <FormInput
             type='password'
             name='verifyPassword'
             placeholder='Verify Password' 
-            value={verifyPassword}
-            onChange={setVerifyPassword}
+            value={formObj.verifyPassword}
+            onChange={handleChange}
             error={errors.includes('verifyPassword')}
           />
           <button 

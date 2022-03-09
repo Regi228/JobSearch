@@ -49,9 +49,9 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
 
   function handleClick(choice) {
     if (!currentChosen.includes(choice)) {
-      onChange([...currentChosen, choice]);
+      onChange(name, [...currentChosen, choice]);
     } else {
-      onChange(currentChosen.filter(item => item !== choice));
+      onChange(name, currentChosen.filter(item => item !== choice));
     }
   }
 
