@@ -44,17 +44,29 @@ export default function SignUp() {
     // TODO: Change errors to modal (or snackbar?)
     // ! Separate validation into its own function
     const newErrors = [];
-    // if (password !== verifyPassword) {
-    //   newErrors.push('password', 'verifyPassword');
-    // }
-    // if (skills.length < 3 ) {
-    //   newErrors.push('skills');
-    // }
 
+    Object.entries(formObj).forEach(([key, value]) => {
+      // If value is empty string or empty array, add to errors
+      if (value === '' || (Array.isArray(value) && value.length === 0)) {
+        newErrors.push(key);
+      }
+    });
+    if ( !(formObj.resumeFile instanceof File) ) {
+      newErrors.push('resumeFile');
+    }
+    if (formObj.password !== formObj.verifyPassword) {
+      newErrors.push('password', 'verifyPassword');
+    }
+    if (formObj.skills.length < 3 ) {
+      newErrors.push('skills');
+    }
+
+    // Return and Re-render with errors if any are found
     if ( newErrors.length > 0 ) {
       setErrors(newErrors);
       return; 
     }
+
     const dataToSubmit = {...formObj};
     localStorage.setItem('userData', JSON.stringify(dataToSubmit));
     return navigate('/dashboard');
@@ -157,12 +169,12 @@ export default function SignUp() {
           />
           <FormInput
             type='single-select'
-            name='settingPref'
+            name='settingPreference'
             placeholder='Work Setting Preference (Remote, Office)' 
             value={formObj.settingPreference}
             onChange={handleChange}
             choices={['Any', 'Remote', 'Office']}
-            error={errors.includes('settingPref')}
+            error={errors.includes('settingPreference')}
           />
           <FormInput
             type='text'
