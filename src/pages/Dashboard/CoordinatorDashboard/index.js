@@ -117,10 +117,9 @@ const mockCompaniesData = [
   },
 ];
 
-export default function CoordinatorDashboard({ userType }) {
+export default function CoordinatorDashboard({ userType, containerStyles }) {
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
   const linkStyles = 'font-spaceGrotesk font-bold text-md text-blue';
-  const cardContainerStyles = 'flex flex-col mb-24';
 
   return (
     <>
@@ -128,7 +127,7 @@ export default function CoordinatorDashboard({ userType }) {
         headerStyles={headerStyles} 
         userType={userType}
       />
-      <div className={cardContainerStyles}>
+      <div className={containerStyles}>
         <ResultContainer 
           header='Recent Candidates'
           results={mockCandidateData}
@@ -140,7 +139,7 @@ export default function CoordinatorDashboard({ userType }) {
           {'View All >'}
         </Link>
       </div>
-      <div className={cardContainerStyles}>
+      <div className={containerStyles}>
         <ResultContainer 
           header='Recent Careers'
           results={mockJobsData}
@@ -152,7 +151,7 @@ export default function CoordinatorDashboard({ userType }) {
           {'View All >'}
         </Link>
       </div>
-      <div className={cardContainerStyles}>
+      <div className={containerStyles}>
         <ResultContainer 
           header='Recent Companies'
           results={mockCompaniesData}
@@ -170,4 +169,5 @@ export default function CoordinatorDashboard({ userType }) {
 
 CoordinatorDashboard.propTypes = {
   userType: PropTypes.string.isRequired,
+  containerStyles: PropTypes.string.isRequired,
 }

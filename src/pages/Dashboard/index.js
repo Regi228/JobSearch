@@ -10,18 +10,22 @@ import CoordinatorDashboard from './CoordinatorDashboard';
 
 function DashboardRoutes({ userType, handleTypeChange }) {
   let dashboardType = null;
+  let containerStyles = 'flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 relative';
   if (userType === 'candidate') { 
     dashboardType = <CandidateDashboard 
       handleTypeChange={handleTypeChange} 
-      userType={userType} />
+      userType={userType} 
+      containerStyles={containerStyles} />
   } else if (userType === 'company') { 
     dashboardType = <CompanyDashboard 
       handleTypeChange={handleTypeChange} 
-      userType={userType} />
+      userType={userType} 
+      containerStyles={containerStyles} />
   } else if (userType === 'coordinator') { 
     dashboardType = <CoordinatorDashboard 
       handleTypeChange={handleTypeChange} 
-      userType={userType} />
+      userType={userType} 
+      containerStyles={containerStyles} />
   }
 
   return (

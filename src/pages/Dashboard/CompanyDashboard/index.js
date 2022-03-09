@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import PropTypes from 'prop-types';
 import Filters from '../../../components/Filters';
 import ResultContainer from '../../../components/ResultContainer';
 // TODO: import API
@@ -96,7 +97,7 @@ const mockCandidateData = [
   },
 ];
 
-export default function CompanyDashboard() {
+export default function CompanyDashboard({ containerStyles }) {
   const [candidates, setCandidates] = useState([]);
   const [filteredCandidates, setFilteredCandidates] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -128,7 +129,7 @@ export default function CompanyDashboard() {
   return (
     <>
       <h2 className={headerStyles + 'mb-12'}>Candidate Recommendations for you</h2>
-      <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 relative'>
+      <div className={containerStyles}>
         {/* Filters */}
         <Filters handleFilterChange={handleFilterChange} />
         {/* Search Results */}
@@ -139,4 +140,8 @@ export default function CompanyDashboard() {
       </div>
     </>
   )
+}
+
+CompanyDashboard.propTypes = {
+  containerStyles: PropTypes.string,
 }
