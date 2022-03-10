@@ -1,31 +1,30 @@
-import { useState } from 'react'; // TODO: AFTER DEMO: Unnecessary
-import { Routes, Route } from 'react-router-dom';
-import * as ROUTES from '../../routes';
 import PropTypes from 'prop-types';
-import AuthService from '../../services/auth';
-import SideNav from '../../components/SideNav';
 import CandidateDashboard from './CandidateDashboard';
 import CompanyDashboard from './CompanyDashboard';
 import CoordinatorDashboard from './CoordinatorDashboard';
 
-function DashboardRoutes({ userType, handleTypeChange }) {
-  let dashboardType = null;
+export default function Dashboard({ userType, handleTypeChange }) {
   let containerStyles = 'flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-300 xl:w-320 2xl:w-340 relative';
-  if (userType === 'candidate') { 
-    dashboardType = <CandidateDashboard 
-      handleTypeChange={handleTypeChange} 
-      userType={userType} 
-      containerStyles={containerStyles} />
-  } else if (userType === 'company') { 
-    dashboardType = <CompanyDashboard 
-      handleTypeChange={handleTypeChange} 
-      userType={userType} 
-      containerStyles={containerStyles} />
-  } else if (userType === 'coordinator') { 
-    dashboardType = <CoordinatorDashboard 
-      handleTypeChange={handleTypeChange} 
-      userType={userType} 
-      containerStyles={containerStyles} />
+  
+  const getDashboardType = () => {
+    let dashboardType = null;
+    if (userType === 'candidate') { 
+      dashboardType = <CandidateDashboard 
+        handleTypeChange={handleTypeChange} 
+        userType={userType} 
+        containerStyles={containerStyles} />
+    } else if (userType === 'company') { 
+      dashboardType = <CompanyDashboard 
+        handleTypeChange={handleTypeChange} 
+        userType={userType} 
+        containerStyles={containerStyles} />
+    } else if (userType === 'coordinator') { 
+      dashboardType = <CoordinatorDashboard 
+        handleTypeChange={handleTypeChange} 
+        userType={userType} 
+        containerStyles={containerStyles} />
+    }
+    return dashboardType
   }
 
   return (
@@ -50,39 +49,12 @@ function DashboardRoutes({ userType, handleTypeChange }) {
           Coordinator
         </button>
       </div>
-      <Routes>
-        <Route 
-          path={ROUTES.root} 
-          element={dashboardType} />
-        {/* TODO: Add other routes: applications, saved companies, candidates, etc. */}
-      </Routes>
+      { getDashboardType() }
     </div>
   )
 }
 
-DashboardRoutes.propTypes = {
+Dashboard.propTypes = {
   userType: PropTypes.string.isRequired,
   handleTypeChange: PropTypes.func.isRequired
-}
-
-
-export default function Dashboard() {
-  // TODO: Get user type from AuthService
-  const [userType, setUserType] = useState('candidate'); // TODO: AFTER DEMO: No state, AuthService.getUserType() || AuthService.getProfile().userType;
-  
-  function handleTypeChange(type) {
-    setUserType(type);
-  }
-
-  AuthService.protectedRoute();
-  return (
-    <main className='mt-30 px-20 xl:flex'>
-      <SideNav userType={userType} />
-      <div className='ml-24'>
-        <DashboardRoutes
-          userType={userType}
-          handleTypeChange={handleTypeChange} />
-      </div>
-    </main>
-  )
 }
