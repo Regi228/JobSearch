@@ -7,8 +7,10 @@ export default function ResultCard( { type, data } ) {
   const { width } = useWindowDimensions();
   const isMobile = width < 640;
 
+  const articlePadding = type === 'candidate' ? 'sm:py-8' : 'sm:py-12';
+
   return (
-    <article className={'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl px-6 mb-16 ' + (type === 'candidate' ? 'sm:py-8' : 'sm:py-12')}>
+    <article className={'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl px-6 mb-16 ' + articlePadding}>
       <div className='flex h-full justify-center mr-6 w-25%'>
         <img
           src={data.logo || data.profile_img}
