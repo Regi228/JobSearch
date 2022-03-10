@@ -27,6 +27,14 @@ export default function Login() {
     }
   };
 
+  const handleChange = (name, value) => {
+    if ( name === 'email' ) {
+      setEmail(value);
+    } else {
+      setPassword(value);
+    }
+  };
+
   const renderError = () => {
     if ( error ) {
       return ( <div className='text-red-500 text-center mb-10'>{error}</div> )
@@ -46,14 +54,14 @@ export default function Login() {
             name='email'
             placeholder='Email'
             value={email}
-            onChange={setEmail}
+            onChange={handleChange}
           />
           <FormInput 
             type='password'
             name='password'
             placeholder='Password'
             value={password}
-            onChange={setPassword}
+            onChange={handleChange}
           />
           <button 
             className='w-full h-20 bg-blue text-center text-white mb-14'
