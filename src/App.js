@@ -1,10 +1,10 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import * as ROUTES from './routes';
+import Auth from './Auth';
 import {
   LandingPage,
   SignUp,
-  Login,
-  Dashboard
+  Login
 } from './pages';
 import { NavBar, Footer } from './components';
 
@@ -14,17 +14,21 @@ function App() {
       <NavBar />
       <Routes>
         <Route
-          path={ROUTES.root}
-          element={<LandingPage />} />
-        <Route
           path={ROUTES.signup}
           element={<SignUp />} />
         <Route
           path={ROUTES.login}
           element={<Login />} />
         <Route
-          path={ROUTES.dashboard + '/*'} // Need /* for nested routes to work correctly
-          element={<Dashboard />} />
+          path={ROUTES.landingPage}
+          element={<LandingPage />} />
+        <Route
+          path={ROUTES.root + '*'}
+          element={<Auth />} />
+        <Route
+          path="*"
+          element={<Navigate to={ROUTES.landingPage} />}
+        />
       </Routes>
       <Footer />
     </div>
