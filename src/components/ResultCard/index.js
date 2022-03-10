@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import CandidateCardContent from './CandidateContent';
 import JobCompanyCardContent from './JobCompanyContent';
@@ -8,9 +9,20 @@ export default function ResultCard( { type, data } ) {
   const isMobile = width < 640;
 
   const articlePadding = type === 'candidate' ? 'sm:py-8' : 'sm:py-12';
+  let linkTo = '';
+  if ( type === 'candidate' ) {
+    linkTo = `/candidate/${data.id}`;
+  } else if ( type === 'job' ) {
+    linkTo = `/job/${data.id}`;
+  } else if ( type === 'company' ) {
+    linkTo = `/company/${data.id}`;
+  }
 
   return (
-    <article className={'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 ' + articlePadding}>
+    <Link
+      to={linkTo}
+      className={'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 ' + articlePadding}
+    >
       <div className='flex h-full justify-center mr-6 w-25%'>
         <img
           src={data.logo || data.profile_img}
@@ -33,13 +45,14 @@ export default function ResultCard( { type, data } ) {
           />
         }
       </div>
-    </article>
+    </Link>
   )
 }
 
 ResultCard.propTypes = {
   type: PropTypes.string.isRequired,
   data: PropTypes.shape({
+    id: PropTypes.string.isRequired,
     logo: PropTypes.string,
     profile_img: PropTypes.string,
     company: PropTypes.string,
