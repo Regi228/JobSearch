@@ -53,9 +53,9 @@ function renderChoices(userType) {
 
 export default function SideNav({ userType }) {
   return (
-    <div className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow'>
+    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow'>
       { renderChoices(userType) }
-    </div>
+    </aside>
   )
 }
 
