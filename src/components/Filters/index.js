@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { BsChevronDown } from 'react-icons/bs';
-import locationIcon from '../../assets/images/location-icon.webp';
+import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../Dropdown';
 
@@ -56,10 +56,9 @@ function Filter({ filterType, choices, handleFilterChange }) {
         onClick={() => setShowDropdown(showDropdown => !showDropdown)}
         className={'flex items-center pl-4 h-20 border-lightGray cursor-pointer' + dropdownBorder + filterWidth}>
         {filterType === 'Location' && 
-          <img
-            src={locationIcon}
-            alt='Location'
-            className='max-w-10 max-h-10 mr-1' 
+          <MdLocationOn
+            className='w-10 h-10 mr-1' 
+            color='lightGray'
           />}
         <p
           id='title'

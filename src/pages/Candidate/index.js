@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { MdLocationOn } from 'react-icons/md';
 // TODO: import API from '../../services/api';
 
 const mockCandidateData = [
@@ -72,20 +73,44 @@ export default function Candidate() {
     setCandidateData({ ...candidate, ...mockExtendedCandidateData });
   }, []);
 
+  const buildAddress = () => {
+    const { address_address1, address_address2, address_city, address_state, address_zip } = candidateData;
+    const addressArr = [address_address1, address_address2, address_city, address_state, address_zip];
+    let address = '';
+    addressArr.forEach(line => {
+      if (line) {
+        address += `${line}, `;
+      }
+    });
+    return address.slice(0, -2);
+  };
+    
   return (<>
     <section
       className='flex w-full'
     >
       <img
-        className='w-100 h-100'
+        className='w-100 h-100 mr-12'
         src={candidateData.avatar_url}
         alt='Candidate Avatar' />
-      <div>
+      <div className='font-roboto font-bold'>
         <div>
-          <h2 className='font-roboto text-h2 font-bold'>{candidateData.firstName} {candidateData.lastName}</h2>
+          <h2 className='text-h2'>{candidateData.firstName} {candidateData.lastName}</h2>
           { renerAdditionalIcons() }
         </div>
-        <h2>{candidateData.occupation} @ {candidateData.companyName}</h2>
+        <p className='text-black70% text-xl mb-10'>{candidateData.occupation} @ {candidateData.companyName}</p>
+        <div className='flex items-center'>
+          <MdLocationOn
+            className='w-12 h-12 mr-5'
+            color='lightGray' />
+          <p className='text-black70% text-xl'>{ buildAddress() }</p>
+        </div>
+        <div className='flex'>
+
+        </div>
+        <div className='flex'>
+
+        </div>
       </div>
     </section>
   </>)
