@@ -26,7 +26,7 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
       <Icon 
         color={selectedChoice ? 'white' : 'black'} 
         className='w-14 h-14 mx-9' />
-      <p className='font-bold text-xl mr-9'>{choice}</p>
+      <p className='font-spaceGrotesk font-bold text-xl mr-9'>{choice}</p>
     </Link>
   )
 }
