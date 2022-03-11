@@ -33,13 +33,13 @@ class AuthService {
 
   login(idToken) {
     localStorage.setItem('id_token', idToken);
-    window.location.assign('/dashboard');
+    window.location.assign('/');
   }
 
   logout() {
     // Clear user token and profile data from localStorage
     localStorage.removeItem('id_token');
-    window.location.assign('/');
+    window.location.assign('/landing-page');
   }
 }
 
