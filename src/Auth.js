@@ -20,7 +20,7 @@ export default function Auth() {
     return (
       <main className='mt-30 px-20 xl:flex'>
         <SideNav userType={userType} />
-        <div className='ml-24'>
+        <div className='ml-24 grow'>
           <Routes>
             <Route
               path='/'

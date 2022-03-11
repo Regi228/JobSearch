@@ -1,6 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { MdLocationOn } from 'react-icons/md';
+import { FaPhoneAlt } from 'react-icons/fa';
+import { FaUniversity } from 'react-icons/fa';
+import { IoIosMail } from 'react-icons/io';
+import { FiEdit } from 'react-icons/fi';
+import bullhornIcon from '../../assets/images/bullhorn.webp';
 // TODO: import API from '../../services/api';
 
 const mockCandidateData = [
@@ -60,8 +65,21 @@ const mockExtendedCandidateData = {
   email: 'johndoe@email.com',
 };
 
-function renerAdditionalIcons() {
-  return;
+function renderBullHornIcon() {
+  return (
+    <img 
+      src={ bullhornIcon }
+      className='h-20 w-30'
+      alt="bullhorn"
+    />
+  );
+}
+
+function renderAdditionalIcons() {
+  return <div className='flex'>
+    { renderBullHornIcon() }
+    <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
+  </div>;
 }
 
 export default function Candidate() {
@@ -86,30 +104,42 @@ export default function Candidate() {
   };
     
   return (<>
-    <section
-      className='flex w-full'
-    >
+    <section className='flex w-full'>
       <img
         className='w-100 h-100 mr-12'
         src={candidateData.avatar_url}
         alt='Candidate Avatar' />
-      <div className='font-roboto font-bold'>
-        <div>
+      <div className='grow font-roboto font-bold'>
+        <div className='flex items-center justify-between'>
           <h2 className='text-h2'>{candidateData.firstName} {candidateData.lastName}</h2>
-          { renerAdditionalIcons() }
+          { renderAdditionalIcons() }
         </div>
         <p className='text-black70% text-xl mb-10'>{candidateData.occupation} @ {candidateData.companyName}</p>
-        <div className='flex items-center'>
+        <div className='flex items-center mb-10'>
           <MdLocationOn
             className='w-12 h-12 mr-5'
             color='lightGray' />
           <p className='text-black70% text-xl'>{ buildAddress() }</p>
         </div>
-        <div className='flex'>
-
+        <div className='flex items-center mb-10'>
+          <div className='flex items-center mr-20'>
+            <FaPhoneAlt
+              className='w-12 h-12 mr-5'
+              color='lightGray' />
+            <p className='text-black70% text-xl'>{candidateData.phone}</p>
+          </div>
+          <div className='flex items-center'>
+            <FaUniversity
+              className='w-12 h-12 mr-5'
+              color='lightGray' />
+            <p className='text-black70% text-xl'>{candidateData.school}</p>
+          </div>
         </div>
-        <div className='flex'>
-
+        <div className='flex items-center mb-10'>
+          <IoIosMail
+            className='w-12 h-12 mr-5'
+            color='lightGray' />
+          <p className='text-black70% text-xl'>{candidateData.email}</p>
         </div>
       </div>
     </section>
