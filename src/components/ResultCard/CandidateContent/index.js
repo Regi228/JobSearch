@@ -3,7 +3,7 @@ import universityIcon from '../assets/university-icon.webp';
 import linkedinIcon from '../assets/linkedIn-black.webp';
 import greenCheckmark from '../assets/green-check.webp';
 import warmIcon from '../assets/bullseye.webp';
-import locationIcon from '../../../assets/images/location-icon.webp';
+import { MdLocationOn } from 'react-icons/md';
 
 function renderActiveOrWarm(isLooking, isWarm) {
   function renderActive() {
@@ -76,10 +76,9 @@ export default function CandidateCardContent({ data, isMobile }) {
         <p className='hidden md:block font-bold text-md text-black70%'>{data.occupation + ' @ ' + data.companyName}</p>
         <div className='flex justify-between items-start text-black70%'>
           <div className='w-1/4 flex'>
-            <img
-              src={locationIcon}
-              alt='location icon'
-              className='max-w-10 max-h-10 mr-1' 
+            <MdLocationOn
+              className='w-10 h-10 mr-1' 
+              color='lightGray'
             />
             <p className='font-bold text-sm'>{data.address_city + ', ' + data.address_state}</p>
           </div>
