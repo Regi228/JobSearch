@@ -11,11 +11,11 @@ export default function ResultCard( { type, data } ) {
   const articlePadding = type === 'candidate' ? 'sm:py-8' : 'sm:py-12';
   let linkTo = '';
   if ( type === 'candidate' ) {
-    linkTo = `/candidate/${data.id}`;
-  } else if ( type === 'job' ) {
-    linkTo = `/job/${data.id}`;
+    linkTo = `/candidates/${data.id}`;
+  } else if ( type === 'career' ) {
+    linkTo = `/careers/${data.id}`;
   } else if ( type === 'company' ) {
-    linkTo = `/company/${data.id}`;
+    linkTo = `/companies/${data.id}`;
   }
 
   return (

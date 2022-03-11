@@ -23,7 +23,7 @@ export default function Auth() {
         <div className='ml-24'>
           <Routes>
             <Route
-              path='/dashboard'
+              path='/'
               element={
                 <Dashboard 
                   userType={userType} 
@@ -31,7 +31,7 @@ export default function Auth() {
               } 
             />
             <Route
-              path='/candidate/:id'
+              path='/candidates/:id'
               element={<Candidate />} />
           </Routes>
         </div>
