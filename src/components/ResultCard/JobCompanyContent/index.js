@@ -21,15 +21,13 @@ export default function JobCompanyCardContent({ type, data, isMobile }) {
             :
             <>
               <div className='flex justify-between xs:justify-start'>
-                <a
-                  className='flex xs:w-59%'
-                  href={data.linkedin_url}>
+                <div className='flex xs:w-59%'>
                   <img
                     src={jobIcon}
                     alt='job icon'
                     className='max-w-9 max-h-9 mr-2' />
                   <p className='font-bold'>{data.jobs_count} Active Jobs</p>
-                </a>
+                </div>
                 <div className='flex'>
                   <span className='ml-3 mr-5'>|</span>
                   <img
@@ -81,33 +79,28 @@ export default function JobCompanyCardContent({ type, data, isMobile }) {
             :
             <>
               <p className='w-1/4 hidden md:block font-bold'>{data.location}</p>
-              <a
-                className='w-40% flex'
-                href='#'>
+              <div className='w-40% flex'>
                 <img
                   src={jobIcon}
                   alt='job icon'
                   className='max-w-9 max-h-9 mr-2' 
                 />
                 <p className='font-bold'>{data.jobs_count} Active Jobs</p>
-              </a>
-              <a
-                className='w-1/3 flex'
-                href={data.linkedin_url}>
+              </div>
+              <div className='w-1/3 flex'>
                 <img
                   src={linkedinIcon}
                   alt='linkedIn icon'
                   className='max-w-10 max-h-10 mr-2' 
                 />
-              </a>
+              </div>
             </>
           }
         </div>
         <p>Career Specialty: 
-          <a
-            href='#'
-            className='text-cyan'>{data.specialty}
-          </a>
+          <span className='text-cyan'>
+            {data.specialty}
+          </span>
         </p>
       </>
     )

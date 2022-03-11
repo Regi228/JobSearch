@@ -62,15 +62,13 @@ export default function CandidateCardContent({ data, isMobile }) {
             <h4 className='flex max-w-[calc(100%_-_4rem)] items-center text-md sm:font-bold sm:text-xl truncate mr-4'>
               { data.firstName + ' ' + data.lastName }
             </h4>
-            <a
-              className='flex w-12 h-12'
-              href={data.linkedin_url}>
+            <div className='flex w-12 h-12'>
               <img
                 src={linkedinIcon}
                 alt='linkedIn icon'
                 className='w-12 h-12' 
               />
-            </a>
+            </div>
           </div>
           { /* Actively Looking or Warm Lead image */ }
           { renderActiveOrWarm(data.isLooking, data.isWarm)}
