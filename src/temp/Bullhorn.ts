@@ -167,16 +167,16 @@ export type ClientContact = {
 };
 
 export type Candidate = {
-    id: string;
-    address_address1?: string;
-    address_address2?: string;
-    address_city?: string;
-    address_state?: string;
-    address_zip?: string;
+    id: string; // !
+    address_address1?: string; // !
+    address_address2?: string; // !
+    address_city?: string; // !
+    address_state?: string; // !
+    address_zip?: string; // !
     address_country_id?: string;
     certifications?: string;
     comments?: string;
-    companyName?: string;
+    companyName?: string; // !
     companyURL?: string;
     dateAdded?: string;
     dateAvailable?: string;
@@ -188,12 +188,12 @@ export type Candidate = {
     dateOfBirth?: string;
     dayRate?: string;
     dayRateLow?: string;
-    degreeList?: string;
-    description?: string;
+    degreeList?: string; // !
+    description?: string; // !
     desiredLocations?: string;
     disability?: string;
     educationDegree?: string;
-    email?: string;
+    email?: string; // !
     email2?: string;
     email3?: string;
     employeeType?: string;
@@ -208,7 +208,7 @@ export type Candidate = {
     federalExemptions?: string;
     federalExtraWithholdingAmount?: string;
     federalFilingStatus?: string;
-    firstName?: string;
+    firstName?: string; // !
     gender?: string;
     hourlyRate?: string;
     hourlyRateLow?: string;
@@ -217,7 +217,7 @@ export type Candidate = {
     isDeleted?: string;
     isEditable?: string;
     isExempt?: string;
-    lastName?: string;
+    lastName?: string; // !
     localAddtionalWitholdingsAmount?: string;
     localExemptions?: string;
     localFilingStatus?: string;
@@ -232,7 +232,7 @@ export type Candidate = {
     nickName?: string;
     numCategories?: string;
     numOwners?: string;
-    occupation?: string;
+    occupation?: string; // !
     onboardingDocumentReceivedCount?: string;
     onboardingDocumentSentCount?: string;
     onboardingPercentComplete?: string;
@@ -244,11 +244,11 @@ export type Candidate = {
     password?: string;
     payrollClientStartDate?: string;
     payrollStatus?: string;
-    phone?: string;
+    phone?: string; // !
     phone2?: string;
     phone3?: string;
     preferredContact?: string;
-    primarySkills?: string;
+    primarySkills?: string; // ?
     recentClientList?: string;
     referredBy?: string;
     salary?: string;
@@ -257,7 +257,7 @@ export type Candidate = {
     skillSet?: string;
     smsOptIn?: string;
     source?: string;
-    specialties?: string;
+    specialties?: string; // ?
     ssn?: string;
     stateAddtionalWitholdingsAmount?: string;
     stateExemptions?: string;
