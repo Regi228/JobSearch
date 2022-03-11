@@ -52,14 +52,14 @@ const mockCandidateData = [
 export const CandidateContext = createContext();
 
 const CandidateProvider = ({children}) => {
-  const [state, setState] = useState(mockCandidateData);
+  const [candidates, setCandidates] = useState(mockCandidateData);
 
-  const handleChange = (value) => {
-    setState(value);
+  const handleCandidatesChange = (value) => {
+    setCandidates(value);
   }
 
   return (
-    <CandidateContext.Provider value={{ state, handleChange }}>
+    <CandidateContext.Provider value={{ candidates, handleCandidatesChange }}>
       {children}
     </CandidateContext.Provider>
   )

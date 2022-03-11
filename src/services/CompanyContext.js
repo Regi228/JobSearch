@@ -37,14 +37,14 @@ const mockCompaniesData = [
 export const CompanyContext = createContext();
 
 const CompanyProvider = ({children}) => {
-  const [state, setState] = useState(mockCompaniesData);
+  const [companies, setCompanies] = useState(mockCompaniesData);
 
-  const handleChange = (value) => {
-    setState(value);
+  const handleCompaniesChange = (value) => {
+    setCompanies(value);
   }
 
   return (
-    <CompanyContext.Provider value={{ state, handleChange }}>
+    <CompanyContext.Provider value={{ companies, handleCompaniesChange }}>
       {children}
     </CompanyContext.Provider>
   )

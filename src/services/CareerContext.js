@@ -37,14 +37,14 @@ const mockJobsData = [
 export const CareerContext = createContext();
 
 const CareerProvider = ({children}) => {
-  const [state, setState] = useState(mockJobsData);
+  const [careers, setCareers] = useState(mockJobsData);
 
-  const handleChange = (value) => {
-    setState(value);
+  const handleCareersChange = (value) => {
+    setCareers(value);
   }
 
   return (
-    <CareerContext.Provider value={{ state, handleChange }}>
+    <CareerContext.Provider value={{ careers, handleCareersChange }}>
       {children}
     </CareerContext.Provider>
   )
