@@ -41,12 +41,6 @@ class AuthService {
     localStorage.removeItem('id_token');
     window.location.assign('/');
   }
-
-  protectedRoute() {
-    if (!this.loggedIn()) {
-      window.location.assign('/login');
-    }
-  }
 }
 
 export default new AuthService();
