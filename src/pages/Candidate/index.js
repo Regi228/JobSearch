@@ -63,6 +63,44 @@ const mockExtendedCandidateData = {
   bio: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
   phone: '918-867-5309', // maybe 'mobile' instead?
   email: 'johndoe@email.com',
+  history: [
+    {
+      id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
+      createdAt: new Date(),
+      message: 'Applied for GitWit\'s {careerName} position',
+      careerId: 'a5395eb9-31c2-48ec-93ea-75d5230defc2',
+      careerName: 'Software Engineer'
+    },
+    {
+      id: '16425702-cee1-4d4f-b683-65db137d11a0',
+      createdAt: new Date(),
+      message: 'Viewed GitWit\'s {careerName} listing',
+      careerId: '2d641494-2102-4477-b8f2-af67ae6e37f1',
+      careerName: 'Software Engineer'
+    },
+    {
+      id: '0c47ee1e-6695-49f1-87fe-94ff4e9a0cdc',
+      createdAt: new Date(),
+      message: 'Megan Thomas pushed GitWit\'s {careerName} listing to Zach Alvstad',
+      careerId: 'd2656b55-7bd6-46d6-aee2-8f0f3005a965',
+      careerName: 'Software Engineer'
+    },
+    {
+      id: 'c0ab9a56-f28d-4cbe-bb6e-40a051a410b1',
+      createdAt: new Date(),
+      message: 'Updated address to: 301 E Archer St, Tulsa, OK 74120'
+    },
+    {
+      id: 'bbf80761-4e4e-4c6e-9c4d-d2a9c84df436',
+      createdAt: new Date(),
+      message: 'Added phone #: 918-234-5678'
+    },
+    {
+      id: 'c1b17bfe-b24e-4db2-9092-4c41645a3048',
+      createdAt: new Date(),
+      message: 'Created Profile'
+    },
+  ]
 };
 
 function renderBullHornIcon() {
