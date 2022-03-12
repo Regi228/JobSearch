@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { MdLocationOn } from 'react-icons/md';
 import { FaPhoneAlt } from 'react-icons/fa';
 import { FaUniversity } from 'react-icons/fa';
@@ -75,10 +75,12 @@ function renderBullHornIcon() {
   );
 }
 
-function renderAdditionalIcons() {
+function renderAdditionalIcons(id) {
   return <div className='flex'>
     { renderBullHornIcon() }
-    <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
+    <Link to={`/candidates/edit/${id}`}>
+      <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
+    </Link>
   </div>;
 }
 
@@ -112,7 +114,7 @@ export default function Candidate() {
       <div className='grow font-roboto font-bold'>
         <div className='flex items-center justify-between'>
           <h2 className='text-h2'>{candidateData.firstName} {candidateData.lastName}</h2>
-          { renderAdditionalIcons() }
+          { renderAdditionalIcons(id) }
         </div>
         <p className='text-black70% text-xl mb-10'>{candidateData.occupation} @ {candidateData.companyName}</p>
         <div className='flex items-center mb-10'>
@@ -135,7 +137,7 @@ export default function Candidate() {
             <p className='text-black70% text-xl'>{candidateData.school}</p>
           </div>
         </div>
-        <div className='flex items-center mb-10'>
+        <div className='flex items-center mb-28'>
           <IoIosMail
             className='w-12 h-12 mr-5'
             color='lightGray' />
@@ -143,5 +145,6 @@ export default function Candidate() {
         </div>
       </div>
     </section>
+    <hr />
   </>)
 }
