@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 
-const formatDate = (date) => {
+function formatDate(date) {
   const dateObj = new Date(date);
 
   // Compare dates to check if they are the same day
@@ -41,12 +42,32 @@ const formatDate = (date) => {
   }
 }
 
+function renderMessage(historyObj) {
+  if ( historyObj.message.includes('{careerName}') ) {
+    const messageSplit = historyObj.message.split('{careerName}');
+    return (
+      <p className='text-xl'>
+        {messageSplit[0]}
+        <Link 
+          to={`/careers/${historyObj.careerId}`}
+          className='text-blue font-bold underline'
+        >
+          {historyObj.careerName}
+        </Link>
+        {messageSplit[1]}
+      </p>
+    )
+  } else {
+    return <p className='text-xl'>{ historyObj.message }</p>;
+  }
+}
+
 export default function HistoryItem({ historyObj }) {
   return (
-    <div>
-      <p className='text-md text-blue font-bold'>{formatDate(historyObj.createdAt)}</p>
-      <p className='text-xl'>{historyObj.message}</p>
-    </div>
+    <article className='mb-10'>
+      <p className='text-md text-blue font-bold'>{ formatDate(historyObj.createdAt) }</p>
+      { renderMessage(historyObj) }
+    </article>
   )
 }
 
