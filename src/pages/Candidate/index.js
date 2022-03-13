@@ -74,6 +74,7 @@ const mockExtendedCandidateData = {
   bio: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
   phone: '918-867-5309', // maybe 'mobile' instead?
   email: 'johndoe@email.com',
+  expertise: 'Software and Engineering',
   history: [
     {
       id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
@@ -159,6 +160,7 @@ export default function Candidate() {
   const iconStyles = 'w-12 h-12 mr-5 ';
   const subtextStyles = 'text-black70% text-xl ';
   const hrStyles = 'mb-12 ';
+  const headerStyles = 'text-h4 font-bold text-black70% mb-12';
   
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (<>
@@ -205,8 +207,38 @@ export default function Candidate() {
     <History 
       historyArr={candidateData.history}
       id={id}
+      headerStyles={headerStyles}
     />
     <hr className={hrStyles} />
-    <section></section>
+    <section className='mb-14'>
+      <h4 className={headerStyles}>Summary</h4>
+      <p className='text-xl'>{candidateData.bio}</p>
+    </section>
+    <hr className={hrStyles} />
+    <section className='mb-14'>
+      <h4 className={headerStyles}>Contact Info</h4>
+      <p className='text-xl'>{candidateData.phone}</p>
+      <p className='text-xl'>{candidateData.email}</p>
+    </section>
+    <hr className={hrStyles} />
+    <section className='mb-14'>
+      <h4 className={headerStyles}>Keywords</h4>
+      <p className='text-xl font-bold text-black70%'>Skills: <span className='text-cyan'>{candidateData.skillSet}</span></p>
+    </section>
+    <hr className={hrStyles} />
+    <section className='mb-14'>
+      <h4 className={headerStyles}>{'Refer Job(s)'}</h4>{/* Needs to be a string in brackets, otherwise parentheses cause an error */}
+      {/* TODO: Search bar with preview list */}
+    </section>
+    <hr className={hrStyles} />
+    <section className='mb-14'>
+      <h4 className={headerStyles}>Expertise</h4>
+      <p className='text-xl'>{candidateData.expertise}</p>
+    </section>
+    <hr className={hrStyles} />
+    <section className='mb-14'>
+      <h4 className={headerStyles}>Resume</h4>
+      {/* TODO: Resume preview */}
+    </section>
   </>)
 }
