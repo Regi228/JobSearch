@@ -197,7 +197,7 @@ export default function Candidate() {
         </div>
       </div>
     </section>
-    <hr />
+    <hr className='mb-12' />
     <History historyArr={candidateData.history} />
   </>)
 }
