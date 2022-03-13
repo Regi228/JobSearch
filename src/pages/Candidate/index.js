@@ -158,6 +158,7 @@ export default function Candidate() {
 
   const iconStyles = 'w-12 h-12 mr-5 ';
   const subtextStyles = 'text-black70% text-xl ';
+  const hrStyles = 'mb-12 ';
   
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (<>
@@ -166,7 +167,7 @@ export default function Candidate() {
         className='w-100 h-100 mr-12'
         src={candidateData.avatar_url}
         alt='Candidate Avatar' />
-      <div className='grow font-roboto font-bold'>
+      <div className='grow font-bold'>
         <div className='flex items-center justify-between'>
           <h2 className='text-h2'>{candidateData.firstName} {candidateData.lastName}</h2>
           { renderAdditionalIcons(id) }
@@ -200,11 +201,12 @@ export default function Candidate() {
         </div>
       </div>
     </section>
-    <hr className='mb-12' />
+    <hr className={hrStyles} />
     <History 
       historyArr={candidateData.history}
       id={id}
     />
-    <hr className='mb-12' />
+    <hr className={hrStyles} />
+    <section></section>
   </>)
 }
