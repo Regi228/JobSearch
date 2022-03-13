@@ -5,6 +5,7 @@ import HistoryItem from '../HistoryItem';
 export default function History({  historyArr, id }) {
   return (
     <section className='mb-24'>
+      <h4 className='text-h4 font-bold text-black70% mb-12'>History</h4>
       {historyArr.map(historyObj => (
         <HistoryItem 
           key={historyObj.id} 
