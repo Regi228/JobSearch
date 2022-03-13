@@ -155,6 +155,9 @@ export default function Candidate() {
     });
     return address.slice(0, -2);
   };
+
+  const iconStyles = 'w-12 h-12 mr-5 ';
+  const subtextStyles = 'text-black70% text-xl ';
   
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (<>
@@ -168,32 +171,32 @@ export default function Candidate() {
           <h2 className='text-h2'>{candidateData.firstName} {candidateData.lastName}</h2>
           { renderAdditionalIcons(id) }
         </div>
-        <p className='text-black70% text-xl mb-10'>{candidateData.occupation} @ {candidateData.companyName}</p>
+        <p className={subtextStyles + 'mb-10'}>{candidateData.occupation} @ {candidateData.companyName}</p>
         <div className='flex items-center mb-10'>
           <MdLocationOn
-            className='w-12 h-12 mr-5'
+            className={iconStyles}
             color='lightGray' />
-          <p className='text-black70% text-xl'>{ buildAddress() }</p>
+          <p className={subtextStyles}>{ buildAddress() }</p>
         </div>
         <div className='flex items-center mb-10'>
           <div className='flex items-center mr-20'>
             <FaPhoneAlt
-              className='w-12 h-12 mr-5'
+              className={iconStyles}
               color='lightGray' />
-            <p className='text-black70% text-xl'>{candidateData.phone}</p>
+            <p className={subtextStyles}>{candidateData.phone}</p>
           </div>
           <div className='flex items-center'>
             <FaUniversity
-              className='w-12 h-12 mr-5'
+              className={iconStyles}
               color='lightGray' />
-            <p className='text-black70% text-xl'>{candidateData.school}</p>
+            <p className={subtextStyles}>{candidateData.school}</p>
           </div>
         </div>
         <div className='flex items-center mb-28'>
           <IoIosMail
-            className='w-12 h-12 mr-5'
+            className={iconStyles}
             color='lightGray' />
-          <p className='text-black70% text-xl'>{candidateData.email}</p>
+          <p className={subtextStyles}>{candidateData.email}</p>
         </div>
       </div>
     </section>
@@ -202,5 +205,6 @@ export default function Candidate() {
       historyArr={candidateData.history}
       id={id}
     />
+    <hr className='mb-12' />
   </>)
 }
