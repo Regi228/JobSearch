@@ -6,6 +6,7 @@ import { FaUniversity } from 'react-icons/fa';
 import { IoIosMail } from 'react-icons/io';
 import { FiEdit } from 'react-icons/fi';
 import bullhornIcon from '../../assets/images/bullhorn.webp';
+import History from '../../components/History';
 // TODO: import API from '../../services/api';
 
 const mockCandidateData = [
@@ -66,38 +67,38 @@ const mockExtendedCandidateData = {
   history: [
     {
       id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
-      createdAt: new Date(),
+      createdAt: new Date().toISOString(),
       message: 'Applied for GitWit\'s {careerName} position',
       careerId: 'a5395eb9-31c2-48ec-93ea-75d5230defc2',
       careerName: 'Software Engineer'
     },
     {
       id: '16425702-cee1-4d4f-b683-65db137d11a0',
-      createdAt: new Date(),
+      createdAt: new Date().toISOString(),
       message: 'Viewed GitWit\'s {careerName} listing',
       careerId: '2d641494-2102-4477-b8f2-af67ae6e37f1',
       careerName: 'Software Engineer'
     },
     {
       id: '0c47ee1e-6695-49f1-87fe-94ff4e9a0cdc',
-      createdAt: new Date(),
+      createdAt: new Date().toISOString(),
       message: 'Megan Thomas pushed GitWit\'s {careerName} listing to Zach Alvstad',
       careerId: 'd2656b55-7bd6-46d6-aee2-8f0f3005a965',
       careerName: 'Software Engineer'
     },
     {
       id: 'c0ab9a56-f28d-4cbe-bb6e-40a051a410b1',
-      createdAt: new Date(),
+      createdAt: new Date().toISOString(),
       message: 'Updated address to: 301 E Archer St, Tulsa, OK 74120'
     },
     {
       id: 'bbf80761-4e4e-4c6e-9c4d-d2a9c84df436',
-      createdAt: new Date(),
+      createdAt: new Date().toISOString(),
       message: 'Added phone #: 918-234-5678'
     },
     {
       id: 'c1b17bfe-b24e-4db2-9092-4c41645a3048',
-      createdAt: new Date(),
+      createdAt: new Date().toISOString(),
       message: 'Created Profile'
     },
   ]
@@ -125,10 +126,12 @@ function renderAdditionalIcons(id) {
 export default function Candidate() {
   const { id } = useParams();
   const [candidateData, setCandidateData] = useState({});
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const candidate = mockCandidateData.find(candidate => candidate.id === id);
     setCandidateData({ ...candidate, ...mockExtendedCandidateData });
+    setLoading(false);
   }, []);
 
   const buildAddress = () => {
@@ -142,7 +145,8 @@ export default function Candidate() {
     });
     return address.slice(0, -2);
   };
-    
+  
+  if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (<>
     <section className='flex w-full'>
       <img
@@ -184,5 +188,6 @@ export default function Candidate() {
       </div>
     </section>
     <hr />
+    <History historyArr={candidateData.history} />
   </>)
 }
