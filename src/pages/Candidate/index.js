@@ -20,7 +20,7 @@ const mockCandidateData = [
     companyName: 'Aerovision',
     address_city: 'Tulsa',
     address_state: 'OK',
-    skillSet: 'JavaScript, React, PHP, SQL',
+    primarySkills: 'JavaScript, React, PHP, SQL',
     school: 'Oklahoma State',
     isLooking: true,
     isWarm: true,
@@ -35,7 +35,7 @@ const mockCandidateData = [
     companyName: 'Aerovision',
     address_city: 'Tulsa',
     address_state: 'OK',
-    skillSet: 'JavaScript, React, PHP, SQL',
+    primarySkills: 'JavaScript, React, PHP, SQL',
     school: 'Oklahoma State',
     isLooking: false,
     isWarm: true,
@@ -50,7 +50,7 @@ const mockCandidateData = [
     companyName: 'Aerovision',
     address_city: 'Tulsa',
     address_state: 'OK',
-    skillSet: 'JavaScript, React, PHP, SQL',
+    primarySkills: 'JavaScript, React, PHP, SQL',
     school: 'Oklahoma',
     isLooking: false,
     isWarm: false,
@@ -223,7 +223,7 @@ export default function Candidate() {
     <hr className={hrStyles} />
     <section className='mb-14'>
       <h4 className={headerStyles}>Keywords</h4>
-      <p className='text-xl font-bold text-black70%'>Skills: <span className='text-cyan'>{candidateData.skillSet}</span></p>
+      <p className='text-xl font-bold text-black70%'>Skills: <span className='text-cyan'>{candidateData.primarySkills}</span></p>
     </section>
     <hr className={hrStyles} />
     <section className='mb-14'>
