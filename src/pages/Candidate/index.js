@@ -133,7 +133,7 @@ function renderAdditionalIcons(id) {
   return <div className='flex'>
     { renderBullHornIcon() }
     <Link to={`/candidates/edit/${id}`}>
-      <FiEdit className='h-20 w-20 ml-4 stroke-blue' />s
+      <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
     </Link>
   </div>;
 }
