@@ -7,6 +7,7 @@ import { IoIosMail } from 'react-icons/io';
 import { FiEdit } from 'react-icons/fi';
 import bullhornIcon from '../../assets/images/bullhorn.webp';
 import History from '../../components/History';
+import ReferralSearch from '../../components/ReferralSearch';
 import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
 // TODO: import API from '../../services/api';
 import dummyPDF from '../../temp/dummy.pdf';
@@ -243,7 +244,7 @@ export default function Candidate() {
     <hr className={hrStyles} />
     <section className='mb-14'>
       <h4 className={headerStyles}>{'Refer Job(s)'}</h4>{/* Needs to be a string in brackets, otherwise parentheses cause an error */}
-      {/* TODO: Search bar with preview list */}
+      <ReferralSearch />
     </section>
     <hr className={hrStyles} />
     <section className='mb-14'>
