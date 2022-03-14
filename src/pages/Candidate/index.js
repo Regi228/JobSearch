@@ -7,7 +7,10 @@ import { IoIosMail } from 'react-icons/io';
 import { FiEdit } from 'react-icons/fi';
 import bullhornIcon from '../../assets/images/bullhorn.webp';
 import History from '../../components/History';
+import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
 // TODO: import API from '../../services/api';
+import dummyPDF from '../../temp/dummy.pdf';
+// import dummyDOCX from '../../temp/dummy.docx';
 
 const mockCandidateData = [
   {
@@ -75,6 +78,7 @@ const mockExtendedCandidateData = {
   phone: '918-867-5309', // maybe 'mobile' instead?
   email: 'johndoe@email.com',
   expertise: 'Software and Engineering',
+  resumeURL: dummyPDF,
   history: [
     {
       id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
@@ -129,9 +133,20 @@ function renderAdditionalIcons(id) {
   return <div className='flex'>
     { renderBullHornIcon() }
     <Link to={`/candidates/edit/${id}`}>
-      <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
+      <FiEdit className='h-20 w-20 ml-4 stroke-blue' />s
     </Link>
   </div>;
+}
+
+function renderResumePreview(resumeURL) {
+  return <DocViewer 
+    documents={ [{ uri: resumeURL}] } // Requires an array of objects with URIs 
+    pluginRenderers={ DocViewerRenderers }
+    config={{
+      header: {
+        disableFileName: true,
+      }
+    }}/>;
 }
 
 export default function Candidate() {
@@ -238,7 +253,7 @@ export default function Candidate() {
     <hr className={hrStyles} />
     <section className='mb-14'>
       <h4 className={headerStyles}>Resume</h4>
-      {/* TODO: Resume preview */}
+      { renderResumePreview(candidateData.resumeURL) }
     </section>
   </>)
 }
