@@ -17,12 +17,12 @@ function renderChosen(currentChosen, handleClick) {
   )
 }
 
-function renderDropdown(dropdownOpen, choices, currentChosen, handleClick) {
+function renderDropdown(dropdownOpen, choices, currentChosen, handleClick, inputHeight) {
   const filteredChoices = choices.filter(choice => !currentChosen.includes(choice));
-
+  const offsetY = inputHeight.split('-')[1];
   if (dropdownOpen) {
     return (
-      <div className='absolute scrollbar-hide flex flex-wrap overflow-y-auto top-20 left-0 w-full max-h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10'>
+      <div className={'absolute scrollbar-hide flex flex-wrap overflow-y-auto w-full max-h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10 left-0 top-' + offsetY}>
         { renderChosen(currentChosen, handleClick) }
         {filteredChoices.map(choice => 
           <ChoiceTag 
@@ -36,7 +36,7 @@ function renderDropdown(dropdownOpen, choices, currentChosen, handleClick) {
   }
 }
 
-export default function TypeaheadDropdown({type, name, placeholder, choices, currentChosen, onChange, baseStyles}) {
+export default function TypeaheadDropdown({type, name, placeholder, choices, currentChosen, onChange, baseStyles, inputHeight}) {
   const [inputValue, setInputValue] = useState('');
   const [filteredChoices, setFilteredChoices] = useState(choices);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -70,11 +70,11 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
         name={name}
         placeholder={placeholder}
         value={inputValue}
-        className={baseStyles + 'mb-2'}
+        className={baseStyles + inputHeight + 'mb-2'}
         onFocus={() => setDropdownOpen(true)}
         onChange={(e) => setInputValue(e.target.value)}
       />
-      { renderDropdown(dropdownOpen, filteredChoices, currentChosen, handleClick) }
+      { renderDropdown(dropdownOpen, filteredChoices, currentChosen, handleClick, inputHeight) }
     </div>
   )
 }
@@ -86,5 +86,6 @@ TypeaheadDropdown.propTypes = {
   choices: PropTypes.arrayOf(PropTypes.string).isRequired,
   currentChosen: PropTypes.arrayOf(PropTypes.string).isRequired,
   onChange: PropTypes.func.isRequired,
-  baseStyles: PropTypes.string.isRequired
+  baseStyles: PropTypes.string.isRequired,
+  inputHeight: PropTypes.string.isRequired
 }

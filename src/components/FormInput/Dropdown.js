@@ -46,7 +46,7 @@ function renderChoices(choices, currentChosen, isOpen, handleClick) {
   }
 }
 
-export default function Dropdown({ type, name, placeholder, choices, currentChosen, onChange, baseStyles }) {
+export default function Dropdown({ type, name, placeholder, choices, currentChosen, onChange, baseStyles, inputHeight }) {
   const [isOpen, setIsOpen] = useState(false);
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
@@ -87,10 +87,10 @@ export default function Dropdown({ type, name, placeholder, choices, currentChos
     <div 
       id={name}
       ref={menuRef}
-      className={'flex items-center relative mb-16 h-20'}
+      className='relative mb-16'
     >
       <div
-        className={baseStyles + 'text-blue mb-0 flex items-center cursor-pointer'}
+        className={baseStyles + inputHeight + 'text-blue mb-0 flex items-center cursor-pointer'}
         onClick={() => setIsOpen(isOpen => !isOpen)}
       >
         { renderValue(type, name, currentChosen, placeholder) }
@@ -110,5 +110,6 @@ Dropdown.propTypes = {
   ]).isRequired,
   onChange: PropTypes.func.isRequired,
   placeholder: PropTypes.string.isRequired,
-  baseStyles: PropTypes.string.isRequired
+  baseStyles: PropTypes.string.isRequired,
+  inputHeight: PropTypes.string.isRequired
 }
