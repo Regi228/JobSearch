@@ -43,10 +43,6 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
 
-  // function handleAdd(choice) {
-  //  add choice to currentChosen
-  // }
-
   function handleClick(choice) {
     if (!currentChosen.includes(choice)) {
       onChange(name, [...currentChosen, choice]);
