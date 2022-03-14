@@ -33,11 +33,12 @@ function renderTags(choices, handleClick) {
 }
 
 function renderList(choices, handleClick) {
-  return choices.map(choice => 
+  return choices.map((choice, index) => 
     <ChoiceListItem 
-      label={choice}
+      job={choice}
       handleClick={handleClick}
-      key={choice} />
+      isLastItem={index === choices.length - 1}
+      key={choice.id} />
   )
 }
 
@@ -75,7 +76,9 @@ export default function TypeaheadDropdown({type, dropdownType, name, placeholder
   }, [dropdownOpen]);
   
   useEffect(() => {
-    setFilteredChoices(choices.filter(choice => choice.toLowerCase().includes(inputValue.toLowerCase())));
+    if (dropdownType === 'tags') {
+      setFilteredChoices(choices.filter(choice => choice.toLowerCase().includes(inputValue.toLowerCase())));
+    }
   }, [inputValue]);
 
   return (
@@ -102,8 +105,8 @@ TypeaheadDropdown.propTypes = {
   dropdownType: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
   placeholder: PropTypes.string.isRequired,
-  choices: PropTypes.arrayOf(PropTypes.string).isRequired,
-  currentChosen: PropTypes.arrayOf(PropTypes.string).isRequired,
+  choices: PropTypes.array.isRequired,
+  currentChosen: PropTypes.array.isRequired,
   onChange: PropTypes.func.isRequired,
   baseStyles: PropTypes.string.isRequired,
   inputHeight: PropTypes.string.isRequired
