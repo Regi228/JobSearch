@@ -22,7 +22,7 @@ function renderDropdown(dropdownOpen, choices, currentChosen, handleClick) {
 
   if (dropdownOpen) {
     return (
-      <div className='absolute scrollbar-hide flex flex-wrap overflow-y-auto top-19 left-0 w-full max-h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10'>
+      <div className='absolute scrollbar-hide flex flex-wrap overflow-y-auto top-20 left-0 w-full max-h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10'>
         { renderChosen(currentChosen, handleClick) }
         {filteredChoices.map(choice => 
           <ChoiceTag 
@@ -66,7 +66,7 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
 
   return (
     <div 
-      className={baseStyles + 'relative mb-2'}
+      className='relative'
       ref={menuRef}  
     >
       <input 
@@ -74,7 +74,7 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
         name={name}
         placeholder={placeholder}
         value={inputValue}
-        className='w-full h-full text-blue placeholder-blue font-bold'
+        className={baseStyles + 'mb-2'}
         onFocus={() => setDropdownOpen(true)}
         onChange={(e) => setInputValue(e.target.value)}
       />
