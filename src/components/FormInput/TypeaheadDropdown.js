@@ -2,8 +2,13 @@ import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import ChoiceTag from '../ChoiceTag';
+import ChoiceListItem from '../ChoiceListItem';
 
-function renderChosen(currentChosen, handleClick) {
+function renderChosen(dropdownType, currentChosen, handleClick) {
+  if ( dropdownType !== 'tags' ) { 
+    return null; 
+  }
+
   return (
     <div>
       {currentChosen.map(choice => 
@@ -17,32 +22,45 @@ function renderChosen(currentChosen, handleClick) {
   )
 }
 
-function renderDropdown(dropdownOpen, choices, currentChosen, handleClick, inputHeight) {
+function renderTags(choices, handleClick) {
+  return choices.map(choice => 
+    <ChoiceTag 
+      label={choice} 
+      isActive={false} 
+      handleClick={handleClick}
+      key={choice} />
+  )
+}
+
+function renderList(choices, handleClick) {
+  return choices.map(choice => 
+    <ChoiceListItem 
+      label={choice}
+      handleClick={handleClick}
+      key={choice} />
+  )
+}
+
+function renderDropdown(dropdownType, dropdownOpen, choices, currentChosen, handleClick, inputHeight) {
+  console.log(choices);
   const filteredChoices = choices.filter(choice => !currentChosen.includes(choice));
   const offsetY = inputHeight.split('-')[1];
   if (dropdownOpen) {
     return (
       <div className={'absolute scrollbar-hide flex flex-wrap overflow-y-auto w-full max-h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10 left-0 top-' + offsetY}>
-        { renderChosen(currentChosen, handleClick) }
-        {filteredChoices.map(choice => 
-          <ChoiceTag 
-            label={choice} 
-            isActive={false} 
-            handleClick={handleClick}
-            key={choice} />
-        )}
+        { renderChosen(dropdownType, currentChosen, handleClick) }
+        { dropdownType === 'tags' ? renderTags(filteredChoices, handleClick) : renderList(filteredChoices, handleClick) }
       </div>
     )
   }
 }
 
-export default function TypeaheadDropdown({type, name, placeholder, choices, currentChosen, onChange, baseStyles, inputHeight}) {
+export default function TypeaheadDropdown({type, dropdownType, name, placeholder, choices, currentChosen, onChange, baseStyles, inputHeight}) {
   const [inputValue, setInputValue] = useState('');
   const [filteredChoices, setFilteredChoices] = useState(choices);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
-
   function handleClick(choice) {
     if (!currentChosen.includes(choice)) {
       onChange(name, [...currentChosen, choice]);
@@ -74,13 +92,14 @@ export default function TypeaheadDropdown({type, name, placeholder, choices, cur
         onFocus={() => setDropdownOpen(true)}
         onChange={(e) => setInputValue(e.target.value)}
       />
-      { renderDropdown(dropdownOpen, filteredChoices, currentChosen, handleClick, inputHeight) }
+      { renderDropdown(dropdownType, dropdownOpen, filteredChoices, currentChosen, handleClick, inputHeight) }
     </div>
   )
 }
 
 TypeaheadDropdown.propTypes = {
   type: PropTypes.string.isRequired,
+  dropdownType: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
   placeholder: PropTypes.string.isRequired,
   choices: PropTypes.arrayOf(PropTypes.string).isRequired,

@@ -8,7 +8,7 @@ const inputStyles = 'placeholder-blue text-sm font-bold w-full py-2 pl-2 sm:pl-6
 const inputHeight = 'h-20 '; // Separated from other styles to easily read and manipulate for dropdowns
 const regularBorder = 'border-blue ';
 const errorBorder = 'border-rose-500 ';
-export default function FormInput({type, name, placeholder, value, onChange, choices, error}) {
+export default function FormInput({type, dropdownType, name, placeholder, value, onChange, choices, error}) {
   const componentStyles = inputStyles + (error ? errorBorder : regularBorder);
   switch (type) {
     case 'file':
@@ -35,6 +35,7 @@ export default function FormInput({type, name, placeholder, value, onChange, cho
     case 'typeahead':
       return <TypeaheadDropdown 
         type={type} 
+        dropdownType={dropdownType}
         name={name} 
         placeholder={placeholder} 
         currentChosen={value}
@@ -58,6 +59,7 @@ export default function FormInput({type, name, placeholder, value, onChange, cho
 
 FormInput.propTypes = {
   type: PropTypes.string.isRequired,
+  dropdownType: PropTypes.string,
   name: PropTypes.string.isRequired,
   placeholder: PropTypes.string.isRequired,
   value: PropTypes.oneOfType([

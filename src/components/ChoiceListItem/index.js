@@ -1,0 +1,23 @@
+import PropTypes from 'prop-types';
+
+export default function ChoiceListItem({ label, isActive, handleClick }) {
+  let choiceStyles = 'inline-block px-4 py-2 m-1 rounded-2xl cursor-pointer ';
+  // Add active styles if active, otherwise add inactive styles
+  isActive ? choiceStyles += 'bg-blue text-white' : choiceStyles += 'bg-gray text-white';
+
+  return (
+    <div 
+      key={label + '-container'}
+      className={'multi-select-choice ' + choiceStyles}
+      onClick={() => handleClick(label)}
+    >
+      <span className='multi-select-choice'>{label}</span>
+    </div>
+  )
+}
+
+ChoiceListItem.propTypes = {
+  label: PropTypes.string.isRequired,
+  isActive: PropTypes.bool.isRequired,
+  handleClick: PropTypes.func.isRequired
+}
