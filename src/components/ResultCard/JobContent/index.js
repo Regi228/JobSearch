@@ -69,7 +69,7 @@ function DesktopContent({ data }) {
         </div>
       </div>
       <p>Career Specialty: 
-      <span className='text-cyan'>{ data.specialty }</span>
+        <span className='text-cyan'>{ data.specialty }</span>
       </p>
     </>
   )
