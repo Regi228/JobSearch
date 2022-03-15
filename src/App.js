@@ -23,7 +23,7 @@ function App() {
           path={ROUTES.login}
           element={<Login />} />
         <Route
-          path={ROUTES.dashboard}
+          path={ROUTES.dashboard + '/*'} // Need /* for nested routes to work correctly
           element={<Dashboard />} />
       </Routes>
       <Footer />

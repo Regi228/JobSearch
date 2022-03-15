@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import {
   candidateChoices,
   companyChoices,
@@ -19,13 +20,13 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
     // TODO: add onClick handler (or wrap in Link?)
     <Link 
       to={choiceLink}
-      className={'w-full h-32 flex items-center cursor-pointer ' + (selectedChoice ? selectedClass : '')}
+      className={'w-125 h-32 flex items-center cursor-pointer ' + (selectedChoice ? selectedClass : '')}
       key={choice}
     >
       <Icon 
         color={selectedChoice ? 'white' : 'black'} 
         className='w-14 h-14 mx-9' />
-      <p className='font-bold text-xl'>{choice}</p>
+      <p className='font-bold text-xl mr-9'>{choice}</p>
     </Link>
   )
 }
@@ -50,13 +51,14 @@ function renderChoices(userType) {
   </>)
 }
 
-export default function SideNav() {
-  // TODO: Get user type from AuthService
-  const userType = 'candidate';
-
+export default function SideNav({ userType }) {
   return (
-    <div className='w-120 h-full bg-white rounded-2xl shadow-resultCardShadow'>
+    <div className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow'>
       { renderChoices(userType) }
     </div>
   )
+}
+
+SideNav.propTypes = {
+  userType: PropTypes.string.isRequired
 }

@@ -34,11 +34,6 @@ export default function ResultContainer({header, results, type}) {
 
 ResultContainer.propTypes = {
   header: PropTypes.string,
-  results: PropTypes.arrayOf(PropTypes.shape({
-    logo: PropTypes.string,
-    company: PropTypes.string,
-    location: PropTypes.string,
-    title: PropTypes.string,
-  })).isRequired,
+  results: PropTypes.arrayOf(PropTypes.object).isRequired,
   type: PropTypes.string.isRequired,
 }

@@ -1,26 +1,91 @@
+import { useState } from 'react'; // TODO: AFTER DEMO: Unnecessary
 import { Routes, Route } from 'react-router-dom';
 import * as ROUTES from '../../routes';
-import AuthService from '../../services/auth';
+import PropTypes from 'prop-types';
 import SideNav from '../../components/SideNav';
-import DashboardSearch from '../../components/DashboardSearch';
-import Stats from '../../components/Stats';
+import CandidateDashboard from './CandidateDashboard';
+import CompanyDashboard from './CompanyDashboard';
+import CoordinatorDashboard from './CoordinatorDashboard';
+
+function DashboardType({ userType, handleTypeChange }) {
+  if (userType === 'candidate') { 
+    return <CandidateDashboard 
+      handleTypeChange={handleTypeChange} 
+      userType={userType} />
+  } else if (userType === 'company') { 
+    return <CompanyDashboard 
+      handleTypeChange={handleTypeChange} 
+      userType={userType} />
+  } else if (userType === 'coordinator') { 
+    return <CoordinatorDashboard 
+      handleTypeChange={handleTypeChange} 
+      userType={userType} />
+  }
+}
+
+DashboardType.propTypes = {
+  userType: PropTypes.string.isRequired,
+  handleTypeChange: PropTypes.func.isRequired
+}
+
+function DashboardRoutes({ userType, handleTypeChange }) {  
+  return (
+    <div className='relative'> {/* TODO: AFTER DEMO: Remove div, only need routes once buttons are gone */}
+      <div className='absolute -top-10'>
+        <button 
+          className='text-blue font-bold text-md rounded-l-2xl border-blue border-2 border-solid px-2'
+          onClick={() => handleTypeChange('candidate')}
+        >
+          Candidate
+        </button>
+        <button 
+          className='text-blue font-bold text-md border-blue border-2 border-solid px-2'
+          onClick={() => handleTypeChange('company')}
+        >
+          Company
+        </button>
+        <button 
+          className='text-blue font-bold text-md rounded-r-2xl border-blue border-2 border-solid px-2'
+          onClick={() => handleTypeChange('coordinator')}
+        >
+          Coordinator
+        </button>
+      </div>
+      <Routes>
+        <Route 
+          path={ROUTES.root} 
+          element={
+            <DashboardType
+              userType={userType}
+              handleTypeChange={handleTypeChange} />
+          } />
+        {/* TODO: Add other routes: applications, saved companies, candidates, etc. */}
+      </Routes>
+    </div>
+  )
+}
+
+DashboardRoutes.propTypes = {
+  userType: PropTypes.string.isRequired,
+  handleTypeChange: PropTypes.func.isRequired
+}
+
 
 export default function Dashboard() {
-  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
+  // TODO: Get user type from AuthService
+  const [userType, setUserType] = useState('candidate'); // TODO: AFTER DEMO: No state, AuthService.getUserType() || AuthService.getProfile().userType;
+  
+  function handleTypeChange(type) {
+    setUserType(type);
+  }
 
-  AuthService.protectedRoute();
   return (
-    <main className='mt-30 px-20 flex'>
-      <SideNav />
+    <main className='mt-30 px-20 xl:flex'>
+      <SideNav userType={userType} />
       <div className='ml-24'>
-        <Routes>
-          <Route
-            path={ROUTES.dashboard}
-            element={<Stats headerStyles={headerStyles} />} />
-        </Routes>
-        <Stats headerStyles={headerStyles} />
-        <h2 className={headerStyles + 'mb-12'}>Recommended for you</h2>
-        <DashboardSearch />
+        <DashboardRoutes
+          userType={userType}
+          handleTypeChange={handleTypeChange} />
       </div>
     </main>
   )
