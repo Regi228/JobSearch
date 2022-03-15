@@ -1,0 +1,72 @@
+import { createContext, useState } from 'react';
+import PropTypes from 'prop-types';
+
+const mockCandidateData = [
+  {
+    id: 'cb4f35ed-db88-410f-beb0-a6a449135f75',
+    firstName: 'Zach',
+    lastName: 'Alvstadasdasfsakjhdfbajsvfakjshdvaskjdhvasjkdhva',
+    linkedin_url: 'https://www.linkedin.com/',
+    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/zach_3_t1naqe.webp', // Missing from Bullhorn Schema
+    occupation: 'Software Engineer',
+    companyName: 'Aerovision',
+    address_city: 'Tulsa',
+    address_state: 'OK',
+    skillSet: 'JavaScript, React, PHP, SQL',
+    school: 'Oklahoma State',
+    isLooking: true,
+    isWarm: true,
+  },
+  {
+    id: 'b5a00114-1d3d-40f3-afb9-fc542fa22af6',
+    firstName: 'Lee',
+    lastName: 'Easton',
+    linkedin_url: 'https://www.linkedin.com/',
+    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/lee_5_swk4qj.webp', // Missing from Bullhorn Schema
+    occupation: 'Owner / President',
+    companyName: 'Aerovision',
+    address_city: 'Tulsa',
+    address_state: 'OK',
+    skillSet: 'JavaScript, React, PHP, SQL',
+    school: 'Oklahoma State',
+    isLooking: false,
+    isWarm: true,
+  },
+  {
+    id: '53dde141-ac80-4eee-af38-5497ee1c85d5',
+    firstName: 'Rachel',
+    lastName: 'McAlpin',
+    linkedin_url: 'https://www.linkedin.com/',
+    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/rachel_2_fekvfg.webp', // Missing from Bullhorn Schema
+    occupation: 'Project Manager',
+    companyName: 'Aerovision',
+    address_city: 'Tulsa',
+    address_state: 'OK',
+    skillSet: 'JavaScript, React, PHP, SQL',
+    school: 'Oklahoma',
+    isLooking: false,
+    isWarm: false,
+  },
+];
+
+export const CandidateContext = createContext();
+
+const CandidateProvider = ({children}) => {
+  const [candidates, setCandidates] = useState(mockCandidateData);
+
+  const handleCandidatesChange = (value) => {
+    setCandidates(value);
+  }
+
+  return (
+    <CandidateContext.Provider value={{ candidates, handleCandidatesChange }}>
+      {children}
+    </CandidateContext.Provider>
+  )
+}
+
+CandidateProvider.propTypes = {
+  children: PropTypes.node.isRequired
+}
+
+export default CandidateProvider;
