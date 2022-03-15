@@ -5,13 +5,28 @@ import calendarIcon from '../assets/calendar-icon.webp';
 import jobIcon from '../assets/job-icon.webp';
 import linkedinIcon from '../assets/linkedIn-black.webp';
 
+function Header({ isMobile, company, location, title }) {
+  return (
+    <h4 className='text-md text-black70% sm:font-bold sm:text-xl'>{isMobile ? `${company}, ${location}`: title }</h4>
+  )
+}
+
+Header.propTypes = {
+  isMobile: PropTypes.bool.isRequired,
+  company: PropTypes.string,
+  location: PropTypes.string,
+  title: PropTypes.string
+}
+
 export default function JobCompanyCardContent({ type, data, isMobile }) {
-  const header = <h4 className='text-md text-black70% sm:font-bold sm:text-xl'>{isMobile ? `${data.company}, ${data.location}`: data.title }</h4>
 
   if ( isMobile ) {
     return (
       <>
-        {header}
+        <Header 
+          company={data.company} 
+          location={data.location} 
+          isMobile={isMobile} />
         <h3 className='text-lg'>{data.title}</h3>
         <h4 className='text-md text-black70%'>
           {type === 'job' ?
@@ -46,7 +61,9 @@ export default function JobCompanyCardContent({ type, data, isMobile }) {
   } else {
     return (
       <>
-        {header}
+        <Header 
+          title={data.title} 
+          isMobile={isMobile} />
         <div
           id='middle-row'
           className='flex justify-between'>
