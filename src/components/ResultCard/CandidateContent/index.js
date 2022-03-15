@@ -5,39 +5,41 @@ import greenCheckmark from '../assets/green-check.webp';
 import warmIcon from '../assets/bullseye.webp';
 import { MdLocationOn } from 'react-icons/md';
 
+function renderActive(isLooking) {
+  if ( isLooking ) {
+    return (
+      <div className='flex items-center'>
+        <img
+          src={greenCheckmark}
+          alt='checkmark'
+          className='max-w-12 max-h-12 mx-2' 
+        />
+        <p className='font-bold text-sm text-darkGreen'>Actively Looking</p>
+      </div>
+    )
+  }
+}
+
+function renderWarm(isWarm) {
+  if ( isWarm ) {
+    return (
+      <div className='flex items-center'>
+        <img
+          src={warmIcon}
+          alt='warm lead'
+          className='max-w-12 max-h-12 mx-2' 
+        />
+        <p className='font-bold text-sm text-cyan'>Warm Lead</p>
+      </div>
+    )
+  }
+}
+
 function renderActiveOrWarm(isLooking, isWarm) {
-  function renderActive() {
-    if ( isLooking ) {
-      return (
-        <div className='flex items-center'>
-          <img
-            src={greenCheckmark}
-            alt='checkmark'
-            className='max-w-12 max-h-12 mx-2' 
-          />
-          <p className='font-bold text-sm text-darkGreen'>Actively Looking</p>
-        </div>
-      )
-    }
-  }
-  function renderWarm() {
-    if ( isWarm ) {
-      return (
-        <div className='flex items-center'>
-          <img
-            src={warmIcon}
-            alt='warm lead'
-            className='max-w-12 max-h-12 mx-2' 
-          />
-          <p className='font-bold text-sm text-cyan'>Warm Lead</p>
-        </div>
-      )
-    }
-  }
   return (
     <div className='flex flex-col absolute left-2/3'>
-      {renderActive()}
-      {renderWarm()}
+      {renderActive(isLooking)}
+      {renderWarm(isWarm)}
     </div>
   )
 }
