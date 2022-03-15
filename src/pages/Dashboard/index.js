@@ -2,32 +2,39 @@ import { useState } from 'react'; // TODO: AFTER DEMO: Unnecessary
 import { Routes, Route } from 'react-router-dom';
 import * as ROUTES from '../../routes';
 import PropTypes from 'prop-types';
-import AuthService from '../../services/auth';
 import SideNav from '../../components/SideNav';
 import CandidateDashboard from './CandidateDashboard';
 import CompanyDashboard from './CompanyDashboard';
 import CoordinatorDashboard from './CoordinatorDashboard';
 
-function DashboardRoutes({ userType, handleTypeChange }) {
-  let dashboardType = null;
-  let containerStyles = 'flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-300 xl:w-320 2xl:w-340 relative';
+function DashboardType({ userType, handleTypeChange, containerStyles }) {
   if (userType === 'candidate') { 
-    dashboardType = <CandidateDashboard 
+    return <CandidateDashboard 
       handleTypeChange={handleTypeChange} 
       userType={userType} 
       containerStyles={containerStyles} />
   } else if (userType === 'company') { 
-    dashboardType = <CompanyDashboard 
+    return <CompanyDashboard 
       handleTypeChange={handleTypeChange} 
       userType={userType} 
       containerStyles={containerStyles} />
   } else if (userType === 'coordinator') { 
-    dashboardType = <CoordinatorDashboard 
+    return <CoordinatorDashboard 
       handleTypeChange={handleTypeChange} 
       userType={userType} 
       containerStyles={containerStyles} />
   }
+}
 
+DashboardType.propTypes = {
+  userType: PropTypes.string.isRequired,
+  handleTypeChange: PropTypes.func.isRequired,
+  containerStyles: PropTypes.string.isRequired
+}
+
+function DashboardRoutes({ userType, handleTypeChange }) {
+  let containerStyles = 'flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-300 xl:w-320 2xl:w-340 relative';
+  
   return (
     <div className='relative'> {/* TODO: AFTER DEMO: Remove div, only need routes once buttons are gone */}
       <div className='absolute -top-10'>
@@ -53,7 +60,12 @@ function DashboardRoutes({ userType, handleTypeChange }) {
       <Routes>
         <Route 
           path={ROUTES.root} 
-          element={dashboardType} />
+          element={
+            <DashboardType
+              userType={userType}
+              handleTypeChange={handleTypeChange}
+              containerStyles={containerStyles} />
+          } />
         {/* TODO: Add other routes: applications, saved companies, candidates, etc. */}
       </Routes>
     </div>
@@ -74,7 +86,6 @@ export default function Dashboard() {
     setUserType(type);
   }
 
-  AuthService.protectedRoute();
   return (
     <main className='mt-30 px-20 xl:flex'>
       <SideNav userType={userType} />
