@@ -7,34 +7,28 @@ import CandidateDashboard from './CandidateDashboard';
 import CompanyDashboard from './CompanyDashboard';
 import CoordinatorDashboard from './CoordinatorDashboard';
 
-function DashboardType({ userType, handleTypeChange, containerStyles }) {
+function DashboardType({ userType, handleTypeChange }) {
   if (userType === 'candidate') { 
     return <CandidateDashboard 
       handleTypeChange={handleTypeChange} 
-      userType={userType} 
-      containerStyles={containerStyles} />
+      userType={userType} />
   } else if (userType === 'company') { 
     return <CompanyDashboard 
       handleTypeChange={handleTypeChange} 
-      userType={userType} 
-      containerStyles={containerStyles} />
+      userType={userType} />
   } else if (userType === 'coordinator') { 
     return <CoordinatorDashboard 
       handleTypeChange={handleTypeChange} 
-      userType={userType} 
-      containerStyles={containerStyles} />
+      userType={userType} />
   }
 }
 
 DashboardType.propTypes = {
   userType: PropTypes.string.isRequired,
-  handleTypeChange: PropTypes.func.isRequired,
-  containerStyles: PropTypes.string.isRequired
+  handleTypeChange: PropTypes.func.isRequired
 }
 
-function DashboardRoutes({ userType, handleTypeChange }) {
-  let containerStyles = 'flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-300 xl:w-320 2xl:w-340 relative';
-  
+function DashboardRoutes({ userType, handleTypeChange }) {  
   return (
     <div className='relative'> {/* TODO: AFTER DEMO: Remove div, only need routes once buttons are gone */}
       <div className='absolute -top-10'>
@@ -63,8 +57,7 @@ function DashboardRoutes({ userType, handleTypeChange }) {
           element={
             <DashboardType
               userType={userType}
-              handleTypeChange={handleTypeChange}
-              containerStyles={containerStyles} />
+              handleTypeChange={handleTypeChange} />
           } />
         {/* TODO: Add other routes: applications, saved companies, candidates, etc. */}
       </Routes>
