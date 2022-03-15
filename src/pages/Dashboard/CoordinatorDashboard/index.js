@@ -117,7 +117,8 @@ const mockCompaniesData = [
   },
 ];
 
-export default function CoordinatorDashboard({ userType, containerStyles }) {
+export default function CoordinatorDashboard({ userType }) {
+  const containerStyles = 'flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-300 xl:w-320 2xl:w-340 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
   const linkStyles = 'font-spaceGrotesk font-bold text-md text-blue';
 
@@ -168,6 +169,5 @@ export default function CoordinatorDashboard({ userType, containerStyles }) {
 }
 
 CoordinatorDashboard.propTypes = {
-  userType: PropTypes.string.isRequired,
-  containerStyles: PropTypes.string.isRequired,
+  userType: PropTypes.string.isRequired
 }

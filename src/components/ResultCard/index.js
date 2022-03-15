@@ -1,14 +1,39 @@
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import CandidateCardContent from './CandidateContent';
-import JobCompanyCardContent from './JobCompanyContent';
+import JobCardContent from './JobContent';
+import CompanyCardContent from './CompanyContent';
 import useWindowDimensions from '../../hooks/windowDimensions';
+
+function renderCardContent(type, data, isMobile) {
+  if ( type === 'candidate' ) {
+    return <CandidateCardContent
+      type={type}
+      data={data}
+      isMobile={isMobile}
+    />
+  } else if ( type === 'job' ) {
+    return <JobCardContent
+      type={type}
+      data={data} 
+      isMobile={isMobile}
+    />
+  } else if ( type === 'company' ) {
+    return <CompanyCardContent
+      type={type}
+      data={data} 
+      isMobile={isMobile}
+    />
+  }
+}
 
 export default function ResultCard( { type, data } ) {
   const { width } = useWindowDimensions();
   const isMobile = width < 640;
 
   const articlePadding = type === 'candidate' ? 'sm:py-8' : 'sm:py-12';
+  const cardImage = data.logo || data.profile_img;
+  
   let linkTo = '';
   if ( type === 'candidate' ) {
     linkTo = `/candidates/${data.id}`;
@@ -25,25 +50,13 @@ export default function ResultCard( { type, data } ) {
     >
       <div className='flex h-full justify-center mr-6 w-25%'>
         <img
-          src={data.logo || data.profile_img}
+          src={ cardImage }
           alt={`${data.company} logo`}
           className='object-contain' 
         />
       </div>
       <div className='w-70% font-bold sm:font-normal sm:flex sm:flex-col sm:h-full sm:justify-between'>
-        { type === 'candidate' ?
-          <CandidateCardContent
-            type={type}
-            data={data}
-            isMobile={isMobile}
-          />
-          :
-          <JobCompanyCardContent
-            type={type}
-            data={data} 
-            isMobile={isMobile}
-          />
-        }
+        { renderCardContent( type, data, isMobile ) }
       </div>
     </Link>
   )

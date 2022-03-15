@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import JobCompanyCardContent from '../ResultCard/JobCompanyContent';
+import JobCardContent from '../ResultCard/JobContent';
 
 function renderHorizontalRule(isLastItem) {
   if (isLastItem) {
@@ -24,7 +24,7 @@ export default function ChoiceListItem({ job, handleClick, isLastItem }) {
           alt={job.name}
         />
         <div className='grow'>
-          <JobCompanyCardContent 
+          <JobCardContent 
             type='job'
             data={job}
             isMobile={false} />
