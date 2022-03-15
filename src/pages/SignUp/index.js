@@ -140,19 +140,15 @@ export default function SignUp() {
             choices={skillChoices}
             error={errors.includes('skills')}
           />
-          <div>
-            <p className='text-blue text-lg mt-4'>Chosen Skills</p>
-            <hr className='border-solid border-blue border-1.5 mb-4' />
-            <div className='flex flex-wrap mb-16'>
-              {formObj.skills.length > 0 ? formObj.skills.map(skill => 
-                <ChoiceTag
-                  key={skill}
-                  label={skill}
-                  isActive={true}
-                  handleClick={() => handleChange('skills', formObj.skills.filter(s => s !== skill))}
-                />
-              ) : <p className='text-blue text-md'>No skills selected</p>}
-            </div>
+          <div className='flex flex-wrap mt-4 mb-16'>
+            {formObj.skills.length > 0 ? formObj.skills.map(skill => 
+              <ChoiceTag
+                key={skill}
+                label={skill}
+                isActive={true}
+                handleClick={() => handleChange('skills', formObj.skills.filter(s => s !== skill))}
+              />
+            ) : <p className='text-blue text-md'>No skills selected</p>}
           </div>
           <FormInput
             type='single-select'
