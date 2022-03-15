@@ -1,7 +1,30 @@
 import PropTypes from 'prop-types';
 import CandidateCardContent from './CandidateContent';
-import JobCompanyCardContent from './JobCompanyContent';
+import JobCardContent from './JobContent';
+import CompanyCardContent from './CompanyContent';
 import useWindowDimensions from '../../hooks/windowDimensions';
+
+function renderCardContent(type, data, isMobile) {
+  if ( type === 'candidate' ) {
+    return <CandidateCardContent
+      type={type}
+      data={data}
+      isMobile={isMobile}
+    />
+  } else if ( type === 'job' ) {
+    return <JobCardContent
+      type={type}
+      data={data} 
+      isMobile={isMobile}
+    />
+  } else if ( type === 'company' ) {
+    return <CompanyCardContent
+      type={type}
+      data={data} 
+      isMobile={isMobile}
+    />
+  }
+}
 
 export default function ResultCard( { type, data } ) {
   const { width } = useWindowDimensions();
@@ -19,19 +42,7 @@ export default function ResultCard( { type, data } ) {
         />
       </div>
       <div className='w-70% font-bold sm:font-normal sm:flex sm:flex-col sm:h-full sm:justify-between'>
-        { type === 'candidate' ?
-          <CandidateCardContent
-            type={type}
-            data={data}
-            isMobile={isMobile}
-          />
-          :
-          <JobCompanyCardContent
-            type={type}
-            data={data} 
-            isMobile={isMobile}
-          />
-        }
+        { renderCardContent( type, data, isMobile ) }
       </div>
     </article>
   )
