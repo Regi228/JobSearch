@@ -45,10 +45,12 @@ function renderActiveOrWarm(isLooking, isWarm) {
 }
 
 export default function CandidateCardContent({ data, isMobile }) {
+  const headerWidthCalculation = 'max-w-[calc(100%_-_4rem)] ';
+  const headerStyles = headerWidthCalculation + 'flex items-center text-md sm:font-bold sm:text-xl truncate mr-4 ';
   if ( isMobile ) {
     return (
       <>
-        <h3 className='flex max-w-[calc(100%_-_4rem)] items-center text-md sm:font-bold sm:text-xl truncate mr-4'>
+        <h3 className={headerStyles}>
           { data.firstName + ' ' + data.lastName }
         </h3>
         <h4 className='text-md text-black70%'>
@@ -61,7 +63,7 @@ export default function CandidateCardContent({ data, isMobile }) {
       <>
         <div className='flex relative'>
           <div className='flex w-2/3'>
-            <h4 className='flex max-w-[calc(100%_-_4rem)] items-center text-md sm:font-bold sm:text-xl truncate mr-4'>
+            <h4 className={headerStyles}>
               { data.firstName + ' ' + data.lastName }
             </h4>
             <a
