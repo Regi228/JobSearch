@@ -9,8 +9,7 @@ import {
 } from '../../utils/skillHierarchyMap';
 
 function inputValidation(formObj) {
-// TODO: Change errors to modal (or snackbar?)
-  // ! Separate validation into its own function
+  // TODO: Change errors to modal (or snackbar?)
   const newErrors = [];
 
   Object.entries(formObj).forEach(([key, value]) => {
@@ -41,7 +40,6 @@ const referralChoices = [
 
 // TODO: Terms of Service?
 export default function SignUp() {
-  //! Change to big ol object
   const [formObj, setFormObj] = useState({
     firstName: '',
     lastName: '',
@@ -72,8 +70,9 @@ export default function SignUp() {
       return; 
     }
 
+    // Submit to backend
     const dataToSubmit = {...formObj};
-    localStorage.setItem('userData', JSON.stringify(dataToSubmit));
+    localStorage.setItem('userData', JSON.stringify(dataToSubmit)); // TODO: API: Replace with POST request
     return navigate('/dashboard');
   };
 
