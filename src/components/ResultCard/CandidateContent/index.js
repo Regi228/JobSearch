@@ -90,9 +90,7 @@ export default function CandidateCardContent({ data, isMobile }) {
             <p className='font-bold text-sm'>{data.address_city + ', ' + data.address_state}</p>
           </div>
           <div className='w-1/2 flex'>
-            <p className='text-sm font-bold'>Skills: 
-              <span className='italic ml-2'>{data.skillSet}</span>
-            </p>
+            <p className='text-sm font-bold'>Skills: <span className='text-cyan'>{data.skillSet}</span></p>
           </div>
           <div className='w-1/4 flex'>
             <img
