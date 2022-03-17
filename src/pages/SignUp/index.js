@@ -8,29 +8,6 @@ import {
   skills as skillChoices,
 } from '../../utils/skillHierarchyMap';
 
-function inputValidation(formObj) {
-// TODO: Change errors to modal (or snackbar?)
-  // ! Separate validation into its own function
-  const newErrors = [];
-
-  Object.entries(formObj).forEach(([key, value]) => {
-    // If value is empty string or empty array, add to errors
-    if (value === '' || (Array.isArray(value) && value.length === 0)) {
-      newErrors.push(key);
-    }
-  });
-  if ( !(formObj.resumeFile instanceof File) ) {
-    newErrors.push('resumeFile');
-  }
-  if (formObj.password !== formObj.verifyPassword) {
-    newErrors.push('password', 'verifyPassword');
-  }
-  if (formObj.skills.length < 3 ) {
-    newErrors.push('skills');
-  }
-  return newErrors;
-}
-
 const referralChoices = [
   'LinkedIn',
   'Indeed',
@@ -64,7 +41,26 @@ export default function SignUp() {
   const handleSubmit = (event) => {
     event.preventDefault();
     // Validation
-    const newErrors = inputValidation(formObj);
+    // TODO: Finish input validation
+    // TODO: Change errors to modal (or snackbar?)
+    // ! Separate validation into its own function
+    const newErrors = [];
+
+    Object.entries(formObj).forEach(([key, value]) => {
+      // If value is empty string or empty array, add to errors
+      if (value === '' || (Array.isArray(value) && value.length === 0)) {
+        newErrors.push(key);
+      }
+    });
+    if ( !(formObj.resumeFile instanceof File) ) {
+      newErrors.push('resumeFile');
+    }
+    if (formObj.password !== formObj.verifyPassword) {
+      newErrors.push('password', 'verifyPassword');
+    }
+    if (formObj.skills.length < 3 ) {
+      newErrors.push('skills');
+    }
 
     // Return and Re-render with errors if any are found
     if ( newErrors.length > 0 ) {
