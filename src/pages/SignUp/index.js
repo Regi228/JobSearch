@@ -59,7 +59,7 @@ export default function SignUp() {
 
   const navigate = useNavigate();
 
-  const handleSubmit = (event) => {
+  function handleSubmit(event) {
     event.preventDefault();
     // Validation
     const newErrors = inputValidation(formObj);
@@ -74,14 +74,14 @@ export default function SignUp() {
     const dataToSubmit = {...formObj};
     localStorage.setItem('userData', JSON.stringify(dataToSubmit)); // TODO: API: Replace with POST request
     return navigate('/dashboard');
-  };
+  }
 
-  const handleChange = (name, value) => {
+  function handleChange(name, value) {
     setFormObj({
       ...formObj,
       [name]: value,
     });
-  };
+  }
 
   return (
     <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex justify-center pt-24 pb-76'>
