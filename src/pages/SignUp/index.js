@@ -61,7 +61,7 @@ export default function SignUp() {
 
   function handleSubmit(event) {
     event.preventDefault();
-    
+
     // Validation
     const newErrors = inputValidation(formObj);
     // Return and Re-render with errors if any are found
@@ -87,7 +87,7 @@ export default function SignUp() {
     <main className='md:bg-tulsa-3-vert bg-cover bg-center flex justify-center pt-24 pb-76'>
       <div className='w-full md:w-210 bg-white flex justify-center'>
         <form 
-          className='flex flex-col items-center w-3/4 md:w-64% font-spaceGrotesk' 
+          className='flex flex-col items-center w-3/4 md:w-64% max-w-140 font-spaceGrotesk' 
           onSubmit={handleSubmit}>
           <h2 className='text-h4 md:text-h2 text-blue font-bold my-16 text-center'>Let&apos;s create your account</h2>
           <FormInput
