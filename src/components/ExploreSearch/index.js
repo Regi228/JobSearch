@@ -2,24 +2,24 @@ import { useEffect, useState, useContext } from 'react';
 import SearchBar from '../SearchBar';
 import Filters from '../Filters';
 import ResultContainer from '../ResultContainer';
-import { CareerContext } from '../../services/CareerContext';
+import { JobContext } from '../../services/JobContext';
 import { CompanyContext } from '../../services/CompanyContext';
 // TODO: import API
 
 export default function ExploreSearch() {
-  const { careers } = useContext(CareerContext);
+  const { jobs } = useContext(JobContext);
   const { companies } = useContext(CompanyContext);
   const [filteredJobs, setFilteredJobs] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // TODO: implement API to grab initial results
   useEffect(() => {
-    setFilteredJobs(careers);
+    setFilteredJobs(jobs);
     setLoading(false);
   }, []);
 
   function handleSearchChange(searchTerm) {
-    const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
+    const filteredJobs = jobs.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
     setFilteredJobs(filteredJobs);
   }
 
@@ -28,9 +28,9 @@ export default function ExploreSearch() {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     if ( choice === 'Any' ) {
-      setFilteredJobs(careers);
+      setFilteredJobs(jobs);
     } else {
-      const filteredJobs = careers.filter(job => job[filterType].includes(choice));
+      const filteredJobs = jobs.filter(job => job[filterType].includes(choice));
       setFilteredJobs(filteredJobs);
     }
   }
