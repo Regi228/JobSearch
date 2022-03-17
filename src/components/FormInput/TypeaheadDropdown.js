@@ -43,7 +43,6 @@ function renderList(choices, handleClick) {
 }
 
 function renderDropdown(dropdownType, dropdownOpen, choices, currentChosen, handleClick, inputHeight) {
-  console.log(choices);
   const filteredChoices = choices.filter(choice => !currentChosen.includes(choice));
   const offsetY = inputHeight.split('-')[1];
   if (dropdownOpen) {
