@@ -1,6 +1,6 @@
+import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
-import ResultContainer from '../../../components/ResultContainer';
+import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import Stats from '../../../components/Stats';
 
 const mockCandidateData = [
@@ -118,10 +118,29 @@ const mockCompaniesData = [
 ];
 
 export default function CoordinatorDashboard({ userType }) {
-  const containerStyles = 'flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-300 xl:w-320 2xl:w-340 relative';
-  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
-  const linkStyles = 'font-spaceGrotesk font-bold text-md text-blue';
+  const [dataObj, setDataObj] = useState({
+    jobs: [],
+    companies: [],
+    candidates: [],
+  });
+  const [isLoading, setIsLoading] = useState(true);
 
+  useEffect(() => {
+    // TODO: API: Get data from API
+    setTimeout(() => {
+      setDataObj({
+        jobs: mockJobsData,
+        companies: mockCompaniesData,
+        candidates: mockCandidateData,
+      });
+      setIsLoading(false);
+    }, 1000);
+  }, []);
+
+  const containerStyles = 'flex flex-col items-center w-full relative mb-16';
+  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
+
+  if ( isLoading ) { return <div>Loading...</div> }
   return (
     <>
       <Stats 
@@ -129,40 +148,7 @@ export default function CoordinatorDashboard({ userType }) {
         userType={userType}
       />
       <div className={containerStyles}>
-        <ResultContainer 
-          header='Recent Candidates'
-          results={mockCandidateData}
-          type='candidate'/>
-        <Link 
-          to='#' 
-          className={linkStyles}
-        >
-          {'View All >'}
-        </Link>
-      </div>
-      <div className={containerStyles}>
-        <ResultContainer 
-          header='Recent Careers'
-          results={mockJobsData}
-          type='job'/>
-        <Link 
-          to='#' 
-          className={linkStyles}
-        >
-          {'View All >'}
-        </Link>
-      </div>
-      <div className={containerStyles}>
-        <ResultContainer 
-          header='Recent Companies'
-          results={mockCompaniesData}
-          type='company'/>
-        <Link 
-          to='#' 
-          className={linkStyles}
-        >
-          {'View All >'}
-        </Link>
+        <TabbedResultContainer dataObj={dataObj} />
       </div>
     </>
   )

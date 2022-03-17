@@ -1,0 +1,71 @@
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import PropTypes from 'prop-types';
+import ResultCard from '../ResultCard';
+// TODO: Add "View Job" button if logged in
+// import AuthService from '../../services/auth';
+
+function getTypeByTabName(tabName) {
+  switch(tabName) {
+    case 'companies':
+      return 'company';
+    case 'candidates':
+      return 'candidate';
+    case 'jobs': // fall-through
+    default:
+      return 'job';
+  }
+}
+
+export default function TabbedResultContainer({ dataObj }) {
+  const availableTabs = Object.keys(dataObj).map(key => key); // Capitalize first letter of each key on dataObj
+  const [activeTab, setActiveTab] = useState(availableTabs[0]);
+  const [activeData, setActiveData] = useState(dataObj[activeTab]);
+  
+  useEffect(() => {
+    setActiveData(dataObj[activeTab]);
+  }, [activeTab]);
+
+  function handleTabClick(tab) {
+    setActiveTab(tab);
+  }
+
+  const resultsContainerStyles = 'flex flex-col items-center justify-center w-full border-solid border-2 border-blue rounded-2xl';
+  const linkStyles = 'font-spaceGrotesk font-bold text-md text-blue w-full px-10 mb-6';
+
+  return (
+    <div
+      className={resultsContainerStyles}>
+      <div className='flex w-full bg-blue mb-8'>
+        {availableTabs.map(tab =>
+          <button
+            key={tab}
+            className={`${activeTab === tab ? 'bg-white text-blue rounded-t-2xl' : 'bg-blue text-white'} capitalize px-5 py-4 text-md font-bold`}
+            onClick={() => handleTabClick(tab)}
+          >
+            {tab}
+          </button>
+        )}
+      </div>
+      <div className='px-10 '>
+        {activeData.map(result => 
+          <ResultCard
+            key={result.id}
+            type={getTypeByTabName(activeTab)}
+            data={result} 
+          />
+        )}
+      </div>
+      <Link 
+        to={`/${activeTab}`}
+        className={linkStyles}
+      >
+        {'View All >'}
+      </Link>
+    </div>
+  )
+}
+
+TabbedResultContainer.propTypes = {
+  dataObj: PropTypes.objectOf(PropTypes.array).isRequired,
+}
