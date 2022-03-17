@@ -32,6 +32,9 @@ export default function TabbedResultContainer({ dataObj }) {
 
   const resultsContainerStyles = 'flex flex-col items-center justify-center w-full border-solid border-2 border-blue rounded-2xl';
   const linkStyles = 'font-spaceGrotesk font-bold text-md text-blue w-full px-10 mb-6';
+  const baseTabStyles = 'capitalize px-5 py-4 text-md font-bold ';
+  const activeTabStyles = baseTabStyles + 'bg-white text-blue rounded-t-2xl';
+  const inactiveTabStyles = baseTabStyles + 'bg-blue text-white';
 
   return (
     <div
@@ -40,7 +43,7 @@ export default function TabbedResultContainer({ dataObj }) {
         {availableTabs.map(tab =>
           <button
             key={tab}
-            className={`${activeTab === tab ? 'bg-white text-blue rounded-t-2xl' : 'bg-blue text-white'} capitalize px-5 py-4 text-md font-bold`}
+            className={`${activeTab === tab ? activeTabStyles : inactiveTabStyles}`}
             onClick={() => handleTabClick(tab)}
           >
             {tab}
