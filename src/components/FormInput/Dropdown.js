@@ -87,7 +87,7 @@ export default function Dropdown({ type, name, placeholder, choices, currentChos
     <div 
       id={name}
       ref={menuRef}
-      className={'flex items-center relative mb-16 h-20'}
+      className={'flex items-center relative mb-16 h-20 w-full'}
     >
       <div
         className={baseStyles + 'text-blue mb-0 flex items-center cursor-pointer'}

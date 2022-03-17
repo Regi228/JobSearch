@@ -84,12 +84,12 @@ export default function SignUp() {
   }
 
   return (
-    <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex justify-center pt-24 pb-76'>
-      <div className='w-full sm:w-210 bg-white flex justify-center'>
+    <main className='md:bg-tulsa-3-vert bg-cover bg-center flex justify-center pt-24 pb-76'>
+      <div className='w-full md:w-210 bg-white flex justify-center'>
         <form 
-          className='w-3/4 sm:w-64% font-spaceGrotesk' 
+          className='flex flex-col items-center w-3/4 md:w-64% font-spaceGrotesk' 
           onSubmit={handleSubmit}>
-          <h2 className='w-full text-h4 sm:text-h2 text-blue font-bold my-16 text-center'>Let&apos;s create your account</h2>
+          <h2 className='text-h4 md:text-h2 text-blue font-bold my-16 text-center'>Let&apos;s create your account</h2>
           <FormInput
             type='text'
             name='firstName'
