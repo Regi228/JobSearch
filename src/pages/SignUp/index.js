@@ -61,9 +61,9 @@ export default function SignUp() {
 
   function handleSubmit(event) {
     event.preventDefault();
+    
     // Validation
     const newErrors = inputValidation(formObj);
-
     // Return and Re-render with errors if any are found
     if ( newErrors.length > 0 ) {
       setErrors(newErrors);
