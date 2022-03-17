@@ -20,10 +20,10 @@ function getTypeByTabName(tabName) {
 export default function TabbedResultContainer({ dataObj }) {
   const availableTabs = Object.keys(dataObj).map(key => key); // Capitalize first letter of each key on dataObj
   const [activeTab, setActiveTab] = useState(availableTabs[0]);
-  const [activeData, setActiveData] = useState(dataObj[activeTab]);
+  const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5));
   
   useEffect(() => {
-    setActiveData(dataObj[activeTab]);
+    setActiveData(dataObj[activeTab].slice(0, 5));
   }, [activeTab]);
 
   function handleTabClick(tab) {

@@ -1,7 +1,7 @@
 import Stats from '../../../components/Stats';
 import { useEffect, useState } from 'react';
 import Filters from '../../../components/Filters';
-import ResultContainer from '../../../components/ResultContainer';
+import TabbedResultContainer from '../../../components/TabbedResultContainer';
 // TODO: import API
 
 const mockCompaniesData = [
@@ -61,17 +61,24 @@ const mockJobsData = [
 ];
 
 export default function CandidateDashboard() {
-  const [companies, setCompanies] = useState([]);
-  const [jobs, setJobs] = useState([]);
-  const [filteredJobs, setFilteredJobs] = useState([]);
+  const [dataObj, setDataObj] = useState({
+    jobs: [],
+    companies: []
+  });
+  const [allJobs, setAllJobs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // TODO: implement API to grab initial results
+  // TODO: API: implement API to grab initial results
   useEffect(() => {
-    setCompanies(mockCompaniesData);
-    setJobs(mockJobsData);
-    setFilteredJobs(mockJobsData);
-    setLoading(false);
+    // TODO: API: Get data from API
+    setTimeout(() => {
+      setAllJobs(mockJobsData);
+      setDataObj({
+        jobs: mockJobsData,
+        companies: mockCompaniesData
+      });
+      setLoading(false);
+    }, 1000);
   }, []);
 
   // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
@@ -79,10 +86,10 @@ export default function CandidateDashboard() {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     if ( choice === 'Any' ) {
-      setFilteredJobs(jobs);
+      setDataObj({...dataObj, jobs: allJobs});
     } else {
-      const filteredJobs = jobs.filter(job => job[filterType].includes(choice));
-      setFilteredJobs(filteredJobs);
+      const filteredJobs = allJobs.filter(job => job[filterType].includes(choice));
+      setDataObj({...dataObj, jobs: filteredJobs});
     }
   }
   
@@ -100,14 +107,9 @@ export default function CandidateDashboard() {
         {/* Filters */}
         <Filters handleFilterChange={handleFilterChange} />
         {/* Search Results */}
-        <ResultContainer
-          header={'Companies'}
-          results={companies}
-          type={'company'} />
-        <ResultContainer
-          header={'Jobs'}
-          results={filteredJobs}
-          type={'job'} />
+        <div className={containerStyles}>
+          <TabbedResultContainer dataObj={dataObj} />
+        </div>
       </div>
     </>
   )

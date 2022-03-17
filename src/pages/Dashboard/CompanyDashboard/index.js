@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Filters from '../../../components/Filters';
-import ResultContainer from '../../../components/ResultContainer';
+import TabbedResultContainer from '../../../components/TabbedResultContainer';
 // TODO: import API
 
 const mockCandidateData = [
@@ -133,10 +133,9 @@ export default function CompanyDashboard() {
         {/* Filters */}
         <Filters handleFilterChange={handleFilterChange} />
         {/* Search Results */}
-        <ResultContainer
-          header={'Candidates'}
-          results={filteredCandidates}
-          type={'candidate'} />
+        <div className={containerStyles}>
+          <TabbedResultContainer dataObj={ { candidates: filteredCandidates } } />
+        </div>
       </div>
     </>
   )
