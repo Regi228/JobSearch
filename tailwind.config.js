@@ -96,7 +96,8 @@ module.exports = {
         '3': '3px',
       },
       maxWidth: {
-        '140': '35rem'
+        '140': '35rem',
+        '300': '75rem'
       }
     },
     fontSize: {

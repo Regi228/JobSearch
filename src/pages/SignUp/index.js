@@ -85,11 +85,11 @@ export default function SignUp() {
 
   return (
     <main className='md:bg-tulsa-3-vert bg-cover bg-center flex justify-center pt-24 pb-76'>
-      <div className='w-full md:w-210 bg-white flex justify-center'>
+      <div className='w-full md:w-2/3 max-w-300 bg-white flex justify-center'>
         <form 
-          className='flex flex-col items-center w-3/4 md:w-64% max-w-140 font-spaceGrotesk' 
+          className='flex flex-col items-center w-3/4 md:w-64% max-w-140 font-spaceGrotesk py-16 lg:py-24' 
           onSubmit={handleSubmit}>
-          <h2 className='text-h4 md:text-h2 text-blue font-bold my-16 text-center'>Let&apos;s create your account</h2>
+          <h2 className='text-h4 md:text-h2 text-blue font-bold mb-16 text-center'>Let&apos;s create your account</h2>
           <FormInput
             type='text'
             name='firstName'
@@ -219,7 +219,7 @@ export default function SignUp() {
             error={errors.includes('verifyPassword')}
           />
           <button 
-            className='w-full h-20 bg-blue text-center text-white mb-28'
+            className='w-full h-20 bg-blue text-center text-white my-4'
             type='submit'>
             Join
           </button>
