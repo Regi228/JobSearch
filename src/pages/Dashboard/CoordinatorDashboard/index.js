@@ -29,7 +29,7 @@ export default function CoordinatorDashboard({ userType }) {
     }, 500);
   }, []);
 
-  const containerStyles = 'flex flex-col items-center w-full relative mb-16';
+  const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
 
   if ( isLoading ) { return <div>Loading...</div> }
