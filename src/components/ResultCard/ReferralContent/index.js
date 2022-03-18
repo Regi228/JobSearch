@@ -8,7 +8,7 @@ export default function ReferralCardContent({ data, currentlyChosen }) {
       <Header 
         title={data.title} 
         isMobile={false} />
-      <p className='text-md'>{data.company}</p>
+      <p className='sm:text-md'>{data.company}</p>
     </>
   )
 }
