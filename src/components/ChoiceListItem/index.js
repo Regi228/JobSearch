@@ -8,7 +8,7 @@ function renderHorizontalRule(isLastItem) {
   return <hr className='w-full' />;
 }
 
-export default function ChoiceListItem({ job, handleClick, currentlyChosen, isLastItem }) {
+export default function ChoiceListItem({ job, handleClick, isLastItem }) {
   let listItemStyles = 'w-90% h-45 px-4 py-2 m-1 flex flex-col justify-between rounded-2xl cursor-pointer ';
 
   return (
@@ -24,10 +24,7 @@ export default function ChoiceListItem({ job, handleClick, currentlyChosen, isLa
           alt={job.name}
         />
         <div className='grow'>
-          <ReferralCardContent 
-            data={job} 
-            currentlyChosen={currentlyChosen}
-          />
+          <ReferralCardContent data={job} />
         </div>
       </div>
       { renderHorizontalRule(isLastItem) }
@@ -38,6 +35,5 @@ export default function ChoiceListItem({ job, handleClick, currentlyChosen, isLa
 ChoiceListItem.propTypes = {
   job: PropTypes.object.isRequired,
   handleClick: PropTypes.func.isRequired,
-  currentlyChosen: PropTypes.bool,
   isLastItem: PropTypes.bool
 }

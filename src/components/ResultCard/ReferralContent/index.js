@@ -1,8 +1,7 @@
 import PropTypes from 'prop-types';
 import Header from '../Header';
 
-export default function ReferralCardContent({ data, currentlyChosen }) {
-  console.log(currentlyChosen)
+export default function ReferralCardContent({ data }) {
   return (
     <>
       <Header 
@@ -17,6 +16,5 @@ ReferralCardContent.propTypes = {
   data: PropTypes.shape({
     company: PropTypes.string,
     title: PropTypes.string,
-  }).isRequired,
-  currentlyChosen: PropTypes.bool
+  }).isRequired
 }

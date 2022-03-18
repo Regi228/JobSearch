@@ -32,13 +32,11 @@ function renderTags(choices, handleClick) {
   )
 }
 
-function renderList(choices, currentChosen, handleClick) {
-  console.log(currentChosen);
+function renderList(choices, handleClick) {
   return choices.map((choice, index) => 
     <ChoiceListItem 
       job={choice}
       handleClick={handleClick}
-      currentlyChosen={currentChosen.includes(choice.id)}
       isLastItem={index === choices.length - 1}
       key={choice.id} />
   )
@@ -51,7 +49,7 @@ function renderDropdown(dropdownType, dropdownOpen, choices, currentChosen, hand
     return (
       <div className={'absolute scrollbar-hide flex flex-wrap overflow-y-auto w-full max-h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10 left-0 top-' + offsetY}>
         { renderChosen(dropdownType, currentChosen, handleClick) }
-        { dropdownType === 'tags' ? renderTags(filteredChoices, handleClick) : renderList(filteredChoices, currentChosen, handleClick) }
+        { dropdownType === 'tags' ? renderTags(filteredChoices, handleClick) : renderList(filteredChoices, handleClick) }
       </div>
     )
   }

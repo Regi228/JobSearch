@@ -35,15 +35,19 @@ const mockJobsData = [
 ];
 
 export default function ReferralSearch() {
-  const [currentChosen, setCurrentChosen] = useState([]);
   const [choices, setChoices] = useState(mockJobsData);
+  const [filteredChoices, setFilteredChoices] = useState(mockJobsData);
+  const [currentChosen, setCurrentChosen] = useState([]);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   function handleChange(_, jobArray) {
     const idToAdd = jobArray[jobArray.length - 1];
     const jobToAdd = choices.find(job => job.id === idToAdd);
-    
+
     if (!jobToAdd) return;
+    const newFilteredChoices = filteredChoices.filter(job => job.id !== idToAdd);
     setCurrentChosen([ ...currentChosen, jobToAdd ]);
+    setFilteredChoices(newFilteredChoices);
   }
 
   // set up initial choices
@@ -61,7 +65,9 @@ export default function ReferralSearch() {
         placeholder='Select a job to refer...' 
         currentChosen={currentChosen}
         onChange={handleChange}
-        choices={choices}
+        choices={filteredChoices}
+        dropdownOpen={dropdownOpen}
+        setDropdownOpen={setDropdownOpen}
         baseStyles='w-full text-xl font-bold border-lightGray border-solid border-2 rounded-2xl pl-24 placeholder-black '
         inputHeight='h-40 '
       />
