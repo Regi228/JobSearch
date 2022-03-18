@@ -34,6 +34,17 @@ const mockJobsData = [
   },
 ];
 
+function renderChosen(currentChosen) {
+  return currentChosen.map(choice =>
+    <div 
+      key={choice.id}
+      className='bg-blue text-white py-2 px-4 rounded-lg mr-2'
+    >
+      {choice.company + ' - ' + choice.title}
+    </div>
+  )
+}
+
 export default function ReferralSearch() {
   const [choices, setChoices] = useState(mockJobsData);
   const [filteredChoices, setFilteredChoices] = useState(mockJobsData);
@@ -58,6 +69,9 @@ export default function ReferralSearch() {
   
   return (
     <div className='w-340'>
+      <div className='flex'>
+        { renderChosen(currentChosen) }
+      </div>
       <TypeaheadDropdown
         type='text'
         dropdownType='list-select'
