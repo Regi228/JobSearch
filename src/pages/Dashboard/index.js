@@ -82,7 +82,7 @@ export default function Dashboard() {
   return (
     <main className='mt-30 px-20 xl:flex'>
       <SideNav userType={userType} />
-      <div className='ml-24'>
+      <div className='flex justify-center xl:ml-24'>
         <DashboardRoutes
           userType={userType}
           handleTypeChange={handleTypeChange} />

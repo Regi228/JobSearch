@@ -35,7 +35,7 @@ export default function ResultCard( { type, data } ) {
 
   return (
     <article className={'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl px-6 mb-12 ' + articlePadding}>
-      <div className='flex h-full justify-center mr-6 w-25%'>
+      <div className='flex h-80% justify-center mr-6 w-25%'>
         <img
           src={ cardImage }
           alt={`${data.company} logo`}

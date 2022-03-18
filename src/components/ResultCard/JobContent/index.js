@@ -11,7 +11,7 @@ function MobileContent({ data }) {
         company={data.company} 
         location={data.location} 
         isMobile={true} />
-      <h3 className='text-lg'>{data.title}</h3>
+      <h3 className='text-lg whitespace-nowrap truncate'>{data.title}</h3>
       <h4 className='text-md text-black70%'>
         <span>{data.salaryRange}<span className='mx-5'>|</span>{data.listingAge}</span>
       </h4>
