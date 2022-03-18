@@ -34,11 +34,12 @@ const mockJobsData = [
   },
 ];
 
-function renderChosen(currentChosen) {
+function renderChosen(currentChosen, handleRemove) {
   return currentChosen.map(choice =>
     <div 
       key={choice.id}
       className='bg-blue text-white py-2 px-4 rounded-lg mr-2 cursor-pointer hover:bg-rose-500'
+      onClick={() => handleRemove(choice.id)}
     >
       {choice.company + ' - ' + choice.title}
     </div>
@@ -51,7 +52,7 @@ export default function ReferralSearch() {
   const [currentChosen, setCurrentChosen] = useState([]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  function handleChange(_, jobArray) {
+  function handleAdd(_, jobArray) {
     const idToAdd = jobArray[jobArray.length - 1];
     const jobToAdd = choices.find(job => job.id === idToAdd);
 
@@ -59,6 +60,12 @@ export default function ReferralSearch() {
     const newFilteredChoices = filteredChoices.filter(job => job.id !== idToAdd);
     setCurrentChosen([ ...currentChosen, jobToAdd ]);
     setFilteredChoices(newFilteredChoices);
+  }
+
+  function handleRemove( jobId ) {
+    const newCurrentChosen = currentChosen.filter(job => job.id !== jobId);
+    setCurrentChosen(newCurrentChosen);
+    setFilteredChoices([ ...filteredChoices, choices.find(job => job.id === jobId) ]);
   }
 
   // set up initial choices
@@ -70,7 +77,7 @@ export default function ReferralSearch() {
   return (
     <div className='w-340'>
       <div className='flex mb-8'>
-        { renderChosen(currentChosen) }
+        { renderChosen(currentChosen, handleRemove) }
       </div>
       <TypeaheadDropdown
         type='text'
@@ -78,7 +85,7 @@ export default function ReferralSearch() {
         name='referrals'
         placeholder='Select a job to refer...' 
         currentChosen={currentChosen}
-        onChange={handleChange}
+        onChange={handleAdd}
         choices={filteredChoices}
         dropdownOpen={dropdownOpen}
         setDropdownOpen={setDropdownOpen}
