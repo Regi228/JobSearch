@@ -38,8 +38,10 @@ export default function ReferralSearch() {
   const [currentChosen, setCurrentChosen] = useState([]);
   const [choices, setChoices] = useState(mockJobsData);
 
-  function handleChange(_, jobId) {
-    const jobToAdd = choices.find(job => job.id === jobId);
+  function handleChange(_, jobArray) {
+    const idToAdd = jobArray[jobArray.length - 1];
+    const jobToAdd = choices.find(job => job.id === idToAdd);
+    
     if (!jobToAdd) return;
     setCurrentChosen([ ...currentChosen, jobToAdd ]);
   }

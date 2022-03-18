@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import JobCardContent from '../ResultCard/JobContent';
+import ReferralCardContent from '../ResultCard/ReferralContent';
 
 function renderHorizontalRule(isLastItem) {
   if (isLastItem) {
@@ -8,7 +8,7 @@ function renderHorizontalRule(isLastItem) {
   return <hr className='w-full' />;
 }
 
-export default function ChoiceListItem({ job, handleClick, isLastItem }) {
+export default function ChoiceListItem({ job, handleClick, currentlyChosen, isLastItem }) {
   let listItemStyles = 'w-90% h-45 px-4 py-2 m-1 flex flex-col justify-between rounded-2xl cursor-pointer ';
 
   return (
@@ -24,10 +24,10 @@ export default function ChoiceListItem({ job, handleClick, isLastItem }) {
           alt={job.name}
         />
         <div className='grow'>
-          <JobCardContent 
-            type='job'
-            data={job}
-            isMobile={false} />
+          <ReferralCardContent 
+            data={job} 
+            currentlyChosen={currentlyChosen}
+          />
         </div>
       </div>
       { renderHorizontalRule(isLastItem) }
@@ -38,5 +38,6 @@ export default function ChoiceListItem({ job, handleClick, isLastItem }) {
 ChoiceListItem.propTypes = {
   job: PropTypes.object.isRequired,
   handleClick: PropTypes.func.isRequired,
+  currentlyChosen: PropTypes.bool,
   isLastItem: PropTypes.bool
 }
