@@ -38,7 +38,7 @@ function renderChosen(currentChosen) {
   return currentChosen.map(choice =>
     <div 
       key={choice.id}
-      className='bg-blue text-white py-2 px-4 rounded-lg mr-2'
+      className='bg-blue text-white py-2 px-4 rounded-lg mr-2 cursor-pointer hover:bg-rose-500'
     >
       {choice.company + ' - ' + choice.title}
     </div>
@@ -69,7 +69,7 @@ export default function ReferralSearch() {
   
   return (
     <div className='w-340'>
-      <div className='flex'>
+      <div className='flex mb-8'>
         { renderChosen(currentChosen) }
       </div>
       <TypeaheadDropdown
