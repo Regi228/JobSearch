@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 import { CareerContext } from '../../services/CareerContext';
 
 const dateArr = [];
-for (let i = 0; i < 2; i++) {
+for (let i = 0; i < 3; i++) {
   const date = new Date();
   if (i === 1) { date.setHours(date.getHours() - 2); }
   else if (i === 2) { date.setDate(date.getDate() - 1); }
