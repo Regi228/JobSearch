@@ -1,18 +1,18 @@
-import { useState } from 'react'; // TODO: AFTER DEMO: Unnecessary
+import { useContext } from 'react'; // TODO: AFTER DEMO: Unnecessary
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Dashboard from './pages/Dashboard';
 import Candidate from './pages/Candidate';
 import Career from './pages/Career';
 import AuthService from './services/auth';
 import SideNav from './components/SideNav';
+import { UserContext } from './services/UserContext';
 
 
 export default function Auth() {
-  // TODO: Get user type from AuthService
-  const [userType, setUserType] = useState('candidate'); // TODO: AFTER DEMO: No state, AuthService.getUserType() || AuthService.getProfile().userType;
+  const { userData, handlePropertyChange } = useContext(UserContext);
   
   function handleTypeChange(type) {
-    setUserType(type);
+    handlePropertyChange('type', type);
   }
 
   if (!AuthService.loggedIn()) {
@@ -20,14 +20,14 @@ export default function Auth() {
   } else {
     return (
       <main className='mt-30 px-20 xl:flex'>
-        <SideNav userType={userType} />
+        <SideNav userType={userData.type} />
         <div className='ml-24 grow'>
           <Routes>
             <Route
               path='/'
               element={
                 <Dashboard 
-                  userType={userType} 
+                  userType={userData.type} 
                   handleTypeChange={handleTypeChange} />
               } 
             />

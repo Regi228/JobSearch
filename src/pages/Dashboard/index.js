@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import CandidateDashboard from './CandidateDashboard';
@@ -70,14 +69,7 @@ DashboardRoutes.propTypes = {
 }
 
 
-export default function Dashboard() {
-  // TODO: Get user type from AuthService
-  const [userType, setUserType] = useState('candidate'); // TODO: AFTER DEMO: No state, AuthService.getUserType() || AuthService.getProfile().userType;
-  
-  function handleTypeChange(type) {
-    setUserType(type);
-  }
-
+export default function Dashboard({ userType, handleTypeChange }) {
   return (
     <main className='mt-30 px-20 xl:flex'>
       <DashboardRoutes
@@ -85,4 +77,9 @@ export default function Dashboard() {
         handleTypeChange={handleTypeChange} />
     </main>
   )
+}
+
+Dashboard.propTypes = {
+  userType: PropTypes.string.isRequired,
+  handleTypeChange: PropTypes.func.isRequired
 }
