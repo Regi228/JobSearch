@@ -9,6 +9,8 @@ export const recovery = '/account-recovery';
 
 // Dashboard routes
 export const dashboard = '/dashboard';
+export const careers = '/careers';
+export const companies = '/companies';
 // Candidate Dashboard
 export const applications = '/applications';
 export const savedCareers = '/saved-careers';
@@ -24,7 +26,6 @@ export const careerSeekers = '/career-seeker';
 export const softwareEngineering = '/software-engineering';
 export const salesBizDev = '/sales-business-development';
 export const operations = '/operations';
-export const companies = '/companies';
 export const lifeInTulsa = '/life-in-tulsa';
 
 // EXTERNAL LINKS

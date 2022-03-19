@@ -2,6 +2,7 @@ import { useState } from 'react'; // TODO: AFTER DEMO: Unnecessary
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Dashboard from './pages/Dashboard';
 import Candidate from './pages/Candidate';
+import Career from './pages/Career';
 import AuthService from './services/auth';
 import SideNav from './components/SideNav';
 
@@ -33,6 +34,9 @@ export default function Auth() {
             <Route
               path='/candidates/:id'
               element={<Candidate />} />
+            <Route
+              path='/careers/:id'
+              element={<Career />} />
           </Routes>
         </div>
       </main>

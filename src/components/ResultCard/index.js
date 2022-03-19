@@ -4,6 +4,7 @@ import CandidateCardContent from './CandidateContent';
 import JobCardContent from './JobContent';
 import CompanyCardContent from './CompanyContent';
 import useWindowDimensions from '../../hooks/windowDimensions';
+import * as ROUTES from '../../routes';
 
 function renderCardContent(type, data, isMobile) {
   if ( type === 'candidate' ) {
@@ -36,11 +37,11 @@ export default function ResultCard( { type, data } ) {
   
   let linkTo = '';
   if ( type === 'candidate' ) {
-    linkTo = `/candidates/${data.id}`;
-  } else if ( type === 'career' ) {
-    linkTo = `/careers/${data.id}`;
+    linkTo = ROUTES.candidates + '/' + data.id;
+  } else if ( type === 'job' ) {
+    linkTo = ROUTES.careers + '/' + data.id;
   } else if ( type === 'company' ) {
-    linkTo = `/companies/${data.id}`;
+    linkTo = ROUTES.companies + '/' + data.id;
   }
 
   return (
