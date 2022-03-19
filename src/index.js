@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom';
 import CandidateContext from './services/CandidateContext';
 import CompanyContext from './services/CompanyContext';
 import CareerContext from './services/CareerContext';
+import UserContext from './services/UserContext';
 import App from './App';
 import './index.css';
 
@@ -13,7 +14,9 @@ ReactDOM.render(
     <CandidateContext>
       <CompanyContext>
         <CareerContext>
-          <App />
+          <UserContext>
+            <App />
+          </UserContext>
         </CareerContext>
       </CompanyContext>
     </CandidateContext>
