@@ -1,9 +1,68 @@
-// import { useContext } from 'react'
+import { useState, useEffect, useContext } from 'react';
+import { useParams } from 'react-router-dom';
+
+import { CareerContext } from '../../services/CareerContext';
+
+const dateArr = [];
+for (let i = 0; i < 2; i++) {
+  const date = new Date();
+  if (i === 1) { date.setHours(date.getHours() - 2); }
+  else if (i === 2) { date.setDate(date.getDate() - 1); }
+  else { date.setMonth(date.getMonth() - i); }
+  dateArr.push(date);
+}
+
+const mockExtendedCareerData = {
+  isActive: true, // ! ASK: Not in schema
+  source: 'bullhorn', // ! ASK: Not in schema
+  isFeatured: true, // ! ASK: Not in schema
+  description: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
+  skillList: 'JavaScript, React, PHP, SQL',
+  salaryMin: '$100,000', // ? Will salary from backend be a range or single number?
+  salaryMax: '$200,000', // ? Will salary from backend be a range or single number?
+  topApplicants: [ // ! ASK: Not in schema
+    'cb4f35ed-db88-410f-beb0-a6a449135f75',
+    'b5a00114-1d3d-40f3-afb9-fc542fa22af6'
+  ],
+  recommendedApplicants: [ // ! ASK: Not in schema
+    'cb4f35ed-db88-410f-beb0-a6a449135f75',
+    'b5a00114-1d3d-40f3-afb9-fc542fa22af6'
+  ],
+  history: [ // ! ASK: Not in schema
+    {
+      id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
+      createdAt: dateArr[0].toISOString(),
+      message: 'Updated salary range'
+    },
+    {
+      id: '16425702-cee1-4d4f-b683-65db137d11a0',
+      createdAt: dateArr[1].toISOString(),
+      message: 'Updated job summary'
+    },
+    {
+      id: '0c47ee1e-6695-49f1-87fe-94ff4e9a0cdc',
+      createdAt: dateArr[2].toISOString(),
+      message: 'Job added by Kum N Go'
+    }
+  ]
+}
 
 export default function CareerPage() {
+  const { careers } = useContext(CareerContext); // TODO: API: Remove mock data
+  const { id } = useParams();
+  const [careerData, setCareerData] = useState({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const career = careers.find(career => career.id === id); // TODO: API: Remove mock data
+    setCareerData({ ...career, ...mockExtendedCareerData });
+    setLoading(false);
+  }, []);
+  
+  if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (
     <>
-      JOBBBBB BABYYY
+      {JSON.stringify(careerData)}
     </>
   )
 }
