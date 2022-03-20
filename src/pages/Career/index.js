@@ -61,6 +61,9 @@ export default function CareerPage() {
     setLoading(false);
   }, []);
   
+  const locationString = `${careerData.location_city}, ${careerData.location_state}`;
+  const onSiteString = careerData.onSite ? 'On-site' : 'Remote';
+
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (
     <>
@@ -81,13 +84,13 @@ export default function CareerPage() {
             <MdLocationOn
               className='h-12 w-12 mr-3'
             />
-            <p className='text-xl font-bold'>{careerData.jobLocation}</p>
+            <p className='text-xl font-bold'>{locationString}</p>
           </div>
           <div className='flex mb-10'>
             <HiWifi
               className='h-12 w-12 mr-3'
             />
-            <p className='text-xl font-bold'>{careerData.location}</p>
+            <p className='text-xl font-bold'>{onSiteString}</p>
           </div>
         </div>
       </div>
