@@ -58,6 +58,36 @@ function renderEditIcon(id) {
   )
 }
 
+function renderActiveIcon(isActive) {
+  if (!isActive) {
+    return null;
+  } else {
+    return (
+      <div>Active</div>
+    )
+  }
+}
+
+function renderBullhornIcon(source) {
+  if (source !== 'bullhorn') {
+    return null;
+  } else {
+    return (
+      <div>Bullhorn</div>
+    )
+  }
+}
+
+function renderFeaturedIcon(isFeatured) {
+  if (!isFeatured) {
+    return null;
+  } else {
+    return (
+      <div>Featured</div>
+    )
+  }
+}
+
 export default function CareerPage() {
   const { careers } = useContext(CareerContext); // TODO: API: Remove mock data
   const { id } = useParams();
@@ -108,6 +138,14 @@ export default function CareerPage() {
             />
             <p className={headerRowTextStyles}>{onSiteString}</p>
           </div>
+        </div>
+      </div>
+      <div>
+        <h4 className='text-h4 text-black70% font-bold'>Status</h4>
+        <div className='flex'>
+          { renderActiveIcon(careerData.isActive) }
+          { renderBullhornIcon(careerData.source) }
+          { renderFeaturedIcon(careerData.isFeatured) }
         </div>
       </div>
     </>
