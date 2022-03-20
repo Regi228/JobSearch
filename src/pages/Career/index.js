@@ -1,6 +1,8 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams } from 'react-router-dom';
-
+import { BsBuilding } from 'react-icons/bs';
+import { MdLocationOn } from 'react-icons/md';
+import { HiWifi } from 'react-icons/hi';
 import { CareerContext } from '../../services/CareerContext';
 
 const dateArr = [];
@@ -62,7 +64,33 @@ export default function CareerPage() {
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (
     <>
-      {JSON.stringify(careerData)}
+      <div className='flex items-start'>
+        <img
+          className='w-90 object-contain mr-20'
+          src={careerData.logo} 
+          alt='Company logo' />
+        <div className='grow'>
+          <h2 className='text-h2 font-bold mb-8'>{careerData.title}</h2>
+          <div className='flex mb-10'>
+            <BsBuilding
+              className='h-12 w-12 mr-3'
+            />
+            <p className='text-xl font-bold'>{careerData.company}</p>
+          </div>
+          <div className='flex mb-10'>
+            <MdLocationOn
+              className='h-12 w-12 mr-3'
+            />
+            <p className='text-xl font-bold'>{careerData.jobLocation}</p>
+          </div>
+          <div className='flex mb-10'>
+            <HiWifi
+              className='h-12 w-12 mr-3'
+            />
+            <p className='text-xl font-bold'>{careerData.location}</p>
+          </div>
+        </div>
+      </div>
     </>
   )
 }
