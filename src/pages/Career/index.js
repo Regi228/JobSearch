@@ -64,6 +64,10 @@ export default function CareerPage() {
   const locationString = `${careerData.location_city}, ${careerData.location_state}`;
   const onSiteString = careerData.onSite ? 'On-site' : 'Remote';
 
+  const headerRowStyles = 'flex mb-10';
+  const headerIconStyles = 'h-12 w-12 mr-3';
+  const headerRowTextStyles = 'text-xl font-bold';
+
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (
     <>
@@ -74,23 +78,23 @@ export default function CareerPage() {
           alt='Company logo' />
         <div className='grow'>
           <h2 className='text-h2 font-bold mb-8'>{careerData.title}</h2>
-          <div className='flex mb-10'>
+          <div className={headerRowStyles}>
             <BsBuilding
-              className='h-12 w-12 mr-3'
+              className={headerIconStyles}
             />
-            <p className='text-xl font-bold'>{careerData.company}</p>
+            <p className={headerRowTextStyles}>{careerData.company}</p>
           </div>
-          <div className='flex mb-10'>
+          <div className={headerRowStyles}>
             <MdLocationOn
-              className='h-12 w-12 mr-3'
+              className={headerIconStyles}
             />
-            <p className='text-xl font-bold'>{locationString}</p>
+            <p className={headerRowTextStyles}>{locationString}</p>
           </div>
-          <div className='flex mb-10'>
+          <div className={headerRowStyles}>
             <HiWifi
-              className='h-12 w-12 mr-3'
+              className={headerIconStyles}
             />
-            <p className='text-xl font-bold'>{onSiteString}</p>
+            <p className={headerRowTextStyles}>{onSiteString}</p>
           </div>
         </div>
       </div>
