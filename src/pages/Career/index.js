@@ -1,5 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams,Link } from 'react-router-dom';
+import { FiEdit } from 'react-icons/fi';
 import { BsBuilding } from 'react-icons/bs';
 import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
@@ -49,6 +50,14 @@ const mockExtendedCareerData = {
   ]
 }
 
+function renderEditIcon(id) {
+  return (
+    <Link to={`/careers/edit/${id}`}>
+      <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
+    </Link>
+  )
+}
+
 export default function CareerPage() {
   const { careers } = useContext(CareerContext); // TODO: API: Remove mock data
   const { id } = useParams();
@@ -77,7 +86,10 @@ export default function CareerPage() {
           src={careerData.logo} 
           alt='Company logo' />
         <div className='grow'>
-          <h2 className='text-h2 font-bold mb-8'>{careerData.title}</h2>
+          <div className='flex items-center mb-8'>
+            <h2 className='grow text-h2 font-bold'>{careerData.title}</h2>
+            { renderEditIcon(id) }
+          </div>
           <div className={headerRowStyles}>
             <BsBuilding
               className={headerIconStyles}
