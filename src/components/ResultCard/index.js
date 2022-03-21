@@ -33,7 +33,7 @@ export default function ResultCard( { type, data } ) {
   const isMobile = width < 640;
 
   const articlePadding = type === 'candidate' ? 'sm:py-8' : 'sm:py-12';
-  const cardImage = data.logo || data.profile_img;
+  const cardImage = data.logo || data.avatar_url;
   
   let linkTo = '';
   if ( type === 'candidate' ) {
@@ -68,7 +68,7 @@ ResultCard.propTypes = {
   data: PropTypes.shape({
     id: PropTypes.string.isRequired,
     logo: PropTypes.string,
-    profile_img: PropTypes.string,
+    avatar_url: PropTypes.string,
     company: PropTypes.string,
     location: PropTypes.string,
     title: PropTypes.string,
