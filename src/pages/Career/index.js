@@ -9,6 +9,7 @@ import { HiWifi } from 'react-icons/hi';
 import { CareerContext } from '../../services/CareerContext';
 import { CandidateContext } from '../../services/CandidateContext';
 import ResultContainer from '../../components/ResultContainer';
+import ReferralSearch from '../../components/ReferralSearch';
 
 const dateArr = [];
 for (let i = 0; i < 3; i++) {
@@ -202,6 +203,10 @@ export default function CareerPage() {
       <ResultContainer
         type='candidate'
         results={recommendedCandidates} />
+      <hr className='mb-24' />
+      {/* Refer Candidate(s) */}
+      <h4 className='font-bold text-h4 text-black70% mb-12'>Recommended Applicants</h4>
+      <ReferralSearch />
       <hr className='mb-24' />
     </>
   )
