@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
 import HistoryItem from '../HistoryItem';
+import ViewAllLink from '../ViewAllLink';
 
 export default function History({ historyArr, id, headerStyles }) {
   return (
@@ -11,12 +11,9 @@ export default function History({ historyArr, id, headerStyles }) {
           key={historyObj.id} 
           historyObj={historyObj} />
       ))}
-      <Link 
-        to={`/candidates/history/${id}`}
-        className='text-md text-blue font-bold'
-      >
-        {'View Full History >'}{/* Needs to be a string in brackets, otherwise > causes an error */}
-      </Link>
+      <ViewAllLink 
+        href={`/candidates/history/${id}`} 
+        text='View Full History' />
     </section>
   )
 }
