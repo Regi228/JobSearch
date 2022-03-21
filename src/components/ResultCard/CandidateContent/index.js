@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import universityIcon from '../assets/university-icon.webp';
 import linkedinIcon from '../assets/linkedIn-black.webp';
-import greenCheckmark from '../assets/green-check.webp';
+import { BsCheck } from 'react-icons/bs';
 import warmIcon from '../assets/bullseye.webp';
 import { MdLocationOn } from 'react-icons/md';
 
@@ -9,10 +9,9 @@ function renderActive(isLooking) {
   if ( isLooking ) {
     return (
       <div className='flex items-center'>
-        <img
-          src={greenCheckmark}
-          alt='checkmark'
-          className='max-w-12 max-h-12 mx-2' 
+        <BsCheck
+          color='green'
+          className='w-12 h-12 mx-2' 
         />
         <p className='font-bold text-sm text-darkGreen'>Actively Looking</p>
       </div>
