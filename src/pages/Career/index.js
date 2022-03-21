@@ -7,6 +7,8 @@ import { BsBuilding, BsCheckLg } from 'react-icons/bs';
 import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
 import { CareerContext } from '../../services/CareerContext';
+import { CandidateContext } from '../../services/CandidateContext';
+import ResultContainer from '../../components/ResultContainer';
 
 const dateArr = [];
 for (let i = 0; i < 3; i++) {
@@ -29,7 +31,7 @@ const mockExtendedCareerData = {
     'cb4f35ed-db88-410f-beb0-a6a449135f75',
     'b5a00114-1d3d-40f3-afb9-fc542fa22af6'
   ],
-  recommendedApplicants: [ // ! ASK: Not in schema
+  recommendedCandidates: [ // ! ASK: Not in schema
     'cb4f35ed-db88-410f-beb0-a6a449135f75',
     'b5a00114-1d3d-40f3-afb9-fc542fa22af6'
   ],
@@ -107,18 +109,26 @@ function renderFeaturedIcon(isFeatured) {
 
 export default function CareerPage() {
   const { careers } = useContext(CareerContext); // TODO: API: Remove mock data
+  const { candidates } = useContext(CandidateContext); // TODO: API: Remove mock data
   const { id } = useParams();
   const [careerData, setCareerData] = useState({});
+  const [topApplicants, setTopApplicants] = useState([]);
+  const [recommendedCandidates, setRecommendedCandidates] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const career = careers.find(career => career.id === id); // TODO: API: Remove mock data
     setCareerData({ ...career, ...mockExtendedCareerData });
+    const filteredTopApplicants = candidates.filter(candidate => mockExtendedCareerData.topApplicants.includes(candidate.id)); // TODO: API: Remove mock data
+    setTopApplicants(filteredTopApplicants);
+    const filteredRecommendedCandidates = candidates.filter(candidate => mockExtendedCareerData.recommendedCandidates.includes(candidate.id)); // TODO: API: Remove mock data
+    setRecommendedCandidates(filteredRecommendedCandidates);
     setLoading(false);
   }, []);
   
   const locationString = `${careerData.location_city}, ${careerData.location_state}`;
   const onSiteString = careerData.onSite ? 'On-site' : 'Remote';
+  const salaryString = `${careerData.salaryMin} - ${careerData.salaryMax}`;
 
   const headerRowStyles = 'flex mb-10';
   const headerIconStyles = 'h-12 w-12 mr-3';
@@ -127,6 +137,7 @@ export default function CareerPage() {
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (
     <>
+      {/* Header */}
       <div className='flex items-start'>
         <img
           className='w-90 object-contain mr-20'
@@ -157,6 +168,7 @@ export default function CareerPage() {
           </div>
         </div>
       </div>
+      {/* Status */}
       <div>
         <h4 className='text-h4 text-black70% font-bold mb-12'>Status</h4>
         <div className='flex mb-16'>
@@ -166,8 +178,31 @@ export default function CareerPage() {
         </div>
       </div>
       <hr className='mb-24' />
-      <h4 className='font-bold text-h4 text-black70% mb-10'>Job Description</h4>
-      <p className='text-xl text-black70%'>{careerData.description}</p>
+      {/* Job Description */}
+      <h4 className='font-bold text-h4 text-black70% mb-12'>Job Description</h4>
+      <p className='text-xl text-black70% mb-20'>{ careerData.description }</p>
+      {/* Keywords */}
+      <h4 className='font-bold text-h4 text-black70% mb-12'>Keywords</h4>
+      <p className='text-xl font-bold text-black70% mb-12'>Skills:
+        <span className='italic ml-2'>{ careerData.skillList }</span>
+      </p>
+      <hr className='mb-24' />
+      {/* Salary */}
+      <h4 className='font-bold text-h4 text-black70% mb-12'>Salary Range</h4>
+      <p className='text-xl mb-28'>{ salaryString }</p>
+      <hr className='mb-24' />
+      {/* Top Applicants */}
+      <h4 className='font-bold text-h4 text-black70% mb-12'>Top Applicants</h4>
+      <ResultContainer
+        type='candidate'
+        results={topApplicants} />
+      <hr className='mb-24' />
+      {/* Recommended Candidates */}
+      <h4 className='font-bold text-h4 text-black70% mb-12'>Recommended Applicants</h4>
+      <ResultContainer
+        type='candidate'
+        results={recommendedCandidates} />
+      <hr className='mb-24' />
     </>
   )
 }
