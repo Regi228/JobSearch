@@ -34,8 +34,8 @@ const mockExtendedCareerData = {
     'b5a00114-1d3d-40f3-afb9-fc542fa22af6'
   ],
   recommendedCandidates: [ // ! ASK: Not in schema
-    'cb4f35ed-db88-410f-beb0-a6a449135f75',
-    'b5a00114-1d3d-40f3-afb9-fc542fa22af6'
+    '53dde141-ac80-4eee-af38-5497ee1c85d5',
+    'cb4f35ed-db88-410f-beb0-a6a449135f75'
   ],
   history: [ // ! ASK: Not in schema
     {
