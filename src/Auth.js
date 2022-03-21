@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Dashboard from './pages/Dashboard';
 import Candidate from './pages/Candidate';
 import Career from './pages/Career';
+import Company from './pages/Company';
 import AuthService from './services/auth';
 import SideNav from './components/SideNav';
 import { UserContext } from './services/UserContext';
@@ -37,6 +38,9 @@ export default function Auth() {
             <Route
               path='/careers/:id'
               element={<Career />} />
+            <Route
+              path='/companies/:id'
+              element={<Company />} />
           </Routes>
         </div>
       </main>
