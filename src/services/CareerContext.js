@@ -15,6 +15,16 @@ const mockJobsData = [
     specialty: 'Technology'
   },
   {
+    id: 'b25cf8b7-e171-4049-8e67-701b7b7b81c3',
+    title: 'Software Engineer',
+    company: 'Kum N Go',
+    logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/kumgo_2_eqbzbl.webp',
+    salaryRange: '$80k-$90k',
+    location: 'Remote',
+    listingAge: '1 month',
+    specialty: 'Technology'
+  },
+  {
     id: '2cb874e2-0510-405e-9491-183d2e0e26d7',
     title: 'Copywriter',
     company: 'OSU', // ! Not in schema yet
@@ -25,6 +35,26 @@ const mockJobsData = [
     onSite: false,
     listingAge: '1 month',
     specialty: 'Technology'
+  },
+  {
+    id: '07caa54e-d5f4-4b2a-95a3-7eeca90c06f5',
+    title: 'Project Manager',
+    company: 'GitWit',
+    logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/gitwit_2_vwj7ap.webp',
+    salaryRange: '$80k-$90k',
+    location: 'Tulsa, OK',
+    listingAge: '1 month',
+    specialty: 'Technology'
+  },
+  {
+    id: 'c79462d2-1950-4cc0-ba31-a21a566c3c9d',
+    title: 'Payroll Administrator',
+    company: 'Holberton',
+    logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/holberton_clipped_rev_1_2_oefmoi.webp',
+    salaryRange: '$80k-$90k',
+    location: 'Remote',
+    listingAge: '1 month',
+    specialty: 'Sales & Biz Dev'
   },
   {
     id: 'aa5a95d0-9222-45a2-aec1-0a8772e97a92',
