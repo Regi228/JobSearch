@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams,Link } from 'react-router-dom';
 import { FiEdit } from 'react-icons/fi';
-import { BsBuilding, BsCheck } from 'react-icons/bs';
+import { BsBuilding, BsCheckLg } from 'react-icons/bs';
 import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
 import { CareerContext } from '../../services/CareerContext';
@@ -64,11 +64,11 @@ function renderActiveIcon(isActive) {
   } else {
     return (
       <div className='flex items-center'>
-        <BsCheck
+        <BsCheckLg
           color='green'
-          className='w-12 h-12 mx-2' 
+          className='w-8 h-8 mx-2' 
         />
-        <p className='font-bold text-sm text-darkGreen'>Actively Looking</p>
+        <p className='font-bold text-xl text-darkGreen'>Active</p>
       </div>
     )
   }
