@@ -39,7 +39,7 @@ const mockExtendedCompanyData = {
 
 function renderEditIcon(id) {
   return (
-    <Link to={`/careers/edit/${id}`}>
+    <Link to={`/companies/edit/${id}`}>
       <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
     </Link>
   )
