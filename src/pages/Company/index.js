@@ -103,10 +103,12 @@ export default function Company() {
       <p className='text-xl mb-10'>{companyData.companyDescription}</p>
       <hr className={hrStyles} />
       {/* Active Jobs */}
-      <h4 className={sectionHeaderStyles}>Active Jobs</h4>
-      <ResultContainer
-        type='job'
-        results={activeCareers} />    
+      <div className='mb-24'>
+        <h4 className={sectionHeaderStyles}>Active Jobs</h4>
+        <ResultContainer
+          type='job'
+          results={activeCareers} />
+      </div>
     </>
   )
 }
