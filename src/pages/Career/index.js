@@ -1,5 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams,Link } from 'react-router-dom';
+import bullhornIcon from '../../assets/images/bullhorn.webp'
+import inTulsaIcon from '../../assets/images/inTulsa-logo.webp'
 import { FiEdit } from 'react-icons/fi';
 import { BsBuilding, BsCheckLg } from 'react-icons/bs';
 import { MdLocationOn } from 'react-icons/md';
@@ -63,7 +65,7 @@ function renderActiveIcon(isActive) {
     return null;
   } else {
     return (
-      <div className='flex items-center'>
+      <div className='flex items-center mr-20'>
         <BsCheckLg
           color='green'
           className='w-8 h-8 mx-2' 
@@ -79,7 +81,10 @@ function renderBullhornIcon(source) {
     return null;
   } else {
     return (
-      <div>Bullhorn</div>
+      <img 
+        src={bullhornIcon} 
+        alt='bullhorn' 
+        className='h-16 w-24 mr-20' />
     )
   }
 }
@@ -89,7 +94,13 @@ function renderFeaturedIcon(isFeatured) {
     return null;
   } else {
     return (
-      <div>Featured</div>
+      <div className='flex items-center mr-20'>
+        <img 
+          src={inTulsaIcon} 
+          alt='intulsa' 
+          className='mr-2' />
+        <p className='text-xl font-bold text-cyan'>Featured</p>
+      </div>
     )
   }
 }
@@ -147,7 +158,7 @@ export default function CareerPage() {
         </div>
       </div>
       <div>
-        <h4 className='text-h4 text-black70% font-bold'>Status</h4>
+        <h4 className='text-h4 text-black70% font-bold mb-12'>Status</h4>
         <div className='flex'>
           { renderActiveIcon(careerData.isActive) }
           { renderBullhornIcon(careerData.source) }
