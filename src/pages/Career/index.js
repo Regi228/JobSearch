@@ -10,6 +10,7 @@ import { CareerContext } from '../../services/CareerContext';
 import { CandidateContext } from '../../services/CandidateContext';
 import ResultContainer from '../../components/ResultContainer';
 import ReferralSearch from '../../components/ReferralSearch';
+import History from '../../components/History';
 
 const dateArr = [];
 for (let i = 0; i < 3; i++) {
@@ -131,9 +132,11 @@ export default function CareerPage() {
   const onSiteString = careerData.onSite ? 'On-site' : 'Remote';
   const salaryString = `${careerData.salaryMin} - ${careerData.salaryMax}`;
 
-  const headerRowStyles = 'flex mb-10';
-  const headerIconStyles = 'h-12 w-12 mr-3';
-  const headerRowTextStyles = 'text-xl font-bold';
+  const headerRowStyles = 'flex mb-10 ';
+  const headerIconStyles = 'h-12 w-12 mr-3 ';
+  const headerRowTextStyles = 'text-xl font-bold ';
+  const sectionHeaderStyles = 'font-bold text-h4 text-black70% mb-12 ';
+  const hrStyles = 'mb-24 ';
 
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (
@@ -171,43 +174,49 @@ export default function CareerPage() {
       </div>
       {/* Status */}
       <div>
-        <h4 className='text-h4 text-black70% font-bold mb-12'>Status</h4>
+        <h4 className={sectionHeaderStyles}>Status</h4>
         <div className='flex mb-16'>
           { renderActiveIcon(careerData.isActive) }
           { renderBullhornIcon(careerData.source) }
           { renderFeaturedIcon(careerData.isFeatured) }
         </div>
       </div>
-      <hr className='mb-24' />
+      <hr className={hrStyles} />
       {/* Job Description */}
-      <h4 className='font-bold text-h4 text-black70% mb-12'>Job Description</h4>
+      <h4 className={sectionHeaderStyles}>Job Description</h4>
       <p className='text-xl text-black70% mb-20'>{ careerData.description }</p>
       {/* Keywords */}
-      <h4 className='font-bold text-h4 text-black70% mb-12'>Keywords</h4>
+      <h4 className={sectionHeaderStyles}>Keywords</h4>
       <p className='text-xl font-bold text-black70% mb-12'>Skills:
         <span className='italic ml-2'>{ careerData.skillList }</span>
       </p>
-      <hr className='mb-24' />
+      <hr className={hrStyles} />
       {/* Salary */}
-      <h4 className='font-bold text-h4 text-black70% mb-12'>Salary Range</h4>
+      <h4 className={sectionHeaderStyles}>Salary Range</h4>
       <p className='text-xl mb-28'>{ salaryString }</p>
-      <hr className='mb-24' />
+      <hr className={hrStyles} />
       {/* Top Applicants */}
-      <h4 className='font-bold text-h4 text-black70% mb-12'>Top Applicants</h4>
+      <h4 className={sectionHeaderStyles}>Top Applicants</h4>
       <ResultContainer
         type='candidate'
         results={topApplicants} />
-      <hr className='mb-24' />
+      <hr className={hrStyles} />
       {/* Recommended Candidates */}
-      <h4 className='font-bold text-h4 text-black70% mb-12'>Recommended Applicants</h4>
+      <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
       <ResultContainer
         type='candidate'
         results={recommendedCandidates} />
-      <hr className='mb-24' />
+      <hr className={hrStyles} />
       {/* Refer Candidate(s) */}
-      <h4 className='font-bold text-h4 text-black70% mb-12'>Recommended Applicants</h4>
+      <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
       <ReferralSearch />
-      <hr className='mb-24' />
+      <hr className={hrStyles + 'mt-10'} />
+      {/* History */}
+      <History 
+        historyArr={careerData.history}
+        id={id}
+        headerStyles={sectionHeaderStyles}
+      />
     </>
   )
 }
