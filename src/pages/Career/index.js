@@ -159,12 +159,15 @@ export default function CareerPage() {
       </div>
       <div>
         <h4 className='text-h4 text-black70% font-bold mb-12'>Status</h4>
-        <div className='flex'>
+        <div className='flex mb-16'>
           { renderActiveIcon(careerData.isActive) }
           { renderBullhornIcon(careerData.source) }
           { renderFeaturedIcon(careerData.isFeatured) }
         </div>
       </div>
+      <hr className='mb-24' />
+      <h4 className='font-bold text-h4 text-black70% mb-10'>Job Description</h4>
+      <p className='text-xl text-black70%'>{careerData.description}</p>
     </>
   )
 }
