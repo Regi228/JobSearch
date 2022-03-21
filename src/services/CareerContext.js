@@ -10,7 +10,7 @@ const mockJobsData = [
     salaryRange: '$80k-$90k',
     location_city: 'Tulsa',
     location_state: 'OK',
-    onSite: false,
+    onSite: true,
     listingAge: '1 month',
     specialty: 'Technology'
   },
@@ -20,7 +20,9 @@ const mockJobsData = [
     company: 'Kum N Go',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/kumgo_2_eqbzbl.webp',
     salaryRange: '$80k-$90k',
-    location: 'Remote',
+    location_city: 'Tulsa',
+    location_state: 'OK',
+    onSite: false,
     listingAge: '1 month',
     specialty: 'Technology'
   },
@@ -32,7 +34,7 @@ const mockJobsData = [
     salaryRange: '$80k-$90k',
     location_city: 'Tulsa',
     location_state: 'OK',
-    onSite: false,
+    onSite: true,
     listingAge: '1 month',
     specialty: 'Technology'
   },
@@ -42,7 +44,9 @@ const mockJobsData = [
     company: 'GitWit',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/gitwit_2_vwj7ap.webp',
     salaryRange: '$80k-$90k',
-    location: 'Tulsa, OK',
+    location_city: 'Tulsa',
+    location_state: 'OK',
+    onSite: false,
     listingAge: '1 month',
     specialty: 'Technology'
   },
@@ -52,7 +56,9 @@ const mockJobsData = [
     company: 'Holberton',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/holberton_clipped_rev_1_2_oefmoi.webp',
     salaryRange: '$80k-$90k',
-    location: 'Remote',
+    location_city: 'Tulsa',
+    location_state: 'OK',
+    onSite: false,
     listingAge: '1 month',
     specialty: 'Sales & Biz Dev'
   },
