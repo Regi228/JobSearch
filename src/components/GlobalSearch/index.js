@@ -27,6 +27,6 @@ export default function GlobalSearch({ placeholder, handleNewResults }) {
 }
 
 GlobalSearch.propTypes = {
-  placeholder: PropTypes.string.isRequired,
+  placeholder: PropTypes.string,
   handleNewResults: PropTypes.func.isRequired
 }

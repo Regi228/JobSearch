@@ -48,7 +48,9 @@ export default function ExploreSearch() {
             alt="search icon"
             className='h-5/6'/>
         </div>
-        <SearchBar handleSearchChange={handleSearchChange} />
+        <SearchBar 
+          handleSearchChange={handleSearchChange}
+          placeholder='Search for companies or jobs...' />
       </div>
       {/* Filters */}
       <Filters handleFilterChange={handleFilterChange} />
