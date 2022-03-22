@@ -1,26 +1,32 @@
 import { useEffect, useState, useContext } from 'react';
 import SearchBar from '../SearchBar';
 import Filters from '../Filters';
-import ResultContainer from '../ResultContainer';
 import { CareerContext } from '../../services/CareerContext';
 import { CompanyContext } from '../../services/CompanyContext';
+import TabbedResultContainer from '../TabbedResultContainer';
 // TODO: import API
 
 export default function ExploreSearch() {
-  const { jobs } = useContext(CareerContext);
+  const { careers } = useContext(CareerContext);
   const { companies } = useContext(CompanyContext);
-  const [filteredJobs, setFilteredJobs] = useState([]);
+  const [dataObj, setDataObj] = useState({});
   const [loading, setLoading] = useState(true);
 
   // TODO: implement API to grab initial results
   useEffect(() => {
-    setFilteredJobs(jobs);
+    setDataObj({
+      jobs: careers,
+      companies: companies
+    });
     setLoading(false);
   }, []);
 
   function handleSearchChange(searchTerm) {
-    const filteredJobs = jobs.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
-    setFilteredJobs(filteredJobs);
+    const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
+    setDataObj((prevState) => ({
+      ...prevState,
+      jobs: filteredJobs
+    }));
   }
 
   // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
@@ -28,10 +34,10 @@ export default function ExploreSearch() {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     if ( choice === 'Any' ) {
-      setFilteredJobs(jobs);
+      setDataObj({...dataObj, jobs: careers});
     } else {
-      const filteredJobs = jobs.filter(job => job[filterType].includes(choice));
-      setFilteredJobs(filteredJobs);
+      const filteredJobs = careers.filter(job => job[filterType].includes(choice));
+      setDataObj({...dataObj, jobs: filteredJobs});
     }
   }
   
@@ -44,14 +50,9 @@ export default function ExploreSearch() {
       {/* Filters */}
       <Filters handleFilterChange={handleFilterChange} />
       {/* Search Results */}
-      <ResultContainer
-        header={'Jobs'}
-        results={filteredJobs}
-        type={'job'} />
-      <ResultContainer
-        header={'Companies'}
-        results={companies}
-        type={'company'} />
+      <TabbedResultContainer 
+        key={dataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
+        dataObj={dataObj} />
     </div>
   )
 }
