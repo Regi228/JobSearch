@@ -4,7 +4,8 @@ import ReactDOM from 'react-dom';
 import { BrowserRouter } from 'react-router-dom';
 import CandidateContext from './services/CandidateContext';
 import CompanyContext from './services/CompanyContext';
-import JobContext from './services/JobContext';
+import CareerContext from './services/CareerContext';
+import UserContext from './services/UserContext';
 import App from './App';
 import './index.css';
 
@@ -12,9 +13,11 @@ ReactDOM.render(
   <BrowserRouter>
     <CandidateContext>
       <CompanyContext>
-        <JobContext>
-          <App />
-        </JobContext>
+        <CareerContext>
+          <UserContext>
+            <App />
+          </UserContext>
+        </CareerContext>
       </CompanyContext>
     </CandidateContext>
   </BrowserRouter>,

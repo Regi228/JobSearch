@@ -2,14 +2,14 @@ import { useState, useEffect, useContext } from 'react';
 import PropTypes from 'prop-types';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import Stats from '../../../components/Stats';
-import { JobContext } from '../../../services/JobContext';
-import { CompanyContext } from '../../../services/CompanyContext';
 import { CandidateContext } from '../../../services/CandidateContext';
+import { CareerContext } from '../../../services/CareerContext';
+import { CompanyContext } from '../../../services/CompanyContext';
 
 export default function CoordinatorDashboard({ userType }) {
-  const { jobs } = useContext(JobContext);
-  const { companies } = useContext(CompanyContext);
   const { candidates } = useContext(CandidateContext);
+  const { careers } = useContext(CareerContext);
+  const { companies } = useContext(CompanyContext);
   const [dataObj, setDataObj] = useState({
     jobs: [],
     companies: [],
@@ -21,7 +21,7 @@ export default function CoordinatorDashboard({ userType }) {
     // TODO: API: Get data from API
     setTimeout(() => {
       setDataObj({
-        jobs: jobs,
+        jobs: careers,
         companies: companies,
         candidates: candidates,
       });

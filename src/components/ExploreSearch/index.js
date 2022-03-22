@@ -2,12 +2,12 @@ import { useEffect, useState, useContext } from 'react';
 import SearchBar from '../SearchBar';
 import Filters from '../Filters';
 import ResultContainer from '../ResultContainer';
-import { JobContext } from '../../services/JobContext';
+import { CareerContext } from '../../services/CareerContext';
 import { CompanyContext } from '../../services/CompanyContext';
 // TODO: import API
 
 export default function ExploreSearch() {
-  const { jobs } = useContext(JobContext);
+  const { jobs } = useContext(CareerContext);
   const { companies } = useContext(CompanyContext);
   const [filteredJobs, setFilteredJobs] = useState([]);
   const [loading, setLoading] = useState(true);
