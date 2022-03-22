@@ -55,7 +55,9 @@ export default function CandidateDashboard() {
         {/* Filters */}
         <Filters handleFilterChange={handleFilterChange} />
         {/* Search Results */}
-        <TabbedResultContainer dataObj={dataObj} />
+        <TabbedResultContainer 
+          key={dataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
+          dataObj={dataObj} />
       </div>
     </>
   )
