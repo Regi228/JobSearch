@@ -4,6 +4,7 @@ import Filters from '../Filters';
 import ResultContainer from '../ResultContainer';
 import { CareerContext } from '../../services/CareerContext';
 import { CompanyContext } from '../../services/CompanyContext';
+import searchWhite from '../../assets/images/search-white.webp';
 // TODO: import API
 
 export default function ExploreSearch() {
@@ -40,7 +41,15 @@ export default function ExploreSearch() {
   }
   return (
     <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
-      <SearchBar handleSearchChange={handleSearchChange} />
+      <div className="flex items-center justify-evenly p-4 mb-30 h-24 w-135 xs:w-160 lg:h-36 lg:w-210 bg-white border-solid border-2 border-lightGray rounded-2xl">
+        <div className="h-16 w-16 lg:h-24 lg:w-24 xs:ml-6 mr-10 bg-blue rounded-full flex justify-center items-center">
+          <img
+            src={searchWhite}
+            alt="search icon"
+            className='h-5/6'/>
+        </div>
+        <SearchBar handleSearchChange={handleSearchChange} />
+      </div>
       {/* Filters */}
       <Filters handleFilterChange={handleFilterChange} />
       {/* Search Results */}
