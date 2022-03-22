@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import inTulsaLogoText from '../../assets/images/inTulsa-logo-text.svg';
 import searchWhite from '../../assets/images/search-white.webp';
 import GlobalSearch from '../GlobalSearch';
+import accountIcon from '../../assets/images/account-icon-blue.svg';
 import * as ROUTES from '../../routes';
 
 export default function LoggedInNav() {
@@ -10,7 +11,7 @@ export default function LoggedInNav() {
     console.log(resultsArr);
   }
   return (
-    <nav className='h-30 flex justify-between items-center'>
+    <nav className='h-30 pl-16 pr-20 flex justify-between items-center'>
       <Link to={ROUTES.root}>
         <img
           src={inTulsaLogoText}
@@ -28,6 +29,20 @@ export default function LoggedInNav() {
         <GlobalSearch
           handleNewResults={handleNewResults}
         />
+      </div>
+      {/* Nav Menu */}
+      <div className=''>
+        <button className='h-18 w-40 px-6 flex items-center justify-between border-lightGray border-solid border-2 rounded-2xl'>
+          <div className='w-8 h-8 ml-1 flex flex-col justify-between'>
+            <div className='border-blue border-solid border-2'></div>
+            <div className='border-blue border-solid border-2'></div>
+            <div className='border-blue border-solid border-2'></div>
+          </div> 
+          <img
+            src={accountIcon}
+            alt='account icon'
+            className='h-5/6'/>
+        </button>
       </div>
     </nav>
   )

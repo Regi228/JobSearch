@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import * as ROUTES from '../../routes';
 import inTulsaLogo from '../../assets/images/inTulsa-logo.webp';
 import inTulsaLogoText from '../../assets/images/inTulsa-logo-text.svg';
-import accountIcon from '../../assets/images/account-icon.svg';
+import accountIcon from '../../assets/images/account-icon-white.svg';
 import useWindowDimensions from '../../hooks/windowDimensions';
 
 const lineStyle = 'h-0 border-white border-solid border mt-2.5';
