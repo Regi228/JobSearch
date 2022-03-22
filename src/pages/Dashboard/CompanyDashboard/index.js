@@ -9,10 +9,12 @@ export default function CompanyDashboard() {
   const [filteredCandidates, setFilteredCandidates] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // TODO: implement API to grab initial results
   useEffect(() => {
-    setFilteredCandidates(candidates);
-    setLoading(false);
+    // TODO: API: Get data from API
+    setTimeout(() => { // TODO: API: Remove when API is implemented
+      setFilteredCandidates(candidates);
+      setLoading(false);
+    }, 250);
   }, []);
 
   // TODO: Only works with one filter at a time, refactor to filter by all active filters at once

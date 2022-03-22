@@ -19,14 +19,14 @@ export default function CoordinatorDashboard({ userType }) {
 
   useEffect(() => {
     // TODO: API: Get data from API
-    setTimeout(() => {
+    setTimeout(() => { // TODO: API: Remove when API is implemented
       setDataObj({
         jobs: careers,
         companies: companies,
         candidates: candidates,
       });
       setIsLoading(false);
-    }, 500);
+    }, 250);
   }, []);
 
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';

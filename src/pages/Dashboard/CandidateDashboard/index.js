@@ -11,22 +11,19 @@ export default function CandidateDashboard() {
     jobs: [],
     companies: []
   });
-  const [allJobs, setAllJobs] = useState([]);
   const { careers } = useContext(CareerContext);
   const { companies } = useContext(CompanyContext);
   const [loading, setLoading] = useState(true);
 
-  // TODO: API: implement API to grab initial results
   useEffect(() => {
     // TODO: API: Get data from API
-    setTimeout(() => {
-      setAllJobs(careers);
+    setTimeout(() => { // TODO: API: Remove when API is implemented
       setDataObj({
         jobs: careers,
         companies: companies
       });
       setLoading(false);
-    }, 1000);
+    }, 250);
   }, []);
 
   // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
@@ -34,9 +31,9 @@ export default function CandidateDashboard() {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     if ( choice === 'Any' ) {
-      setDataObj({...dataObj, jobs: allJobs});
+      setDataObj({...dataObj, jobs: careers});
     } else {
-      const filteredJobs = allJobs.filter(job => job[filterType].includes(choice));
+      const filteredJobs = careers.filter(job => job[filterType].includes(choice));
       setDataObj({...dataObj, jobs: filteredJobs});
     }
   }
