@@ -94,6 +94,10 @@ module.exports = {
       borderWidth: {
         '1.5': '1.5px',
         '3': '3px',
+      },
+      maxWidth: {
+        '140': '35rem',
+        '300': '75rem'
       }
     },
     fontSize: {

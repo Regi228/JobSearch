@@ -4,7 +4,7 @@ import FileInput from './FileInput';
 import Dropdown from './Dropdown';
 import TypeaheadDropdown from './TypeaheadDropdown';
 
-const inputStyles = 'placeholder-blue text-sm font-bold w-full h-20 py-2 pl-2 sm:pl-6 mb-16 border-3 border-solid ';
+const inputStyles = 'placeholder-blue font-bold w-full h-20 py-2 pl-2 sm:pl-6 mb-16 border-3 border-solid ';
 const regularBorder = 'border-blue ';
 const errorBorder = 'border-rose-500 ';
 export default function FormInput({type, name, placeholder, value, onChange, choices, error}) {
