@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { MdLocationOn, MdCancel, MdCheckCircle } from 'react-icons/md';
 import { FaPhoneAlt } from 'react-icons/fa';
@@ -39,7 +40,27 @@ const iconStyles = 'w-12 h-12 mr-5 ';
 const subtextStyles = 'text-black70% text-xl ';
 const inputStyles = 'border-lightGray border-solid border-2 rounded-2xl pl-4 ';
 
-function EditHeaderContent({ candidateData }) {
+function EditHeaderForm({ candidateData }) {
+  const [formData, setFormData] = useState({
+    firstName: candidateData.firstName,
+    lastName: candidateData.lastName,
+    occupation: candidateData.occupation,
+    companyName: candidateData.companyName,
+    address_address1: candidateData.address_address1,
+    address_address2: candidateData.address_address2,
+    address_city: candidateData.address_city,
+    address_state: candidateData.address_state,
+    address_zip: candidateData.address_zip,
+    phone: candidateData.phone,
+    school: candidateData.school,
+    email: candidateData.email,
+  });
+
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setFormData({ ...formData, [name]: value });
+  }
+
   return (
     <>
       <div className='relative mr-12'>
@@ -60,6 +81,7 @@ function EditHeaderContent({ candidateData }) {
           </label>
           <input 
             type='text'
+            onChange={handleInputChange}
             id='name'
             placeholder={`${candidateData.firstName} ${candidateData.lastName}`}
             className={inputStyles + 'text-h5 w-full'} />
@@ -73,8 +95,23 @@ function EditHeaderContent({ candidateData }) {
           </label>
           <input 
             type='text'
+            onChange={handleInputChange}
             id='occupation' 
-            placeholder={`${candidateData.occupation} @ ${candidateData.companyName}`}
+            placeholder={candidateData.occupation}
+            className={inputStyles + 'text-h6 w-full'} />
+        </div>
+        {/* Company */}
+        <div className='mb-6'>
+          <label 
+            className='text-h6 text-blue w-full'
+            htmlFor='company'>
+          Company
+          </label>
+          <input 
+            type='text'
+            onChange={handleInputChange}
+            id='company' 
+            placeholder={candidateData.companyName}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Address */}
@@ -93,6 +130,7 @@ function EditHeaderContent({ candidateData }) {
               </label>
               <input 
                 type='text'
+                onChange={handleInputChange}
                 id='address-1'
                 placeholder={candidateData.address_address1}
                 className={inputStyles + 'ml-10 text-h6'} />
@@ -105,6 +143,7 @@ function EditHeaderContent({ candidateData }) {
               </label>
               <input 
                 type='text'
+                onChange={handleInputChange}
                 id='address-2'
                 placeholder={candidateData.address_address2}
                 className={inputStyles + 'ml-10 text-h6'} />
@@ -117,6 +156,7 @@ function EditHeaderContent({ candidateData }) {
               </label>
               <input 
                 type='text'
+                onChange={handleInputChange}
                 id='city'
                 placeholder={candidateData.address_city}
                 className={inputStyles + 'ml-10 text-h6'} />
@@ -129,6 +169,7 @@ function EditHeaderContent({ candidateData }) {
               </label>
               <input 
                 type='text'
+                onChange={handleInputChange}
                 id='state'
                 placeholder={candidateData.address_state}
                 className={inputStyles + 'ml-10 text-h6'} />
@@ -141,6 +182,7 @@ function EditHeaderContent({ candidateData }) {
               </label>
               <input 
                 type='text'
+                onChange={handleInputChange}
                 id='zip'
                 placeholder={candidateData.address_zip}
                 className={inputStyles + 'ml-10 text-h6'} />
@@ -159,6 +201,7 @@ function EditHeaderContent({ candidateData }) {
           </label>
           <input 
             type='text'
+            onChange={handleInputChange}
             id='phone'
             placeholder={candidateData.phone}
             className={inputStyles + 'ml-10 text-h6'} />
@@ -175,6 +218,7 @@ function EditHeaderContent({ candidateData }) {
           </label>
           <input 
             type='text'
+            onChange={handleInputChange}
             id='school'
             placeholder={candidateData.school}
             className={inputStyles + 'ml-10 text-h6'} />
@@ -191,6 +235,7 @@ function EditHeaderContent({ candidateData }) {
           </label>
           <input 
             type='text'
+            onChange={handleInputChange}
             id='email'
             placeholder={candidateData.email}
             className={inputStyles + 'ml-10 text-h6'} />
@@ -205,7 +250,7 @@ function EditHeaderContent({ candidateData }) {
   )
 }
 
-EditHeaderContent.propTypes = {
+EditHeaderForm.propTypes = {
   candidateData: PropTypes.shape({
     avatar_url: PropTypes.string.isRequired,
     firstName: PropTypes.string.isRequired,
@@ -289,7 +334,7 @@ export default function Header({ candidateData }) {
   return (
     <>
       <section className='flex w-full mb-10'>
-        <EditHeaderContent candidateData={candidateData} />
+        <EditHeaderForm candidateData={candidateData} />
       </section>
     </>
   )
