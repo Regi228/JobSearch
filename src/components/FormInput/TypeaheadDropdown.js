@@ -82,7 +82,7 @@ export default function TypeaheadDropdown({type, dropdownType, name, placeholder
 
   return (
     <div 
-      className='relative'
+      className='relative w-full'
       ref={menuRef}  
     >
       <input 
