@@ -2,14 +2,17 @@ import PropTypes from 'prop-types';
 import moneyIcon from '../assets/money-icon.webp';
 import remoteIcon from '../assets/wifi-icon.webp';
 import calendarIcon from '../assets/calendar-icon.webp';
+import { MdLocationOn } from 'react-icons/md';
 import Header from '../Header';
 
 function MobileContent({ data }) {
+
+  const remoteString = data.onSite ? 'Onsite' : 'Remote';
   return (
     <>
       <Header 
         company={data.company} 
-        location={data.location} 
+        location={remoteString} 
         isMobile={true} />
       <h3 className='text-lg'>{data.title}</h3>
       <h4 className='text-md text-black70%'>
@@ -27,12 +30,17 @@ MobileContent.propTypes = {
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
     company: PropTypes.string,
-    location: PropTypes.string,
+    location_city: PropTypes.string,
+    location_state: PropTypes.string,
+    onSite: PropTypes.bool,
     specialty: PropTypes.string
   }).isRequired
 }
 
 function DesktopContent({ data }) {
+
+  const locationString = `${data.location_city}, ${data.location_state}`;
+  const remoteString = data.onSite ? 'Onsite' : 'Remote';
   return (
     <>
       <Header 
@@ -42,8 +50,8 @@ function DesktopContent({ data }) {
         id='middle-row'
         className='flex justify-between'
       >
-        <p className='w-1/4 hidden md:block'>{data.company}</p>
-        <div className='w-1/4 flex'>
+        <p className='w-1/5 hidden md:block'>{data.company}</p>
+        <div className='w-1/5 flex'>
           <img
             src={moneyIcon}
             alt='money icon'
@@ -51,15 +59,19 @@ function DesktopContent({ data }) {
           />
           <p>{data.salaryRange}</p>
         </div>
-        <div className='w-1/4 flex'>
+        <div className='w-1/5 flex'>
+          <MdLocationOn className='w-10 h-10 mr-2' />
+          <p>{locationString}</p>
+        </div>
+        <div className='w-1/5 flex'>
           <img
             src={remoteIcon}
             alt='remote icon'
             className='max-w-10 max-h-10 mr-2' 
           />
-          <p>{data.location}</p>
+          <p>{remoteString}</p>
         </div>
-        <div className='w-1/4 flex'>
+        <div className='w-1/5 flex'>
           <img
             src={calendarIcon}
             alt='calendar icon'
@@ -83,7 +95,9 @@ DesktopContent.propTypes = {
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
     company: PropTypes.string,
-    location: PropTypes.string,
+    location_city: PropTypes.string,
+    location_state: PropTypes.string,
+    onSite: PropTypes.bool,
     specialty: PropTypes.string
   }).isRequired
 }
@@ -105,7 +119,8 @@ JobCompanyCardContent.propTypes = {
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
     company: PropTypes.string,
-    location: PropTypes.string,
+    location_city: PropTypes.string,
+    location_state: PropTypes.string,
     specialty: PropTypes.string
   }).isRequired,
   isMobile: PropTypes.bool.isRequired
