@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { MdLocationOn } from 'react-icons/md';
+import { MdLocationOn, MdCancel, MdCheckCircle } from 'react-icons/md';
 import { FaPhoneAlt } from 'react-icons/fa';
 import { FaUniversity } from 'react-icons/fa';
 import { IoIosMail } from 'react-icons/io';
@@ -38,6 +38,190 @@ function buildAddress(candidateData) {
 const iconStyles = 'w-12 h-12 mr-5 ';
 const subtextStyles = 'text-black70% text-xl ';
 const inputStyles = 'border-lightGray border-solid border-2 rounded-2xl pl-4 ';
+
+function EditHeaderContent({ candidateData }) {
+  return (
+    <>
+      <div className='relative mr-12'>
+        {/* Avatar */}
+        <img
+          className='w-100 h-100'
+          src={candidateData.avatar_url}
+          alt='Candidate Avatar' />
+        <FiEdit className='absolute top-0 right-0 h-12 w-12 stroke-blue' />
+      </div>
+      <div className='grow font-bold'>
+        {/* Name */}
+        <div className='mb-6'>
+          <label 
+            className='text-h4 text-blue w-full'
+            htmlFor='name'>
+          Name
+          </label>
+          <input 
+            type='text'
+            id='name'
+            placeholder={`${candidateData.firstName} ${candidateData.lastName}`}
+            className={inputStyles + 'text-h5 w-full'} />
+        </div>
+        {/* Occupation */}
+        <div className='mb-6'>
+          <label 
+            className='text-h6 text-blue w-full'
+            htmlFor='occupation'>
+          Occupation
+          </label>
+          <input 
+            type='text'
+            id='occupation' 
+            placeholder={`${candidateData.occupation} @ ${candidateData.companyName}`}
+            className={inputStyles + 'text-h6 w-full'} />
+        </div>
+        {/* Address */}
+        <div className='mb-10'>
+          <div className='flex items-center'>
+            <MdLocationOn
+              className={iconStyles + 'fill-blue'} />
+            <h2 className='text-h6 text-blue'>Location</h2>
+          </div>
+          <div className='flex flex-col'>
+            <div className='flex justify-between mb-4'>
+              <label 
+                className='text-h6 text-blue w-full'
+                htmlFor='address-1'>
+              Address 1:
+              </label>
+              <input 
+                type='text'
+                id='address-1'
+                placeholder={candidateData.address_address1}
+                className={inputStyles + 'ml-10 text-h6'} />
+            </div>
+            <div className='flex justify-between mb-4'>
+              <label 
+                className='text-h6 text-blue w-full'
+                htmlFor='address-2'>
+              Address 2:
+              </label>
+              <input 
+                type='text'
+                id='address-2'
+                placeholder={candidateData.address_address2}
+                className={inputStyles + 'ml-10 text-h6'} />
+            </div>
+            <div className='flex justify-between mb-4'>
+              <label 
+                className='text-h6 text-blue w-full'
+                htmlFor='city'>
+              City:
+              </label>
+              <input 
+                type='text'
+                id='city'
+                placeholder={candidateData.address_city}
+                className={inputStyles + 'ml-10 text-h6'} />
+            </div>
+            <div className='flex justify-between mb-4'>
+              <label 
+                className='text-h6 text-blue w-full'
+                htmlFor='state'>
+              State:
+              </label>
+              <input 
+                type='text'
+                id='state'
+                placeholder={candidateData.address_state}
+                className={inputStyles + 'ml-10 text-h6'} />
+            </div>
+            <div className='flex justify-between mb-4'>
+              <label 
+                className='text-h6 text-blue w-full'
+                htmlFor='zip'>
+              Zip:
+              </label>
+              <input 
+                type='text'
+                id='zip'
+                placeholder={candidateData.address_zip}
+                className={inputStyles + 'ml-10 text-h6'} />
+            </div>
+          </div>
+        </div>
+        {/* Phone */}
+        <div className='flex items-center justify-between mb-4'>
+          <label
+            className='text-h6 text-blue flex items-center'
+            htmlFor='phone'
+          >
+            <FaPhoneAlt
+              className={iconStyles + 'fill-blue'} />
+              Phone:
+          </label>
+          <input 
+            type='text'
+            id='phone'
+            placeholder={candidateData.phone}
+            className={inputStyles + 'ml-10 text-h6'} />
+        </div>
+        {/* School */}
+        <div className='flex items-center justify-between mb-4'>
+          <label
+            className='text-h6 text-blue flex items-center'
+            htmlFor='school'
+          >
+            <FaUniversity
+              className={iconStyles + 'fill-blue'} />
+              School:
+          </label>
+          <input 
+            type='text'
+            id='school'
+            placeholder={candidateData.school}
+            className={inputStyles + 'ml-10 text-h6'} />
+        </div>
+        {/* Email */}
+        <div className='flex items-center justify-between mb-4'>
+          <label
+            className='text-h6 text-blue flex items-center'
+            htmlFor='email'
+          >
+            <IoIosMail
+              className={iconStyles + 'fill-blue'} />
+              Email:
+          </label>
+          <input 
+            type='text'
+            id='email'
+            placeholder={candidateData.email}
+            className={inputStyles + 'ml-10 text-h6'} />
+        </div>
+        {/* Cancel/Save Buttons */}
+        <div className='flex justify-evenly mt-8'>
+          <MdCancel className='w-24 h-24 cursor-pointer fill-rose-500' />
+          <MdCheckCircle className='w-24 h-24 cursor-pointer fill-emerald-500' />
+        </div>
+      </div>
+    </>
+  )
+}
+
+EditHeaderContent.propTypes = {
+  candidateData: PropTypes.shape({
+    avatar_url: PropTypes.string.isRequired,
+    firstName: PropTypes.string.isRequired,
+    lastName: PropTypes.string.isRequired,
+    occupation: PropTypes.string.isRequired,
+    companyName: PropTypes.string.isRequired,
+    address_address1: PropTypes.string.isRequired,
+    address_address2: PropTypes.string,
+    address_city: PropTypes.string.isRequired,
+    address_state: PropTypes.string.isRequired,
+    address_zip: PropTypes.string.isRequired,
+    phone: PropTypes.string.isRequired,
+    school: PropTypes.string.isRequired,
+    email: PropTypes.string.isRequired
+  })
+}
 
 function HeaderContent({ candidateData }) {
   return (
@@ -104,8 +288,8 @@ HeaderContent.propTypes = {
 export default function Header({ candidateData }) {
   return (
     <>
-      <section className='flex w-full'>
-        <HeaderContent candidateData={candidateData} />
+      <section className='flex w-full mb-10'>
+        <EditHeaderContent candidateData={candidateData} />
       </section>
     </>
   )
