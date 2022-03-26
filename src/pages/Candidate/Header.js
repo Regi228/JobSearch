@@ -61,6 +61,15 @@ function EditHeaderForm({ candidateData }) {
     setFormData({ ...formData, [name]: value });
   }
 
+  const handleCancel = () => {
+    console.log('cancel');
+
+  }
+  const handleSubmit = () => {
+    console.log('submit');
+    console.log(formData);
+  }
+  
   return (
     <>
       <div className='relative mr-12'>
@@ -72,19 +81,35 @@ function EditHeaderForm({ candidateData }) {
         <FiEdit className='absolute top-0 right-0 h-12 w-12 stroke-blue' />
       </div>
       <div className='grow font-bold'>
-        {/* Name */}
+        {/* First Name */}
         <div className='mb-6'>
           <label 
-            className='text-h4 text-blue w-full'
-            htmlFor='name'>
-          Name
+            className='text-h6 text-blue w-full'
+            htmlFor='firstName'>
+          First Name
           </label>
           <input 
             type='text'
             onChange={handleInputChange}
-            id='name'
-            placeholder={`${candidateData.firstName} ${candidateData.lastName}`}
-            className={inputStyles + 'text-h5 w-full'} />
+            id='firstName'
+            name='firstName'
+            placeholder={candidateData.firstName}
+            className={inputStyles + 'text-h6 w-full'} />
+        </div>
+        {/* Last Name */}
+        <div className='mb-6'>
+          <label 
+            className='text-h6 text-blue w-full'
+            htmlFor='lastName'>
+          Last Name
+          </label>
+          <input 
+            type='text'
+            onChange={handleInputChange}
+            id='lastName'
+            name='lastName'
+            placeholder={candidateData.lastName}
+            className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Occupation */}
         <div className='mb-6'>
@@ -97,6 +122,7 @@ function EditHeaderForm({ candidateData }) {
             type='text'
             onChange={handleInputChange}
             id='occupation' 
+            name='occupation' 
             placeholder={candidateData.occupation}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
@@ -104,13 +130,14 @@ function EditHeaderForm({ candidateData }) {
         <div className='mb-6'>
           <label 
             className='text-h6 text-blue w-full'
-            htmlFor='company'>
+            htmlFor='companyName'>
           Company
           </label>
           <input 
             type='text'
             onChange={handleInputChange}
-            id='company' 
+            id='companyName' 
+            name='companyName' 
             placeholder={candidateData.companyName}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
@@ -125,65 +152,70 @@ function EditHeaderForm({ candidateData }) {
             <div className='flex justify-between mb-4'>
               <label 
                 className='text-h6 text-blue w-full'
-                htmlFor='address-1'>
+                htmlFor='address_address1'>
               Address 1:
               </label>
               <input 
                 type='text'
                 onChange={handleInputChange}
-                id='address-1'
+                id='address_address1'
+                name='address_address1'
                 placeholder={candidateData.address_address1}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
               <label 
                 className='text-h6 text-blue w-full'
-                htmlFor='address-2'>
+                htmlFor='address_address2'>
               Address 2:
               </label>
               <input 
                 type='text'
                 onChange={handleInputChange}
-                id='address-2'
+                id='address_address2'
+                name='address_address2'
                 placeholder={candidateData.address_address2}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
               <label 
                 className='text-h6 text-blue w-full'
-                htmlFor='city'>
+                htmlFor='address_city'>
               City:
               </label>
               <input 
                 type='text'
                 onChange={handleInputChange}
-                id='city'
+                id='address_city'
+                name='address_city'
                 placeholder={candidateData.address_city}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
               <label 
                 className='text-h6 text-blue w-full'
-                htmlFor='state'>
+                htmlFor='address_state'>
               State:
               </label>
               <input 
                 type='text'
                 onChange={handleInputChange}
-                id='state'
+                id='address_state'
+                name='address_state'
                 placeholder={candidateData.address_state}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
               <label 
                 className='text-h6 text-blue w-full'
-                htmlFor='zip'>
+                htmlFor='address_zip'>
               Zip:
               </label>
               <input 
                 type='text'
                 onChange={handleInputChange}
-                id='zip'
+                id='address_zip'
+                name='address_zip'
                 placeholder={candidateData.address_zip}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
@@ -242,8 +274,12 @@ function EditHeaderForm({ candidateData }) {
         </div>
         {/* Cancel/Save Buttons */}
         <div className='flex justify-evenly mt-8'>
-          <MdCancel className='w-24 h-24 cursor-pointer fill-rose-500' />
-          <MdCheckCircle className='w-24 h-24 cursor-pointer fill-emerald-500' />
+          <MdCancel 
+            className='w-24 h-24 cursor-pointer fill-rose-500'
+            onClick={handleCancel} />
+          <MdCheckCircle 
+            className='w-24 h-24 cursor-pointer fill-emerald-500'
+            onClick={handleSubmit} />
         </div>
       </div>
     </>
