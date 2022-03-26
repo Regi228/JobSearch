@@ -18,10 +18,12 @@ function renderBullHornIcon() {
   );
 }
 
-function renderAdditionalIcons() {
+function renderAdditionalIcons(setEditMode) {
   return <div className='flex'>
     { renderBullHornIcon() }
-    <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
+    <FiEdit 
+      className='h-20 w-20 ml-4 stroke-blue cursor-pointer'
+      onClick={() => setEditMode(true)} />
   </div>;
 }
 
@@ -40,7 +42,7 @@ function buildAddress(candidateData) {
 const iconStyles = 'w-12 h-12 mr-5 ';
 const subtextStyles = 'text-black70% text-xl ';
 
-function HeaderContent({ candidateData }) {
+function HeaderContent({ candidateData, setEditMode }) {
   return (
     <>
       <img
@@ -50,7 +52,7 @@ function HeaderContent({ candidateData }) {
       <div className='grow font-bold'>
         <div className='flex items-center justify-between'>
           <h2 className='text-h2'>{candidateData.firstName} {candidateData.lastName}</h2>
-          { renderAdditionalIcons() }
+          { renderAdditionalIcons(setEditMode) }
         </div>
         <p className={subtextStyles + 'mb-10'}>{candidateData.occupation} @ {candidateData.companyName}</p>
         <div className='flex items-center mb-10'>
@@ -99,14 +101,16 @@ HeaderContent.propTypes = {
     phone: PropTypes.string.isRequired,
     school: PropTypes.string.isRequired,
     email: PropTypes.string.isRequired
-  })
+  }),
+  setEditMode: PropTypes.func.isRequired
 }
 
 function renderHeaderContent(candidateData, editMode, setEditMode) {
   if (editMode) {
     return <EditHeaderForm 
       candidateData={candidateData} 
-      setEditMode={setEditMode} />
+      setEditMode={setEditMode}
+      iconStyles={iconStyles} />
   }
   return <HeaderContent 
     candidateData={candidateData}

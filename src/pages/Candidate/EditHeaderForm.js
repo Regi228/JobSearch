@@ -6,7 +6,7 @@ import { FaUniversity } from 'react-icons/fa';
 import { IoIosMail } from 'react-icons/io';
 import { FiEdit } from 'react-icons/fi';
 
-export default function EditHeaderForm({ candidateData, iconStyles }) {
+export default function EditHeaderForm({ candidateData, setEditMode, iconStyles }) {
   const [formData, setFormData] = useState({
     firstName: candidateData.firstName,
     lastName: candidateData.lastName,
@@ -29,11 +29,12 @@ export default function EditHeaderForm({ candidateData, iconStyles }) {
 
   const handleCancel = () => {
     console.log('cancel');
-
+    setEditMode(false);
   }
   const handleSubmit = () => {
     console.log('submit');
     console.log(formData);
+    setEditMode(false);
   }
   
   const inputStyles = 'border-lightGray border-solid border-2 rounded-2xl pl-4 ';
@@ -270,5 +271,6 @@ EditHeaderForm.propTypes = {
     school: PropTypes.string.isRequired,
     email: PropTypes.string.isRequired
   }),
+  setEditMode: PropTypes.func.isRequired,
   iconStyles: PropTypes.string.isRequired,
 }
