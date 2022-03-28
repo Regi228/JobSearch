@@ -8,14 +8,13 @@ import { CareerContext } from '../../../services/CareerContext';
 import { CompanyContext } from '../../../services/CompanyContext';
 // TODO: import API
 
-function renderFilters( activeTab, handleFilterChange, jobsData ) {
+function renderFilters( activeTab, handleFilterChange ) {
   if ( activeTab === 'jobs' ) {
     return (
       <Filters 
         handleFilterChange={handleFilterChange}
         marginBottom='10'
         filterType='jobs'
-        dataArr={jobsData}
       />
     )
   } else {
@@ -83,7 +82,7 @@ export default function CandidateDashboard() {
           <SearchBar 
             handleSearchChange={handleSearchChange}
             marginBottom='14' />
-          { renderFilters( activeTab, handleFilterChange, dataObj.jobs ) }
+          { renderFilters( activeTab, handleFilterChange ) }
         </div>
         {/* Search Results */}
         <TabbedResultContainer 
