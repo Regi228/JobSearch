@@ -41,7 +41,10 @@ export default function CompanyDashboard() {
       <h2 className={headerStyles + 'mb-12'}>Candidate Recommendations for you</h2>
       <div className={containerStyles}>
         {/* Filters */}
-        <Filters handleFilterChange={handleFilterChange} />
+        <Filters 
+          handleFilterChange={handleFilterChange}
+          filterType='candidates'
+          marginBottom='16' />
         {/* Search Results */}
         <div className={containerStyles}>
           <TabbedResultContainer dataObj={ { candidates: filteredCandidates } } />
