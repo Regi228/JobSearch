@@ -105,6 +105,7 @@ export default function CoordinatorDashboard({ userType }) {
       <div className='w-full mb-10'>
         <SearchBar 
           setSearchTerm={setSearchTerm}
+          placeholder={`Search ${activeTab}...`}
           marginBottom='14' />
         { renderFilters( activeTab, handleFilterChange ) }
       </div>
