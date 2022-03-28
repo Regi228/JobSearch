@@ -2,17 +2,6 @@ import PropTypes from 'prop-types';
 import searchWhite from './assets/search-white.webp';
 
 export default function SearchBar({ searchTerm, setSearchTerm, placeholder, marginBottom }) {
-  // TODO: implement useState to hide search icon on focus
-
-  function handleSearchChange(newSearchInput) {
-    const delayDebounceFn = setTimeout(() => {
-      // Send Axios request here
-      setSearchTerm(newSearchInput);
-    }, 300)
-
-    return () => clearTimeout(delayDebounceFn)
-  }
-  
   let containerStyles = 'flex items-center justify-evenly p-4 h-24 w-135 xs:w-160 lg:h-36 lg:w-210 bg-white border-solid border-2 border-lightGray rounded-2xl ';
   if ( marginBottom ) {
     containerStyles += `mb-${marginBottom} `;
@@ -30,7 +19,7 @@ export default function SearchBar({ searchTerm, setSearchTerm, placeholder, marg
         type='text'
         placeholder={ placeholder || 'Search for companies or jobs...' }
         value={ searchTerm }
-        onChange={(e) => handleSearchChange(e.target.value)}
+        onChange={(e) => setSearchTerm(e.target.value)}
         className={'flex-1 h-5/6 xs:placeholder:text-md lg:placeholder:text-xl'} />
     </div>
   )
