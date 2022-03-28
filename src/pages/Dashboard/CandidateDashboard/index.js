@@ -13,6 +13,7 @@ function renderFilters( activeTab, handleFilterChange ) {
     return (
       <Filters 
         handleFilterChange={handleFilterChange}
+        marginBottom='20'
         filterType='Job'
       />
     )
