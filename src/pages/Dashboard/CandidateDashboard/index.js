@@ -2,6 +2,7 @@ import Stats from '../../../components/Stats';
 import { useEffect, useState, useContext } from 'react';
 import LoadingSpinner from '../../../components/LoadingSpinner';
 import Filters from '../../../components/Filters';
+import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CareerContext } from '../../../services/CareerContext';
 import { CompanyContext } from '../../../services/CompanyContext';
@@ -38,6 +39,16 @@ export default function CandidateDashboard() {
       setDataObj({...dataObj, jobs: filteredJobs});
     }
   }
+
+  function handleSearchChange(searchTerm) {
+    const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
+    const filteredCompanies = companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase()));
+
+    setDataObj({
+      jobs: filteredJobs,
+      companies: filteredCompanies
+    });
+  }
   
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
@@ -51,7 +62,16 @@ export default function CandidateDashboard() {
       <h2 className={headerStyles + 'mb-12'}>Recommended for you</h2>
       <div className={containerStyles}>
         {/* Filters */}
-        <Filters handleFilterChange={handleFilterChange} />
+        <div className='flex justify-between items-end flex-wrap'>
+          <SearchBar 
+            handleSearchChange={handleSearchChange}
+            type='small' />
+          <div className='w-1/2'>
+            <Filters 
+              handleFilterChange={handleFilterChange}
+              wrap={true} />
+          </div>
+        </div>
         {/* Search Results */}
         <TabbedResultContainer 
           key={dataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
