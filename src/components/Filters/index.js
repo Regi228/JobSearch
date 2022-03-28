@@ -182,7 +182,7 @@ function renderFiltersByType(handleFilterChange, filterType) {
 }
 
 export default function Filters({ handleFilterChange, marginBottom, filterType }) {
-  let containerStyles = 'flex flex-col md:flex-row justify-between w-full ';
+  let containerStyles = 'flex flex-col md:flex-row justify-between w-full max-w-400 ';
   if ( marginBottom ) {
     containerStyles += `mb-${marginBottom} `;
   }
