@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import searchWhite from './assets/search-white.webp';
 import useWindowDimensions from '../../hooks/windowDimensions'; // Need because placeholder text in Tailwind isn't responsive for some reason?
 
-export default function SearchBar({ handleSearchChange, marginBottom }) {
+export default function SearchBar({ handleSearchChange, placeholder, marginBottom }) {
   // TODO: implement useState to hide search icon on focus
   const [searchTerm, setSearchTerm] = useState('');
   const { width } = useWindowDimensions();
@@ -32,7 +32,7 @@ export default function SearchBar({ handleSearchChange, marginBottom }) {
       </div>
       <input
         type='text'
-        placeholder='Search for companies or jobs...'
+        placeholder={ placeholder || 'Search for companies or jobs...' }
         onChange={(e) => setSearchTerm(e.target.value)}
         className={'flex-1 h-5/6 placeholder-' + (width < 480 ? '16' : width < 1024 ? '18' : '24')} />
     </div>
@@ -41,5 +41,6 @@ export default function SearchBar({ handleSearchChange, marginBottom }) {
 
 SearchBar.propTypes = {
   handleSearchChange: PropTypes.func.isRequired,
+  placeholder: PropTypes.string,
   marginBottom: PropTypes.string
 }
