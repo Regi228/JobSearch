@@ -1,6 +1,7 @@
 import { useEffect, useState, useContext } from 'react';
 import LoadingSpinner from '../../../components/LoadingSpinner';
 import Filters from '../../../components/Filters';
+import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CandidateContext } from '../../../services/CandidateContext';
 // TODO: import API
@@ -29,6 +30,17 @@ export default function CompanyDashboard() {
       setFilteredCandidates(filteredCandidates);
     }
   }
+
+  function handleSearchChange(searchTerm) {
+    // Filter candidates where search term is found in first name or last name
+    const filteredCandidates = candidates.filter(candidate => ( 
+      candidate.firstName.toLowerCase().includes(searchTerm.toLowerCase()) 
+        || 
+      candidate.lastName.toLowerCase().includes(searchTerm.toLowerCase()) 
+    ));
+
+    setFilteredCandidates(filteredCandidates);
+  }
   
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
@@ -41,13 +53,21 @@ export default function CompanyDashboard() {
       <h2 className={headerStyles + 'mb-12'}>Candidate Recommendations for you</h2>
       <div className={containerStyles}>
         {/* Filters */}
-        <Filters 
-          handleFilterChange={handleFilterChange}
-          filterType='candidates'
-          marginBottom='16' />
+        <div className='w-full mb-10'>
+          <SearchBar 
+            handleSearchChange={handleSearchChange}
+            placeholder='Search by name...'
+            marginBottom='14' />
+          <Filters 
+            handleFilterChange={handleFilterChange}
+            filterType='candidates'
+            marginBottom='16' />
+        </div>
         {/* Search Results */}
         <div className={containerStyles}>
-          <TabbedResultContainer dataObj={ { candidates: filteredCandidates } } />
+          <TabbedResultContainer 
+            key={filteredCandidates} // Needed to trigger re-render when filteredCandidates changes
+            dataObj={ { candidates: filteredCandidates } } />
         </div>
       </div>
     </>
