@@ -108,6 +108,11 @@ function filterChoicesByType(filterType) {
     };
   } else if ( filterType === 'candidates' ) {
     return {
+      'Location': [
+        'Any',
+        'Remote',
+        'Tulsa, OK'
+      ],
       'Category': [
         'Any',
         'Finance',
@@ -123,11 +128,6 @@ function filterChoicesByType(filterType) {
         'Mid',
         'Senior',
         'Executive'
-      ],
-      'Location': [
-        'Any',
-        'Remote',
-        'Tulsa, OK'
       ],
       'Relocation': [
         'Any',
@@ -164,9 +164,8 @@ function filterChoicesByType(filterType) {
   }
 }
 
-function renderFiltersByType(handleFilterChange, filterType, dataArr) {
-  console.log(dataArr);
-  let filtersObj = filterChoicesByType(filterType, dataArr);
+function renderFiltersByType(handleFilterChange, filterType) {
+  let filtersObj = filterChoicesByType(filterType);
 
   return Object.entries(filtersObj).map( (entry) => {
     const [filterName, choices] = entry;
@@ -182,7 +181,7 @@ function renderFiltersByType(handleFilterChange, filterType, dataArr) {
   })
 }
 
-export default function Filters({ handleFilterChange, marginBottom, filterType, dataArr }) {
+export default function Filters({ handleFilterChange, marginBottom, filterType }) {
   let containerStyles = 'flex flex-col md:flex-row justify-between w-full ';
   if ( marginBottom ) {
     containerStyles += `mb-${marginBottom} `;
@@ -190,24 +189,19 @@ export default function Filters({ handleFilterChange, marginBottom, filterType, 
 
   return (
     <div className={ containerStyles }>
-      <div className='flex justify-between items-center pr-6 md:pr-0'>
-        <h5 className='font-bold text-xl mb-8'>Filters:</h5>
+      <div className='flex justify-between items-start pr-6 md:pr-0'>
+        <h5 className='font-bold text-xl mb-8 mt-2'>Filters:</h5>
         <BsChevronDown className='md:hidden' />
       </div>
-      <div className='flex flex-wrap md:flex-nowrap'>
-        { renderFiltersByType(handleFilterChange, filterType, dataArr) }
+      <div className='flex flex-wrap'>
+        { renderFiltersByType(handleFilterChange, filterType) }
       </div>
     </div>
   )
 }
 
-Filters.defaultProps = {
-  dataArr: [],
-}
-
 Filters.propTypes = {
   handleFilterChange: PropTypes.func.isRequired,
   marginBottom: PropTypes.string,
-  filterType: PropTypes.string.isRequired,
-  dataArr: PropTypes.arrayOf(PropTypes.object).isRequired
+  filterType: PropTypes.string.isRequired
 }
