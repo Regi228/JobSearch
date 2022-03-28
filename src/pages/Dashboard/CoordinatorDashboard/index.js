@@ -75,6 +75,11 @@ export default function CoordinatorDashboard({ userType }) {
 
     }
   }, [searchTerm, activeTab]);
+  
+  /* CLEAR SEARCH TERM ON TAB SWITCH */
+  useEffect(() => {
+    setSearchTerm('');
+  }, [activeTab]);
 
   // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
   function handleFilterChange(filterType, choice) {
@@ -104,8 +109,9 @@ export default function CoordinatorDashboard({ userType }) {
       {/* Filters */}
       <div className='w-full mb-10'>
         <SearchBar 
+          searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
-          placeholder={`Search ${activeTab}...`}
+          placeholder={`Search for ${activeTab}...`}
           marginBottom='14' />
         { renderFilters( activeTab, handleFilterChange ) }
       </div>

@@ -61,7 +61,12 @@ export default function CandidateDashboard() {
       setDataObj({...dataObj, companies: filteredCompanies});
   
     }
-  }, [searchTerm, activeTab]);
+  }, [searchTerm]);
+  
+  /* CLEAR SEARCH TERM ON TAB SWITCH */
+  useEffect(() => {
+    setSearchTerm('');
+  }, [activeTab]);
 
   // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
   function handleFilterChange(filterType, choice) {
@@ -89,7 +94,9 @@ export default function CandidateDashboard() {
         {/* Filters */}
         <div className='w-full mb-10'>
           <SearchBar 
+            searchTerm={searchTerm}
             setSearchTerm={setSearchTerm}
+            placeholder={`Search for ${activeTab}...`}
             marginBottom='14' />
           { renderFilters( activeTab, handleFilterChange ) }
         </div>
