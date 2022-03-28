@@ -14,7 +14,7 @@ function renderFilters( activeTab, handleFilterChange ) {
       <Filters 
         handleFilterChange={handleFilterChange}
         marginBottom='10'
-        filterType='Job'
+        filterType='jobs'
       />
     )
   } else {
