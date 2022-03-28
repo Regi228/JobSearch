@@ -8,13 +8,26 @@ import { CareerContext } from '../../../services/CareerContext';
 import { CompanyContext } from '../../../services/CompanyContext';
 // TODO: import API
 
+function renderFilters( activeTab, handleFilterChange ) {
+  if ( activeTab === 'jobs' ) {
+    return (
+      <Filters 
+        handleFilterChange={handleFilterChange}
+        filterType='Job'
+      />
+    )
+  }
+}
+
 export default function CandidateDashboard() {
+  const { careers } = useContext(CareerContext);
+  const { companies } = useContext(CompanyContext);
+  /* STATE */
   const [dataObj, setDataObj] = useState({
     jobs: [],
     companies: []
   });
-  const { careers } = useContext(CareerContext);
-  const { companies } = useContext(CompanyContext);
+  const [activeTab, setActiveTab] = useState('jobs');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -66,14 +79,14 @@ export default function CandidateDashboard() {
           <SearchBar 
             handleSearchChange={handleSearchChange}
             marginBottom='14' />
-          <Filters 
-            handleFilterChange={handleFilterChange}
-            marginBottom='20' />
+          { renderFilters( activeTab, handleFilterChange ) }
         </div>
         {/* Search Results */}
         <TabbedResultContainer 
           key={dataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
-          dataObj={dataObj} />
+          dataObj={dataObj}
+          activeTab={activeTab}
+          setParentActiveTabState={setActiveTab} />
       </div>
     </>
   )

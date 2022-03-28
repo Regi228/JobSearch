@@ -17,7 +17,7 @@ function getTypeByTabName(tabName) {
   }
 }
 
-export default function TabbedResultContainer({ dataObj }) {
+export default function TabbedResultContainer({ dataObj, setParentActiveTabState }) {
   const availableTabs = Object.keys(dataObj).map(key => key); // Capitalize first letter of each key on dataObj
   const [activeTab, setActiveTab] = useState(availableTabs[0]);
   const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5));
@@ -28,6 +28,9 @@ export default function TabbedResultContainer({ dataObj }) {
 
   function handleTabClick(tab) {
     setActiveTab(tab);
+    if ( setParentActiveTabState ) {
+      setParentActiveTabState(tab);
+    }
   }
 
   const resultsContainerStyles = 'border-solid border-2 border-blue rounded-2xl';
@@ -71,4 +74,5 @@ export default function TabbedResultContainer({ dataObj }) {
 
 TabbedResultContainer.propTypes = {
   dataObj: PropTypes.objectOf(PropTypes.array).isRequired,
+  setParentActiveTabState: PropTypes.func
 }
