@@ -50,7 +50,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
   return (
     <div
       ref={menuRef}
-      className='relative ml-10 mb-4'>
+      className='relative mb-4 ml-10'>
       <div
         id='title-wrapper'
         onClick={() => setShowDropdown(showDropdown => !showDropdown)}
@@ -76,7 +76,7 @@ Filter.propTypes = {
   handleFilterChange: PropTypes.func.isRequired
 }
 
-export default function Filters({ handleFilterChange }) {
+export default function Filters({ handleFilterChange, marginBottom }) {
   const locationChoices = [
     'Any',
     'Remote',
@@ -95,8 +95,13 @@ export default function Filters({ handleFilterChange }) {
     'Last 90 days'
   ];
 
+  let containerStyles = 'flex flex-col md:flex-row justify-between w-full ';
+  if ( marginBottom ) {
+    containerStyles += `mb-${marginBottom} `;
+  }
+
   return (
-    <div className='flex flex-col md:flex-row justify-between items-center w-full mb-10'>
+    <div className={ containerStyles }>
       <div className='flex justify-between items-center pr-6 md:pr-0'>
         <h5 className='font-bold text-xl mb-8'>Filters:</h5>
         <BsChevronDown className='md:hidden' />
@@ -120,5 +125,6 @@ export default function Filters({ handleFilterChange }) {
 }
 
 Filters.propTypes = {
-  handleFilterChange: PropTypes.func.isRequired
+  handleFilterChange: PropTypes.func.isRequired,
+  marginBottom: PropTypes.string,
 }

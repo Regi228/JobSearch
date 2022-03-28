@@ -66,11 +66,9 @@ export default function CandidateDashboard() {
           <SearchBar 
             handleSearchChange={handleSearchChange}
             type='small' />
-          <div className='w-1/2'>
-            <Filters 
-              handleFilterChange={handleFilterChange}
-              wrap={true} />
-          </div>
+          <Filters 
+            handleFilterChange={handleFilterChange}
+            marginBottom='30' />
         </div>
         {/* Search Results */}
         <TabbedResultContainer 
