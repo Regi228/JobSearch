@@ -30,6 +30,7 @@ export default function CandidateDashboard() {
     jobs: [],
     companies: []
   });
+  const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('jobs');
   const [loading, setLoading] = useState(true);
 
@@ -44,6 +45,24 @@ export default function CandidateDashboard() {
     }, 250);
   }, []);
 
+  /* FILTER RESULTS BY SEARCH TERM ON TAB OR SEARCH TERM CHANGE */
+  useEffect(() => {
+    // Set dataObj based on activeTab
+    if ( activeTab === 'jobs' ) {
+      // Filter jobs where search term is found in title
+      const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
+        
+      setDataObj({...dataObj, jobs: filteredJobs});
+  
+    } else {
+      // Filter companies where search term is found in name
+      const filteredCompanies = companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase()));
+      console.log(filteredCompanies);
+      setDataObj({...dataObj, companies: filteredCompanies});
+  
+    }
+  }, [searchTerm, activeTab]);
+
   // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
   function handleFilterChange(filterType, choice) {
     filterType = filterType.replace(' ', '');
@@ -54,16 +73,6 @@ export default function CandidateDashboard() {
       const filteredJobs = careers.filter(job => job[filterType].includes(choice));
       setDataObj({...dataObj, jobs: filteredJobs});
     }
-  }
-
-  function handleSearchChange(searchTerm) {
-    const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
-    const filteredCompanies = companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase()));
-
-    setDataObj({
-      jobs: filteredJobs,
-      companies: filteredCompanies
-    });
   }
   
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
@@ -80,7 +89,7 @@ export default function CandidateDashboard() {
         {/* Filters */}
         <div className='w-full mb-10'>
           <SearchBar 
-            handleSearchChange={handleSearchChange}
+            setSearchTerm={setSearchTerm}
             marginBottom='14' />
           { renderFilters( activeTab, handleFilterChange ) }
         </div>

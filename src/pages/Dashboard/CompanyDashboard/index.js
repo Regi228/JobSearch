@@ -9,6 +9,7 @@ import { CandidateContext } from '../../../services/CandidateContext';
 export default function CompanyDashboard() {
   const { candidates } = useContext(CandidateContext);
   const [filteredCandidates, setFilteredCandidates] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -31,7 +32,7 @@ export default function CompanyDashboard() {
     }
   }
 
-  function handleSearchChange(searchTerm) {
+  useEffect(()=> {
     // Filter candidates where search term is found in first name or last name
     const filteredCandidates = candidates.filter(candidate => ( 
       candidate.firstName.toLowerCase().includes(searchTerm.toLowerCase()) 
@@ -40,7 +41,7 @@ export default function CompanyDashboard() {
     ));
 
     setFilteredCandidates(filteredCandidates);
-  }
+  }, [searchTerm]);
   
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
@@ -55,7 +56,7 @@ export default function CompanyDashboard() {
         {/* Filters */}
         <div className='w-full mb-10'>
           <SearchBar 
-            handleSearchChange={handleSearchChange}
+            setSearchTerm={setSearchTerm}
             placeholder='Search by name...'
             marginBottom='14' />
           <Filters 
