@@ -16,6 +16,8 @@ function renderFilters( activeTab, handleFilterChange ) {
         filterType='Job'
       />
     )
+  } else {
+    return null;
   }
 }
 
