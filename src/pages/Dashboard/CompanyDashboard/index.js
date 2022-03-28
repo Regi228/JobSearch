@@ -56,6 +56,7 @@ export default function CompanyDashboard() {
         {/* Filters */}
         <div className='w-full mb-10'>
           <SearchBar 
+            searchTerm={searchTerm}
             setSearchTerm={setSearchTerm}
             placeholder='Search by name...'
             marginBottom='14' />
