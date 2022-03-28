@@ -76,7 +76,7 @@ Filter.propTypes = {
   handleFilterChange: PropTypes.func.isRequired
 }
 
-function filterChoicesByType(filterType, dataArr) {
+function filterChoicesByType(filterType) {
   if ( filterType === 'jobs' ) {
     return {
       'Remote': [
@@ -106,6 +106,59 @@ function filterChoicesByType(filterType, dataArr) {
         'Company Partners'
       ]
     };
+  } else if ( filterType === 'candidates' ) {
+    return {
+      'Category': [
+        'Any',
+        'Finance',
+        'Marketing',
+        'Operations',
+        'Other',
+        'Sales & Biz Dev',
+        'Software & Engineering'
+      ],
+      'Seniority': [
+        'Any',
+        'Early',
+        'Mid',
+        'Senior',
+        'Executive'
+      ],
+      'Location': [
+        'Any',
+        'Remote',
+        'Tulsa, OK'
+      ],
+      'Relocation': [
+        'Any',
+        'Yes',
+        'No'
+      ],
+      'Remote Pref': [
+        'Any',
+        'Remote',
+        'Hybrid',
+        'On Site'
+      ],
+      'Employ Type': [
+        'Any',
+        'Full Time',
+        'Part Time',
+        'Contract'
+      ],
+      'US Authorized': [
+        'Any',
+        'Yes',
+        'No'
+      ],
+      'Education': [
+        'Any',
+        'High School',
+        'Associates',
+        'Bachelors',
+        'Masters'
+      ]
+    }
   } else {
     return {};
   }
@@ -120,7 +173,7 @@ function renderFiltersByType(handleFilterChange, filterType, dataArr) {
 
     return (
       <Filter
-        key={choices}
+        key={filterName}
         filterType={filterName}
         choices={choices}
         handleFilterChange={handleFilterChange}
