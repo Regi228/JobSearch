@@ -1,4 +1,5 @@
 import { useEffect, useState, useContext } from 'react';
+import LoadingSpinner from '../../../components/LoadingSpinner';
 import Filters from '../../../components/Filters';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CandidateContext } from '../../../services/CandidateContext';
@@ -33,7 +34,7 @@ export default function CompanyDashboard() {
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
 
   if (loading) {
-    return <div>Loading...</div>
+    return <LoadingSpinner />
   }
   return (
     <>

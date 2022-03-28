@@ -1,5 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
 import PropTypes from 'prop-types';
+import LoadingSpinner from '../../../components/LoadingSpinner';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import Stats from '../../../components/Stats';
 import { CandidateContext } from '../../../services/CandidateContext';
@@ -32,7 +33,9 @@ export default function CoordinatorDashboard({ userType }) {
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
 
-  if ( isLoading ) { return <div>Loading...</div> }
+  if ( isLoading ) { 
+    return <LoadingSpinner /> 
+  }
   return (
     <>
       <Stats 

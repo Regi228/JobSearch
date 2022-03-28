@@ -1,5 +1,6 @@
 import Stats from '../../../components/Stats';
 import { useEffect, useState, useContext } from 'react';
+import LoadingSpinner from '../../../components/LoadingSpinner';
 import Filters from '../../../components/Filters';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CareerContext } from '../../../services/CareerContext';
@@ -42,7 +43,7 @@ export default function CandidateDashboard() {
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
 
   if (loading) {
-    return <div>Loading...</div>
+    return <LoadingSpinner />
   }
   return (
     <>
