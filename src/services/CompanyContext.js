@@ -5,7 +5,7 @@ const mockCompaniesData = [
   {
     id: '3b7bf6bc-16de-4014-92d6-d1cbee1bc4d5',
     title: 'Kum N Go',
-    company: 'Kum N Go',
+    name: 'Kum N Go',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/kumgo_2_eqbzbl.webp',
     location: 'Tulsa, OK',
     jobs_count: 12,
@@ -15,7 +15,7 @@ const mockCompaniesData = [
   {
     id: '05dbac7b-bf38-47ce-a8e1-d13ceebd8ee8',
     title: 'Hobby Lobby',
-    company: 'Hobby Lobby',
+    name: 'Hobby Lobby',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/hobbylobby_2_mqj2jl.webp',
     location: 'Tulsa, OK',
     jobs_count: 12,
@@ -25,7 +25,7 @@ const mockCompaniesData = [
   {
     id: 'd4c0d062-37cd-4691-b223-e09e75a638f9',
     title: 'OSU',
-    company: 'OSU',
+    name: 'OSU',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/osu-logo_clipped_rev_1_3_kkpczy.webp',
     location: 'Tulsa, OK',
     jobs_count: 12,
@@ -35,7 +35,7 @@ const mockCompaniesData = [
   {
     id: 'a5fa075b-90c3-4dad-97ef-87d6c2cc0922',
     title: 'GitWit',
-    company: 'GitWit',
+    name: 'GitWit',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/gitwit_2_vwj7ap.webp',
     location: 'Tulsa, OK',
     jobs_count: 10,
@@ -45,7 +45,7 @@ const mockCompaniesData = [
   {
     id: '36534b9b-c225-4a59-9286-8d4203d582db',
     title: 'Holberton',
-    company: 'Holberton',
+    name: 'Holberton',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/holberton_clipped_rev_1_2_oefmoi.webp',
     location: 'Tulsa, OK',
     jobs_count: 8,
@@ -55,7 +55,7 @@ const mockCompaniesData = [
   {
     id: 'b0eda365-79b5-4e2b-8674-642f09f56eb2',
     title: 'Paycom',
-    company: 'Paycom',
+    name: 'Paycom',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/paycom_3_luhlrq.webp',
     location: 'Tulsa, OK',
     jobs_count: 8,
