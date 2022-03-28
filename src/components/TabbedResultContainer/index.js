@@ -26,6 +26,10 @@ export default function TabbedResultContainer({ dataObj, setParentActiveTabState
     setActiveData(dataObj[activeTab].slice(0, 5));
   }, [activeTab]);
 
+  useEffect(() => { // Ensures re-render if dataObj prop changes (i.e. search input changes)
+    setActiveData(dataObj[activeTab].slice(0, 5));
+  }, [dataObj]);
+
   function handleTabClick(tab) {
     setActiveTab(tab);
     if ( setParentActiveTabState ) {
