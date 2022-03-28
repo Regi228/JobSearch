@@ -59,16 +59,16 @@ export default function CandidateDashboard() {
   return (
     <>
       <Stats headerStyles={headerStyles} />
-      <h2 className={headerStyles + 'mb-12'}>Recommended for you</h2>
+      <h2 className={headerStyles + 'mb-16'}>Recommended for you</h2>
       <div className={containerStyles}>
         {/* Filters */}
-        <div className='flex justify-between items-end flex-wrap'>
+        <div className='w-full'>
           <SearchBar 
             handleSearchChange={handleSearchChange}
-            type='small' />
+            marginBottom='14' />
           <Filters 
             handleFilterChange={handleFilterChange}
-            marginBottom='30' />
+            marginBottom='20' />
         </div>
         {/* Search Results */}
         <TabbedResultContainer 

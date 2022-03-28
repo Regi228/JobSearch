@@ -46,7 +46,9 @@ export default function ExploreSearch() {
   }
   return (
     <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
-      <SearchBar handleSearchChange={handleSearchChange} />
+      <SearchBar 
+        handleSearchChange={handleSearchChange}
+        marginBottom='30' />
       {/* Filters */}
       <Filters handleFilterChange={handleFilterChange} />
       {/* Search Results */}

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import searchWhite from './assets/search-white.webp';
 import useWindowDimensions from '../../hooks/windowDimensions'; // Need because placeholder text in Tailwind isn't responsive for some reason?
 
-export default function SearchBar({ handleSearchChange }) {
+export default function SearchBar({ handleSearchChange, marginBottom }) {
   // TODO: implement useState to hide search icon on focus
   const [searchTerm, setSearchTerm] = useState('');
   const { width } = useWindowDimensions();
@@ -17,8 +17,13 @@ export default function SearchBar({ handleSearchChange }) {
     return () => clearTimeout(delayDebounceFn)
   }, [searchTerm])
   
+  let containerStyles = 'flex items-center justify-evenly p-4 h-24 w-135 xs:w-160 lg:h-36 lg:w-210 bg-white border-solid border-2 border-lightGray rounded-2xl ';
+  if ( marginBottom ) {
+    containerStyles += `mb-${marginBottom} `;
+  }
+
   return (
-    <div className='flex items-center justify-evenly p-4 mb-30 h-24 w-135 xs:w-160 lg:h-36 lg:w-210 bg-white border-solid border-2 border-lightGray rounded-2xl'>
+    <div className={ containerStyles }>
       <div className='h-16 w-16 lg:h-24 lg:w-24 xs:ml-6 mr-10 bg-blue rounded-full flex justify-center items-center'>
         <img
           src={searchWhite}
@@ -35,5 +40,6 @@ export default function SearchBar({ handleSearchChange }) {
 }
 
 SearchBar.propTypes = {
-  handleSearchChange: PropTypes.func.isRequired
+  handleSearchChange: PropTypes.func.isRequired,
+  marginBottom: PropTypes.string
 }
