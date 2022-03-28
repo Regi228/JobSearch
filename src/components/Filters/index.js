@@ -76,25 +76,60 @@ Filter.propTypes = {
   handleFilterChange: PropTypes.func.isRequired
 }
 
-export default function Filters({ handleFilterChange, marginBottom }) {
-  const locationChoices = [
-    'Any',
-    'Remote',
-    'Tulsa, OK'
-  ];
-  const specialtyChoices = [
-    'Any',
-    'Technology',
-    'Sales & Biz Dev'
-  ];
-  const listingAgeChoices = [
-    'Any',
-    'Last 7 days',
-    'Last 14 days',
-    'Last 30 days',
-    'Last 90 days'
-  ];
+function filterChoicesByType(filterType, dataArr) {
+  if ( filterType === 'jobs' ) {
+    return {
+      'Remote': [
+        'Any',
+        'Remote',
+        'On Site'
+      ],
+      'Career Level': [
+        'Any',
+        'Early',
+        'Mid',
+        'Senior',
+        'Executive'
+      ],
+      'Category': [
+        'Any',
+        'Finance',
+        'Marketing',
+        'Operations',
+        'Other',
+        'Sales & Biz Dev',
+        'Software & Engineering'
+      ],
+      'Relationship': [
+        'Any',
+        'InTulsa Featured',
+        'Company Partners'
+      ]
+    };
+  } else {
+    return {};
+  }
+}
 
+function renderFiltersByType(handleFilterChange, filterType, dataArr) {
+  console.log(dataArr);
+  let filtersObj = filterChoicesByType(filterType, dataArr);
+
+  return Object.entries(filtersObj).map( (entry) => {
+    const [filterName, choices] = entry;
+
+    return (
+      <Filter
+        key={choices}
+        filterType={filterName}
+        choices={choices}
+        handleFilterChange={handleFilterChange}
+      />
+    )
+  })
+}
+
+export default function Filters({ handleFilterChange, marginBottom, filterType, dataArr }) {
   let containerStyles = 'flex flex-col md:flex-row justify-between w-full ';
   if ( marginBottom ) {
     containerStyles += `mb-${marginBottom} `;
@@ -107,18 +142,7 @@ export default function Filters({ handleFilterChange, marginBottom }) {
         <BsChevronDown className='md:hidden' />
       </div>
       <div className='flex flex-wrap md:flex-nowrap'>
-        <Filter
-          filterType='Location'
-          choices={locationChoices}
-          handleFilterChange={handleFilterChange} />
-        <Filter
-          filterType='Specialty'
-          choices={specialtyChoices}
-          handleFilterChange={handleFilterChange} />
-        <Filter
-          filterType='Listing Age'
-          choices={listingAgeChoices}
-          handleFilterChange={handleFilterChange} />
+        { renderFiltersByType(handleFilterChange, filterType, dataArr) }
       </div>
     </div>
   )
@@ -127,4 +151,6 @@ export default function Filters({ handleFilterChange, marginBottom }) {
 Filters.propTypes = {
   handleFilterChange: PropTypes.func.isRequired,
   marginBottom: PropTypes.string,
+  filterType: PropTypes.string.isRequired,
+  dataArr: PropTypes.arrayOf(PropTypes.object).isRequired
 }
