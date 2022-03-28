@@ -201,6 +201,10 @@ export default function Filters({ handleFilterChange, marginBottom, filterType, 
   )
 }
 
+Filters.defaultProps = {
+  dataArr: [],
+}
+
 Filters.propTypes = {
   handleFilterChange: PropTypes.func.isRequired,
   marginBottom: PropTypes.string,
