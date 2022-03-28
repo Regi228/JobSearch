@@ -13,7 +13,7 @@ function renderFilters( activeTab, handleFilterChange ) {
     return (
       <Filters 
         handleFilterChange={handleFilterChange}
-        marginBottom='20'
+        marginBottom='10'
         filterType='Job'
       />
     )
@@ -78,7 +78,7 @@ export default function CandidateDashboard() {
       <h2 className={headerStyles + 'mb-16'}>Recommended for you</h2>
       <div className={containerStyles}>
         {/* Filters */}
-        <div className='w-full'>
+        <div className='w-full mb-10'>
           <SearchBar 
             handleSearchChange={handleSearchChange}
             marginBottom='14' />
