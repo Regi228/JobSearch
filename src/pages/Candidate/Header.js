@@ -19,11 +19,15 @@ function renderBullHornIcon() {
 }
 
 function renderAdditionalIcons(setEditMode) {
+  const handleClick = () => {
+    setEditMode(true);
+  }
+
   return <div className='flex'>
     { renderBullHornIcon() }
     <FiEdit 
       className='h-20 w-20 ml-4 stroke-blue cursor-pointer'
-      onClick={() => setEditMode(true)} />
+      onClick={handleClick} />
   </div>;
 }
 
