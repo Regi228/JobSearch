@@ -32,6 +32,9 @@ function Filter({ filterType, choices, handleFilterChange }) {
 
   const menuRef = useRef(null);
 
+  function handleContainerClick() {
+    setShowDropdown(showDropdown => !showDropdown);
+  }
   // TODO: Get filter to work with listing age
   function handleChoiceClick(choice) {
     setShowDropdown(false);
@@ -54,7 +57,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
       className='relative ml-10 mb-4'>
       <div
         id='title-wrapper'
-        onClick={() => setShowDropdown(showDropdown => !showDropdown)}
+        onClick={handleContainerClick}
         className={filterStyles}>
         {filterType === 'Location' && 
           <MdLocationOn
