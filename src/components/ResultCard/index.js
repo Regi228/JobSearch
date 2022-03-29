@@ -6,28 +6,6 @@ import CompanyCardContent from './CompanyContent';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import * as ROUTES from '../../routes';
 
-function renderCardContent(type, data, isMobile) {
-  if ( type === 'candidate' ) {
-    return <CandidateCardContent
-      type={type}
-      data={data}
-      isMobile={isMobile}
-    />
-  } else if ( type === 'job' ) {
-    return <JobCardContent
-      type={type}
-      data={data} 
-      isMobile={isMobile}
-    />
-  } else if ( type === 'company' ) {
-    return <CompanyCardContent
-      type={type}
-      data={data} 
-      isMobile={isMobile}
-    />
-  }
-}
-
 export default function ResultCard( { type, data } ) {
   const { width } = useWindowDimensions();
   const isMobile = width < 640;
@@ -75,4 +53,26 @@ ResultCard.propTypes = {
     location: PropTypes.string,
     title: PropTypes.string,
   }).isRequired
+}
+
+function renderCardContent(type, data, isMobile) {
+  if ( type === 'candidate' ) {
+    return <CandidateCardContent
+      type={type}
+      data={data}
+      isMobile={isMobile}
+    />
+  } else if ( type === 'job' ) {
+    return <JobCardContent
+      type={type}
+      data={data} 
+      isMobile={isMobile}
+    />
+  } else if ( type === 'company' ) {
+    return <CompanyCardContent
+      type={type}
+      data={data} 
+      isMobile={isMobile}
+    />
+  }
 }
