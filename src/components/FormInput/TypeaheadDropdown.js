@@ -67,7 +67,7 @@ export default function TypeaheadDropdown(props) {
     onChange, 
     baseStyles, 
     inputHeight} = props;
-    
+
   const [inputValue, setInputValue] = useState('');
   const [filteredChoices, setFilteredChoices] = useState(choices);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -93,6 +93,14 @@ export default function TypeaheadDropdown(props) {
     }
   }, [inputValue]);
 
+  function handleInputChange(event) {
+    setInputValue(event.target.value);
+  }
+
+  function handleListClick() {
+    setDropdownOpen(dropdownOpen => !dropdownOpen);
+  }
+
   return (
     <div 
       className='relative w-full'
@@ -104,8 +112,8 @@ export default function TypeaheadDropdown(props) {
         placeholder={placeholder}
         value={inputValue}
         className={baseStyles + inputHeight + 'mb-2'}
-        onClick={() => setDropdownOpen(dropdownOpen => !dropdownOpen)}
-        onChange={(e) => setInputValue(e.target.value)}
+        onClick={handleListClick}
+        onChange={handleInputChange}
       />
       { renderDropdown(dropdownType, dropdownOpen, filteredChoices, currentChosen, handleClick, inputHeight) }
     </div>
