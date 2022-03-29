@@ -1,23 +1,27 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
-function formatDate(date) {
-  const dateObj = new Date(date);
+function isTodayOrYesterday(dateObj) {
+  let returnObj = {
+    isToday: false,
+    isYesterday: false
+  }
 
-  // Compare dates to check if they are the same day
   const today = new Date();
+  
   // if year and month are the same, check if today or yesterday
-  let isToday = false;
-  let isYesterday = false;
   if ( dateObj.getFullYear() === today.getFullYear() && dateObj.getMonth() === today.getMonth() ) {
     if ( dateObj.getDate() === today.getDate() ) {
-      isToday = true;
+      returnObj.isToday = true;
     } else if ( dateObj.getDate() === today.getDate() - 1 ) {
-      isYesterday = true;
+      returnObj.isYesterday = true;
     }
   }
-  
-  // Format date
+
+  return returnObj;
+}
+
+function formatDateByDay(isToday, isYesterday, dateObj) {
   const time = dateObj.toLocaleTimeString();
   const timeWithoutSeconds = time.replace(/(.*)\D\d+/, '$1')
   if ( isToday ) {
@@ -40,6 +44,17 @@ function formatDate(date) {
 
     return `${month} ${concatenateOrdinal(day)}, ${timeWithoutSeconds}`;
   }
+}
+
+function formatDateString(date) {
+  const dateObj = new Date(date);
+
+  // Check if date is today or yesterday
+  const { isToday, isYesterday } = isTodayOrYesterday(dateObj);
+  
+  // Format date
+  const formattedDate = formatDateByDay(isToday, isYesterday, dateObj);
+  return formattedDate;
 }
 
 function renderMessage(historyObj) {
@@ -65,7 +80,7 @@ function renderMessage(historyObj) {
 export default function HistoryItem({ historyObj }) {
   return (
     <article className='mb-10'>
-      <p className='text-md text-blue font-bold'>{ formatDate(historyObj.createdAt) }</p>
+      <p className='text-md text-blue font-bold'>{ formatDateString(historyObj.createdAt) }</p>
       { renderMessage(historyObj) }
     </article>
   )
