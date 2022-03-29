@@ -46,6 +46,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
 
   const dropdownBorder = showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl';
   const filterWidth = filterType === 'Location' ? ' w-72' : ' w-56';
+  const filterStyles = 'flex items-center pl-4 h-20 border-lightGray cursor-pointer' + dropdownBorder + filterWidth;
 
   return (
     <div
@@ -54,7 +55,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
       <div
         id='title-wrapper'
         onClick={() => setShowDropdown(showDropdown => !showDropdown)}
-        className={'flex items-center pl-4 h-20 border-lightGray cursor-pointer' + dropdownBorder + filterWidth}>
+        className={filterStyles}>
         {filterType === 'Location' && 
           <MdLocationOn
             className='w-10 h-10 mr-1' 
