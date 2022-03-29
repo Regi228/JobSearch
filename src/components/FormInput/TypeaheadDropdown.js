@@ -45,9 +45,10 @@ function renderList(choices, handleClick) {
 function renderDropdown(dropdownType, dropdownOpen, choices, currentChosen, handleClick, inputHeight) {
   const filteredChoices = choices.filter(choice => !currentChosen.includes(choice));
   const offsetY = inputHeight.split('-')[1];
+  const containerStyles = 'absolute scrollbar-hide flex flex-wrap overflow-y-auto w-full max-h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10 left-0 top-' + offsetY;
   if (dropdownOpen) {
     return (
-      <div className={'absolute scrollbar-hide flex flex-wrap overflow-y-auto w-full max-h-120 p-2 bg-white rounded-b-2xl shadow-resultCardShadow z-10 left-0 top-' + offsetY}>
+      <div className={containerStyles}>
         { renderChosen(dropdownType, currentChosen, handleClick) }
         { dropdownType === 'tags' ? renderTags(filteredChoices, handleClick) : renderList(filteredChoices, handleClick) }
       </div>
