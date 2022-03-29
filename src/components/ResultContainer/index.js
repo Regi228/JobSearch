@@ -1,8 +1,7 @@
 import PropTypes from 'prop-types';
 import ResultCard from '../ResultCard';
 import ViewAllLink from '../ViewAllLink';
-// TODO: Add "View Job" button if logged in
-// import AuthService from '../../services/auth';
+import { pluralizedTypes } from '../../utils/constants';
 
 export default function ResultContainer({header, results, type, limit}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
@@ -21,14 +20,7 @@ export default function ResultContainer({header, results, type, limit}) {
       return null;
     }
     
-    let pluralizedType = '';
-    if ( type === 'candidate' ) {
-      pluralizedType = 'candidates';
-    } else if ( type === 'job' ) {
-      pluralizedType = 'careers';
-    } else if ( type === 'company' ) {
-      pluralizedType = 'companies';
-    }
+    let pluralizedType = pluralizedTypes[type];
     const capitalizedType = pluralizedType.charAt(0).toUpperCase() + pluralizedType.slice(1);
 
     return <ViewAllLink
