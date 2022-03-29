@@ -46,7 +46,17 @@ function renderChoices(choices, currentChosen, isOpen, handleClick) {
   }
 }
 
-export default function Dropdown({ type, name, placeholder, choices, currentChosen, onChange, baseStyles, inputHeight }) {
+export default function Dropdown(props) {
+  const { 
+    baseStyles, 
+    choices, 
+    currentChosen, 
+    inputHeight,
+    name, 
+    onChange, 
+    placeholder, 
+    type } = props;
+    
   const [isOpen, setIsOpen] = useState(false);
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
