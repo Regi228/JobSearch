@@ -40,7 +40,11 @@ export default function ChoiceListItem({ job, handleClick, isLastItem }) {
 }
 
 ChoiceListItem.propTypes = {
-  job: PropTypes.object.isRequired,
+  job: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    logo: PropTypes.string,
+    name: PropTypes.string,
+  }).isRequired,
   handleClick: PropTypes.func.isRequired,
   isLastItem: PropTypes.bool
 }
