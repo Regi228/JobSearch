@@ -33,7 +33,9 @@ export default function ResultCard( { type, data } ) {
   const isMobile = width < 640;
 
   const articlePadding = type === 'candidate' ? 'sm:py-8' : 'sm:py-12';
+  const linkStyles = 'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 ' + articlePadding;
   const cardImage = data.logo || data.avatar_url;
+  const altText = `${data.company} logo`;
   
   let linkTo = '';
   if ( type === 'candidate' ) {
@@ -46,13 +48,13 @@ export default function ResultCard( { type, data } ) {
 
   return (
     <Link
-      to={linkTo}
-      className={'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 ' + articlePadding}
+      to={ linkTo }
+      className={ linkStyles }
     >
       <div className='flex h-full justify-center mr-6 w-25%'>
         <img
           src={ cardImage }
-          alt={`${data.company} logo`}
+          alt={ altText }
           className='object-contain' 
         />
       </div>
