@@ -22,24 +22,24 @@ function renderChosen(dropdownType, currentChosen, handleClick) {
   )
 }
 
-function renderTags(choices, handleClick) {
-  return choices.map(choice => 
-    <ChoiceTag 
-      label={choice} 
-      isActive={false} 
-      handleClick={handleClick}
-      key={choice} />
-  )
-}
-
-function renderList(choices, handleClick) {
-  return choices.map((choice, index) => 
-    <ChoiceListItem 
-      job={choice}
-      handleClick={handleClick}
-      isLastItem={index === choices.length - 1}
-      key={choice.id} />
-  )
+function renderTagsOrListItems(dropdownType, choices, handleClick) {
+  if ( dropdownType === 'tags' ) {
+    return choices.map(choice => 
+      <ChoiceTag 
+        label={choice} 
+        isActive={false} 
+        handleClick={handleClick}
+        key={choice} />
+    )
+  } else { // dropdownType === 'list'
+    return choices.map((choice, index) => 
+      <ChoiceListItem 
+        job={choice}
+        handleClick={handleClick}
+        isLastItem={index === choices.length - 1}
+        key={choice.id} />
+    )
+  }
 }
 
 function renderDropdown(dropdownType, dropdownOpen, choices, currentChosen, handleClick, inputHeight) {
@@ -50,7 +50,7 @@ function renderDropdown(dropdownType, dropdownOpen, choices, currentChosen, hand
     return (
       <div className={containerStyles}>
         { renderChosen(dropdownType, currentChosen, handleClick) }
-        { dropdownType === 'tags' ? renderTags(filteredChoices, handleClick) : renderList(filteredChoices, handleClick) }
+        { renderTagsOrListItems(dropdownType, filteredChoices, handleClick) }
       </div>
     )
   }
