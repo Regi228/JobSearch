@@ -1,18 +1,17 @@
 import PropTypes from 'prop-types';
 import universityIcon from '../assets/university-icon.webp';
 import linkedinIcon from '../assets/linkedIn-black.webp';
-import greenCheckmark from '../assets/green-check.webp';
+import { BsCheckLg } from 'react-icons/bs';
 import warmIcon from '../assets/bullseye.webp';
-import locationIcon from '../../../assets/images/location-icon.webp';
+import { MdLocationOn } from 'react-icons/md';
 
 function renderActive(isLooking) {
   if ( isLooking ) {
     return (
       <div className='flex items-center'>
-        <img
-          src={greenCheckmark}
-          alt='checkmark'
-          className='max-w-12 max-h-12 mx-2' 
+        <BsCheckLg
+          color='green'
+          className='w-12 h-12 p-2.5 mx-2' 
         />
         <p className='font-bold text-sm text-darkGreen'>Actively Looking</p>
       </div>
@@ -66,15 +65,13 @@ export default function CandidateCardContent({ data, isMobile }) {
             <h4 className={headerStyles}>
               { data.firstName + ' ' + data.lastName }
             </h4>
-            <a
-              className='flex w-12 h-12'
-              href={data.linkedin_url}>
+            <div className='flex w-12 h-12'>
               <img
                 src={linkedinIcon}
                 alt='linkedIn icon'
                 className='w-12 h-12' 
               />
-            </a>
+            </div>
           </div>
           { /* Actively Looking or Warm Lead image */ }
           { renderActiveOrWarm(data.isLooking, data.isWarm)}
@@ -82,10 +79,9 @@ export default function CandidateCardContent({ data, isMobile }) {
         <p className='hidden md:block font-bold text-md text-black70%'>{data.occupation + ' @ ' + data.companyName}</p>
         <div className='flex justify-between items-start text-black70%'>
           <div className='w-1/4 flex'>
-            <img
-              src={locationIcon}
-              alt='location icon'
-              className='max-w-10 max-h-10 mr-1' 
+            <MdLocationOn
+              className='w-10 h-10 mr-1' 
+              color='lightGray'
             />
             <p className='font-bold text-sm'>{data.address_city + ', ' + data.address_state}</p>
           </div>

@@ -4,11 +4,13 @@ import linkedinIcon from '../assets/linkedIn-black.webp';
 import Header from '../Header';
 
 function MobileContent({ data }) {
+  
+  const locationString = `${data.address_city}, ${data.address_state}`;
   return (
     <>
       <Header 
         company={data.company} 
-        location={data.location} 
+        location={locationString} 
         isMobile={true} />
       <h3 className='text-lg'>{data.title}</h3>
       <div className='flex justify-between xs:justify-start text-md text-black70%'>
@@ -41,12 +43,15 @@ MobileContent.propTypes = {
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
     company: PropTypes.string,
-    location: PropTypes.string,
+    address_city: PropTypes.string,
+    address_state: PropTypes.string,
     specialty: PropTypes.string
   }).isRequired
 }
 
 function DesktopContent({ data }) {
+
+  const locationString = `${data.address_city}, ${data.address_state}`;
   return (
     <>
       <Header 
@@ -56,32 +61,25 @@ function DesktopContent({ data }) {
         id='middle-row'
         className='flex justify-between'
       >
-        <p className='w-1/4 hidden md:block font-bold'>{data.location}</p>
-        <a
-          className='w-40% flex'
-          href='#'>
+        <p className='w-1/4 hidden md:block '>{locationString}</p>
+        <div className='w-40% flex'>
           <img
             src={jobIcon}
             alt='job icon'
             className='max-w-9 max-h-9 mr-2' 
           />
-          <p className='font-bold'>{data.jobs_count} Active Jobs</p>
-        </a>
-        <a
-          className='w-1/3 flex'
-          href={data.linkedin_url}>
+          <p className=''>{data.jobs_count} Active Jobs</p>
+        </div>
+        <div className='w-1/3 flex'>
           <img
             src={linkedinIcon}
             alt='linkedIn icon'
             className='max-w-10 max-h-10 mr-2' 
           />
-        </a>
+        </div>
       </div>
       <p>Career Specialty: 
-        <a
-          href='#'
-          className='text-cyan'>{data.specialty}
-        </a>
+        <span className='text-cyan'>{ data.specialty }</span>
       </p>
     </>
   )
@@ -95,7 +93,8 @@ DesktopContent.propTypes = {
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
     company: PropTypes.string,
-    location: PropTypes.string,
+    address_city: PropTypes.string,
+    address_state: PropTypes.string,
     specialty: PropTypes.string
   }).isRequired
 }

@@ -30,8 +30,6 @@ export const coordinatorChoices = {
 export function findSelectedFromPath() {
   const path = useLocation().pathname;
   switch (path.split('/')[1]) {
-    case 'dashboard':
-      return 'Dashboard';
     case 'applications':
       return 'Applications';
     case 'saved-careers':
@@ -42,12 +40,15 @@ export function findSelectedFromPath() {
       return 'Saved Candidates';
     case 'active-careers':
       return 'Active Careers';
+    case 'candidates':
+      return 'Candidates';
     case 'careers':
       return 'Careers';
     case 'companies':
       return 'Companies';
-    case 'alerts': //fall-through
-    default:
+    case 'alerts':
       return 'Alerts';
+    default:
+      return 'Dashboard';
   }
 }

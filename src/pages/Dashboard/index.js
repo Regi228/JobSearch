@@ -1,11 +1,9 @@
-import { useState } from 'react'; // TODO: AFTER DEMO: Unnecessary
 import { Routes, Route } from 'react-router-dom';
-import * as ROUTES from '../../routes';
 import PropTypes from 'prop-types';
-import SideNav from '../../components/SideNav';
 import CandidateDashboard from './CandidateDashboard';
 import CompanyDashboard from './CompanyDashboard';
 import CoordinatorDashboard from './CoordinatorDashboard';
+import * as ROUTES from '../../routes';
 
 function DashboardType({ userType, handleTypeChange }) {
   if (userType === 'candidate') { 
@@ -71,22 +69,17 @@ DashboardRoutes.propTypes = {
 }
 
 
-export default function Dashboard() {
-  // TODO: Get user type from AuthService
-  const [userType, setUserType] = useState('candidate'); // TODO: AFTER DEMO: No state, AuthService.getUserType() || AuthService.getProfile().userType;
-  
-  function handleTypeChange(type) {
-    setUserType(type);
-  }
-
+export default function Dashboard({ userType, handleTypeChange }) {
   return (
     <main className='mt-30 px-20 xl:flex'>
-      <SideNav userType={userType} />
-      <div className='ml-24'>
-        <DashboardRoutes
-          userType={userType}
-          handleTypeChange={handleTypeChange} />
-      </div>
+      <DashboardRoutes
+        userType={userType}
+        handleTypeChange={handleTypeChange} />
     </main>
   )
+}
+
+Dashboard.propTypes = {
+  userType: PropTypes.string.isRequired,
+  handleTypeChange: PropTypes.func.isRequired
 }
