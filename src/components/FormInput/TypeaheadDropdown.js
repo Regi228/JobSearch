@@ -74,7 +74,7 @@ export default function TypeaheadDropdown(props) {
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
 
-  const handleClick = useCallback((choice) => {
+  const handleChoiceClick = useCallback((choice) => {
     if (!currentChosen.includes(choice)) {
       onChange(name, [...currentChosen, choice]);
     } else {
@@ -82,11 +82,13 @@ export default function TypeaheadDropdown(props) {
     }
   }, [currentChosen])
 
+  /* Close dropdown on any outside clicks */
   useEffect(() => {
     listenForOutsideClicks(listening, setListening, menuRef, setDropdownOpen);
     if (!dropdownOpen) setInputValue('');
   }, [dropdownOpen]);
   
+  /* Filter choices based on input */
   useEffect(() => {
     if (dropdownType === 'tags') {
       setFilteredChoices(choices.filter(choice => choice.toLowerCase().includes(inputValue.toLowerCase())));
@@ -115,7 +117,7 @@ export default function TypeaheadDropdown(props) {
         onClick={handleListClick}
         onChange={handleInputChange}
       />
-      { renderDropdown(dropdownType, dropdownOpen, filteredChoices, currentChosen, handleClick, inputHeight) }
+      { renderDropdown(dropdownType, dropdownOpen, filteredChoices, currentChosen, handleChoiceClick, inputHeight) }
     </div>
   )
 }
