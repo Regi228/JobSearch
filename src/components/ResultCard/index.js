@@ -5,6 +5,7 @@ import JobCardContent from './JobContent';
 import CompanyCardContent from './CompanyContent';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import * as ROUTES from '../../routes';
+import { pluralizedTypes } from '../../utils/constants';
 
 export default function ResultCard( { type, data } ) {
   const { width } = useWindowDimensions();
@@ -16,13 +17,9 @@ export default function ResultCard( { type, data } ) {
   const altText = `${data.company} logo`;
   
   let linkTo = '';
-  if ( type === 'candidate' ) {
-    linkTo = ROUTES.candidates + '/' + data.id;
-  } else if ( type === 'job' ) {
-    linkTo = ROUTES.careers + '/' + data.id;
-  } else if ( type === 'company' ) {
-    linkTo = ROUTES.companies + '/' + data.id;
-  }
+  let pluralizedType = pluralizedTypes[type];
+  let route = ROUTES[pluralizedType]
+  linkTo += `${route}/${data.id}`;
 
   return (
     <Link
