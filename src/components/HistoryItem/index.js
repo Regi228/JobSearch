@@ -8,12 +8,15 @@ function isTodayOrYesterday(dateObj) {
   }
 
   const today = new Date();
+  const sameYear = today.getFullYear() === dateObj.getFullYear();
+  const sameMonth = sameYear && today.getMonth() === dateObj.getMonth();
+  const dayDifference = today.getDate() - dateObj.getDate();
   
   // if year and month are the same, check if today or yesterday
-  if ( dateObj.getFullYear() === today.getFullYear() && dateObj.getMonth() === today.getMonth() ) {
-    if ( dateObj.getDate() === today.getDate() ) {
+  if ( sameYear && sameMonth ) {
+    if ( dayDifference === 0 ) {
       returnObj.isToday = true;
-    } else if ( dateObj.getDate() === today.getDate() - 1 ) {
+    } else if ( dayDifference === 1 ) {
       returnObj.isYesterday = true;
     }
   }
