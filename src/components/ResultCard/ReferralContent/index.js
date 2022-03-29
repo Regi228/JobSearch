@@ -6,7 +6,8 @@ export default function ReferralCardContent({ data }) {
     <>
       <Header 
         title={data.title} 
-        isMobile={false} />
+        isMobile={false} 
+      />
       <p className='sm:text-md'>{data.company}</p>
     </>
   )
