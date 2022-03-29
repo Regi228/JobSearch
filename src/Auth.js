@@ -18,32 +18,31 @@ export default function Auth() {
 
   if (!AuthService.loggedIn()) {
     return <Navigate to="/landing-page" />
-  } else {
-    return (
-      <main className='mt-30 px-20 xl:flex'>
-        <SideNav userType={userData.type} />
-        <div className='ml-24 grow'>
-          <Routes>
-            <Route
-              path='/'
-              element={
-                <Dashboard 
-                  userType={userData.type} 
-                  handleTypeChange={handleTypeChange} />
-              } 
-            />
-            <Route
-              path='/candidates/:id'
-              element={<Candidate />} />
-            <Route
-              path='/careers/:id'
-              element={<Career />} />
-            <Route
-              path='/companies/:id'
-              element={<Company />} />
-          </Routes>
-        </div>
-      </main>
-    )
   }
+  return (
+    <main className='mt-30 px-20 xl:flex'>
+      <SideNav userType={userData.type} />
+      <div className='ml-24 grow'>
+        <Routes>
+          <Route
+            path='/'
+            element={
+              <Dashboard 
+                userType={userData.type} 
+                handleTypeChange={handleTypeChange} />
+            } 
+          />
+          <Route
+            path='/candidates/:id'
+            element={<Candidate />} />
+          <Route
+            path='/careers/:id'
+            element={<Career />} />
+          <Route
+            path='/companies/:id'
+            element={<Company />} />
+        </Routes>
+      </div>
+    </main>
+  )
 }
