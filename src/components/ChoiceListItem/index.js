@@ -16,10 +16,12 @@ export default function ChoiceListItem({ job, handleClick, isLastItem }) {
     handleClick(job.id);
   }
 
+  const itemKey = job.id + '-container';
+  const containerStyles = 'multi-select-choice ' + listItemStyles;
   return (
     <div 
-      key={job.id + '-container'}
-      className={'multi-select-choice ' + listItemStyles}
+      key={itemKey}
+      className={containerStyles}
       onClick={handleItemClick}
     >
       <div className='flex items-center'>
