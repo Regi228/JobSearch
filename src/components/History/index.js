@@ -3,6 +3,7 @@ import HistoryItem from '../HistoryItem';
 import ViewAllLink from '../ViewAllLink';
 
 export default function History({ historyArr, id, headerStyles }) {
+  const viewAllHref = `/candidates/history/${id}`;
   return (
     <section className='mb-24'>
       <h4 className={headerStyles}>History</h4>
@@ -12,7 +13,7 @@ export default function History({ historyArr, id, headerStyles }) {
           historyObj={historyObj} />
       ))}
       <ViewAllLink 
-        href={`/candidates/history/${id}`} 
+        href={viewAllHref} 
         text='View Full History' />
     </section>
   )
