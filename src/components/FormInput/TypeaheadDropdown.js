@@ -11,13 +11,20 @@ function renderChosen(dropdownType, currentChosen, handleClick) {
 
   return (
     <div>
-      {currentChosen.map(choice => 
-        <ChoiceTag 
-          label={choice} 
-          isActive={currentChosen.includes(choice)} 
-          handleClick={() => handleClick(choice)}
-          key={choice} />
-      )}
+      {currentChosen.map(choice => {
+        const isActive = currentChosen.includes(choice);
+        const handleTagClick = () => {
+          handleClick(choice);
+        }
+
+        return (
+          <ChoiceTag 
+            label={choice} 
+            isActive={isActive} 
+            handleClick={handleTagClick}
+            key={choice} />
+        )
+      })}
     </div>
   )
 }
