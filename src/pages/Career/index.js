@@ -67,30 +67,28 @@ function renderEditIcon(id) {
 function renderActiveIcon(isActive) {
   if (!isActive) {
     return null;
-  } else {
-    return (
-      <div className='flex items-center mr-20'>
-        <BsCheckLg
-          color='green'
-          className='w-8 h-8 mx-2' 
-        />
-        <p className='font-bold text-xl text-darkGreen'>Active</p>
-      </div>
-    )
   }
+  return (
+    <div className='flex items-center mr-20'>
+      <BsCheckLg
+        color='green'
+        className='w-8 h-8 mx-2' 
+      />
+      <p className='font-bold text-xl text-darkGreen'>Active</p>
+    </div>
+  )
 }
 
 function renderBullhornIcon(source) {
   if (source !== 'bullhorn') {
     return null;
-  } else {
-    return (
-      <img 
-        src={bullhornIcon} 
-        alt='bullhorn' 
-        className='h-16 w-24 mr-20' />
-    )
   }
+  return (
+    <img 
+      src={bullhornIcon} 
+      alt='bullhorn' 
+      className='h-16 w-24 mr-20' />
+  )
 }
 
 function renderFeaturedIcon(isFeatured) {
