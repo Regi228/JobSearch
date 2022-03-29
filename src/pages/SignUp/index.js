@@ -41,19 +41,19 @@ const referralChoices = [
 // TODO: Terms of Service?
 export default function SignUp() {
   const [formObj, setFormObj] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    expertise: '',
-    roles: [],
-    skills: [],
-    yearsExperience: '',
-    settingPreference: '',
-    linkedin_url: '',
-    referredBy: '',
-    resumeFile: {},
-    password: '',
-    verifyPassword: '',
+    firstName: '', // *
+    lastName: '', // *
+    email: '', // *
+    expertise: '', // *
+    roles: [], // !
+    skills: [], // * STRINGIFY
+    yearsExperience: '', // !
+    settingPreference: '', // !
+    linkedin: '', // *
+    referredBy: '', // !
+    resumeFile: {}, // ?
+    password: '', // *
+    verifyPassword: '', // ?
   });
   const [errors, setErrors] = useState([]);
 
@@ -173,16 +173,16 @@ export default function SignUp() {
             placeholder='Work Setting Preference (Remote, Office)' 
             value={formObj.settingPreference}
             onChange={handleChange}
-            choices={['Any', 'Remote', 'Office']}
+            choices={['Any', 'Remote', 'Hybrid', 'On Site']}
             error={errors.includes('settingPreference')}
           />
           <FormInput
             type='text'
-            name='linkedin_url'
+            name='linkedin'
             placeholder='LinkedIn URL' 
-            value={formObj.linkedin_url}
+            value={formObj.linkedin}
             onChange={handleChange}
-            error={errors.includes('linkedin_url')}
+            error={errors.includes('linkedin')}
           />
           <FormInput
             type='single-select'
