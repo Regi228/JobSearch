@@ -56,7 +56,18 @@ function renderDropdown(dropdownType, dropdownOpen, choices, currentChosen, hand
   }
 }
 
-export default function TypeaheadDropdown({type, dropdownType, name, placeholder, choices, currentChosen, onChange, baseStyles, inputHeight}) {
+export default function TypeaheadDropdown(props) {
+  const {
+    type, 
+    dropdownType, 
+    name, 
+    placeholder, 
+    choices, 
+    currentChosen, 
+    onChange, 
+    baseStyles, 
+    inputHeight} = props;
+    
   const [inputValue, setInputValue] = useState('');
   const [filteredChoices, setFilteredChoices] = useState(choices);
   const [dropdownOpen, setDropdownOpen] = useState(false);
