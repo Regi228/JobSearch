@@ -6,8 +6,9 @@ import { FaUniversity } from 'react-icons/fa';
 import { IoIosMail } from 'react-icons/io';
 import { FiEdit } from 'react-icons/fi';
 
-export default function EditHeaderForm({ candidateData, setEditMode, iconStyles }) {
+export default function EditHeaderForm({ candidateData, handleCandidateUpdate, setEditMode, iconStyles }) {
   const [formData, setFormData] = useState({
+    id: candidateData.id,
     firstName: candidateData.firstName,
     lastName: candidateData.lastName,
     occupation: candidateData.occupation,
@@ -32,8 +33,8 @@ export default function EditHeaderForm({ candidateData, setEditMode, iconStyles 
     setEditMode(false);
   }
   const handleSubmit = () => {
-    console.log('submit');
-    console.log(formData);
+    console.log('submit for user id: ', candidateData.id);
+    handleCandidateUpdate(formData);
     setEditMode(false);
   }
   
@@ -257,6 +258,7 @@ export default function EditHeaderForm({ candidateData, setEditMode, iconStyles 
 
 EditHeaderForm.propTypes = {
   candidateData: PropTypes.shape({
+    id: PropTypes.string,
     avatar_url: PropTypes.string.isRequired,
     firstName: PropTypes.string.isRequired,
     lastName: PropTypes.string.isRequired,
@@ -271,6 +273,7 @@ EditHeaderForm.propTypes = {
     school: PropTypes.string.isRequired,
     email: PropTypes.string.isRequired
   }),
+  handleCandidateUpdate: PropTypes.func.isRequired,
   setEditMode: PropTypes.func.isRequired,
   iconStyles: PropTypes.string.isRequired,
 }

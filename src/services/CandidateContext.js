@@ -58,8 +58,16 @@ const CandidateProvider = ({children}) => {
     setCandidates(value);
   }
 
+  const handleCandidateUpdate = (updatedValues) => {
+    const currentCandidateData = candidates.find(candidate => candidate.id === updatedValues.id);
+    const updatedCandidate = { ...currentCandidateData, ...updatedValues };
+
+    const filteredCandidates = candidates.filter(candidate => candidate.id !== updatedValues.id);
+    setCandidates([...filteredCandidates, updatedCandidate]);
+  }
+
   return (
-    <CandidateContext.Provider value={{ candidates, handleCandidatesChange }}>
+    <CandidateContext.Provider value={{ candidates, handleCandidatesChange, handleCandidateUpdate }}>
       {children}
     </CandidateContext.Provider>
   )

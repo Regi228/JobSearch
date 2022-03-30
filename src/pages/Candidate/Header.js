@@ -109,10 +109,11 @@ HeaderContent.propTypes = {
   setEditMode: PropTypes.func.isRequired
 }
 
-function renderHeaderContent(candidateData, editMode, setEditMode) {
+function renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) {
   if (editMode) {
     return <EditHeaderForm 
-      candidateData={candidateData} 
+      candidateData={candidateData}
+      handleCandidateUpdate={handleCandidateUpdate} 
       setEditMode={setEditMode}
       iconStyles={iconStyles} />
   }
@@ -121,18 +122,19 @@ function renderHeaderContent(candidateData, editMode, setEditMode) {
     setEditMode={setEditMode} />
 }
 
-export default function Header({ candidateData }) {
+export default function Header({ candidateData, handleCandidateUpdate }) {
   const [editMode, setEditMode] = useState(false);
 
   return (
     <>
       <section className='flex w-full mb-10'>
-        { renderHeaderContent(candidateData, editMode, setEditMode) }
+        { renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) }
       </section>
     </>
   )
 }
 
 Header.propTypes = {
-  candidateData: PropTypes.object.isRequired
+  candidateData: PropTypes.object.isRequired,
+  handleCandidateUpdate: PropTypes.func.isRequired
 }

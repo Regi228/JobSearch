@@ -80,23 +80,25 @@ function renderResumePreview(resumeURL) {
 }
 
 export default function Candidate() {
-  const { candidates } = useContext(CandidateContext); // TODO: API: Remove mock data
+  const { candidates, handleCandidateUpdate } = useContext(CandidateContext); // TODO: API: Remove mock data
   const { id } = useParams();
   const [candidateData, setCandidateData] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const candidate = candidates.find(candidate => candidate.id === id); // TODO: API: Remove mock data
-    setCandidateData({ ...candidate, ...mockExtendedCandidateData });
+    setCandidateData({ id, ...candidate, ...mockExtendedCandidateData });
     setLoading(false);
-  }, []);
+  }, [candidates]);
 
   const hrStyles = 'mb-12 ';
   const headerStyles = 'text-h4 font-bold text-black70% mb-12';
   
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (<>
-    <Header candidateData={candidateData} />
+    <Header 
+      candidateData={candidateData}
+      handleCandidateUpdate={handleCandidateUpdate} />
     <hr className={hrStyles} />
     <History 
       historyArr={candidateData.history}
