@@ -5,12 +5,7 @@ class AuthService {
     return decode(this.getToken());
   }
 
-  loggedIn() {
-    // !!! TODO: REMOVE THIS WHEN DONNIE HAS REGISTRATION COMPLETE
-    if (localStorage.getItem('userData')) {
-      return true;
-    }
-    
+  loggedIn() {    
     // Checks if there is a saved token and it's still valid
     const token = this.getToken();
     return !!token && !this.isTokenExpired(token); // handwaiving here
