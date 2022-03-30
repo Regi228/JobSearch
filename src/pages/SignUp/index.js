@@ -40,6 +40,13 @@ function formatFormObj(formObj) {
   return newFormObj;
 }
 
+async function uploadResume(resumeFile) {
+  const formData = new FormData();
+  formData.append('file', resumeFile);
+  // TODO: API: Upload resume and return uploaded url
+  return 'https://s3.amazonaws.com/resume-storage-dev/absehjbsvjhbas.pdf';
+}
+
 const referralChoices = [
   'LinkedIn',
   'Indeed',
@@ -82,7 +89,10 @@ export default function SignUp() {
     }
 
     // Attempt to upload resume before submitting user data
-
+    const resumeURL = uploadResume(formObj.resumeFile);
+    formObj.resume = resumeURL;
+    delete formObj.resumeFile;
+    
     // Format formObj
     const formattedFormObj = formatFormObj(formObj);
 
