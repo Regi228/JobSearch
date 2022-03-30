@@ -9,6 +9,7 @@ import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
 import dummyPDF from '../../temp/dummy.pdf';
 // import dummyDOCX from '../../temp/dummy.docx';
 import { CandidateContext } from '../../services/CandidateContext'; // TODO: API: Remove mock data
+import ContactInfo from './ContactInfo';
 
 // Mock date generator
 const dateArr = [];
@@ -94,6 +95,11 @@ export default function Candidate() {
 
   const hrStyles = 'mb-12 ';
   const headerStyles = 'text-h4 font-bold text-black70% mb-12';
+
+  const contactInfoObj = {
+    phone: candidateData.phone,
+    email: candidateData.email,
+  };
   
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (<>
@@ -113,11 +119,11 @@ export default function Candidate() {
       handleSummaryUpdate={handleCandidateUpdate}
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Contact Info</h4>
-      <p className='text-xl'>{candidateData.phone}</p>
-      <p className='text-xl'>{candidateData.email}</p>
-    </section>
+    <ContactInfo
+      entityID={id}
+      contactInfoObj={contactInfoObj}
+      handleContactInfoUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
     <section className='mb-14'>
       <h4 className={headerStyles}>Keywords</h4>
