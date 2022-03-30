@@ -1,6 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams } from 'react-router-dom';
 import Header from './Header';
+import Summary from './Summary';
 import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
 import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
@@ -106,10 +107,11 @@ export default function Candidate() {
       headerStyles={headerStyles}
     />
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Summary</h4>
-      <p className='text-xl'>{candidateData.bio}</p>
-    </section>
+    <Summary
+      entityID={id}
+      summaryText={candidateData.bio}
+      handleSummaryUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
     <section className='mb-14'>
       <h4 className={headerStyles}>Contact Info</h4>
