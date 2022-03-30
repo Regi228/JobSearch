@@ -4,7 +4,8 @@ import Filters from '../../../components/Filters';
 import ResultContainer from '../../../components/ResultContainer';
 import { CareerContext } from '../../../services/CareerContext';
 import { CompanyContext } from '../../../services/CompanyContext';
-// TODO: import API
+import API from '../../../services/axios';
+import * as ROUTES from '../../../routes';
 
 export default function CandidateDashboard() {
   const { careers } = useContext(CareerContext);
@@ -12,8 +13,14 @@ export default function CandidateDashboard() {
   const [filteredCareers, setfilteredCareers] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  async function fetchCompanies() {
+    const { data } = await API.post(ROUTES.APIcompanies);
+    console.log(data);
+  }
+
   // TODO: implement API to grab initial results
   useEffect(() => {
+    fetchCompanies();
     setfilteredCareers(careers);
     setLoading(false);
   }, []);
