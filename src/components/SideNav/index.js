@@ -14,7 +14,9 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   if (index === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
 
   let choiceLink = '/';
-  choiceLink += choice.toLowerCase().replace(' ', '-');
+  if (choice !== 'Dashboard') {
+    choiceLink += choice.toLowerCase().replace(' ', '-');
+  }
 
   return (
     // TODO: add onClick handler (or wrap in Link?)
