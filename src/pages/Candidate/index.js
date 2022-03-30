@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams } from 'react-router-dom';
 import Header from './Header';
-import Summary from './Summary';
+import EditableSection from '../../components/EditableSection';
 import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
 import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
@@ -9,7 +9,6 @@ import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
 import dummyPDF from '../../temp/dummy.pdf';
 // import dummyDOCX from '../../temp/dummy.docx';
 import { CandidateContext } from '../../services/CandidateContext'; // TODO: API: Remove mock data
-import ContactInfo from './ContactInfo';
 
 // Mock date generator
 const dateArr = [];
@@ -113,15 +112,17 @@ export default function Candidate() {
       headerStyles={headerStyles}
     />
     <hr className={hrStyles} />
-    <Summary
+    <EditableSection
       entityID={id}
-      summaryText={candidateData.bio}
-      handleSummaryUpdate={handleCandidateUpdate}
+      header='Summary'
+      contentObjectProp={ { bio: candidateData.bio } }
+      handleContactInfoUpdate={handleCandidateUpdate}
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
-    <ContactInfo
+    <EditableSection
       entityID={id}
-      contactInfoObj={contactInfoObj}
+      header='Contact Info'
+      contentObjectProp={contactInfoObj}
       handleContactInfoUpdate={handleCandidateUpdate}
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
