@@ -13,7 +13,7 @@ export default function Login() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const res = await API.get('/login', {
+    const res = await API.get(ROUTES.APIlogin, {
       params: {
         email,
         password,
