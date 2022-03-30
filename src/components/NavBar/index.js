@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import * as ROUTES from '../../routes';
-import inTulsaLogo from '../../assets/images/inTulsa-logo.webp';
+import inTulsaLogo from '../../assets/images/inTulsa-logo-text.webp';
 import inTulsaLogoText from '../../assets/images/inTulsa-logo-text.svg';
 import accountIcon from '../../assets/images/account-icon.svg';
 import useWindowDimensions from '../../hooks/windowDimensions';

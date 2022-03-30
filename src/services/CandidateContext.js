@@ -5,9 +5,9 @@ const mockCandidateData = [
   {
     id: 'cb4f35ed-db88-410f-beb0-a6a449135f75',
     firstName: 'Zach',
-    lastName: 'Alvstadasdasfsakjhdfbajsvfakjshdvaskjdhvasjkdhva',
+    lastName: 'Alvstad',
     linkedin_url: 'https://www.linkedin.com/',
-    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/zach_3_t1naqe.webp', // Missing from Bullhorn Schema
+    avatar_url: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/zach_3_t1naqe.webp', // Missing from Bullhorn Schema
     occupation: 'Software Engineer',
     companyName: 'Aerovision',
     address_city: 'Tulsa',
@@ -22,7 +22,7 @@ const mockCandidateData = [
     firstName: 'Lee',
     lastName: 'Easton',
     linkedin_url: 'https://www.linkedin.com/',
-    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/lee_5_swk4qj.webp', // Missing from Bullhorn Schema
+    avatar_url: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/lee_5_swk4qj.webp', // Missing from Bullhorn Schema
     occupation: 'Owner / President',
     companyName: 'Aerovision',
     address_city: 'Tulsa',
@@ -37,7 +37,7 @@ const mockCandidateData = [
     firstName: 'Rachel',
     lastName: 'McAlpin',
     linkedin_url: 'https://www.linkedin.com/',
-    profile_img: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/rachel_2_fekvfg.webp', // Missing from Bullhorn Schema
+    avatar_url: 'https://res.cloudinary.com/gageeide/image/upload/v1646418205/inTulsa/team/rachel_2_fekvfg.webp', // Missing from Bullhorn Schema
     occupation: 'Project Manager',
     companyName: 'Aerovision',
     address_city: 'Tulsa',

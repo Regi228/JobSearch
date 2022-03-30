@@ -14,7 +14,9 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   if (index === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
 
   let choiceLink = '/';
-  choiceLink += choice.toLowerCase().replace(' ', '-');
+  if (choice !== 'Dashboard') {
+    choiceLink += choice.toLowerCase().replace(' ', '-');
+  }
 
   return (
     // TODO: add onClick handler (or wrap in Link?)
@@ -26,7 +28,7 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
       <Icon 
         color={selectedChoice ? 'white' : 'black'} 
         className='w-14 h-14 mx-9' />
-      <p className='font-bold text-xl mr-9'>{choice}</p>
+      <p className='font-spaceGrotesk font-bold text-xl mr-9'>{choice}</p>
     </Link>
   )
 }
@@ -53,9 +55,9 @@ function renderChoices(userType) {
 
 export default function SideNav({ userType }) {
   return (
-    <div className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow'>
+    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow'>
       { renderChoices(userType) }
-    </div>
+    </aside>
   )
 }
 

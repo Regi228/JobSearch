@@ -7,7 +7,8 @@ const mockCompaniesData = [
     title: 'Kum N Go',
     name: 'Kum N Go',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/kumgo_2_eqbzbl.webp',
-    location: 'Tulsa, OK',
+    address_city: 'Tulsa',
+    address_state: 'OK',
     jobs_count: 12,
     linkedin_url: 'https://www.linkedin.com/company/kum-&-go/',
     specialty: 'Technology'
@@ -17,7 +18,8 @@ const mockCompaniesData = [
     title: 'Hobby Lobby',
     name: 'Hobby Lobby',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/hobbylobby_2_mqj2jl.webp',
-    location: 'Tulsa, OK',
+    address_city: 'Tulsa',
+    address_state: 'OK',
     jobs_count: 12,
     linkedin_url: 'https://www.linkedin.com/company/hobby-lobby/',
     specialty: 'Technology'
@@ -27,7 +29,8 @@ const mockCompaniesData = [
     title: 'OSU',
     name: 'OSU',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/osu-logo_clipped_rev_1_3_kkpczy.webp',
-    location: 'Tulsa, OK',
+    address_city: 'Tulsa',
+    address_state: 'OK',
     jobs_count: 12,
     linkedin_url: 'https://www.linkedin.com/school/oklahoma-state-university/',
     specialty: 'Technology'
@@ -37,7 +40,8 @@ const mockCompaniesData = [
     title: 'GitWit',
     name: 'GitWit',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/gitwit_2_vwj7ap.webp',
-    location: 'Tulsa, OK',
+    address_city: 'Tulsa',
+    address_state: 'OK',
     jobs_count: 10,
     linkedin_url: 'https://www.linkedin.com/company/gitwit/',
     specialty: 'Technology'
@@ -47,7 +51,8 @@ const mockCompaniesData = [
     title: 'Holberton',
     name: 'Holberton',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/holberton_clipped_rev_1_2_oefmoi.webp',
-    location: 'Tulsa, OK',
+    address_city: 'Tulsa',
+    address_state: 'OK',
     jobs_count: 8,
     linkedin_url: 'https://www.linkedin.com/company/holberton-school-tulsa/',
     specialty: 'Technology'
@@ -57,7 +62,8 @@ const mockCompaniesData = [
     title: 'Paycom',
     name: 'Paycom',
     logo: 'https://res.cloudinary.com/gageeide/image/upload/v1644949352/inTulsa/paycom_3_luhlrq.webp',
-    location: 'Tulsa, OK',
+    address_city: 'Tulsa',
+    address_state: 'OK',
     jobs_count: 8,
     linkedin_url: 'https://www.linkedin.com/company/paycom/',
     specialty: 'Technology'
