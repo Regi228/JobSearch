@@ -30,6 +30,16 @@ function inputValidation(formObj) {
   return newErrors;
 }
 
+function formatFormObj(formObj) {
+  const newFormObj = { ...formObj };
+  delete newFormObj.verifyPassword;
+  newFormObj.roles = newFormObj.roles.join(', ');
+  newFormObj.skills = newFormObj.skills.join(', ');
+  newFormObj.role = 'candidate';
+
+  return newFormObj;
+}
+
 const referralChoices = [
   'LinkedIn',
   'Indeed',
@@ -45,12 +55,13 @@ export default function SignUp() {
     lastName: '', // *
     email: '', // *
     expertise: '', // *
-    roles: [], // !
+    roles: [], // * STRINGIFY
     skills: [], // * STRINGIFY
-    yearsExperience: '', // !
-    settingPreference: '', // !
+    yearsOfExperience: '', // *
+    seniority: '', // *
+    settingPreference: '', // *
     linkedin: '', // *
-    referredBy: '', // !
+    referredBy: '', // *
     resumeFile: {}, // ?
     password: '', // *
     verifyPassword: '', // ?
@@ -70,9 +81,13 @@ export default function SignUp() {
       return; 
     }
 
+    // Attempt to upload resume before submitting user data
+
+    // Format formObj
+    const formattedFormObj = formatFormObj(formObj);
+
     // Submit to backend
-    const dataToSubmit = {...formObj};
-    localStorage.setItem('userData', JSON.stringify(dataToSubmit)); // TODO: API: Replace with POST request
+    localStorage.setItem('userData', JSON.stringify(formattedFormObj)); // TODO: API: Replace with POST request
     return navigate('/dashboard');
   }
 
@@ -123,7 +138,6 @@ export default function SignUp() {
             choices={expertiseChoices}
             error={errors.includes('expertise')}
           />
-          {/* Dropdown with typeahead?¿?¿?¿ */}
           <FormInput
             type='multi-select'
             name='roles'
@@ -133,7 +147,6 @@ export default function SignUp() {
             choices={formObj.expertise ? roleChoices[formObj.expertise] : []}
             error={errors.includes('roles')}
           />
-          {/* TODO: Dropdown with typeahead */}
           <FormInput
             type='typeahead'
             dropdownType='tags'
@@ -156,9 +169,9 @@ export default function SignUp() {
           </div>
           <FormInput
             type='single-select'
-            name='yearsExperience'
+            name='yearsOfExperience'
             placeholder='Years of Experience' 
-            value={formObj.yearsExperience}
+            value={formObj.yearsOfExperience}
             onChange={handleChange}
             choices={[
               '0-1',
@@ -166,7 +179,21 @@ export default function SignUp() {
               '5-10',
               '11+'
             ]}
-            error={errors.includes('yearsExperience')}
+            error={errors.includes('yearsOfExperience')}
+          />
+          <FormInput
+            type='single-select'
+            name='seniority'
+            placeholder='Seniority Level' 
+            value={formObj.seniority}
+            onChange={handleChange}
+            choices={[
+              'Entry',
+              'Mid',
+              'Senior',
+              'Executive'
+            ]}
+            error={errors.includes('seniority')}
           />
           <FormInput
             type='single-select'
