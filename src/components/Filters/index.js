@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { BsChevronDown } from 'react-icons/bs';
-import locationIcon from '../../assets/images/location-icon.webp';
+import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../Dropdown';
 
@@ -32,6 +32,9 @@ function Filter({ filterType, choices, handleFilterChange }) {
 
   const menuRef = useRef(null);
 
+  function handleContainerClick() {
+    setShowDropdown(showDropdown => !showDropdown);
+  }
   // TODO: Get filter to work with listing age
   function handleChoiceClick(choice) {
     setShowDropdown(false);
@@ -46,6 +49,7 @@ function Filter({ filterType, choices, handleFilterChange }) {
 
   const dropdownBorder = showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl';
   const filterWidth = filterType === 'Location' ? ' w-72' : ' w-56';
+  const filterStyles = 'flex items-center pl-4 h-20 border-lightGray cursor-pointer' + dropdownBorder + filterWidth;
 
   return (
     <div
@@ -53,13 +57,12 @@ function Filter({ filterType, choices, handleFilterChange }) {
       className='relative ml-10 mb-4'>
       <div
         id='title-wrapper'
-        onClick={() => setShowDropdown(showDropdown => !showDropdown)}
-        className={'flex items-center pl-4 h-20 border-lightGray cursor-pointer' + dropdownBorder + filterWidth}>
+        onClick={handleContainerClick}
+        className={filterStyles}>
         {filterType === 'Location' && 
-          <img
-            src={locationIcon}
-            alt='Location'
-            className='max-w-10 max-h-10 mr-1' 
+          <MdLocationOn
+            className='w-10 h-10 mr-1' 
+            color='lightGray'
           />}
         <p
           id='title'

@@ -1,0 +1,48 @@
+import { useContext } from 'react'; // TODO: AFTER DEMO: Unnecessary
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Dashboard from './pages/Dashboard';
+import Candidate from './pages/Candidate';
+import Career from './pages/Career';
+import Company from './pages/Company';
+import AuthService from './services/auth';
+import SideNav from './components/SideNav';
+import { UserContext } from './services/UserContext';
+
+
+export default function Auth() {
+  const { userData, handlePropertyChange } = useContext(UserContext);
+  
+  function handleTypeChange(type) {
+    handlePropertyChange('type', type);
+  }
+
+  if (!AuthService.loggedIn()) {
+    return <Navigate to="/landing-page" />
+  }
+  return (
+    <main className='mt-30 px-20 xl:flex'>
+      <SideNav userType={userData.type} />
+      <div className='ml-24 grow'>
+        <Routes>
+          <Route
+            path='/'
+            element={
+              <Dashboard 
+                userType={userData.type} 
+                handleTypeChange={handleTypeChange} />
+            } 
+          />
+          <Route
+            path='/candidates/:id'
+            element={<Candidate />} />
+          <Route
+            path='/careers/:id'
+            element={<Career />} />
+          <Route
+            path='/companies/:id'
+            element={<Company />} />
+        </Routes>
+      </div>
+    </main>
+  )
+}

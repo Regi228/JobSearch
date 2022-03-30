@@ -8,6 +8,28 @@ import {
   skills as skillChoices,
 } from '../../utils/skillHierarchyMap';
 
+function inputValidation(formObj) {
+  // TODO: Change errors to modal (or snackbar?)
+  const newErrors = [];
+
+  Object.entries(formObj).forEach(([key, value]) => {
+    // If value is empty string or empty array, add to errors
+    if (value === '' || (Array.isArray(value) && value.length === 0)) {
+      newErrors.push(key);
+    }
+  });
+  if ( !(formObj.resumeFile instanceof File) ) {
+    newErrors.push('resumeFile');
+  }
+  if (formObj.password !== formObj.verifyPassword) {
+    newErrors.push('password', 'verifyPassword');
+  }
+  if (formObj.skills.length < 3 ) {
+    newErrors.push('skills');
+  }
+  return newErrors;
+}
+
 const referralChoices = [
   'LinkedIn',
   'Indeed',
@@ -18,7 +40,6 @@ const referralChoices = [
 
 // TODO: Terms of Service?
 export default function SignUp() {
-  //! Change to big ol object
   const [formObj, setFormObj] = useState({
     firstName: '',
     lastName: '',
@@ -38,55 +59,37 @@ export default function SignUp() {
 
   const navigate = useNavigate();
 
-  const handleSubmit = (event) => {
+  function handleSubmit(event) {
     event.preventDefault();
+
     // Validation
-    // TODO: Finish input validation
-    // TODO: Change errors to modal (or snackbar?)
-    // ! Separate validation into its own function
-    const newErrors = [];
-
-    Object.entries(formObj).forEach(([key, value]) => {
-      // If value is empty string or empty array, add to errors
-      if (value === '' || (Array.isArray(value) && value.length === 0)) {
-        newErrors.push(key);
-      }
-    });
-    if ( !(formObj.resumeFile instanceof File) ) {
-      newErrors.push('resumeFile');
-    }
-    if (formObj.password !== formObj.verifyPassword) {
-      newErrors.push('password', 'verifyPassword');
-    }
-    if (formObj.skills.length < 3 ) {
-      newErrors.push('skills');
-    }
-
+    const newErrors = inputValidation(formObj);
     // Return and Re-render with errors if any are found
     if ( newErrors.length > 0 ) {
       setErrors(newErrors);
       return; 
     }
 
+    // Submit to backend
     const dataToSubmit = {...formObj};
-    localStorage.setItem('userData', JSON.stringify(dataToSubmit));
+    localStorage.setItem('userData', JSON.stringify(dataToSubmit)); // TODO: API: Replace with POST request
     return navigate('/dashboard');
-  };
+  }
 
-  const handleChange = (name, value) => {
+  function handleChange(name, value) {
     setFormObj({
       ...formObj,
       [name]: value,
     });
-  };
+  }
 
   return (
-    <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex justify-center pt-24 pb-76'>
-      <div className='w-full sm:w-210 bg-white flex justify-center'>
+    <main className='md:bg-tulsa-3-vert bg-cover bg-center flex justify-center pt-24 pb-76'>
+      <div className='w-full md:w-2/3 max-w-300 bg-white flex justify-center'>
         <form 
-          className='w-3/4 sm:w-64% font-spaceGrotesk' 
+          className='flex flex-col items-center w-3/4 md:w-64% max-w-140 font-spaceGrotesk py-16 lg:py-24' 
           onSubmit={handleSubmit}>
-          <h2 className='w-full text-h4 sm:text-h2 text-blue font-bold my-16 text-center'>Let&apos;s create your account</h2>
+          <h2 className='text-h4 md:text-h2 text-blue font-bold mb-16 text-center'>Let&apos;s create your account</h2>
           <FormInput
             type='text'
             name='firstName'
@@ -133,6 +136,7 @@ export default function SignUp() {
           {/* TODO: Dropdown with typeahead */}
           <FormInput
             type='typeahead'
+            dropdownType='tags'
             name='skills'
             placeholder='Please select at least 3 skills' 
             value={formObj.skills}
@@ -140,7 +144,7 @@ export default function SignUp() {
             choices={skillChoices}
             error={errors.includes('skills')}
           />
-          <div className='flex flex-wrap mt-4 mb-16'>
+          <div className='flex flex-wrap mt-4 mb-16 w-full'>
             {formObj.skills.length > 0 ? formObj.skills.map(skill => 
               <ChoiceTag
                 key={skill}
@@ -216,7 +220,7 @@ export default function SignUp() {
             error={errors.includes('verifyPassword')}
           />
           <button 
-            className='w-full h-20 bg-blue text-center text-white mb-28'
+            className='w-full h-20 bg-blue text-center text-white my-4'
             type='submit'>
             Join
           </button>
