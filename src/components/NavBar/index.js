@@ -62,24 +62,27 @@ export default function NavBar() {
   )
 }
 
+const linkStyles = 'flex items-center w-full h-16 pl-6 bg-white hover:bg-blue text-blue hover:text-white cursor-pointer ';
+const topLinkStyles = linkStyles + 'rounded-tl-xl';
+const bottomLinkStyles = linkStyles + 'rounded-b-xl';
+const spanStyles = 'text-md font-bold ';
+const hrStyles = 'border-blue ';
+
 function renderMenu(openMenu) {
   if ( !openMenu ) {
     return null;
   }
 
-  const linkStyles = 'flex items-center w-full h-16 pl-6 bg-white hover:bg-blue text-blue hover:text-white cursor-pointer ';
-  const spanStyles = 'text-md font-bold ';
-  
   return (
     <div className='absolute right-0 w-60 border-blue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow z-10'>
       <Link 
         to={ROUTES.settings}
-        className={linkStyles + 'rounded-tl-xl'}
+        className={topLinkStyles}
       >
         <span className={spanStyles}>Settings</span>
       </Link>
-      <hr className='border-blue' />
-      { renderAuthButtons(linkStyles, spanStyles) }
+      <hr className={hrStyles} />
+      { renderAuthButtons() }
     </div>
   )
 }
@@ -90,7 +93,7 @@ function renderAuthButtons(linkStyles, spanStyles) {
     return (
       <div 
         onClick={() => AuthService.logout()}
-        className={linkStyles + 'rounded-b-xl'}
+        className={bottomLinkStyles}
       >
         <span className={spanStyles}>Logout</span>
       </div>
@@ -103,9 +106,10 @@ function renderAuthButtons(linkStyles, spanStyles) {
       >
         <span className={spanStyles}>Login</span>
       </Link>
+      <hr className={hrStyles} />
       <Link 
         to={ROUTES.signup}
-        className={linkStyles + 'rounded-b-xl'}
+        className={bottomLinkStyles}
       >
         <span className={spanStyles}>Signup</span>
       </Link>
