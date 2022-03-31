@@ -7,6 +7,8 @@ import {
   roles as roleChoices,
   skills as skillChoices,
 } from '../../utils/skillHierarchyMap';
+import * as ROUTES from '../../routes';
+import API from '../../services/axios';
 
 function inputValidation(formObj) {
   // TODO: Change errors to modal (or snackbar?)
@@ -33,6 +35,10 @@ function inputValidation(formObj) {
 function formatFormObj(formObj) {
   const newFormObj = { ...formObj };
   delete newFormObj.verifyPassword;
+  newFormObj.firstname = newFormObj.firstName;
+  newFormObj.lastname = newFormObj.lastName;
+  delete newFormObj.firstName;
+  delete newFormObj.lastName;
   newFormObj.roles = newFormObj.roles.join(', ');
   newFormObj.skills = newFormObj.skills.join(', ');
   newFormObj.role = 'candidate';
@@ -43,8 +49,8 @@ function formatFormObj(formObj) {
 async function uploadResume(resumeFile) {
   const formData = new FormData();
   formData.append('file', resumeFile);
-  // TODO: API: Upload resume and return uploaded url
-  return 'https://s3.amazonaws.com/resume-storage-dev/absehjbsvjhbas.pdf';
+  const { data } = await API.post('/api/upload', formData);
+  return data.file;
 }
 
 const referralChoices = [
@@ -58,26 +64,27 @@ const referralChoices = [
 // TODO: Terms of Service?
 export default function SignUp() {
   const [formObj, setFormObj] = useState({
-    firstName: '', // *
-    lastName: '', // *
-    email: '', // *
-    expertise: '', // *
-    roles: [], // * STRINGIFY
-    skills: [], // * STRINGIFY
-    yearsOfExperience: '', // *
-    seniority: '', // *
-    settingPreference: '', // *
-    linkedin: '', // *
-    referredBy: '', // *
-    resumeFile: {}, // ?
-    password: '', // *
-    verifyPassword: '', // ?
+    firstName: '',
+    lastName: '',
+    email: '',
+    expertise: '',
+    roles: [],
+    skills: [],
+    yearsOfExperience: '',
+    seniority: '',
+    settingPreference: '',
+    linkedin: '',
+    referredBy: '',
+    resumeFile: {},
+    password: '',
+    verifyPassword: '',
   });
   const [errors, setErrors] = useState([]);
+  const [errorBlock, setErrorBlock] = useState('');
 
   const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     // Validation
@@ -89,7 +96,7 @@ export default function SignUp() {
     }
 
     // Attempt to upload resume before submitting user data
-    const resumeURL = uploadResume(formObj.resumeFile);
+    const resumeURL = await uploadResume(formObj.resumeFile);
     formObj.resume = resumeURL;
     delete formObj.resumeFile;
     
@@ -97,8 +104,13 @@ export default function SignUp() {
     const formattedFormObj = formatFormObj(formObj);
 
     // Submit to backend
-    localStorage.setItem('userData', JSON.stringify(formattedFormObj)); // TODO: API: Replace with POST request
-    return navigate('/dashboard');
+    const response = await API.post('/register', formattedFormObj); // TODO: API: Replace with POST request
+    if ( response.data.result === true ) {
+      return navigate(ROUTES.login);
+    } else {
+      console.log('Error: ', response.data.error);
+      setErrorBlock(response.data.error);
+    }
   }
 
   function handleChange(name, value) {
@@ -256,6 +268,7 @@ export default function SignUp() {
             onChange={handleChange}
             error={errors.includes('verifyPassword')}
           />
+          { renderErrorBlock(errorBlock) }
           <button 
             className='w-full h-20 bg-blue text-center text-white my-4'
             type='submit'>
@@ -265,4 +278,14 @@ export default function SignUp() {
       </div>
     </main>
   )
+}
+
+function renderErrorBlock(errorBlock) {
+  if (errorBlock) {
+    return (
+      <div className='flex flex-col items-center justify-center w-full'>
+        <p className='text-rose-500 text-sm font-bold'>{errorBlock}</p>
+      </div>
+    )
+  }
 }
