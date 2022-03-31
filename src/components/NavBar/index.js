@@ -87,7 +87,7 @@ function renderMenu(openMenu) {
   )
 }
 
-function renderAuthButtons(linkStyles, spanStyles) {
+function renderAuthButtons() {
   const loggedIn = AuthService.loggedIn();
   if ( loggedIn ) {
     return (
