@@ -1,14 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
 import accountIcon from '../../assets/images/account-icon-blue.svg';
 import AuthService from '../../services/auth';
-// import {
-//   candidateChoices,
-//   companyChoices,
-//   coordinatorChoices
-// } from '../SideNav/utils';
-import * as ROUTES from '../../routes';
+import LoggedOutButtons from './LoggedOutButtons';
+import LoggedInButtons from './LoggedInButtons';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
 export default function NavMenu() {
@@ -52,12 +47,6 @@ export default function NavMenu() {
   )
 }
 
-const linkStyles = 'flex items-center w-full h-16 pl-6 bg-white hover:bg-blue text-blue hover:text-white cursor-pointer ';
-const topLinkStyles = linkStyles + 'rounded-tl-xl';
-const bottomLinkStyles = linkStyles + 'rounded-b-xl';
-const spanStyles = 'text-md font-bold ';
-const hrStyles = 'border-blue ';
-
 function Menu({ menuOpen, handleOptionClick, setMenuOpen }) {
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
@@ -87,59 +76,27 @@ Menu.propTypes = {
 }
 
 function renderMenuButtons(handleOptionClick) {
+  const linkStyles = 'flex items-center w-full h-16 pl-6 bg-white hover:bg-blue text-blue hover:text-white cursor-pointer ';
+  const topLinkStyles = linkStyles + 'rounded-tl-xl';
+  const bottomLinkStyles = linkStyles + 'rounded-b-xl';
+  const spanStyles = 'text-md font-bold ';
+  const hrStyles = 'border-blue ';
+  
   const loggedIn = AuthService.loggedIn();
 
   if ( loggedIn ) {
-    return <LoggedInButtons handleOptionClick={handleOptionClick} />
+    return <LoggedInButtons 
+      handleOptionClick={handleOptionClick}
+      topLinkStyles={topLinkStyles}
+      bottomLinkStyles={bottomLinkStyles}
+      spanStyles={spanStyles}
+      hrStyles={hrStyles} />
   } else {
-    return <LoggedOutButtons handleOptionClick={handleOptionClick} />
+    return <LoggedOutButtons 
+      handleOptionClick={handleOptionClick}
+      topLinkStyles={topLinkStyles}
+      bottomLinkStyles={bottomLinkStyles}
+      spanStyles={spanStyles}
+      hrStyles={hrStyles} />
   }
-}
-
-function LoggedInButtons({ handleOptionClick }) {
-  return (<>
-    <Link 
-      to={ROUTES.settings}
-      onClick={handleOptionClick}
-      className={topLinkStyles}
-    >
-      <span className={spanStyles}>Settings</span>
-    </Link>
-    <hr className={hrStyles} />
-    <div 
-      id='logout'
-      onClick={handleOptionClick}
-      className={bottomLinkStyles}
-    >
-      <span className={spanStyles}>Logout</span>
-    </div>
-  </>)
-}
-
-LoggedInButtons.propTypes = {
-  handleOptionClick: PropTypes.func.isRequired,
-}
-
-function LoggedOutButtons({ handleOptionClick }) {
-  return (<>
-    <Link 
-      to={ROUTES.login}
-      onClick={handleOptionClick}
-      className={topLinkStyles}
-    >
-      <span className={spanStyles}>Login</span>
-    </Link>
-    <hr className={hrStyles} />
-    <Link 
-      to={ROUTES.signup}
-      onClick={handleOptionClick}
-      className={bottomLinkStyles}
-    >
-      <span className={spanStyles}>Signup</span>
-    </Link>
-  </>)
-}
-
-LoggedOutButtons.propTypes = {
-  handleOptionClick: PropTypes.func.isRequired,
 }
