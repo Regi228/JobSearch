@@ -6,34 +6,16 @@ import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CareerContext } from '../../../services/CareerContext';
 import { CompanyContext } from '../../../services/CompanyContext';
+import { jobFilterObject } from '../../../utils/filterObjects';
 // TODO: import API
-const filterObject = {
-  'Location': [
-    'Any',
-    'Remote',
-    'Tulsa, OK'
-  ],
-  'Specialty': [
-    'Any',
-    'Technology',
-    'Sales & Biz Dev'
-  ],
-  'Listing Age': [
-    'Any',
-    'Last 7 days',
-    'Last 14 days',
-    'Last 30 days',
-    'Last 90 days'
-  ]
-}
 
 function renderFilters( activeTab, handleFilterChange ) {
   if ( activeTab === 'jobs' ) {
     return (
       <Filters 
+        filterObject={jobFilterObject}
         handleFilterChange={handleFilterChange}
         marginBottom='10'
-        filterType='jobs'
       />
     )
   } else {
@@ -119,9 +101,6 @@ export default function CandidateDashboard() {
             marginBottom='14' />
           { renderFilters( activeTab, handleFilterChange ) }
         </div>
-        <Filters 
-          handleFilterChange={handleFilterChange}
-          filterObject={filterObject} />
         {/* Search Results */}
         <TabbedResultContainer 
           key={dataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes

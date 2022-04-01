@@ -8,14 +8,17 @@ import Stats from '../../../components/Stats';
 import { CandidateContext } from '../../../services/CandidateContext';
 import { CareerContext } from '../../../services/CareerContext';
 import { CompanyContext } from '../../../services/CompanyContext';
+import { jobFilterObject } from '../../../utils/filterObjects';
+import { candidateFilterObject } from '../../../utils/filterObjects';
 
 function renderFilters( activeTab, handleFilterChange ) {
   if ( activeTab === 'jobs' || activeTab === 'candidates' ) {
+    const filterObject = activeTab === 'jobs' ? jobFilterObject : candidateFilterObject;
     return (
       <Filters 
         handleFilterChange={handleFilterChange}
         marginBottom='10'
-        filterType={activeTab}
+        filterObject={filterObject}
       />
     )
   } else {

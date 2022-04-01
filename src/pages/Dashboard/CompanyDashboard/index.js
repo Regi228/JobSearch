@@ -4,6 +4,7 @@ import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CandidateContext } from '../../../services/CandidateContext';
+import { candidateFilterObject } from '../../../utils/filterObjects';
 // TODO: import API
 
 export default function CompanyDashboard() {
@@ -62,7 +63,7 @@ export default function CompanyDashboard() {
             marginBottom='14' />
           <Filters 
             handleFilterChange={handleFilterChange}
-            filterType='candidates'
+            filterObject={candidateFilterObject}
             marginBottom='16' />
         </div>
         {/* Search Results */}
