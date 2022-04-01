@@ -10,6 +10,7 @@ import SavedCompanies from './pages/SavedCompanies';
 import SavedCandidates from './pages/SavedCandidates';
 import ActiveCareers from './pages/ActiveCareers';
 import Candidates from './pages/Candidates';
+import Careers from './pages/Careers';
 import AuthService from './services/auth';
 import SideNav from './components/SideNav';
 import { UserContext } from './services/UserContext';
@@ -66,6 +67,9 @@ export default function Auth() {
           <Route
             path={`${ROUTES.candidates}`}
             element={<Candidates />} />
+          <Route
+            path={`${ROUTES.careers}`}
+            element={<Careers />} />
         </Routes>
       </div>
     </main>
