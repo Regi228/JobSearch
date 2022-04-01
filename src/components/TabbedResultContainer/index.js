@@ -18,7 +18,7 @@ function getTypeByTabName(tabName) {
 }
 
 export default function TabbedResultContainer({ dataObj, setParentActiveTabState }) {
-  const availableTabs = Object.keys(dataObj).map(key => key); // Capitalize first letter of each key on dataObj
+  const availableTabs = Object.keys(dataObj).map(key => key);
   const [activeTab, setActiveTab] = useState(availableTabs[0]);
   const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5));
   
@@ -47,14 +47,18 @@ export default function TabbedResultContainer({ dataObj, setParentActiveTabState
     <div
       className={resultsContainerStyles}>
       <div className='flex w-full bg-blue mb-8'>
-        {availableTabs.map(tab =>
-          <button
-            key={tab}
-            className={`${activeTab === tab ? activeTabStyles : inactiveTabStyles}`}
-            onClick={() => handleTabClick(tab)}
-          >
-            {tab}
-          </button>
+        {availableTabs.map(tab => {
+          const tabStyles = activeTab === tab ? activeTabStyles : inactiveTabStyles;
+          return (
+            <button
+              key={tab}
+              className={tabStyles}
+              onClick={() => handleTabClick(tab)}
+            >
+              {tab}
+            </button>
+          )
+        }
         )}
       </div>
       <div className='px-10 '>
