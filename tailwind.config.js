@@ -120,6 +120,7 @@ module.exports = {
     },  
     maxWidth: {
       '85%': '85%',
+      '400': '100rem',
     },
     maxheight: {
       '85%': '85%',
