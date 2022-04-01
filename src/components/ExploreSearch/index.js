@@ -6,6 +6,26 @@ import { CareerContext } from '../../services/CareerContext';
 import { CompanyContext } from '../../services/CompanyContext';
 // TODO: import API
 
+const filterObject = {
+  'Location': [
+    'Any',
+    'Remote',
+    'Tulsa, OK'
+  ],
+  'Specialty': [
+    'Any',
+    'Technology',
+    'Sales & Biz Dev'
+  ],
+  'Listing Age': [
+    'Any',
+    'Last 7 days',
+    'Last 14 days',
+    'Last 30 days',
+    'Last 90 days'
+  ]
+}
+
 export default function ExploreSearch() {
   const { careers } = useContext(CareerContext);
   const { companies } = useContext(CompanyContext);
@@ -42,7 +62,9 @@ export default function ExploreSearch() {
     <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
       <SearchBar handleSearchChange={handleSearchChange} />
       {/* Filters */}
-      <Filters handleFilterChange={handleFilterChange} />
+      <Filters 
+        handleFilterChange={handleFilterChange}
+        filterObject={filterObject} />
       {/* Search Results */}
       <ResultContainer
         header={'Jobs'}
