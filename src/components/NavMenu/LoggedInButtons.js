@@ -7,6 +7,7 @@ import {
   coordinatorChoices
 } from '../SideNav/utils';
 import { MdSettings, MdLogout } from 'react-icons/md';
+import useWindowDimensions from '../../hooks/windowDimensions';
 
 const linkStyles = 'flex items-center w-full h-20 pl-6 bg-white hover:bg-blue text-blue hover:text-white cursor-pointer ';
 const topLinkStyles = linkStyles + 'rounded-tl-xl ';
@@ -30,11 +31,14 @@ export default function LoggedInButtons(props) {
   } 
   
   return (<>
-    { renderRoleChoices(menuChoicesByRole, handleOptionClick) }
+    <RoleChoices
+      menuChoicesByRole={menuChoicesByRole}
+      handleOptionClick={handleOptionClick}
+    />
     <Link 
       to={ROUTES.settings}
       onClick={handleOptionClick}
-      className={linkStyles}
+      className={topLinkStyles}
     >
       <MdSettings className={iconStyles} />
       <span className={spanStyles}>Settings</span>
@@ -56,11 +60,21 @@ LoggedInButtons.propTypes = {
   handleOptionClick: PropTypes.func.isRequired
 }
 
-function renderRoleChoices(menuChoicesByRole, handleOptionClick) {
+function RoleChoices({ menuChoicesByRole, handleOptionClick }) {
+  const { width } = useWindowDimensions();
+
+  if ( width > 1280 ) {
+    return null;
+  }
   return Object.entries(menuChoicesByRole).map( ([key, value], index) => {
     const styles = index === 0 ? topLinkStyles : linkStyles;
     return renderChoice(key, value, handleOptionClick, styles)
   })
+}
+
+RoleChoices.propTypes = {
+  menuChoicesByRole: PropTypes.object.isRequired, // Object changes shape significantly depending on role, object seems a better use case than shape in this context
+  handleOptionClick: PropTypes.func.isRequired
 }
 
 function renderChoice(choice, Icon, handleOptionClick, styles) {
@@ -70,18 +84,17 @@ function renderChoice(choice, Icon, handleOptionClick, styles) {
     choiceLink += choice.toLowerCase().replace(' ', '-');
   }
 
-  return (<>
-    <Link 
-      to={choiceLink}
-      className={styles}
-      onClick={handleOptionClick}
-      key={choice}
-    >
-      <Icon className={iconStyles} />
-      <span className={spanStyles}>{choice}</span>
-    </Link>
-    <hr 
-      className={hrStyles}
-      key={`${choice}-hr`} />
-  </>)
+  return (
+    <div key={choice}>
+      <Link 
+        to={choiceLink}
+        className={styles}
+        onClick={handleOptionClick}
+      >
+        <Icon className={iconStyles} />
+        <span className={spanStyles}>{choice}</span>
+      </Link>
+      <hr className={hrStyles} />
+    </div>
+  )
 }

@@ -6,8 +6,14 @@ import {
   coordinatorChoices,
   findSelectedFromPath
 } from './utils';
+import useWindowDimensions from '../../hooks/windowDimensions';
 
 export default function SideNav({ userType }) {
+  const { width } = useWindowDimensions();
+
+  if ( width < 1280 ) {
+    return null;
+  }
   return (
     <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow'>
       { renderChoices(userType) }
