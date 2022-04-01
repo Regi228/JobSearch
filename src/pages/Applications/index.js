@@ -18,13 +18,13 @@ export default function Applications() {
   const { careers } = useContext(CareerContext);
 
   useEffect(() => {
-    console.log('API call to get user\'s applied careers')
+    console.log('API call to get user\'s applied careers');  // TODO: API: get applied careers
     setfilteredCareers([careers[0]]);
     setLoading(false);
   }, []);
 
   function handleFilterChange() {
-    console.log('BARK');
+    console.log('BARK'); // TODO: API: filter by correct properties
   }
 
   if (loading) {
