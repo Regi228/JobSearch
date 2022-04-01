@@ -17,6 +17,7 @@ export const savedCareers = '/saved-careers';
 export const savedCompanies = '/saved-companies';
 // Company Dashboard
 export const candidates = '/candidates';
+export const savedCandidates = '/saved-candidates';
 export const activeCareers = '/active-careers';
 // Coordinator Dashboard
 // TODO: ASK: /coor-candidates? /candidates exists above
