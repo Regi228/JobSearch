@@ -5,25 +5,6 @@ import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../Dropdown';
 
-function renderDropdown( showDropdown, choices, handleChoiceClick ) {
-  if ( !showDropdown ) {
-    return null
-  }
-
-  const additionalStyles = {
-    color: 'lightGray ',
-    textColor: 'medGray ',
-  }
-
-  return (
-    <Dropdown 
-      choices={choices} 
-      handleChoiceClick={handleChoiceClick} 
-      additionalStyles={additionalStyles}
-    />
-  )
-}
-
 // TODO: Functionality for filter choices
 function Filter({ filterType, choices, handleFilterChange }) {
   const [showDropdown, setShowDropdown] = useState(false);
@@ -124,4 +105,23 @@ export default function Filters({ handleFilterChange }) {
 
 Filters.propTypes = {
   handleFilterChange: PropTypes.func.isRequired
+}
+
+function renderDropdown( showDropdown, choices, handleChoiceClick ) {
+  if ( !showDropdown ) {
+    return null
+  }
+
+  const additionalStyles = {
+    color: 'lightGray ',
+    textColor: 'medGray ',
+  }
+
+  return (
+    <Dropdown 
+      choices={choices} 
+      handleChoiceClick={handleChoiceClick} 
+      additionalStyles={additionalStyles}
+    />
+  )
 }
