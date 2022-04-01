@@ -50,6 +50,7 @@ export default function CompanyDashboard() {
   if (loading) {
     return <LoadingSpinner />
   }
+  const candidatesObj = { candidates: filteredCandidates }; // TabbedResultContainer expects an object
   return (
     <>
       <h2 className={headerStyles + 'mb-12'}>Candidate Recommendations for you</h2>
@@ -70,7 +71,8 @@ export default function CompanyDashboard() {
         <div className={containerStyles}>
           <TabbedResultContainer 
             key={filteredCandidates} // Needed to trigger re-render when filteredCandidates changes
-            dataObj={ { candidates: filteredCandidates } } />
+            dataObj={ candidatesObj }
+          />
         </div>
       </div>
     </>
