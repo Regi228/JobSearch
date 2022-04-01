@@ -8,6 +8,7 @@ import Applications from './pages/Applications';
 import AuthService from './services/auth';
 import SideNav from './components/SideNav';
 import { UserContext } from './services/UserContext';
+import * as ROUTES from './routes';
 
 
 export default function Auth() {
@@ -34,16 +35,16 @@ export default function Auth() {
             } 
           />
           <Route
-            path='/candidates/:id'
+            path={`{${ROUTES.candidates}/:id`}
             element={<Candidate />} />
           <Route
-            path='/careers/:id'
+            path={`{${ROUTES.careers}/:id`}
             element={<Career />} />
           <Route
-            path='/companies/:id'
+            path={`{${ROUTES.companies}/:id`}
             element={<Company />} />
           <Route
-            path='/applications'
+            path={`{${ROUTES.applications}`}
             element={<Applications />} />
         </Routes>
       </div>
