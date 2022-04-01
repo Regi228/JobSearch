@@ -2,13 +2,16 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import * as ROUTES from '../../routes';
 
+const linkStyles = 'flex items-center w-full h-16 pl-6 bg-white hover:bg-blue text-blue hover:text-white cursor-pointer ';
+const topLinkStyles = linkStyles + 'rounded-tl-xl';
+const bottomLinkStyles = linkStyles + 'rounded-b-xl';
+const spanStyles = 'text-md font-bold ';
+const hrStyles = 'border-blue ';
+
 export default function LoggedOutButtons(props) {
   const {
-    handleOptionClick,
-    topLinkStyles,
-    bottomLinkStyles,
-    spanStyles,
-    hrStyles } = props;
+    handleOptionClick
+  } = props;
   
   return (<>
     <Link 
@@ -30,9 +33,5 @@ export default function LoggedOutButtons(props) {
 }
 
 LoggedOutButtons.propTypes = {
-  handleOptionClick: PropTypes.func.isRequired,
-  topLinkStyles: PropTypes.string,
-  bottomLinkStyles: PropTypes.string,
-  spanStyles: PropTypes.string,
-  hrStyles: PropTypes.string,
+  handleOptionClick: PropTypes.func.isRequired
 }

@@ -61,7 +61,7 @@ function Menu({ menuOpen, handleOptionClick, setMenuOpen }) {
   }
   return (
     <div 
-      className='absolute right-0 w-60 border-blue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow z-10'
+      className='absolute right-0 w-90 border-blue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow z-10'
       ref={menuRef}
     >
       { renderMenuButtons(handleOptionClick) }
@@ -76,27 +76,13 @@ Menu.propTypes = {
 }
 
 function renderMenuButtons(handleOptionClick) {
-  const linkStyles = 'flex items-center w-full h-16 pl-6 bg-white hover:bg-blue text-blue hover:text-white cursor-pointer ';
-  const topLinkStyles = linkStyles + 'rounded-tl-xl';
-  const bottomLinkStyles = linkStyles + 'rounded-b-xl';
-  const spanStyles = 'text-md font-bold ';
-  const hrStyles = 'border-blue ';
-  
   const loggedIn = AuthService.loggedIn();
 
   if ( loggedIn ) {
+    const userRole = AuthService.getProfile().role;
     return <LoggedInButtons 
-      handleOptionClick={handleOptionClick}
-      topLinkStyles={topLinkStyles}
-      bottomLinkStyles={bottomLinkStyles}
-      spanStyles={spanStyles}
-      hrStyles={hrStyles} />
-  } else {
-    return <LoggedOutButtons 
-      handleOptionClick={handleOptionClick}
-      topLinkStyles={topLinkStyles}
-      bottomLinkStyles={bottomLinkStyles}
-      spanStyles={spanStyles}
-      hrStyles={hrStyles} />
-  }
+      userRole={userRole}
+      handleOptionClick={handleOptionClick} />
+  } 
+  return <LoggedOutButtons handleOptionClick={handleOptionClick} />
 }
