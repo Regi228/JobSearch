@@ -82,6 +82,7 @@ export default function CandidateDashboard() {
   
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
+  const h2Styles = headerStyles + 'mb-16';
 
   if (loading) {
     return <LoadingSpinner />
@@ -89,7 +90,7 @@ export default function CandidateDashboard() {
   return (
     <>
       <Stats headerStyles={headerStyles} />
-      <h2 className={headerStyles + 'mb-16'}>Recommended for you</h2>
+      <h2 className={h2Styles}>Recommended for you</h2>
       <div className={containerStyles}>
         {/* Filters */}
         <div className='w-full mb-10'>
