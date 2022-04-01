@@ -7,6 +7,18 @@ import {
   findSelectedFromPath
 } from './utils';
 
+export default function SideNav({ userType }) {
+  return (
+    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow'>
+      { renderChoices(userType) }
+    </aside>
+  )
+}
+
+SideNav.propTypes = {
+  userType: PropTypes.string.isRequired
+}
+
 function renderChoice(choice, Icon, selected, index, choicesLength) {
   const selectedChoice = choice === selected;
   let selectedClass = 'bg-blue text-white ';
@@ -51,16 +63,4 @@ function renderChoices(userType) {
   return (<>
     {Object.entries(choicesToRender).map(([choice, Icon], index) => renderChoice(choice, Icon, selected, index, choicesLength))}
   </>)
-}
-
-export default function SideNav({ userType }) {
-  return (
-    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow'>
-      { renderChoices(userType) }
-    </aside>
-  )
-}
-
-SideNav.propTypes = {
-  userType: PropTypes.string.isRequired
 }
