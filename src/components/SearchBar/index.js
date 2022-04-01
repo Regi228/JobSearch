@@ -7,6 +7,11 @@ export default function SearchBar({ searchTerm, setSearchTerm, placeholder, marg
     containerStyles += `mb-${marginBottom} `;
   }
 
+  function handleChange(e) {
+    setSearchTerm(e.target.value);
+  }
+
+  const placeholderText = placeholder || 'Search for companies or jobs...';
   return (
     <div className={ containerStyles }>
       <div className='h-16 w-16 lg:h-24 lg:w-24 xs:ml-6 mr-10 bg-blue rounded-full flex justify-center items-center'>
@@ -17,9 +22,9 @@ export default function SearchBar({ searchTerm, setSearchTerm, placeholder, marg
       </div>
       <input
         type='text'
-        placeholder={ placeholder || 'Search for companies or jobs...' }
+        placeholder={ placeholderText }
         value={ searchTerm }
-        onChange={(e) => setSearchTerm(e.target.value)}
+        onChange={handleChange}
         className={'flex-1 h-5/6 xs:placeholder:text-md lg:placeholder:text-xl'} />
     </div>
   )
