@@ -3,6 +3,7 @@ import Dashboard from './pages/Dashboard';
 import Candidate from './pages/Candidate';
 import Career from './pages/Career';
 import Company from './pages/Company';
+import Applications from './pages/Applications';
 import AuthService from './services/auth';
 import SideNav from './components/SideNav';
 
@@ -31,6 +32,9 @@ export default function Auth() {
           <Route
             path='/companies/:id'
             element={<Company />} />
+          <Route
+            path='/applications'
+            element={<Applications />} />
         </Routes>
       </div>
     </main>
