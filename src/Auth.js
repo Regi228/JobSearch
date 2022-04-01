@@ -35,16 +35,16 @@ export default function Auth() {
             } 
           />
           <Route
-            path={`{${ROUTES.candidates}/:id`}
+            path={`${ROUTES.candidates}/:id`}
             element={<Candidate />} />
           <Route
-            path={`{${ROUTES.careers}/:id`}
+            path={`${ROUTES.careers}/:id`}
             element={<Career />} />
           <Route
-            path={`{${ROUTES.companies}/:id`}
+            path={`${ROUTES.companies}/:id`}
             element={<Company />} />
           <Route
-            path={`{${ROUTES.applications}`}
+            path={`${ROUTES.applications}`}
             element={<Applications />} />
         </Routes>
       </div>
