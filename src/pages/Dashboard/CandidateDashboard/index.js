@@ -58,7 +58,6 @@ export default function CandidateDashboard() {
     } else {
       // Filter companies where search term is found in name
       const filteredCompanies = companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase()));
-      console.log(filteredCompanies);
       setDataObj({...dataObj, companies: filteredCompanies});
   
     }
