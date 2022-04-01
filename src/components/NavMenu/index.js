@@ -28,7 +28,7 @@ export default function NavMenu() {
         className={'h-18 w-40 px-6 flex items-center justify-between border-lightGray border-solid ' + buttonStyles}
         onClick={handleMenuClick}  
       >
-        <div className='w-8 h-7 ml-2 flex flex-col justify-between'>
+        <div className='w-8 h-8 ml-2 flex flex-col justify-between'>
           <div className='border-blue border-solid border-2'></div>
           <div className='border-blue border-solid border-2'></div>
           <div className='border-blue border-solid border-2'></div>
