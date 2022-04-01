@@ -51,28 +51,28 @@ export default function Auth() {
             path={`${ROUTES.companies}/:id`}
             element={<Company />} />
           <Route
-            path={`${ROUTES.applications}`}
+            path={ROUTES.applications}
             element={<Applications />} />
           <Route
-            path={`${ROUTES.savedCareers}`}
+            path={ROUTES.savedCareers}
             element={<SavedCareers />} />
           <Route
-            path={`${ROUTES.savedCompanies}`}
+            path={ROUTES.savedCompanies}
             element={<SavedCompanies />} />
           <Route
-            path={`${ROUTES.savedCandidates}`}
+            path={ROUTES.savedCandidates}
             element={<SavedCandidates />} />
           <Route
-            path={`${ROUTES.activeCareers}`}
+            path={ROUTES.activeCareers}
             element={<ActiveCareers />} />
           <Route
-            path={`${ROUTES.candidates}`}
+            path={ROUTES.candidates}
             element={<Candidates />} />
           <Route
-            path={`${ROUTES.careers}`}
+            path={ROUTES.careers}
             element={<Careers />} />
           <Route
-            path={`${ROUTES.companies}`}
+            path={ROUTES.companies}
             element={<Companies />} />
         </Routes>
       </div>
