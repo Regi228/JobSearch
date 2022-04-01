@@ -5,25 +5,6 @@ import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../Dropdown';
 
-function renderDropdown( showDropdown, choices, handleChoiceClick ) {
-  if ( !showDropdown ) {
-    return null
-  }
-
-  const additionalStyles = {
-    color: 'lightGray ',
-    textColor: 'medGray ',
-  }
-
-  return (
-    <Dropdown 
-      choices={choices} 
-      handleChoiceClick={handleChoiceClick} 
-      additionalStyles={additionalStyles}
-    />
-  )
-}
-
 // TODO: Functionality for filter choices
 function Filter({ filterType, choices, handleFilterChange }) {
   const [showDropdown, setShowDropdown] = useState(false);
@@ -79,112 +60,7 @@ Filter.propTypes = {
   handleFilterChange: PropTypes.func.isRequired
 }
 
-function filterChoicesByType(filterType) {
-  if ( filterType === 'jobs' ) {
-    return {
-      'Remote': [
-        'Any',
-        'Remote',
-        'On Site'
-      ],
-      'Career Level': [
-        'Any',
-        'Early',
-        'Mid',
-        'Senior',
-        'Executive'
-      ],
-      'Category': [
-        'Any',
-        'Finance',
-        'Marketing',
-        'Operations',
-        'Other',
-        'Sales & Biz Dev',
-        'Software & Engineering'
-      ],
-      'Relationship': [
-        'Any',
-        'InTulsa Featured',
-        'Company Partners'
-      ]
-    };
-  } else if ( filterType === 'candidates' ) {
-    return {
-      'Location': [
-        'Any',
-        'Remote',
-        'Tulsa, OK'
-      ],
-      'Category': [
-        'Any',
-        'Finance',
-        'Marketing',
-        'Operations',
-        'Other',
-        'Sales & Biz Dev',
-        'Software & Engineering'
-      ],
-      'Seniority': [
-        'Any',
-        'Early',
-        'Mid',
-        'Senior',
-        'Executive'
-      ],
-      'Relocation': [
-        'Any',
-        'Yes',
-        'No'
-      ],
-      'Remote Pref': [
-        'Any',
-        'Remote',
-        'Hybrid',
-        'On Site'
-      ],
-      'Employ Type': [
-        'Any',
-        'Full Time',
-        'Part Time',
-        'Contract'
-      ],
-      'US Authorized': [
-        'Any',
-        'Yes',
-        'No'
-      ],
-      'Education': [
-        'Any',
-        'High School',
-        'Associates',
-        'Bachelors',
-        'Masters'
-      ]
-    }
-  } else {
-    return {};
-  }
-}
-
-function renderFiltersByType(handleFilterChange, filterType) {
-  let filtersObj = filterChoicesByType(filterType);
-
-  return Object.entries(filtersObj).map( (entry) => {
-    const [filterName, choices] = entry;
-
-    return (
-      <Filter
-        key={filterName}
-        filterType={filterName}
-        choices={choices}
-        handleFilterChange={handleFilterChange}
-      />
-    )
-  })
-}
-
-export default function Filters({ handleFilterChange, marginBottom, filterType }) {
+export default function Filters({ handleFilterChange, filterObject, marginBottom }) {
   let containerStyles = 'flex flex-col md:flex-row justify-between w-full max-w-400 ';
   if ( marginBottom ) {
     containerStyles += `mb-${marginBottom} `;
@@ -197,7 +73,7 @@ export default function Filters({ handleFilterChange, marginBottom, filterType }
         <BsChevronDown className='md:hidden' />
       </div>
       <div className='flex flex-wrap'>
-        { renderFiltersByType(handleFilterChange, filterType) }
+        { renderFilters(filterObject, handleFilterChange) }
       </div>
     </div>
   )
@@ -206,5 +82,39 @@ export default function Filters({ handleFilterChange, marginBottom, filterType }
 Filters.propTypes = {
   handleFilterChange: PropTypes.func.isRequired,
   marginBottom: PropTypes.string,
-  filterType: PropTypes.string.isRequired
+  filterObject: PropTypes.object.isRequired // Shape changes significantly
+}
+
+function renderFilters(filterObject, handleFilterChange) {
+  return Object.entries(filterObject).map(([key, value]) => {
+    const filterType = key;
+    const choices = value;
+    return (
+      <Filter
+        key={filterType}
+        filterType={filterType}
+        choices={choices}
+        handleFilterChange={handleFilterChange}
+      />
+    )
+  })
+}
+
+function renderDropdown( showDropdown, choices, handleChoiceClick ) {
+  if ( !showDropdown ) {
+    return null
+  }
+
+  const additionalStyles = {
+    color: 'lightGray ',
+    textColor: 'medGray ',
+  }
+
+  return (
+    <Dropdown 
+      choices={choices} 
+      handleChoiceClick={handleChoiceClick} 
+      additionalStyles={additionalStyles}
+    />
+  )
 }

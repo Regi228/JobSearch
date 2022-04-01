@@ -6,6 +6,26 @@ import { CompanyContext } from '../../services/CompanyContext';
 import TabbedResultContainer from '../TabbedResultContainer';
 // TODO: import API
 
+const filterObject = {
+  'Location': [
+    'Any',
+    'Remote',
+    'Tulsa, OK'
+  ],
+  'Specialty': [
+    'Any',
+    'Technology',
+    'Sales & Biz Dev'
+  ],
+  'Listing Age': [
+    'Any',
+    'Last 7 days',
+    'Last 14 days',
+    'Last 30 days',
+    'Last 90 days'
+  ]
+}
+
 export default function ExploreSearch() {
   const { careers } = useContext(CareerContext);
   const { companies } = useContext(CompanyContext);
@@ -50,7 +70,9 @@ export default function ExploreSearch() {
         handleSearchChange={handleSearchChange}
         marginBottom='30' />
       {/* Filters */}
-      <Filters handleFilterChange={handleFilterChange} />
+      <Filters 
+        handleFilterChange={handleFilterChange}
+        filterObject={filterObject} />
       {/* Search Results */}
       <TabbedResultContainer 
         key={dataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
