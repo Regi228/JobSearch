@@ -49,11 +49,15 @@ export default function TabbedResultContainer({ dataObj, setParentActiveTabState
       <div className='flex w-full bg-blue mb-8'>
         {availableTabs.map(tab => {
           const tabStyles = activeTab === tab ? activeTabStyles : inactiveTabStyles;
+          function handleClick() {
+            handleTabClick(tab);
+          }
+          
           return (
             <button
               key={tab}
               className={tabStyles}
-              onClick={() => handleTabClick(tab)}
+              onClick={handleClick}
             >
               {tab}
             </button>
