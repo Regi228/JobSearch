@@ -4,6 +4,26 @@ import ResultContainer from '../../../components/ResultContainer';
 import { CandidateContext } from '../../../services/CandidateContext';
 // TODO: import API
 
+const filterObject = {
+  'Location': [
+    'Any',
+    'Remote',
+    'Tulsa, OK'
+  ],
+  'Specialty': [
+    'Any',
+    'Technology',
+    'Sales & Biz Dev'
+  ],
+  'Listing Age': [
+    'Any',
+    'Last 7 days',
+    'Last 14 days',
+    'Last 30 days',
+    'Last 90 days'
+  ]
+}
+
 export default function CompanyDashboard() {
   const { candidates } = useContext(CandidateContext);
   const [filteredCandidates, setFilteredCandidates] = useState([]);
@@ -38,7 +58,9 @@ export default function CompanyDashboard() {
       <h2 className={headerStyles + 'mb-12'}>Candidate Recommendations for you</h2>
       <div className={containerStyles}>
         {/* Filters */}
-        <Filters handleFilterChange={handleFilterChange} />
+        <Filters 
+          handleFilterChange={handleFilterChange}
+          filterObject={filterObject} />
         {/* Search Results */}
         <ResultContainer
           header={'Candidates'}
