@@ -30,7 +30,7 @@ const filterObject = {
   ],
 }
 
-export default function Candidates() {
+export default function Careers() {
   const [filteredCareers, setfilteredCareers] = useState([]);
   const [loading, setLoading] = useState(true);
   const { careers } = useContext(CareerContext);
