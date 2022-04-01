@@ -5,7 +5,7 @@ import { pluralizedTypes } from '../../utils/constants';
 
 export default function ResultContainer({header, results, type, limit}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
-  const resultsContainerStyles = 'flex flex-col items-center justify-center w-full py-5 z-0';
+  const resultsContainerStyles = 'flex flex-col items-center justify-center w-full py-5 ';
 
   function renderHeader() {
     if ( !header ) {
