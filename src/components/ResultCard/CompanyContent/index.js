@@ -14,15 +14,13 @@ function MobileContent({ data }) {
         isMobile={true} />
       <h3 className='text-lg'>{data.title}</h3>
       <div className='flex justify-between xs:justify-start text-md text-black70%'>
-        <a
-          className='flex xs:w-59%'
-          href={data.linkedin_url}>
+        <div className='flex xs:w-59%'>
           <img
             src={jobIcon}
             alt='job icon'
             className='max-w-9 max-h-9 mr-2' />
           <p className='font-bold'>{data.jobs_count} Active Jobs</p>
-        </a>
+        </div>
         <div className='flex'>
           <span className='ml-3 mr-5'>|</span>
           <img
