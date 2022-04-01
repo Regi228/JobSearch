@@ -25,7 +25,7 @@ export default function SearchBar({ searchTerm, setSearchTerm, placeholder, marg
         placeholder={ placeholderText }
         value={ searchTerm }
         onChange={handleChange}
-        className={'flex-1 h-5/6 xs:placeholder:text-md lg:placeholder:text-xl'} />
+        className='flex-1 h-5/6 xs:placeholder:text-md lg:placeholder:text-xl' />
     </div>
   )
 }
