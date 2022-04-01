@@ -5,25 +5,6 @@ import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../Dropdown';
 
-function renderDropdown( showDropdown, choices, handleChoiceClick ) {
-  if ( !showDropdown ) {
-    return null
-  }
-
-  const additionalStyles = {
-    color: 'lightGray ',
-    textColor: 'medGray ',
-  }
-
-  return (
-    <Dropdown 
-      choices={choices} 
-      handleChoiceClick={handleChoiceClick} 
-      additionalStyles={additionalStyles}
-    />
-  )
-}
-
 // TODO: Functionality for filter choices
 function Filter({ filterType, choices, handleFilterChange }) {
   const [showDropdown, setShowDropdown] = useState(false);
@@ -79,25 +60,7 @@ Filter.propTypes = {
   handleFilterChange: PropTypes.func.isRequired
 }
 
-export default function Filters({ handleFilterChange }) {
-  const locationChoices = [
-    'Any',
-    'Remote',
-    'Tulsa, OK'
-  ];
-  const specialtyChoices = [
-    'Any',
-    'Technology',
-    'Sales & Biz Dev'
-  ];
-  const listingAgeChoices = [
-    'Any',
-    'Last 7 days',
-    'Last 14 days',
-    'Last 30 days',
-    'Last 90 days'
-  ];
-
+export default function Filters({ handleFilterChange, filterObject }) {
   return (
     <div className='flex flex-col md:flex-row justify-between items-center w-full mb-10'>
       <div  className='flex justify-between w-full items-center pr-6 md:pr-0'>
@@ -105,23 +68,47 @@ export default function Filters({ handleFilterChange }) {
         <BsChevronDown className='md:hidden' />
       </div>
       <div className='flex flex-wrap md:flex-nowrap w-full'>
-        <Filter
-          filterType='Location'
-          choices={locationChoices}
-          handleFilterChange={handleFilterChange} />
-        <Filter
-          filterType='Specialty'
-          choices={specialtyChoices}
-          handleFilterChange={handleFilterChange} />
-        <Filter
-          filterType='Listing Age'
-          choices={listingAgeChoices}
-          handleFilterChange={handleFilterChange} />
+        { renderFilters(filterObject, handleFilterChange) }
       </div>
     </div>
   )
 }
 
 Filters.propTypes = {
-  handleFilterChange: PropTypes.func.isRequired
+  handleFilterChange: PropTypes.func.isRequired,
+  filterObject: PropTypes.object.isRequired // Shape changes significantly
+}
+
+function renderFilters(filterObject, handleFilterChange) {
+  return Object.entries(filterObject).map(([key, value]) => {
+    const filterType = key;
+    const choices = value;
+    return (
+      <Filter
+        key={filterType}
+        filterType={filterType}
+        choices={choices}
+        handleFilterChange={handleFilterChange}
+      />
+    )
+  })
+}
+
+function renderDropdown( showDropdown, choices, handleChoiceClick ) {
+  if ( !showDropdown ) {
+    return null
+  }
+
+  const additionalStyles = {
+    color: 'lightGray ',
+    textColor: 'medGray ',
+  }
+
+  return (
+    <Dropdown 
+      choices={choices} 
+      handleChoiceClick={handleChoiceClick} 
+      additionalStyles={additionalStyles}
+    />
+  )
 }

@@ -7,6 +7,26 @@ import { CompanyContext } from '../../../services/CompanyContext';
 import API from '../../../services/axios';
 import * as ROUTES from '../../../routes';
 
+const filterObject = {
+  'Location': [
+    'Any',
+    'Remote',
+    'Tulsa, OK'
+  ],
+  'Specialty': [
+    'Any',
+    'Technology',
+    'Sales & Biz Dev'
+  ],
+  'Listing Age': [
+    'Any',
+    'Last 7 days',
+    'Last 14 days',
+    'Last 30 days',
+    'Last 90 days'
+  ]
+}
+
 export default function CandidateDashboard() {
   const { careers } = useContext(CareerContext);
   const { companies } = useContext(CompanyContext);
@@ -49,7 +69,9 @@ export default function CandidateDashboard() {
       <h2 className={headerStyles + 'mb-12'}>Recommended for you</h2>
       <div className={containerStyles}>
         {/* Filters */}
-        <Filters handleFilterChange={handleFilterChange} />
+        <Filters 
+          handleFilterChange={handleFilterChange}
+          filterObject={filterObject} />
         {/* Search Results */}
         <ResultContainer
           header={'Companies'}
