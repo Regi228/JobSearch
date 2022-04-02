@@ -30,6 +30,7 @@ export default function ExploreSearch() {
   const { careers } = useContext(CareerContext);
   const { companies } = useContext(CompanyContext);
   const [dataObj, setDataObj] = useState({});
+  const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
 
   // TODO: implement API to grab initial results
@@ -43,6 +44,7 @@ export default function ExploreSearch() {
 
   function handleSearchChange(searchTerm) {
     const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
+    setSearchTerm(searchTerm);
     setDataObj((prevState) => ({
       ...prevState,
       jobs: filteredJobs
@@ -67,7 +69,8 @@ export default function ExploreSearch() {
   return (
     <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
       <SearchBar 
-        handleSearchChange={handleSearchChange}
+        searchTerm={searchTerm}
+        setSearchTerm={handleSearchChange}
         marginBottom='30' />
       {/* Filters */}
       <Filters 
