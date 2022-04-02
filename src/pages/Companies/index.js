@@ -1,11 +1,13 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
 import AddButton from '../../components/AddButton';
 import Filters from '../../components/Filters';
+import LoadingSpinner from '../../components/LoadingSpinner';
 import ResultContainer from '../../components/ResultContainer';
-import { CompanyContext } from '../../services/CompanyContext';
+import API from '../../services/axios';
+import * as ROUTES from '../../routes';
 
 const filterObject = {
   'Location': [
@@ -37,17 +39,20 @@ const RESULT_CONTAINER_TYPE = 'company';
 export default function Companies() {
   const [filteredCompanies, setfilteredCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { companies } = useContext(CompanyContext);
+  const [companies, setCompanies] = useState([]);
   const navigate = useNavigate();
 
-  useEffect(() => {
+  /* INITIAL FETCH */
+  useEffect(async () => {
     console.log('API call to get  companies'); // TODO: API: get companies
-    setfilteredCompanies(companies);
+    const companiesFromAPI = await fetchCompanies();
+    setCompanies(companiesFromAPI);
+    setfilteredCompanies(companiesFromAPI);
     setLoading(false);
   }, []);
 
   function handleSearchChange(searchTerm) {
-    console.log(searchTerm)
+    setfilteredCompanies(companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase())));
   }
 
   function handleFilterChange() {
@@ -59,7 +64,7 @@ export default function Companies() {
   }
 
   if (loading) {
-    return <div>Loading...</div>
+    return <LoadingSpinner />;
   }
   return (
     <section>
@@ -82,4 +87,17 @@ export default function Companies() {
       />
     </section>
   )
+}
+
+async function fetchCompanies() {
+  const { data } = await API.post(ROUTES.APIcompanies, {
+    'filters': [
+      {
+        'key': 'name',
+        'value': ''
+      }
+    ],
+    'count': 5
+  });
+  return data.companies;
 }
