@@ -20,12 +20,12 @@ export default function NavMenu() {
     }
   }
   
-  const buttonStyles = menuOpen ? 'border-t-2 border-l-2 border-r-2 rounded-t-2xl' : 'border-2 rounded-2xl'
-  
+  const borderStyles = menuOpen ? 'border-t-2 border-l-2 border-r-2 rounded-t-2xl' : 'border-2 rounded-2xl'
+  const buttonStyles = 'h-18 w-40 px-6 flex items-center justify-between border-lightGray border-solid ' + borderStyles;
   return (
     <div className='relative'>
       <button 
-        className={'h-18 w-40 px-6 flex items-center justify-between border-lightGray border-solid ' + buttonStyles}
+        className={buttonStyles}
         onClick={handleMenuClick}  
       >
         <div className='w-8 h-8 ml-2 flex flex-col justify-between'>
