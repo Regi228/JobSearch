@@ -28,8 +28,8 @@ DashboardType.propTypes = {
 
 function DashboardRoutes({ userType, handleTypeChange }) {  
   return (
-    <div className='relative'> {/* TODO: AFTER DEMO: Remove div, only need routes once buttons are gone */}
-      <div className='absolute -top-10'>
+    <div className='relative w-full'> {/* TODO: AFTER DEMO: Remove div, only need routes once buttons are gone */}
+      <div className='absolute -top-10 flex'>
         <button 
           className='text-blue font-bold text-md rounded-l-2xl border-blue border-2 border-solid px-2'
           onClick={() => handleTypeChange('candidate')}

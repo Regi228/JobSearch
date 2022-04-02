@@ -1,0 +1,90 @@
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import PropTypes from 'prop-types';
+import ResultCard from '../ResultCard';
+// TODO: Add "View Job" button if logged in
+// import AuthService from '../../services/auth';
+
+function getTypeByTabName(tabName) {
+  switch(tabName) {
+    case 'companies':
+      return 'company';
+    case 'candidates':
+      return 'candidate';
+    case 'jobs': // fall-through
+    default:
+      return 'job';
+  }
+}
+
+export default function TabbedResultContainer({ dataObj, setParentActiveTabState }) {
+  const availableTabs = Object.keys(dataObj).map(key => key);
+  const [activeTab, setActiveTab] = useState(availableTabs[0]);
+  const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5));
+  
+  useEffect(() => {
+    setActiveData(dataObj[activeTab].slice(0, 5));
+  }, [activeTab]);
+
+  useEffect(() => { // Ensures re-render if dataObj prop changes (i.e. search input changes)
+    setActiveData(dataObj[activeTab].slice(0, 5));
+  }, [dataObj]);
+
+  function handleTabClick(tab) {
+    setActiveTab(tab);
+    if ( setParentActiveTabState ) {
+      setParentActiveTabState(tab);
+    }
+  }
+
+  const resultsContainerStyles = 'border-solid border-2 border-blue rounded-2xl';
+  const linkStyles = 'font-spaceGrotesk font-bold text-md text-blue w-full px-10 mb-6';
+  const baseTabStyles = 'capitalize px-5 py-4 text-md font-bold ';
+  const activeTabStyles = baseTabStyles + 'bg-white text-blue rounded-t-2xl';
+  const inactiveTabStyles = baseTabStyles + 'bg-blue text-white';
+
+  return (
+    <div
+      className={resultsContainerStyles}>
+      <div className='flex w-full bg-blue mb-8'>
+        {availableTabs.map(tab => {
+          const tabStyles = activeTab === tab ? activeTabStyles : inactiveTabStyles;
+          function handleClick() {
+            handleTabClick(tab);
+          }
+          
+          return (
+            <button
+              key={tab}
+              className={tabStyles}
+              onClick={handleClick}
+            >
+              {tab}
+            </button>
+          )
+        }
+        )}
+      </div>
+      <div className='px-10 '>
+        {activeData.map(result => 
+          <ResultCard
+            key={result.id}
+            type={getTypeByTabName(activeTab)}
+            data={result} 
+          />
+        )}
+      </div>
+      <Link 
+        to={`/${activeTab}`}
+        className={linkStyles}
+      >
+        {'View All >'}
+      </Link>
+    </div>
+  )
+}
+
+TabbedResultContainer.propTypes = {
+  dataObj: PropTypes.objectOf(PropTypes.array).isRequired,
+  setParentActiveTabState: PropTypes.func
+}
