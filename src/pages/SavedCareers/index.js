@@ -38,7 +38,8 @@ export default function SavedCareers() {
         filterObject={filterObject} />
       <ResultContainer
         results={filteredCareers}
-        type='job' />
+        type='job'
+      />
     </section>
   )
 }

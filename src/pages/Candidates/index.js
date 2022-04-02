@@ -8,6 +8,10 @@ import ResultContainer from '../../components/ResultContainer';
 import { CandidateContext } from '../../services/CandidateContext';
 import { candidateFilterObject } from '../../utils/filterObjects';
 
+const PLACE_HOLDER = 'Search Candidates...';
+const ENTITY = 'Candidate';
+const RESULT_CONTAINER_TYPE = 'candidate';
+
 export default function Candidates() {
   const [filteredCandidates, setfilteredCandidates] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -41,18 +45,20 @@ export default function Candidates() {
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
           handleSearchChange={handleSearchChange}
-          placeholder='Search Candidates...'
+          placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
         <AddButton 
-          entity='Candidate'
-          handleClick={handleAddClick} />
+          entity={ ENTITY }
+          handleClick={handleAddClick}
+        />
       </div>
       <Filters
         handleFilterChange={handleFilterChange}
         filterObject={candidateFilterObject} />
       <ResultContainer
         results={filteredCandidates}
-        type='candidate' />
+        type={ RESULT_CONTAINER_TYPE }
+      />
     </section>
   )
 }

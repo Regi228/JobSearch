@@ -38,7 +38,8 @@ export default function SavedCompanies() {
         filterObject={filterObject} />
       <ResultContainer
         results={filteredCompanies}
-        type='company' />
+        type='company'
+      />
     </section>
   )
 }

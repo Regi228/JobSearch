@@ -30,6 +30,10 @@ const filterObject = {
   ],
 }
 
+const PLACE_HOLDER = 'Search Active Careers...';
+const ENTITY = 'career';
+const RESULT_CONTAINER_TYPE = 'job';
+
 export default function ActiveCareers() {
   const [filteredCareers, setfilteredCareers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -64,10 +68,10 @@ export default function ActiveCareers() {
       <div className='flex mt-16'>
         <SearchBar 
           handleSearchChange={handleSearchChange}
-          placeholder='Search Active Careers...'
+          placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
         <AddButton 
-          entity='Career'
+          entity={ ENTITY }
           handleClick={handleAddClick} />
       </div>
       <Filters
@@ -75,7 +79,8 @@ export default function ActiveCareers() {
         filterObject={filterObject} />
       <ResultContainer
         results={filteredCareers}
-        type='job' />
+        type={ RESULT_CONTAINER_TYPE }
+      />
     </section>
   )
 }

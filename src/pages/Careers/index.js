@@ -8,6 +8,10 @@ import ResultContainer from '../../components/ResultContainer';
 import { CareerContext } from '../../services/CareerContext';
 import { jobFilterObject } from '../../utils/filterObjects';
 
+const PLACE_HOLDER = 'Search Careers...';
+const ENTITY = 'Career';
+const RESULT_CONTAINER_TYPE = 'job';
+
 export default function Careers() {
   const [filteredCareers, setfilteredCareers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -41,10 +45,10 @@ export default function Careers() {
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
           handleSearchChange={handleSearchChange}
-          placeholder='Search Careers...'
+          placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
         <AddButton 
-          entity='Career'
+          entity={ ENTITY }
           handleClick={handleAddClick} />
       </div>
       <Filters
@@ -52,7 +56,8 @@ export default function Careers() {
         filterObject={jobFilterObject} />
       <ResultContainer
         results={filteredCareers}
-        type='job' />
+        type={ RESULT_CONTAINER_TYPE }
+      />
     </section>
   )
 }

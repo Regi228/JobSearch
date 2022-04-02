@@ -30,6 +30,10 @@ const filterObject = {
   ],
 }
 
+const PLACE_HOLDER = 'Search Companies...';
+const ENTITY = 'Company';
+const RESULT_CONTAINER_TYPE = 'company';
+
 export default function Companies() {
   const [filteredCompanies, setfilteredCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -63,10 +67,10 @@ export default function Companies() {
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
           handleSearchChange={handleSearchChange}
-          placeholder='Search Companies...'
+          placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
         <AddButton 
-          entity='Company'
+          entity={ ENTITY }
           handleClick={handleAddClick} />
       </div>
       <Filters
@@ -74,7 +78,8 @@ export default function Companies() {
         filterObject={filterObject} />
       <ResultContainer
         results={filteredCompanies}
-        type='company' />
+        type={ RESULT_CONTAINER_TYPE }
+      />
     </section>
   )
 }
