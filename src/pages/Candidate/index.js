@@ -112,35 +112,41 @@ export default function Candidate() {
       headerStyles={headerStyles}
     />
     <hr className={hrStyles} />
+    {/* Summary */}
     <EditableSection
       entityID={id}
       header='Summary'
       contentObjectProp={ { bio: candidateData.bio } }
-      handleContactInfoUpdate={handleCandidateUpdate}
+      handleContentUpdate={handleCandidateUpdate}
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
+    {/* Contact Info */}
     <EditableSection
       entityID={id}
       header='Contact Info'
       contentObjectProp={contactInfoObj}
-      handleContactInfoUpdate={handleCandidateUpdate}
+      handleContentUpdate={handleCandidateUpdate}
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
+    {/* Skills */}
     <section className='mb-14'>
       <h4 className={headerStyles}>Keywords</h4>
       <p className='text-xl font-bold text-black70%'>Skills: <span className='text-cyan'>{candidateData.primarySkills}</span></p>
     </section>
     <hr className={hrStyles} />
+    {/* Refer Jobs */}
     <section className='mb-14'>
       <h4 className={headerStyles}>{'Refer Job(s)'}</h4>{/* Needs to be a string in brackets, otherwise parentheses cause an error */}
       <ReferralSearch />
     </section>
     <hr className={hrStyles} />
+    {/* Expertise */}
     <section className='mb-14'>
       <h4 className={headerStyles}>Expertise</h4>
       <p className='text-xl'>{candidateData.expertise}</p>
     </section>
     <hr className={hrStyles} />
+    {/* Resume */}
     <section className='mb-14'>
       <h4 className={headerStyles}>Resume</h4>
       { renderResumePreview(candidateData.resumeURL) }
