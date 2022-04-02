@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import jobIcon from '../assets/job-icon.webp';
 import linkedinIcon from '../assets/linkedIn-black.webp';
 import Header from '../Header';
+import urlDecode from '../../../utils/urlDecode';
 
 function MobileContent({ data }) {
   
@@ -39,7 +40,7 @@ MobileContent.propTypes = {
     salaryRange: PropTypes.string,
     listingAge: PropTypes.string,
     linkedin_url: PropTypes.string,
-    jobs_count: PropTypes.number,
+    jobs_count: PropTypes.string,
     name: PropTypes.string,
     address_city: PropTypes.string,
     address_state: PropTypes.string,
@@ -48,12 +49,14 @@ MobileContent.propTypes = {
 }
 
 function DesktopContent({ data }) {
-
+  const nameString = urlDecode(data.name);
+  console.log(data.locations);
   const locationString = `${data.address_city}, ${data.address_state}`;
+  const jobCountString = data.jobs_count ? `${data.jobs_count} Active Jobs`: 'Active Jobs N/A';
   return (
     <>
       <Header 
-        title={data.title} 
+        title={nameString} 
         isMobile={false} />
       <div
         id='middle-row'
@@ -66,7 +69,7 @@ function DesktopContent({ data }) {
             alt='job icon'
             className='max-w-9 max-h-9 mr-2' 
           />
-          <p className=''>{data.jobs_count} Active Jobs</p>
+          <p>{jobCountString}</p>
         </div>
         <div className='w-1/3 flex'>
           <img
@@ -89,15 +92,17 @@ DesktopContent.propTypes = {
     salaryRange: PropTypes.string,
     listingAge: PropTypes.string,
     linkedin_url: PropTypes.string,
-    jobs_count: PropTypes.number,
+    jobs_count: PropTypes.string,
     name: PropTypes.string,
     address_city: PropTypes.string,
     address_state: PropTypes.string,
+    locations: PropTypes.string,
     specialty: PropTypes.string
   }).isRequired
 }
 
-export default function CompanyContent({ data, isMobile }) {
+export default function GetroCompanyContent({ data, isMobile }) {
+  console.log('GetroCompanyContent data: ', data);
   if ( isMobile ) {
     return <MobileContent data={data} />
   } else {
@@ -105,13 +110,13 @@ export default function CompanyContent({ data, isMobile }) {
   }
 }
 
-CompanyContent.propTypes = {
+GetroCompanyContent.propTypes = {
   data: PropTypes.shape({
     title: PropTypes.string,
     salaryRange: PropTypes.string,
     listingAge: PropTypes.string,
     linkedin_url: PropTypes.string,
-    jobs_count: PropTypes.number,
+    jobs_count: PropTypes.string,
     name: PropTypes.string,
     location: PropTypes.string,
     specialty: PropTypes.string

@@ -7,6 +7,7 @@ import useWindowDimensions from '../../hooks/windowDimensions';
 import { BsBuilding } from 'react-icons/bs';
 import * as ROUTES from '../../routes';
 import { pluralizedTypes } from '../../utils/constants';
+import urlDecode from '../../utils/urlDecode';
 
 export default function ResultCard( { type, data } ) {
   const { width } = useWindowDimensions();
@@ -70,7 +71,6 @@ function renderCardContent(type, data, isMobile) {
 }
 
 function renderCardImage(type, data) {
-
   if ( type === 'candidate' ) {
     const altText = `${data.avatar_url} icon`;
     return <img
@@ -86,14 +86,16 @@ function renderCardImage(type, data) {
       className='object-contain' 
     />
   } else if ( type === 'company' ) {
+    console.log(type);
     const companySource = data.id.slice(0, 3) === 'bl-' ? 'bullhorn' : 'getro';
     console.log(companySource);
     if ( companySource === 'bullhorn' ) {
       return <BsBuilding className='h-full w-full'/>;
     } else {
-      const altText = `${data.logo} logo`;
-      <img
-        src={ data.logo }
+      const altText = `${data.logo_url} logo`;
+      const urlEncodeFix = urlDecode(data.logo_url);
+      return <img
+        src={ urlEncodeFix }
         alt={ altText }
         className='object-contain' 
       />

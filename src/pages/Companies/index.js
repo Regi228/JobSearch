@@ -38,13 +38,13 @@ const RESULT_CONTAINER_TYPE = 'company';
 
 export default function Companies() {
   const [filteredCompanies, setfilteredCompanies] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [companies, setCompanies] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
   /* INITIAL FETCH */
   useEffect(async () => {
-    console.log('API call to get  companies'); // TODO: API: get companies
     const companiesFromAPI = await fetchCompanies();
     setCompanies(companiesFromAPI);
     setfilteredCompanies(companiesFromAPI);
@@ -52,6 +52,7 @@ export default function Companies() {
   }, []);
 
   function handleSearchChange(searchTerm) {
+    setSearchTerm(searchTerm);
     setfilteredCompanies(companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase())));
   }
 
@@ -71,7 +72,8 @@ export default function Companies() {
       <DashboardHeader headerText='Companies' />
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
-          handleSearchChange={handleSearchChange}
+          searchTerm={searchTerm}
+          setSearchTerm={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
         <AddButton 
