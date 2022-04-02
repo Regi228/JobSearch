@@ -38,7 +38,7 @@ export default function Careers() {
   return (
     <section>
       <DashboardHeader headerText='Careers' />
-      <div className='flex justify-between items-center mt-16 mb-30 pr-10'>
+      <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
           handleSearchChange={handleSearchChange}
           placeholder='Search Careers...'
