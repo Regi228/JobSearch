@@ -1,4 +1,3 @@
-import { useContext } from 'react'; // TODO: AFTER DEMO: Unnecessary
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Dashboard from './pages/Dashboard';
 import Candidate from './pages/Candidate';
@@ -14,32 +13,23 @@ import Careers from './pages/Careers';
 import Companies from './pages/Companies';
 import AuthService from './services/auth';
 import SideNav from './components/SideNav';
-import { UserContext } from './services/UserContext';
 import * as ROUTES from './routes';
 
 
 export default function Auth() {
-  const { userData, handlePropertyChange } = useContext(UserContext);
-  
-  function handleTypeChange(type) {
-    handlePropertyChange('type', type);
-  }
+  const userRole = AuthService.getProfile().role;
 
   if (!AuthService.loggedIn()) {
     return <Navigate to="/landing-page" />
   }
   return (
     <main className='mt-30 px-20 xl:flex'>
-      <SideNav userType={userData.type} />
+      <SideNav userType={userRole} />
       <div className='ml-24 grow min-h-280'>
         <Routes>
           <Route
             path='/'
-            element={
-              <Dashboard 
-                userType={userData.type} 
-                handleTypeChange={handleTypeChange} />
-            } 
+            element={<Dashboard userType={userRole} />} 
           />
           <Route
             path={`${ROUTES.candidates}/:id`}

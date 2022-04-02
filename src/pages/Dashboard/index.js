@@ -5,81 +5,46 @@ import CompanyDashboard from './CompanyDashboard';
 import CoordinatorDashboard from './CoordinatorDashboard';
 import * as ROUTES from '../../routes';
 
-function DashboardType({ userType, handleTypeChange }) {
+function DashboardType({ userType }) {
   if (userType === 'candidate') { 
-    return <CandidateDashboard 
-      handleTypeChange={handleTypeChange} 
-      userType={userType} />
+    return <CandidateDashboard userType={userType} />
   } else if (userType === 'company') { 
-    return <CompanyDashboard 
-      handleTypeChange={handleTypeChange} 
-      userType={userType} />
+    return <CompanyDashboard userType={userType} />
   } else if (userType === 'coordinator') { 
-    return <CoordinatorDashboard 
-      handleTypeChange={handleTypeChange} 
-      userType={userType} />
+    return <CoordinatorDashboard userType={userType} />
   }
 }
 
 DashboardType.propTypes = {
-  userType: PropTypes.string.isRequired,
-  handleTypeChange: PropTypes.func.isRequired
+  userType: PropTypes.string.isRequired
 }
 
-function DashboardRoutes({ userType, handleTypeChange }) {  
+function DashboardRoutes({ userType }) {  
   return (
-    <div className='relative w-full'> {/* TODO: AFTER DEMO: Remove div, only need routes once buttons are gone */}
-      <div className='absolute -top-10 flex'>
-        <button 
-          className='text-blue font-bold text-md rounded-l-2xl border-blue border-2 border-solid px-2'
-          onClick={() => handleTypeChange('candidate')}
-        >
-          Candidate
-        </button>
-        <button 
-          className='text-blue font-bold text-md border-blue border-2 border-solid px-2'
-          onClick={() => handleTypeChange('company')}
-        >
-          Company
-        </button>
-        <button 
-          className='text-blue font-bold text-md rounded-r-2xl border-blue border-2 border-solid px-2'
-          onClick={() => handleTypeChange('coordinator')}
-        >
-          Coordinator
-        </button>
-      </div>
-      <Routes>
-        <Route 
-          path={ROUTES.root} 
-          element={
-            <DashboardType
-              userType={userType}
-              handleTypeChange={handleTypeChange} />
-          } />
-        {/* TODO: Add other routes: applications, saved companies, candidates, etc. */}
-      </Routes>
-    </div>
+    <Routes>
+      <Route 
+        path={ROUTES.root} 
+        element={
+          <DashboardType userType={userType} />
+        } />
+      {/* TODO: Add other routes: applications, saved companies, candidates, etc. */}
+    </Routes>
   )
 }
 
 DashboardRoutes.propTypes = {
-  userType: PropTypes.string.isRequired,
-  handleTypeChange: PropTypes.func.isRequired
+  userType: PropTypes.string.isRequired
 }
 
 
-export default function Dashboard({ userType, handleTypeChange }) {
+export default function Dashboard({ userType }) {
   return (
-    <main className='mt-30 px-20 xl:flex'>
-      <DashboardRoutes
-        userType={userType}
-        handleTypeChange={handleTypeChange} />
+    <main className='mt-30 px-20'>
+      <DashboardRoutes userType={userType} />
     </main>
   )
 }
 
 Dashboard.propTypes = {
-  userType: PropTypes.string.isRequired,
-  handleTypeChange: PropTypes.func.isRequired
+  userType: PropTypes.string.isRequired
 }
