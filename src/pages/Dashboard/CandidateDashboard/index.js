@@ -5,31 +5,18 @@ import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CareerContext } from '../../../services/CareerContext';
-import { CompanyContext } from '../../../services/CompanyContext';
+// import { CompanyContext } from '../../../services/CompanyContext';
 import API from '../../../services/axios';
 import * as ROUTES from '../../../routes';
 import { jobFilterObject } from '../../../utils/filterObjects';
 // TODO: import API
 
-function renderFilters( activeTab, handleFilterChange ) {
-  if ( activeTab === 'jobs' ) {
-    return (
-      <Filters 
-        filterObject={jobFilterObject}
-        handleFilterChange={handleFilterChange}
-        marginBottom='10'
-      />
-    )
-  } else {
-    return null;
-  }
-}
-
 export default function CandidateDashboard() {
   const { careers } = useContext(CareerContext);
-  const { companies } = useContext(CompanyContext);
+  // const { companies } = useContext(CompanyContext);
+  const [companies, setCompanies] = useState([]);
   /* STATE */
-  const [dataObj, setDataObj] = useState({
+  const [filteredDataObj, setFilteredDataObj] = useState({
     jobs: [],
     companies: []
   });
@@ -37,17 +24,13 @@ export default function CandidateDashboard() {
   const [activeTab, setActiveTab] = useState('jobs');
   const [loading, setLoading] = useState(true);
 
-  async function fetchCompanies() {
-    const { data } = await API.post(ROUTES.APIcompanies);
-    console.log(data);
-  }
-
   // TODO: implement API to grab initial results
-  useEffect(() => {
-    fetchCompanies();
-    setDataObj({
+  useEffect(async () => {
+    const companiesFromAPI = await fetchCompanies();
+    setCompanies(companiesFromAPI);
+    setFilteredDataObj({
       jobs: careers,
-      companies: companies
+      companies: companiesFromAPI
     });
     setLoading(false);
   }, []);
@@ -59,12 +42,12 @@ export default function CandidateDashboard() {
       // Filter jobs where search term is found in title
       const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
         
-      setDataObj({...dataObj, jobs: filteredJobs});
+      setFilteredDataObj({...filteredDataObj, jobs: filteredJobs});
   
     } else {
       // Filter companies where search term is found in name
       const filteredCompanies = companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase()));
-      setDataObj({...dataObj, companies: filteredCompanies});
+      setFilteredDataObj({...filteredDataObj, companies: filteredCompanies});
   
     }
   }, [searchTerm]);
@@ -79,10 +62,10 @@ export default function CandidateDashboard() {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     if ( choice === 'Any' ) {
-      setDataObj({...dataObj, jobs: careers});
+      setFilteredDataObj({...filteredDataObj, jobs: careers});
     } else {
       const filteredJobs = careers.filter(job => job[filterType].includes(choice));
-      setDataObj({...dataObj, jobs: filteredJobs});
+      setFilteredDataObj({...filteredDataObj, jobs: filteredJobs});
     }
   }
   
@@ -109,11 +92,38 @@ export default function CandidateDashboard() {
         </div>
         {/* Search Results */}
         <TabbedResultContainer 
-          key={dataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
-          dataObj={dataObj}
+          key={filteredDataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
+          dataObj={filteredDataObj}
           activeTab={activeTab}
           setParentActiveTabState={setActiveTab} />
       </div>
     </>
   )
+}
+
+async function fetchCompanies() {
+  const { data } = await API.post(ROUTES.APIcompanies, {
+    'filters': [
+      {
+        'key': 'name',
+        'value': ''
+      }
+    ],
+    'count': 5
+  });
+  return data.companies;
+}
+
+function renderFilters( activeTab, handleFilterChange ) {
+  if ( activeTab === 'jobs' ) {
+    return (
+      <Filters 
+        filterObject={jobFilterObject}
+        handleFilterChange={handleFilterChange}
+        marginBottom='10'
+      />
+    )
+  } else {
+    return null;
+  }
 }
