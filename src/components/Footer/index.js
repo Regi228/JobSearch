@@ -16,7 +16,7 @@ export default function Footer() {
   return (
     <div
       id='footer'
-      className='flex flex-col'>
+      className='flex flex-col mt-50'>
       {/* Bottom Nav */}
       <div className='flex justify-evenly px-26 py-40 bg-smokeGray'>
         {/* Left Column */}

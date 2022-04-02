@@ -9,7 +9,7 @@ function MobileContent({ data }) {
   return (
     <>
       <Header 
-        company={data.company} 
+        company={data.name} 
         location={locationString} 
         isMobile={true} />
       <h3 className='text-lg'>{data.title}</h3>
@@ -40,7 +40,7 @@ MobileContent.propTypes = {
     listingAge: PropTypes.string,
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
-    company: PropTypes.string,
+    name: PropTypes.string,
     address_city: PropTypes.string,
     address_state: PropTypes.string,
     specialty: PropTypes.string
@@ -90,7 +90,7 @@ DesktopContent.propTypes = {
     listingAge: PropTypes.string,
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
-    company: PropTypes.string,
+    name: PropTypes.string,
     address_city: PropTypes.string,
     address_state: PropTypes.string,
     specialty: PropTypes.string
@@ -112,7 +112,7 @@ CompanyContent.propTypes = {
     listingAge: PropTypes.string,
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
-    company: PropTypes.string,
+    name: PropTypes.string,
     location: PropTypes.string,
     specialty: PropTypes.string
   }).isRequired,
