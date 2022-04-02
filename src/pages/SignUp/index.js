@@ -7,6 +7,8 @@ import {
   roles as roleChoices,
   skills as skillChoices,
 } from '../../utils/skillHierarchyMap';
+import * as ROUTES from '../../routes';
+import API from '../../services/axios';
 
 function inputValidation(formObj) {
   // TODO: Change errors to modal (or snackbar?)
@@ -30,6 +32,27 @@ function inputValidation(formObj) {
   return newErrors;
 }
 
+function formatFormObj(formObj) {
+  const newFormObj = { ...formObj };
+  delete newFormObj.verifyPassword;
+  newFormObj.firstname = newFormObj.firstName;
+  newFormObj.lastname = newFormObj.lastName;
+  delete newFormObj.firstName;
+  delete newFormObj.lastName;
+  newFormObj.roles = newFormObj.roles.join(', ');
+  newFormObj.skills = newFormObj.skills.join(', ');
+  newFormObj.role = 'candidate';
+
+  return newFormObj;
+}
+
+async function uploadResume(resumeFile) {
+  const formData = new FormData();
+  formData.append('file', resumeFile);
+  const { data } = await API.post('/api/upload', formData);
+  return data.file;
+}
+
 const referralChoices = [
   'LinkedIn',
   'Indeed',
@@ -47,19 +70,21 @@ export default function SignUp() {
     expertise: '',
     roles: [],
     skills: [],
-    yearsExperience: '',
+    yearsOfExperience: '',
+    seniority: '',
     settingPreference: '',
-    linkedin_url: '',
+    linkedin: '',
     referredBy: '',
     resumeFile: {},
     password: '',
     verifyPassword: '',
   });
   const [errors, setErrors] = useState([]);
+  const [errorBlock, setErrorBlock] = useState('');
 
   const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     // Validation
@@ -70,10 +95,22 @@ export default function SignUp() {
       return; 
     }
 
+    // Attempt to upload resume before submitting user data
+    const resumeURL = await uploadResume(formObj.resumeFile);
+    formObj.resume = resumeURL;
+    delete formObj.resumeFile;
+    
+    // Format formObj
+    const formattedFormObj = formatFormObj(formObj);
+
     // Submit to backend
-    const dataToSubmit = {...formObj};
-    localStorage.setItem('userData', JSON.stringify(dataToSubmit)); // TODO: API: Replace with POST request
-    return navigate('/dashboard');
+    const response = await API.post('/register', formattedFormObj); // TODO: API: Replace with POST request
+    if ( response.data.result === true ) {
+      return navigate(ROUTES.login);
+    } else {
+      console.log('Error: ', response.data.error);
+      setErrorBlock(response.data.error);
+    }
   }
 
   function handleChange(name, value) {
@@ -123,7 +160,6 @@ export default function SignUp() {
             choices={expertiseChoices}
             error={errors.includes('expertise')}
           />
-          {/* Dropdown with typeahead?¿?¿?¿ */}
           <FormInput
             type='multi-select'
             name='roles'
@@ -133,7 +169,6 @@ export default function SignUp() {
             choices={formObj.expertise ? roleChoices[formObj.expertise] : []}
             error={errors.includes('roles')}
           />
-          {/* TODO: Dropdown with typeahead */}
           <FormInput
             type='typeahead'
             dropdownType='tags'
@@ -156,9 +191,9 @@ export default function SignUp() {
           </div>
           <FormInput
             type='single-select'
-            name='yearsExperience'
+            name='yearsOfExperience'
             placeholder='Years of Experience' 
-            value={formObj.yearsExperience}
+            value={formObj.yearsOfExperience}
             onChange={handleChange}
             choices={[
               '0-1',
@@ -166,7 +201,21 @@ export default function SignUp() {
               '5-10',
               '11+'
             ]}
-            error={errors.includes('yearsExperience')}
+            error={errors.includes('yearsOfExperience')}
+          />
+          <FormInput
+            type='single-select'
+            name='seniority'
+            placeholder='Seniority Level' 
+            value={formObj.seniority}
+            onChange={handleChange}
+            choices={[
+              'Entry',
+              'Mid',
+              'Senior',
+              'Executive'
+            ]}
+            error={errors.includes('seniority')}
           />
           <FormInput
             type='single-select'
@@ -174,16 +223,16 @@ export default function SignUp() {
             placeholder='Work Setting Preference (Remote, Office)' 
             value={formObj.settingPreference}
             onChange={handleChange}
-            choices={['Any', 'Remote', 'Office']}
+            choices={['Any', 'Remote', 'Hybrid', 'On Site']}
             error={errors.includes('settingPreference')}
           />
           <FormInput
             type='text'
-            name='linkedin_url'
+            name='linkedin'
             placeholder='LinkedIn URL' 
-            value={formObj.linkedin_url}
+            value={formObj.linkedin}
             onChange={handleChange}
-            error={errors.includes('linkedin_url')}
+            error={errors.includes('linkedin')}
           />
           <FormInput
             type='single-select'
@@ -219,6 +268,7 @@ export default function SignUp() {
             onChange={handleChange}
             error={errors.includes('verifyPassword')}
           />
+          { renderErrorBlock(errorBlock) }
           <button 
             className='w-full h-20 bg-blue text-center text-white my-4'
             type='submit'>
@@ -228,4 +278,14 @@ export default function SignUp() {
       </div>
     </main>
   )
+}
+
+function renderErrorBlock(errorBlock) {
+  if (errorBlock) {
+    return (
+      <div className='flex flex-col items-center justify-center w-full'>
+        <p className='text-rose-500 text-sm font-bold'>{errorBlock}</p>
+      </div>
+    )
+  }
 }
