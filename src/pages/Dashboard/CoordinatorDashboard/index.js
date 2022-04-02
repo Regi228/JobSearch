@@ -5,9 +5,10 @@ import SearchBar from '../../../components/SearchBar';
 import Filters from '../../../components/Filters';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import Stats from '../../../components/Stats';
+import API from '../../../services/axios';
+import * as ROUTES from '../../../routes';
 import { CandidateContext } from '../../../services/CandidateContext';
 import { CareerContext } from '../../../services/CareerContext';
-import { CompanyContext } from '../../../services/CompanyContext';
 import { jobFilterObject } from '../../../utils/filterObjects';
 import { candidateFilterObject } from '../../../utils/filterObjects';
 
@@ -28,7 +29,7 @@ function renderFilters( activeTab, handleFilterChange ) {
 export default function CoordinatorDashboard({ userType }) {
   const { candidates } = useContext(CandidateContext);
   const { careers } = useContext(CareerContext);
-  const { companies } = useContext(CompanyContext);
+  const [companies, setCompanies] = useState([]);
   const [activeTab, setActiveTab] = useState('jobs');
   const [searchTerm, setSearchTerm] = useState('');
   const [dataObj, setDataObj] = useState({
@@ -39,16 +40,16 @@ export default function CoordinatorDashboard({ userType }) {
   const [isLoading, setIsLoading] = useState(true);
 
   /* API CALL */
-  useEffect(() => {
+  useEffect(async () => {
     // TODO: API: Get data from API
-    setTimeout(() => { // TODO: API: Remove when API is implemented
-      setDataObj({
-        jobs: careers,
-        companies: companies,
-        candidates: candidates,
-      });
-      setIsLoading(false);
-    }, 250);
+    const companiesFromAPI = await fetchCompanies();
+    setCompanies(companiesFromAPI);
+    setDataObj({
+      jobs: careers,
+      companies: companiesFromAPI,
+      candidates: candidates,
+    });
+    setIsLoading(false);
   }, []);
 
   /* FILTER RESULTS BY SEARCH TERM ON TAB OR SEARCH TERM CHANGE */
@@ -129,4 +130,17 @@ export default function CoordinatorDashboard({ userType }) {
 
 CoordinatorDashboard.propTypes = {
   userType: PropTypes.string.isRequired
+}
+
+async function fetchCompanies() {
+  const { data } = await API.post(ROUTES.APIcompanies, {
+    'filters': [
+      {
+        'key': 'name',
+        'value': ''
+      }
+    ],
+    'count': 5
+  });
+  return data.companies;
 }

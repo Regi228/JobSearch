@@ -5,15 +5,12 @@ import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CareerContext } from '../../../services/CareerContext';
-// import { CompanyContext } from '../../../services/CompanyContext';
 import API from '../../../services/axios';
 import * as ROUTES from '../../../routes';
 import { jobFilterObject } from '../../../utils/filterObjects';
-// TODO: import API
 
 export default function CandidateDashboard() {
   const { careers } = useContext(CareerContext);
-  // const { companies } = useContext(CompanyContext);
   const [companies, setCompanies] = useState([]);
   /* STATE */
   const [filteredDataObj, setFilteredDataObj] = useState({
