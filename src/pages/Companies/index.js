@@ -60,7 +60,7 @@ export default function Companies() {
   return (
     <section>
       <DashboardHeader headerText='Companies' />
-      <div className='flex mt-16'>
+      <div className='flex justify-between items-center mt-16 mb-30 pr-10'>
         <SearchBar 
           handleSearchChange={handleSearchChange}
           placeholder='Search Companies...'

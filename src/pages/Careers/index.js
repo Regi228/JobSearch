@@ -6,29 +6,7 @@ import AddButton from '../../components/AddButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { CareerContext } from '../../services/CareerContext';
-
-const filterObject = {
-  'Location': [
-    'Any',
-    'Open',
-    'Closed'
-  ],
-  'Filter 1': [
-    'Any',
-    'Option 1',
-    'Option 2'
-  ],
-  'Filter 2': [
-    'Any',
-    'Option 1',
-    'Option 2'
-  ],
-  'Filter 3': [
-    'Any',
-    'Option 1',
-    'Option 2'
-  ],
-}
+import { jobFilterObject } from '../../utils/filterObjects';
 
 export default function Careers() {
   const [filteredCareers, setfilteredCareers] = useState([]);
@@ -60,7 +38,7 @@ export default function Careers() {
   return (
     <section>
       <DashboardHeader headerText='Careers' />
-      <div className='flex mt-16'>
+      <div className='flex justify-between items-center mt-16 mb-30 pr-10'>
         <SearchBar 
           handleSearchChange={handleSearchChange}
           placeholder='Search Careers...'
@@ -71,7 +49,7 @@ export default function Careers() {
       </div>
       <Filters
         handleFilterChange={handleFilterChange}
-        filterObject={filterObject} />
+        filterObject={jobFilterObject} />
       <ResultContainer
         results={filteredCareers}
         type='job' />

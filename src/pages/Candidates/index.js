@@ -6,29 +6,7 @@ import AddButton from '../../components/AddButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { CandidateContext } from '../../services/CandidateContext';
-
-const filterObject = {
-  'Location': [
-    'Any',
-    'Open',
-    'Closed'
-  ],
-  'Filter 1': [
-    'Any',
-    'Option 1',
-    'Option 2'
-  ],
-  'Filter 2': [
-    'Any',
-    'Option 1',
-    'Option 2'
-  ],
-  'Filter 3': [
-    'Any',
-    'Option 1',
-    'Option 2'
-  ],
-}
+import { candidateFilterObject } from '../../utils/filterObjects';
 
 export default function Candidates() {
   const [filteredCandidates, setfilteredCandidates] = useState([]);
@@ -60,7 +38,7 @@ export default function Candidates() {
   return (
     <section>
       <DashboardHeader headerText='Candidates' />
-      <div className='flex mt-16'>
+      <div className='flex justify-between items-center mt-16 mb-30 pr-10'>
         <SearchBar 
           handleSearchChange={handleSearchChange}
           placeholder='Search Candidates...'
@@ -71,7 +49,7 @@ export default function Candidates() {
       </div>
       <Filters
         handleFilterChange={handleFilterChange}
-        filterObject={filterObject} />
+        filterObject={candidateFilterObject} />
       <ResultContainer
         results={filteredCandidates}
         type='candidate' />
