@@ -8,10 +8,12 @@ const defaultStylesObject = {
 }
 
 export default function SearchBar({ searchTerm, setSearchTerm, placeholder, marginBottom, alternateStylesObject }) {
+  console.log('AlternateStylesObject: ', alternateStylesObject);
   const styleObject = { ...defaultStylesObject, ...alternateStylesObject };
   if ( marginBottom ) {
     styleObject.containerStyles += `mb-${marginBottom} `;
   }
+  console.log('styleObject: ', styleObject);
 
   function handleChange(e) {
     setSearchTerm(e.target.value);

@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import SearchBar from '../SearchBar';
-
 export default function GlobalSearch({ placeholder, handleNewResults }) {
 
   const [ searchTerm, setSearchTerm ] = useState(false)
@@ -16,12 +15,18 @@ export default function GlobalSearch({ placeholder, handleNewResults }) {
   function handleSearchChange(searchTerm) {
     setSearchTerm(searchTerm)
   }
+  
+  const stylesObject = {
+    containerStyles: 'h-24 hidden md:flex items-center w-120 ml:w-160 lg:w-200 xl:w-240 border-lightGray border-solid border-2 rounded-2xl pl-8 ml:pl-16 pr-4',
+    searchIconStyles: 'h-16 w-16 mr-10 bg-blue rounded-full flex justify-center items-center',
+  }
 
   return (
     <>
       <SearchBar
-        placeholder={placeholder} 
-        handleSearchChange={handleSearchChange} />
+        placeholder={ placeholder } 
+        handleSearchChange={ handleSearchChange }
+        alternateStylesObject={ stylesObject } />
     </>
   )
 }
