@@ -37,15 +37,14 @@ export default function TabbedResultContainer({ dataObj, setParentActiveTabState
     }
   }
 
-  const resultsContainerStyles = 'border-solid border-2 border-blue rounded-2xl';
+  const resultsContainerStyles = 'w-full border-solid border-2 border-blue rounded-2xl';
   const linkStyles = 'font-spaceGrotesk font-bold text-md text-blue w-full px-10 mb-6';
   const baseTabStyles = 'capitalize px-5 py-4 text-md font-bold ';
   const activeTabStyles = baseTabStyles + 'bg-white text-blue rounded-t-2xl';
   const inactiveTabStyles = baseTabStyles + 'bg-blue text-white';
 
   return (
-    <div
-      className={resultsContainerStyles}>
+    <div className={resultsContainerStyles}>
       <div className='flex w-full bg-blue mb-8'>
         {availableTabs.map(tab => {
           const tabStyles = activeTab === tab ? activeTabStyles : inactiveTabStyles;
