@@ -6,11 +6,6 @@ class AuthService {
   }
 
   loggedIn() {
-    // !!! TODO: REMOVE THIS WHEN DONNIE HAS REGISTRATION COMPLETE
-    if (localStorage.getItem('userData')) {
-      return true;
-    }
-    
     // Checks if there is a saved token and it's still valid
     const token = this.getToken();
     return !!token && !this.isTokenExpired(token); // handwaiving here
