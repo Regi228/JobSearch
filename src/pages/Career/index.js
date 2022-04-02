@@ -11,6 +11,7 @@ import { CandidateContext } from '../../services/CandidateContext';
 import ResultContainer from '../../components/ResultContainer';
 import ReferralSearch from '../../components/ReferralSearch';
 import History from '../../components/History';
+import AuthService from '../../services/auth';
 
 const dateArr = [];
 for (let i = 0; i < 3; i++) {
@@ -57,6 +58,11 @@ const mockExtendedCareerData = {
 }
 
 function renderEditIcon(id) {
+  const isProfileOwner = AuthService.getProfile().id === id;
+  const isCoordinator = AuthService.getProfile().role === 'coordinator';
+  if ( !isProfileOwner && !isCoordinator ) {
+    return null;
+  }
   return (
     <Link to={`/careers/edit/${id}`}>
       <FiEdit className='h-20 w-20 ml-4 stroke-blue' />

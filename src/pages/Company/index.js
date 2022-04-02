@@ -6,6 +6,7 @@ import { FiEdit } from 'react-icons/fi';
 import { MdLocationOn } from 'react-icons/md';
 import ResultContainer from '../../components/ResultContainer';
 import History from '../../components/History';
+import AuthService from '../../services/auth';
 
 const dateArr = [];
 for (let i = 0; i < 3; i++) {
@@ -38,6 +39,11 @@ const mockExtendedCompanyData = {
 };
 
 function renderEditIcon(id) {
+  const isProfileOwner = AuthService.getProfile().id === id;
+  const isCoordinator = AuthService.getProfile().role === 'coordinator';
+  if ( !isProfileOwner && !isCoordinator ) {
+    return null;
+  }
   return (
     <Link to={`/companies/edit/${id}`}>
       <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
@@ -79,7 +85,7 @@ export default function Company() {
           alt='Company logo' />
         <div className='grow'>
           <div className='flex items-center mb-8'>
-            <h2 className='grow text-h2 font-bold'>{companyData.company}</h2>
+            <h2 className='grow text-h2 font-bold'>{companyData.name}</h2>
             { renderEditIcon(id) }
           </div>
           <div className={headerRowStyles}>
