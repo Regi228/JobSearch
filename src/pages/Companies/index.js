@@ -1,11 +1,12 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
 import AddButton from '../../components/AddButton';
 import Filters from '../../components/Filters';
+import LoadingSpinner from '../../components/LoadingSpinner';
 import ResultContainer from '../../components/ResultContainer';
-import { CompanyContext } from '../../services/CompanyContext';
+import { fetchCompanies } from '../../services/API';
 
 const filterObject = {
   'Location': [
@@ -36,18 +37,22 @@ const RESULT_CONTAINER_TYPE = 'company';
 
 export default function Companies() {
   const [filteredCompanies, setfilteredCompanies] = useState([]);
+  const [companies, setCompanies] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
-  const { companies } = useContext(CompanyContext);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    console.log('API call to get  companies'); // TODO: API: get companies
-    setfilteredCompanies(companies);
+  /* INITIAL FETCH */
+  useEffect(async () => {
+    const companiesFromAPI = await fetchCompanies();
+    setCompanies(companiesFromAPI);
+    setfilteredCompanies(companiesFromAPI);
     setLoading(false);
   }, []);
 
   function handleSearchChange(searchTerm) {
-    console.log(searchTerm)
+    setSearchTerm(searchTerm);
+    setfilteredCompanies(companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase())));
   }
 
   function handleFilterChange() {
@@ -59,14 +64,15 @@ export default function Companies() {
   }
 
   if (loading) {
-    return <div>Loading...</div>
+    return <LoadingSpinner />;
   }
   return (
     <section>
       <DashboardHeader headerText='Companies' />
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
-          handleSearchChange={handleSearchChange}
+          searchTerm={searchTerm}
+          setSearchTerm={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
         <AddButton 

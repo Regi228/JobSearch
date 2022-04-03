@@ -2,42 +2,25 @@ import { useEffect, useState, useContext } from 'react';
 import SearchBar from '../SearchBar';
 import Filters from '../Filters';
 import { CareerContext } from '../../services/CareerContext';
-import { CompanyContext } from '../../services/CompanyContext';
+import { fetchCompanies } from '../../services/API';
 import TabbedResultContainer from '../TabbedResultContainer';
-// TODO: import API
-
-const filterObject = {
-  'Location': [
-    'Any',
-    'Remote',
-    'Tulsa, OK'
-  ],
-  'Specialty': [
-    'Any',
-    'Technology',
-    'Sales & Biz Dev'
-  ],
-  'Listing Age': [
-    'Any',
-    'Last 7 days',
-    'Last 14 days',
-    'Last 30 days',
-    'Last 90 days'
-  ]
-}
+import { jobFilterObject } from '../../utils/filterObjects';
 
 export default function ExploreSearch() {
   const { careers } = useContext(CareerContext);
-  const { companies } = useContext(CompanyContext);
-  const [dataObj, setDataObj] = useState({});
+  const [filteredDataObj, setFilteredDataObj] = useState({
+    jobs: [],
+    companies: []
+  });
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
 
   // TODO: implement API to grab initial results
-  useEffect(() => {
-    setDataObj({
+  useEffect(async () => {
+    const companiesFromAPI = await fetchCompanies();
+    setFilteredDataObj({
       jobs: careers,
-      companies: companies
+      companies: companiesFromAPI
     });
     setLoading(false);
   }, []);
@@ -45,7 +28,7 @@ export default function ExploreSearch() {
   function handleSearchChange(searchTerm) {
     const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
     setSearchTerm(searchTerm);
-    setDataObj((prevState) => ({
+    setFilteredDataObj((prevState) => ({
       ...prevState,
       jobs: filteredJobs
     }));
@@ -56,10 +39,10 @@ export default function ExploreSearch() {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     if ( choice === 'Any' ) {
-      setDataObj({...dataObj, jobs: careers});
+      setFilteredDataObj({...filteredDataObj, jobs: careers});
     } else {
       const filteredJobs = careers.filter(job => job[filterType].includes(choice));
-      setDataObj({...dataObj, jobs: filteredJobs});
+      setFilteredDataObj({...filteredDataObj, jobs: filteredJobs});
     }
   }
   
@@ -75,11 +58,11 @@ export default function ExploreSearch() {
       {/* Filters */}
       <Filters 
         handleFilterChange={handleFilterChange}
-        filterObject={filterObject} />
+        filterObject={jobFilterObject} />
       {/* Search Results */}
       <TabbedResultContainer 
-        key={dataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
-        dataObj={dataObj} />
+        key={filteredDataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
+        dataObj={filteredDataObj} />
     </div>
   )
 }
