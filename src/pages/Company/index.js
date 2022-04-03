@@ -6,6 +6,7 @@ import { FiEdit } from 'react-icons/fi';
 import { MdLocationOn } from 'react-icons/md';
 import ResultContainer from '../../components/ResultContainer';
 import History from '../../components/History';
+import { fetchCompanyById } from '../../services/API';
 
 const dateArr = [];
 for (let i = 0; i < 3; i++) {
@@ -53,7 +54,9 @@ export default function Company() {
   const [activeCareers, setActiveCareers] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  useEffect(async () => {
+    const companyFromApi = await fetchCompanyById(id);
+    console.log(companyFromApi);
     const company = companies.find(company => company.id === id); // TODO: API: Remove mock data
     setCompanyData({ ...company, ...mockExtendedCompanyData });
     setActiveCareers(careers.filter(career => career.clientCorporationID === id));

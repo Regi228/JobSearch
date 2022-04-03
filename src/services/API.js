@@ -33,3 +33,12 @@ export async function fetchCompanies() {
   });
   return data.companies;
 }
+
+export async function fetchCompanyById(id) {
+  const { data } = await API.get(ROUTES.APIcompanies, {
+    params: {
+      id
+    }
+  });
+  return data.companies;
+}
