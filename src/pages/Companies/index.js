@@ -6,7 +6,7 @@ import AddButton from '../../components/AddButton';
 import Filters from '../../components/Filters';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import ResultContainer from '../../components/ResultContainer';
-import API from '../../services/axios';
+import API from '../../services/API';
 import * as ROUTES from '../../routes';
 
 const filterObject = {

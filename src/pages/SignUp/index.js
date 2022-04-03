@@ -8,7 +8,7 @@ import {
   skills as skillChoices,
 } from '../../utils/skillHierarchyMap';
 import * as ROUTES from '../../routes';
-import API from '../../services/axios';
+import API from '../../services/API';
 
 function inputValidation(formObj) {
   // TODO: Change errors to modal (or snackbar?)

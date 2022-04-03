@@ -5,7 +5,7 @@ import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CareerContext } from '../../../services/CareerContext';
-import API from '../../../services/axios';
+import API from '../../../services/API';
 import * as ROUTES from '../../../routes';
 import { jobFilterObject } from '../../../utils/filterObjects';
 

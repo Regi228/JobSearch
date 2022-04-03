@@ -1,11 +1,12 @@
 import axios from 'axios';
+import * as ROUTES from '../routes';
 
 // TODO: Fill in API details
-const api = axios.create({
+const API = axios.create({
   baseURL: 'http://54.159.73.211:5000'
 });
 
-api.interceptors.request.use(
+API.interceptors.request.use(
   function(config) {
     const token = localStorage.getItem('id_token'); 
     if (token) {
@@ -18,4 +19,17 @@ api.interceptors.request.use(
   }
 );
 
-export default api;
+export default API;
+
+export async function fetchCompanies() {
+  const { data } = await API.post(ROUTES.APIcompanies, {
+    'filters': [
+      {
+        'key': 'name',
+        'value': ''
+      }
+    ],
+    'count': 5
+  });
+  return data.companies;
+}
