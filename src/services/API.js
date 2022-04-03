@@ -40,5 +40,5 @@ export async function fetchCompanyById(id) {
       id
     }
   });
-  return data.companies;
+  return data.company;
 }
