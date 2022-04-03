@@ -54,8 +54,8 @@ export default function Company() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const candidate = companies.find(company => company.id === id); // TODO: API: Remove mock data
-    setCompanyData({ ...candidate, ...mockExtendedCompanyData });
+    const company = companies.find(company => company.id === id); // TODO: API: Remove mock data
+    setCompanyData({ ...company, ...mockExtendedCompanyData });
     setActiveCareers(careers.filter(career => career.clientCorporationID === id));
     setLoading(false);
   }, []);
