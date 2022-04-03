@@ -6,8 +6,7 @@ import AddButton from '../../components/AddButton';
 import Filters from '../../components/Filters';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import ResultContainer from '../../components/ResultContainer';
-import API from '../../services/API';
-import * as ROUTES from '../../routes';
+import { fetchCompanies } from '../../services/API';
 
 const filterObject = {
   'Location': [
@@ -89,17 +88,4 @@ export default function Companies() {
       />
     </section>
   )
-}
-
-async function fetchCompanies() {
-  const { data } = await API.post(ROUTES.APIcompanies, {
-    'filters': [
-      {
-        'key': 'name',
-        'value': ''
-      }
-    ],
-    'count': 5
-  });
-  return data.companies;
 }

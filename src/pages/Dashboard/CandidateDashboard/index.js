@@ -5,8 +5,7 @@ import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CareerContext } from '../../../services/CareerContext';
-import API from '../../../services/API';
-import * as ROUTES from '../../../routes';
+import { fetchCompanies } from '../../../services/API';
 import { jobFilterObject } from '../../../utils/filterObjects';
 
 export default function CandidateDashboard() {
@@ -96,19 +95,6 @@ export default function CandidateDashboard() {
       </div>
     </>
   )
-}
-
-async function fetchCompanies() {
-  const { data } = await API.post(ROUTES.APIcompanies, {
-    'filters': [
-      {
-        'key': 'name',
-        'value': ''
-      }
-    ],
-    'count': 5
-  });
-  return data.companies;
 }
 
 function renderFilters( activeTab, handleFilterChange ) {

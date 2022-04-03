@@ -5,8 +5,7 @@ import SearchBar from '../../../components/SearchBar';
 import Filters from '../../../components/Filters';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import Stats from '../../../components/Stats';
-import API from '../../../services/API';
-import * as ROUTES from '../../../routes';
+import { fetchCompanies } from '../../../services/API';
 import { CandidateContext } from '../../../services/CandidateContext';
 import { CareerContext } from '../../../services/CareerContext';
 import { jobFilterObject } from '../../../utils/filterObjects';
@@ -130,17 +129,4 @@ export default function CoordinatorDashboard({ userType }) {
 
 CoordinatorDashboard.propTypes = {
   userType: PropTypes.string.isRequired
-}
-
-async function fetchCompanies() {
-  const { data } = await API.post(ROUTES.APIcompanies, {
-    'filters': [
-      {
-        'key': 'name',
-        'value': ''
-      }
-    ],
-    'count': 5
-  });
-  return data.companies;
 }
