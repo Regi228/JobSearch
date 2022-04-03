@@ -86,9 +86,7 @@ function renderCardImage(type, data) {
       className='object-contain' 
     />
   } else if ( type === 'company' ) {
-    console.log(type);
     const companySource = data.id.slice(0, 3) === 'bl-' ? 'bullhorn' : 'getro';
-    console.log(companySource);
     if ( companySource === 'bullhorn' ) {
       return <BsBuilding className='h-full w-full'/>;
     } else {
