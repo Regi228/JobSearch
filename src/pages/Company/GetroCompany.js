@@ -22,7 +22,6 @@ function renderEditIcon(id) {
 }
 
 export default function GetroCompany({ companyData, stylesObject }) {
-  console.log(companyData);
   const decodedName = urlDecode(companyData.name);
   const decodedDescription = urlDecode(companyData.description);
   const decodedLocation = urlDecode(companyData.locations);
@@ -99,7 +98,7 @@ function renderSocialMediaLinks(companyData) {
       icon: FaTwitter
     },
   }
-  
+
   return Object.entries(socialMediaObject).map(([key, valueObject]) => {
     if (valueObject.link) {
       const Icon = valueObject.icon;

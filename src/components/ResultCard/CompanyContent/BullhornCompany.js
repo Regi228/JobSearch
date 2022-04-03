@@ -69,7 +69,6 @@ DesktopContent.propTypes = {
 }
 
 export default function BullhornCompanyContent({ data, isMobile }) {
-  console.log(data);
   if ( isMobile ) {
     return <MobileContent data={data} />
   } else {
@@ -79,8 +78,8 @@ export default function BullhornCompanyContent({ data, isMobile }) {
 
 BullhornCompanyContent.propTypes = {
   data: PropTypes.shape({
-    address_address1: PropTypes.string.isRequired,
-    businessSectorList: PropTypes.string.isRequired,
+    address_address1: PropTypes.string,
+    businessSectorList: PropTypes.string,
   }).isRequired,
   isMobile: PropTypes.bool.isRequired
 }
