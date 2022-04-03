@@ -54,12 +54,19 @@ export default function BullhornCompany({ companyData, stylesObject }) {
 }
 
 BullhornCompany.propTypes = {
-  companyData: PropTypes.object.isRequired,
+  companyData: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    name: PropTypes.string.isRequired,
+    companyDescription: PropTypes.string.isRequired,
+    businessSectorList: PropTypes.string.isRequired,
+    funding: PropTypes.string.isRequired,
+    address_address1: PropTypes.string.isRequired,
+  }).isRequired,
   stylesObject: PropTypes.shape({
-    headerRowStyles: PropTypes.string,
-    headerIconStyles: PropTypes.string,
-    headerRowTextStyles: PropTypes.string,
-    sectionHeaderStyles: PropTypes.string,
-    hrStyles: PropTypes.string,
+    headerRowStyles: PropTypes.string.isRequired,
+    headerIconStyles: PropTypes.string.isRequired,
+    headerRowTextStyles: PropTypes.string.isRequired,
+    sectionHeaderStyles: PropTypes.string.isRequired,
+    hrStyles: PropTypes.string.isRequired,
   }).isRequired
 }
