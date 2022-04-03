@@ -122,6 +122,9 @@ module.exports = {
       '85%': '85%',
       '400': '100rem',
     },
+    minHeight: {
+      '280': '70rem',
+    },
     maxheight: {
       '85%': '85%',
     },

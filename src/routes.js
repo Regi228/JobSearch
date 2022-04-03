@@ -18,6 +18,7 @@ export const savedCareers = '/saved-careers';
 export const savedCompanies = '/saved-companies';
 // Company Dashboard
 export const candidates = '/candidates';
+export const savedCandidates = '/saved-candidates';
 export const activeCareers = '/active-careers';
 // Coordinator Dashboard
 // TODO: ASK: /coor-candidates? /candidates exists above
@@ -38,6 +39,13 @@ export const joinTalentNetwork = 'https://jobs.intulsa.com/talent-network?utm_so
 export const intulsa = 'http://intulsa.com';
 export const tulsaRemote = 'http://tulsaremote.com';
 export const campusTulsa = 'http://campustulsa.com';
+// API Linkes
+export const search = '/search';
+export const APIlogin = '/login';
+export const APIregister = '/register';
+export const APIupload = '/api/upload';
+export const APIcompanies = '/api/company/search';
+export const APIsavedCareers = '/api/job/savedJobs'
 // Social Links
 export const linkedin = 'https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
 export const twitter = 'https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';

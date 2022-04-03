@@ -18,6 +18,11 @@ export default function FileInput({type, name, placeholder, value, onChange, bas
   )
 }
 
+FileInput.defaultProps = {
+  name: '',
+  value: {},
+}
+
 FileInput.propTypes = {
   type: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
