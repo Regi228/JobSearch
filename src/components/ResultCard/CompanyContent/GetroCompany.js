@@ -50,8 +50,7 @@ MobileContent.propTypes = {
 
 function DesktopContent({ data }) {
   const nameString = urlDecode(data.name);
-  console.log(data.locations);
-  const locationString = `${data.address_city}, ${data.address_state}`;
+  const locationString = data.locations ? urlDecode(data.locations) : 'Locations N/A';
   const jobCountString = data.jobs_count ? `${data.jobs_count} Active Jobs`: 'Active Jobs N/A';
   return (
     <>
@@ -102,7 +101,6 @@ DesktopContent.propTypes = {
 }
 
 export default function GetroCompanyContent({ data, isMobile }) {
-  console.log('GetroCompanyContent data: ', data);
   if ( isMobile ) {
     return <MobileContent data={data} />
   } else {
@@ -118,7 +116,7 @@ GetroCompanyContent.propTypes = {
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.string,
     name: PropTypes.string,
-    location: PropTypes.string,
+    locations: PropTypes.string,
     specialty: PropTypes.string
   }).isRequired,
   isMobile: PropTypes.bool.isRequired
