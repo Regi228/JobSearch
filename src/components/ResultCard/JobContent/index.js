@@ -10,7 +10,7 @@ function MobileContent({ data }) {
   return (
     <>
       <Header 
-        company={data.company} 
+        company={data.clientCorporation} 
         location={remoteString} 
         isMobile={true} />
       <h3 className='text-lg whitespace-nowrap truncate'>{data.title}</h3>
@@ -36,7 +36,7 @@ function DesktopContent({ data }) {
         isMobile={false} />
       {/* Middle Row */}
       <div className='flex'>
-        <p className='w-1/3 hidden md:block'>{'Company Name'/*data.company*/}</p>
+        <p className='w-1/3 hidden md:block'>{data.clientCorporation}</p>
         <div className='w-1/3 flex'>
           <AiOutlineDollar className='w-10 h-10 mr-2' />
           <p>{data.salary}</p>
@@ -74,6 +74,7 @@ export default function JobCardContent({ data, isMobile }) {
   if ( !data.salary ) {
     data.salary = 'Not Listed';
   }
+  data.clientCorporation = 'Company Name';
 
   if ( isMobile ) {
     return <MobileContent data={data} />
@@ -89,7 +90,7 @@ JobCardContent.propTypes = {
     listingAge: PropTypes.string,
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
-    company: PropTypes.string,
+    clientCorporation: PropTypes.string,
     address_city: PropTypes.string,
     address_state: PropTypes.string,
     specialty: PropTypes.string

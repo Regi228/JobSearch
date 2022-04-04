@@ -1,8 +1,10 @@
 import PropTypes from 'prop-types';
+import urlDecode from '../../../utils/urlDecode';
 
 export default function Header({ isMobile, company, location, title }) {
+  const decodedTitle = urlDecode(title);
   return (
-    <h4 className='text-md text-black70% font-bold sm:text-xl'>{isMobile ? `${company}, ${location}`: title }</h4>
+    <h4 className='text-md text-black70% font-bold sm:text-xl'>{isMobile ? `${company}, ${location}`: decodedTitle }</h4>
   )
 }
 
