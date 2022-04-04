@@ -23,15 +23,15 @@ API.interceptors.request.use(
 export default API;
 
 /* FETCH FUNCTIONS */
-export async function fetchCompanies() {
+export async function fetchCompanies(filterKey, filterValue, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
       {
-        'key': 'name',
-        'value': ''
+        'key': filterKey || 'name',
+        'value': filterValue || '',
       }
     ],
-    'count': 5
+    'count': count || 5
   });
   return data.companies;
 }
@@ -45,15 +45,15 @@ export async function fetchCompanyById(id) {
   return data.company;
 }
 
-export async function fetchJobs() {
+export async function fetchJobs(filterKey, filterValue, count) {
   const { data } = await API.post(ROUTES.APIjobs, {
     'filters': [
       {
-        'key': 'title',
-        'value': ''
+        'key': filterKey || 'title',
+        'value': filterValue || ''
       }
     ],
-    'count': 5
+    'count': count || 5
   });
   return data.jobs;
 }
