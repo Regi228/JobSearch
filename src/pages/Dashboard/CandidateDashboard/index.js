@@ -1,17 +1,17 @@
 import Stats from '../../../components/Stats';
-import { useEffect, useState, useContext } from 'react';
+import { useEffect, useState } from 'react';
 import LoadingSpinner from '../../../components/LoadingSpinner';
 import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
-import { CareerContext } from '../../../services/CareerContext';
 import { fetchCompanies, fetchJobs } from '../../../services/API';
 import { jobFilterObject } from '../../../utils/filterObjects';
 
 export default function CandidateDashboard() {
-  const { careers } = useContext(CareerContext);
-  const [companies, setCompanies] = useState([]);
-  /* STATE */
+  const [dataObj, setDataObj] = useState({
+    jobs: [],
+    companies: [],
+  });  /* STATE */
   const [filteredDataObj, setFilteredDataObj] = useState({
     jobs: [],
     companies: []
@@ -25,9 +25,12 @@ export default function CandidateDashboard() {
     const companiesFromAPI = await fetchCompanies();
     const jobsFromAPI = await fetchJobs();
     console.log(jobsFromAPI);
-    setCompanies(companiesFromAPI);
     setFilteredDataObj({
-      jobs: careers,
+      jobs: jobsFromAPI,
+      companies: companiesFromAPI
+    });
+    setDataObj({
+      jobs: jobsFromAPI,
       companies: companiesFromAPI
     });
     setLoading(false);
@@ -38,13 +41,13 @@ export default function CandidateDashboard() {
     // Set dataObj based on activeTab
     if ( activeTab === 'jobs' ) {
       // Filter jobs where search term is found in title
-      const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
+      const filteredJobs = dataObj.jobs.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
         
       setFilteredDataObj({...filteredDataObj, jobs: filteredJobs});
   
     } else {
       // Filter companies where search term is found in name
-      const filteredCompanies = companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase()));
+      const filteredCompanies = dataObj.companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase()));
       setFilteredDataObj({...filteredDataObj, companies: filteredCompanies});
   
     }
@@ -60,9 +63,9 @@ export default function CandidateDashboard() {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     if ( choice === 'Any' ) {
-      setFilteredDataObj({...filteredDataObj, jobs: careers});
+      setFilteredDataObj({...filteredDataObj, jobs: dataObj.jobs});
     } else {
-      const filteredJobs = careers.filter(job => job[filterType].includes(choice));
+      const filteredJobs = dataObj.jobs.filter(job => job[filterType].includes(choice));
       setFilteredDataObj({...filteredDataObj, jobs: filteredJobs});
     }
   }
