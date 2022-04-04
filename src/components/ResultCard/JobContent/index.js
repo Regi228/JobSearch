@@ -23,23 +23,12 @@ function MobileContent({ data }) {
 }
 
 MobileContent.propTypes = {
-  data: PropTypes.shape({
-    title: PropTypes.string,
-    salaryRange: PropTypes.string,
-    listingAge: PropTypes.string,
-    linkedin_url: PropTypes.string,
-    jobs_count: PropTypes.number,
-    company: PropTypes.string,
-    location_city: PropTypes.string,
-    location_state: PropTypes.string,
-    onSite: PropTypes.bool,
-    specialty: PropTypes.string
-  }).isRequired
+  data: PropTypes.object.isRequired
 }
 
 function DesktopContent({ data }) {
 
-  const locationString = `${data.location_city}, ${data.location_state}`;
+  const locationString = `${data.address_city}, ${data.address_state}`;
   const remoteString = data.onSite ? 'Onsite' : 'Remote';
   return (
     <>
@@ -88,22 +77,11 @@ function DesktopContent({ data }) {
 }
 
 DesktopContent.propTypes = {
-  data: PropTypes.shape({
-    title: PropTypes.string,
-    salaryRange: PropTypes.string,
-    listingAge: PropTypes.string,
-    linkedin_url: PropTypes.string,
-    jobs_count: PropTypes.number,
-    company: PropTypes.string,
-    location_city: PropTypes.string,
-    location_state: PropTypes.string,
-    onSite: PropTypes.bool,
-    specialty: PropTypes.string
-  }).isRequired
+  data: PropTypes.object.isRequired
 }
 
-export default function JobCompanyCardContent({ data, isMobile }) {
-
+export default function JobCardContent({ data, isMobile }) {
+  console.log(data);
   if ( isMobile ) {
     return <MobileContent data={data} />
   } else {
@@ -111,7 +89,7 @@ export default function JobCompanyCardContent({ data, isMobile }) {
   }
 }
 
-JobCompanyCardContent.propTypes = {
+JobCardContent.propTypes = {
   data: PropTypes.shape({
     title: PropTypes.string,
     salaryRange: PropTypes.string,
@@ -119,8 +97,8 @@ JobCompanyCardContent.propTypes = {
     linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
     company: PropTypes.string,
-    location_city: PropTypes.string,
-    location_state: PropTypes.string,
+    address_city: PropTypes.string,
+    address_state: PropTypes.string,
     specialty: PropTypes.string
   }).isRequired,
   isMobile: PropTypes.bool.isRequired
