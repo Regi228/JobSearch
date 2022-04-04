@@ -70,11 +70,10 @@ DesktopContent.propTypes = {
 }
 
 export default function JobCardContent({ data, isMobile }) {
-  console.log(data);
   if ( !data.salary ) {
     data.salary = 'Not Listed';
   }
-  data.clientCorporation = 'Company Name';
+  data.clientCorporation = 'Company Name'; // TODO: API: Remove when clientCorporation is added to API
 
   if ( isMobile ) {
     return <MobileContent data={data} />
