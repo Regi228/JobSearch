@@ -20,7 +20,7 @@ export default function Careers() {
   const navigate = useNavigate();
 
   useEffect(async () => {
-    const careersFromAPI = await fetchJobs(_, _, 100);
+    const careersFromAPI = await fetchJobs(null, null, 100);
     setfilteredCareers(careersFromAPI);
     setCareers(careersFromAPI);
   }, []);
