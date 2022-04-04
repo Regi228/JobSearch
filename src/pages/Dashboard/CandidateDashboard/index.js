@@ -24,7 +24,6 @@ export default function CandidateDashboard() {
   useEffect(async () => {
     const companiesFromAPI = await fetchCompanies();
     const jobsFromAPI = await fetchJobs();
-    console.log(jobsFromAPI);
     setFilteredDataObj({
       jobs: jobsFromAPI,
       companies: companiesFromAPI
