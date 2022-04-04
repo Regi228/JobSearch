@@ -48,10 +48,12 @@ export const APIregister = '/register';
 export const APIupload = '/api/upload';
 // Companies
 export const APIcompanies = '/api/company/search';
-export const APIsavedCompanies = '/api/company/save';
+export const APItoggleSaveCompany = '/api/company/save';
+export const APIsavedCompanies = '/api/company/savedCompanies';
 // Careers/Jobs
 export const APIjobs = '/api/job/search';
-export const APIsavedJobs = '/api/job/save';
+export const APItoggleSaveJob = '/api/job/save';
+export const APIsavedJobs = '/api/job/savedJobs';
 
 /* Social Links */
 export const linkedin = 'https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
