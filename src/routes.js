@@ -45,6 +45,7 @@ export const APIlogin = '/login';
 export const APIregister = '/register';
 export const APIupload = '/api/upload';
 export const APIcompanies = '/api/company/search';
+export const APIjobs = '/api/job/search';
 export const APIsavedCareers = '/api/job/savedJobs'
 // Social Links
 export const linkedin = 'https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
