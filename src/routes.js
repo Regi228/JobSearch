@@ -1,4 +1,4 @@
-// INTERNAL ROUTES
+/* INTERNAL ROUTES */
 export const root = '/';
 export const landingPage = '/landing-page';
 export const blog = '/blog';
@@ -30,7 +30,7 @@ export const salesBizDev = '/sales-business-development';
 export const operations = '/operations';
 export const lifeInTulsa = '/life-in-tulsa';
 
-// EXTERNAL LINKS
+/* EXTERNAL LINKS */
 export const gMapsIntulsa = 'https://www.google.com/maps/place/36+E+Cameron+St,+Tulsa,+OK+74103,+USA';
 export const mailToIntulsa = 'mailto:info@intulsa.com?subject=Message%20from%20Talent%20InTulsa%20website';
 export const careersInTulsa = 'https://careers.intulsa.com/';
@@ -39,21 +39,28 @@ export const joinTalentNetwork = 'https://jobs.intulsa.com/talent-network?utm_so
 export const intulsa = 'http://intulsa.com';
 export const tulsaRemote = 'http://tulsaremote.com';
 export const campusTulsa = 'http://campustulsa.com';
-// API Linkes
+
+/* API Links */
 export const search = '/search';
+// Auth
 export const APIlogin = '/login';
 export const APIregister = '/register';
 export const APIupload = '/api/upload';
+// Companies
 export const APIcompanies = '/api/company/search';
+export const APIsavedCompanies = '/api/company/save';
+// Careers/Jobs
 export const APIjobs = '/api/job/search';
-export const APIsavedCareers = '/api/job/savedJobs'
-// Social Links
+export const APIsavedJobs = '/api/job/save';
+
+/* Social Links */
 export const linkedin = 'https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
 export const twitter = 'https://twitter.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
 export const facebook = 'https://www.facebook.com/talentintulsa?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
 export const instagram = 'https://www.instagram.com/talentintulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';
 export const youtube = 'https://www.youtube.com/channel/UCkIjDMz9QaOBZgXVgwYoyNA/videos';
-// Privacy Policy and TOS
+
+/* Privacy Policy and TOS */
 // TODO: Add correct privacy policy and TOS links
 export const privacyPolicy = 'https://www.intulsa.com/privacy-policy';
 export const termsOfService = 'https://www.intulsa.com/terms-of-service';
