@@ -1,50 +1,49 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
 import AddButton from '../../components/AddButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
-import { CareerContext } from '../../services/CareerContext';
+import { fetchJobs } from '../../services/API';
 import { jobFilterObject } from '../../utils/filterObjects';
+import LoadingSpinner from '../../components/LoadingSpinner';
 
 const PLACE_HOLDER = 'Search Careers...';
 const ENTITY = 'Career';
 const RESULT_CONTAINER_TYPE = 'job';
 
 export default function Careers() {
+  const [careers, setCareers] = useState([]);
   const [filteredCareers, setfilteredCareers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const { careers } = useContext(CareerContext);
+  const [searchTerm, setSearchTerm] = useState('');
   const navigate = useNavigate();
 
-  useEffect(() => {
-    console.log('API call to get  careers'); // TODO: API: get careers
-    setfilteredCareers(careers);
-    setLoading(false);
+  useEffect(async () => {
+    const careersFromAPI = await fetchJobs(_, _, 100);
+    setfilteredCareers(careersFromAPI);
+    setCareers(careersFromAPI);
   }, []);
-
-  function handleSearchChange(searchTerm) {
-    console.log(searchTerm)
-  }
 
   function handleFilterChange() {
     console.log('BARK'); // TODO: API: filter by correct properties
+    setCareers(careers);
   }
 
   function handleAddClick() {
     navigate('/careers/new');
   }
 
-  if (loading) {
-    return <div>Loading...</div>
+  if (careers.length === 0) {
+    return <LoadingSpinner />;
   }
   return (
     <section>
       <DashboardHeader headerText='Careers' />
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
-          handleSearchChange={handleSearchChange}
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
         <AddButton 
