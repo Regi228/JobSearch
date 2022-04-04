@@ -3,16 +3,20 @@ import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { CareerContext } from '../../services/CareerContext';
-// import { fetchJobs } from '../../services/API';
+import { fetchSavedJobs } from '../../services/API';
+import AuthService from '../../services/auth';
 import { jobStatusFilter } from '../../utils/filterObjects';
+import LoadingSpinner from '../../components/LoadingSpinner';
 
 export default function SavedCareers() {
+  const { user_id } = AuthService.getProfile();
   const [filteredCareers, setfilteredCareers] = useState([]);
   const [loading, setLoading] = useState(true);
   const { careers } = useContext(CareerContext);
 
-  useEffect(() => {
-    console.log('API call to get user\'s saved careers'); // TODO: API: get saved careers
+  useEffect(async () => {
+    const savedCareersFromAPI = await fetchSavedJobs(user_id);
+    console.log(savedCareersFromAPI);
     setfilteredCareers([careers[0]]);
     setLoading(false);
   }, []);
@@ -22,7 +26,7 @@ export default function SavedCareers() {
   }
 
   if (loading) {
-    return <div>Loading...</div>
+    return <LoadingSpinner />
   }
   return (
     <section>
