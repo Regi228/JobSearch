@@ -16,12 +16,11 @@ function getTypeByTabName(tabName) {
 }
 
 export default function TabbedResultContainer({ dataObj, setParentActiveTabState }) {
-  const availableTabs = Object.keys(dataObj).map(key => key);
+  const availableTabs = Object.keys(dataObj);
   const [activeTab, setActiveTab] = useState(availableTabs[0]);
   const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5)); // slice ensures we only show 5 results
   
   useEffect(() => {
-    setActiveData(dataObj[activeTab].slice(0, 5));
   }, [activeTab]);
 
   useEffect(() => { // Ensures re-render if dataObj prop changes (i.e. search input changes)
@@ -29,7 +28,10 @@ export default function TabbedResultContainer({ dataObj, setParentActiveTabState
   }, [dataObj]);
 
   function handleTabClick(tab) {
+    if ( tab === activeTab ) { return; }
     setActiveTab(tab);
+    setActiveData(dataObj[tab].slice(0, 5));
+    // set parent state if function to do so is passed in
     if ( setParentActiveTabState ) {
       setParentActiveTabState(tab);
     }

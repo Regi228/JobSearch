@@ -9,7 +9,7 @@ import LoadingSpinner from '../LoadingSpinner';
 export default function ExploreSearch() {
   const [dataObj, setDataObj] = useState({
     jobs: [],
-    companies: []
+    companies: [],
   });
   const [filteredDataObj, setFilteredDataObj] = useState({
     jobs: [],
@@ -17,15 +17,14 @@ export default function ExploreSearch() {
   });
   const [searchTerm, setSearchTerm] = useState('');
 
-  // TODO: implement API to grab initial results
   useEffect(async () => {
     const companiesFromAPI = await fetchCompanies();
     const jobsFromAPI = await fetchJobs();
-    setDataObj({
+    setFilteredDataObj({
       jobs: jobsFromAPI,
       companies: companiesFromAPI
     });
-    setFilteredDataObj({
+    setDataObj({
       jobs: jobsFromAPI,
       companies: companiesFromAPI
     });
