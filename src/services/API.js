@@ -42,3 +42,16 @@ export async function fetchCompanyById(id) {
   });
   return data.company;
 }
+
+export async function fetchJobs() {
+  const { data } = await API.post(ROUTES.APIjobs, {
+    'filters': [
+      {
+        'key': 'title',
+        'value': ''
+      }
+    ],
+    'count': 5
+  });
+  return data.jobs;
+}
