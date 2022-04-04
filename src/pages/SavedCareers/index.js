@@ -1,8 +1,7 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
-import { CareerContext } from '../../services/CareerContext';
 import { fetchSavedJobs } from '../../services/API';
 import AuthService from '../../services/auth';
 import { jobStatusFilter } from '../../utils/filterObjects';
@@ -12,12 +11,10 @@ export default function SavedCareers() {
   const { user_id } = AuthService.getProfile();
   const [filteredCareers, setfilteredCareers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { careers } = useContext(CareerContext);
 
   useEffect(async () => {
     const savedCareersFromAPI = await fetchSavedJobs(user_id);
-    console.log(savedCareersFromAPI);
-    setfilteredCareers([careers[0]]);
+    setfilteredCareers(savedCareersFromAPI);
     setLoading(false);
   }, []);
 
