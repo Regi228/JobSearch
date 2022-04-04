@@ -2,8 +2,6 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import ResultCard from '../ResultCard';
-// TODO: Add "View Job" button if logged in
-// import AuthService from '../../services/auth';
 
 function getTypeByTabName(tabName) {
   switch(tabName) {
@@ -20,7 +18,7 @@ function getTypeByTabName(tabName) {
 export default function TabbedResultContainer({ dataObj, setParentActiveTabState }) {
   const availableTabs = Object.keys(dataObj).map(key => key);
   const [activeTab, setActiveTab] = useState(availableTabs[0]);
-  const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5));
+  const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5)); // slice ensures we only show 5 results
   
   useEffect(() => {
     setActiveData(dataObj[activeTab].slice(0, 5));
