@@ -57,7 +57,7 @@ export async function fetchJobs() {
 }
 
 export async function fetchSavedJobs(id) {
-  const { data } = await API.get(ROUTES.APIsavedCompanies, {
+  const { data } = await API.get(ROUTES.APIsavedJobs, {
     params: {
       candidate: id
     }
