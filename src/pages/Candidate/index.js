@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
 import Header from './Header';
 import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
@@ -8,6 +8,7 @@ import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
 import dummyPDF from '../../temp/dummy.pdf';
 // import dummyDOCX from '../../temp/dummy.docx';
 import { CandidateContext } from '../../services/CandidateContext'; // TODO: API: Remove mock data
+import AuthService from '../../services/auth';
 
 // Mock date generator
 const dateArr = [];
@@ -80,6 +81,12 @@ function renderResumePreview(resumeURL) {
 }
 
 export default function Candidate() {
+  // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
+  const { role } = AuthService.getProfile();
+  if (role === 'candidate') {
+    return <Navigate to='/' />
+  }
+
   const { candidates } = useContext(CandidateContext); // TODO: API: Remove mock data
   const { id } = useParams();
   const [candidateData, setCandidateData] = useState({});
