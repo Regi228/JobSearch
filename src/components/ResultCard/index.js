@@ -4,7 +4,8 @@ import CandidateCardContent from './CandidateContent';
 import JobCardContent from './JobContent';
 import CompanyCardContent from './CompanyContent';
 import useWindowDimensions from '../../hooks/windowDimensions';
-import { BsBuilding } from 'react-icons/bs';
+import { BsBuilding as CompanyIcon } from 'react-icons/bs';
+import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import * as ROUTES from '../../routes';
 import { pluralizedTypes } from '../../utils/constants';
 import urlDecode from '../../utils/urlDecode';
@@ -13,9 +14,13 @@ export default function ResultCard( { type, data } ) {
   const { width } = useWindowDimensions();
   const isMobile = width < 640;
 
-  const articlePadding = type === 'candidate' ? 'sm:py-8' : 'sm:py-12';
-  const linkStyles = 'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 ' + articlePadding;
-  
+  const articlePadding = type === 'candidate' ? 'sm:py-8 ' : 'sm:py-12 ';
+  let linkStyles = 'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 ' + articlePadding;
+  const isInactiveJob = type === 'job' && data.status !== 'Active';
+  if ( isInactiveJob ) {
+    linkStyles += 'bg-lightGray ';
+  }
+
   let linkTo = '';
   let pluralizedType = pluralizedTypes[type];
   let route = ROUTES[pluralizedType]
@@ -45,6 +50,7 @@ ResultCard.propTypes = {
     company: PropTypes.string,
     location: PropTypes.string,
     title: PropTypes.string,
+    status: PropTypes.string,
   }).isRequired
 }
 
@@ -79,16 +85,19 @@ function renderCardImage(type, data) {
       className='object-contain' 
     />
   } else if ( type === 'job' ) {
-    const altText = `${data.logo} logo`;
-    return <img
-      src={ data.logo }
-      alt={ altText }
-      className='object-contain' 
-    />
+    if ( data.logo ) {
+      const altText = `${data.logo} logo`;
+      return <img
+        src={ data.logo }
+        alt={ altText }
+        className='object-contain' 
+      />
+    }
+    return <CareerIcon className='h-full w-full fill-blue' />
   } else if ( type === 'company' ) {
     const companySource = data.id.slice(0, 3) === 'bl-' ? 'bullhorn' : 'getro';
     if ( companySource === 'bullhorn' ) {
-      return <BsBuilding className='h-full w-full'/>;
+      return <CompanyIcon className='h-full w-full'/>;
     } else {
       const altText = `${data.logo_url} logo`;
       const urlEncodeFix = urlDecode(data.logo_url);
