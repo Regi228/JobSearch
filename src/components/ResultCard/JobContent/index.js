@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import moneyIcon from '../assets/money-icon.webp';
 import remoteIcon from '../assets/wifi-icon.webp';
 import { MdLocationOn, MdAccessTime } from 'react-icons/md';
+import { AiOutlineDollar } from 'react-icons/ai';
 import Header from '../Header';
 
 function MobileContent({ data }) {
@@ -38,11 +38,7 @@ function DesktopContent({ data }) {
       <div className='flex'>
         <p className='w-1/3 hidden md:block'>{'Company Name'/*data.company*/}</p>
         <div className='w-1/3 flex'>
-          <img
-            src={moneyIcon}
-            alt='money icon'
-            className='max-w-10 max-h-10' 
-          />
+          <AiOutlineDollar className='w-10 h-10 mr-2' />
           <p>{data.salary}</p>
         </div>
         <div className='w-1/3 flex'>
