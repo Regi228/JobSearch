@@ -5,9 +5,8 @@ import SearchBar from '../../../components/SearchBar';
 import Filters from '../../../components/Filters';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import Stats from '../../../components/Stats';
-import { fetchCompanies } from '../../../services/API';
+import { fetchCompanies, fetchJobs } from '../../../services/API';
 import { CandidateContext } from '../../../services/CandidateContext';
-import { CareerContext } from '../../../services/CareerContext';
 import { jobFilterObject } from '../../../utils/filterObjects';
 import { candidateFilterObject } from '../../../utils/filterObjects';
 
@@ -27,11 +26,14 @@ function renderFilters( activeTab, handleFilterChange ) {
 }
 export default function CoordinatorDashboard({ userType }) {
   const { candidates } = useContext(CandidateContext);
-  const { careers } = useContext(CareerContext);
-  const [companies, setCompanies] = useState([]);
+  const [dataObj, setDataObj] = useState({
+    jobs: [],
+    companies: [],
+    candidates: [],
+  });
   const [activeTab, setActiveTab] = useState('jobs');
   const [searchTerm, setSearchTerm] = useState('');
-  const [dataObj, setDataObj] = useState({
+  const [filteredDataObj, setFilteredDataObj] = useState({
     jobs: [],
     companies: [],
     candidates: [],
@@ -42,9 +44,14 @@ export default function CoordinatorDashboard({ userType }) {
   useEffect(async () => {
     // TODO: API: Get data from API
     const companiesFromAPI = await fetchCompanies();
-    setCompanies(companiesFromAPI);
+    const jobsFromAPI = await fetchJobs();
     setDataObj({
-      jobs: careers,
+      jobs: jobsFromAPI,
+      companies: companiesFromAPI,
+      candidates: candidates,
+    });
+    setFilteredDataObj({
+      jobs: jobsFromAPI,
       companies: companiesFromAPI,
       candidates: candidates,
     });
@@ -62,18 +69,18 @@ export default function CoordinatorDashboard({ userType }) {
         candidate.lastName.toLowerCase().includes(searchTerm.toLowerCase()) 
       ));
 
-      setDataObj({...dataObj, candidates: filteredCandidates});
+      setFilteredDataObj({...dataObj, candidates: filteredCandidates});
 
     } else if ( activeTab === 'jobs' ) {
       // Filter jobs where search term is found in title
-      const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
+      const filteredJobs = dataObj.jobs.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
       
-      setDataObj({...dataObj, jobs: filteredJobs});
+      setFilteredDataObj({...dataObj, jobs: filteredJobs});
 
     } else {
       // Filter companies where search term is found in name
-      const filteredCompanies = companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase()));
-      setDataObj({...dataObj, companies: filteredCompanies});
+      const filteredCompanies = dataObj.companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase()));
+      setFilteredDataObj({...dataObj, companies: filteredCompanies});
 
     }
   }, [searchTerm, activeTab]);
@@ -88,10 +95,10 @@ export default function CoordinatorDashboard({ userType }) {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     if ( choice === 'Any' ) {
-      setDataObj({...dataObj, jobs: careers});
+      setDataObj({...dataObj, jobs: dataObj.jobs});
     } else {
-      const filteredJobs = careers.filter(job => job[filterType].includes(choice));
-      setDataObj({...dataObj, jobs: filteredJobs});
+      const filteredJobs = dataObj.jobs.filter(job => job[filterType].includes(choice));
+      setDataObj({...filteredDataObj, jobs: filteredJobs});
     }
   }
 
@@ -119,8 +126,8 @@ export default function CoordinatorDashboard({ userType }) {
       </div>
       <div className={containerStyles}>
         <TabbedResultContainer 
-          key={dataObj}
-          dataObj={dataObj}
+          key={filteredDataObj}
+          dataObj={filteredDataObj}
           setParentActiveTabState={setActiveTab} />
       </div>
     </>
