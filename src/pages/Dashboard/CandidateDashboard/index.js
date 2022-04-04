@@ -5,7 +5,7 @@ import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CareerContext } from '../../../services/CareerContext';
-import { fetchCompanies } from '../../../services/API';
+import { fetchCompanies, fetchJobs } from '../../../services/API';
 import { jobFilterObject } from '../../../utils/filterObjects';
 
 export default function CandidateDashboard() {
@@ -23,6 +23,8 @@ export default function CandidateDashboard() {
   // TODO: implement API to grab initial results
   useEffect(async () => {
     const companiesFromAPI = await fetchCompanies();
+    const jobsFromAPI = await fetchJobs();
+    console.log(jobsFromAPI);
     setCompanies(companiesFromAPI);
     setFilteredDataObj({
       jobs: careers,
