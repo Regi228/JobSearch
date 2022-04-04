@@ -3,6 +3,10 @@ import PropTypes from 'prop-types';
 import checkmarkIcon from '../../assets/images/checkmark.png';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
+const MULTI_SELECT = 'multi-select';
+const SINGLE_SELECT = 'single-select';
+const YEARS_OF_EXPERIENCE = 'yearsExperience';
+
 function renderActiveIcon(choice, currentChosen) {
   if (choice === currentChosen || currentChosen.includes(choice)) {
     return(
@@ -23,27 +27,29 @@ function renderHorizontalRule(index, arrayLength) {
 }
 
 function renderChoices(choices, currentChosen, isOpen, handleClick) {
-  
-  if ( isOpen ) {
-    return (
-      <div className='absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow'>
-        {choices.map((choice, index) => {
-          return (<div key={choice + '-container'}>
-            <div 
-              onClick={() => handleClick(choice)}
-              className='cursor-pointer flex items-center justify-between'
-            >
-              <span className='font-bold'>{choice}</span>
-              {renderActiveIcon(choice, currentChosen)}
-            </div>
-            { renderHorizontalRule(index, choices.length) }
-          </div>)
-        })}
-      </div>
-    )
-  } else {
-    return null;
+
+  const rootClass = 'absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow';
+
+  if (!isOpen) {
+    return null
   }
+  
+  return (
+    <div className={ rootClass }>
+      {choices.map((choice, index) => {
+        return (<div key={choice + '-container'}>
+          <div 
+            onClick={() => handleClick(choice)}
+            className='cursor-pointer flex items-center justify-between'
+          >
+            <span className='font-bold'>{choice}</span>
+            {renderActiveIcon(choice, currentChosen)}
+          </div>
+          { renderHorizontalRule(index, choices.length) }
+        </div>)
+      })}
+    </div>
+  )
 }
 
 export default function Dropdown(props) {
@@ -55,14 +61,15 @@ export default function Dropdown(props) {
     name, 
     onChange, 
     placeholder, 
-    type } = props;
+    type
+  } = props;
     
   const [isOpen, setIsOpen] = useState(false);
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
 
   const handleClick = (choice) => {
-    if ( type === 'multi-select' ) {
+    if ( type === MULTI_SELECT ) {
       if (currentChosen.includes(choice)) {
         onChange(name, currentChosen.filter(item => item !== choice));
       } else {
@@ -79,18 +86,21 @@ export default function Dropdown(props) {
   }, [isOpen]);
   
   const renderValue = (type, name, currentChosen, placeholder) => {
-    if (type === 'multi-select' && currentChosen.length > 0) {
+    if (type === MULTI_SELECT && currentChosen.length > 0) {
       return currentChosen.join(', ');
-    } else if ( type === 'single-select' && currentChosen !== '' ) {
+    } else if ( type === SINGLE_SELECT && currentChosen !== '' ) {
       return currentChosen + suffix(name);
-    } else {
-      return placeholder;
     }
+
+    return placeholder;
   }
 
   const suffix = (name) => {
-    if (name === 'yearsExperience') { return ' years of experience'}
-    else { return ''}
+    if (name === YEARS_OF_EXPERIENCE) { 
+      return ' years of experience'
+    }
+
+    return ''
   }
 
   return (

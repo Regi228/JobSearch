@@ -1,80 +1,112 @@
 import Stats from '../../../components/Stats';
 import { useEffect, useState, useContext } from 'react';
+import LoadingSpinner from '../../../components/LoadingSpinner';
 import Filters from '../../../components/Filters';
-import ResultContainer from '../../../components/ResultContainer';
+import SearchBar from '../../../components/SearchBar';
+import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CareerContext } from '../../../services/CareerContext';
-import { CompanyContext } from '../../../services/CompanyContext';
-// TODO: import API
-
-const filterObject = {
-  'Location': [
-    'Any',
-    'Remote',
-    'Tulsa, OK'
-  ],
-  'Specialty': [
-    'Any',
-    'Technology',
-    'Sales & Biz Dev'
-  ],
-  'Listing Age': [
-    'Any',
-    'Last 7 days',
-    'Last 14 days',
-    'Last 30 days',
-    'Last 90 days'
-  ]
-}
+import { fetchCompanies } from '../../../services/API';
+import { jobFilterObject } from '../../../utils/filterObjects';
 
 export default function CandidateDashboard() {
   const { careers } = useContext(CareerContext);
-  const { companies } = useContext(CompanyContext);
-  const [filteredCareers, setfilteredCareers] = useState([]);
+  const [companies, setCompanies] = useState([]);
+  /* STATE */
+  const [filteredDataObj, setFilteredDataObj] = useState({
+    jobs: [],
+    companies: []
+  });
+  const [searchTerm, setSearchTerm] = useState('');
+  const [activeTab, setActiveTab] = useState('jobs');
   const [loading, setLoading] = useState(true);
 
   // TODO: implement API to grab initial results
-  useEffect(() => {
-    setfilteredCareers(careers);
+  useEffect(async () => {
+    const companiesFromAPI = await fetchCompanies();
+    setCompanies(companiesFromAPI);
+    setFilteredDataObj({
+      jobs: careers,
+      companies: companiesFromAPI
+    });
     setLoading(false);
   }, []);
+
+  /* FILTER RESULTS BY SEARCH TERM ON TAB OR SEARCH TERM CHANGE */
+  useEffect(() => {
+    // Set dataObj based on activeTab
+    if ( activeTab === 'jobs' ) {
+      // Filter jobs where search term is found in title
+      const filteredJobs = careers.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
+        
+      setFilteredDataObj({...filteredDataObj, jobs: filteredJobs});
+  
+    } else {
+      // Filter companies where search term is found in name
+      const filteredCompanies = companies.filter(company => company.name.toLowerCase().includes(searchTerm.toLowerCase()));
+      setFilteredDataObj({...filteredDataObj, companies: filteredCompanies});
+  
+    }
+  }, [searchTerm]);
+  
+  /* CLEAR SEARCH TERM ON TAB SWITCH */
+  useEffect(() => {
+    setSearchTerm('');
+  }, [activeTab]);
 
   // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
   function handleFilterChange(filterType, choice) {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     if ( choice === 'Any' ) {
-      setfilteredCareers(careers);
+      setFilteredDataObj({...filteredDataObj, jobs: careers});
     } else {
-      const filteredCareers = careers.filter(career => career[filterType].includes(choice));
-      setfilteredCareers(filteredCareers);
+      const filteredJobs = careers.filter(job => job[filterType].includes(choice));
+      setFilteredDataObj({...filteredDataObj, jobs: filteredJobs});
     }
   }
   
-  const containerStyles = 'flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-300 xl:w-320 2xl:w-340 relative';
+  const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
+  const h2Styles = headerStyles + 'mb-16';
 
   if (loading) {
-    return <div>Loading...</div>
+    return <LoadingSpinner />
   }
   return (
     <>
       <Stats headerStyles={headerStyles} />
-      <h2 className={headerStyles + 'mb-12'}>Recommended for you</h2>
+      <h2 className={h2Styles}>Recommended for you</h2>
       <div className={containerStyles}>
         {/* Filters */}
-        <Filters 
-          handleFilterChange={handleFilterChange}
-          filterObject={filterObject} />
+        <div className='w-full mb-10'>
+          <SearchBar 
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            placeholder={`Search for ${activeTab}...`}
+            marginBottom='14' />
+          { renderFilters( activeTab, handleFilterChange ) }
+        </div>
         {/* Search Results */}
-        <ResultContainer
-          header={'Companies'}
-          results={companies}
-          type={'company'} />
-        <ResultContainer
-          header={'Jobs'}
-          results={filteredCareers}
-          type={'job'} />
+        <TabbedResultContainer 
+          key={filteredDataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
+          dataObj={filteredDataObj}
+          activeTab={activeTab}
+          setParentActiveTabState={setActiveTab} />
       </div>
     </>
   )
+}
+
+function renderFilters( activeTab, handleFilterChange ) {
+  if ( activeTab === 'jobs' ) {
+    return (
+      <Filters 
+        filterObject={jobFilterObject}
+        handleFilterChange={handleFilterChange}
+        marginBottom='10'
+      />
+    )
+  } else {
+    return null;
+  }
 }
