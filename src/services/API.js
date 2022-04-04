@@ -6,6 +6,7 @@ const API = axios.create({
   baseURL: 'http://54.159.73.211:5000'
 });
 
+// Adds Bearer token to every request when it exists (i.e. user is logged in)
 API.interceptors.request.use(
   function(config) {
     const token = localStorage.getItem('id_token'); 
@@ -21,6 +22,7 @@ API.interceptors.request.use(
 
 export default API;
 
+/* FETCH FUNCTIONS */
 export async function fetchCompanies() {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
