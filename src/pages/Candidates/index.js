@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
 import AddButton from '../../components/AddButton';
@@ -7,12 +7,19 @@ import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { CandidateContext } from '../../services/CandidateContext';
 import { candidateFilterObject } from '../../utils/filterObjects';
+import AuthService from '../../services/auth';
 
 const PLACE_HOLDER = 'Search Candidates...';
 const ENTITY = 'Candidate';
 const RESULT_CONTAINER_TYPE = 'candidate';
 
 export default function Candidates() {
+  // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
+  const { role } = AuthService.getProfile();
+  if (role === 'candidate') {
+    return <Navigate to='/' />
+  }
+
   const [filteredCandidates, setfilteredCandidates] = useState([]);
   const [loading, setLoading] = useState(true);
   const { candidates } = useContext(CandidateContext);
