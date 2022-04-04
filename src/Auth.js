@@ -23,9 +23,9 @@ export default function Auth() {
     return <Navigate to="/landing-page" />
   }
   return (
-    <main className='mt-30 px-20 xl:flex'>
+    <main className='mt-30 px-10 xl:px-20 xl:flex'>
       <SideNav userType={userRole} />
-      <div className='ml-24 grow min-h-280'>
+      <div className='xl:ml-24 grow min-h-280'>
         <Routes>
           <Route
             path='/'
