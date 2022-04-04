@@ -3,14 +3,8 @@ import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { CareerContext } from '../../services/CareerContext';
-
-const filterObject = {
-  'Job Status': [
-    'Any',
-    'Open',
-    'Closed'
-  ]
-}
+// import { fetchJobs } from '../../services/API';
+import { jobStatusFilter } from '../../utils/filterObjects';
 
 export default function SavedCareers() {
   const [filteredCareers, setfilteredCareers] = useState([]);
@@ -35,7 +29,7 @@ export default function SavedCareers() {
       <DashboardHeader headerText='Your Saved Careers' />
       <Filters
         handleFilterChange={handleFilterChange}
-        filterObject={filterObject} />
+        filterObject={jobStatusFilter} />
       <ResultContainer
         results={filteredCareers}
         type='job'
