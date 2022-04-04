@@ -9,7 +9,7 @@ export const settings = '/settings';
 export const recovery = '/account-recovery';
 
 // Dashboard routes
-export const dashboard = '/dashboard';
+export const dashboard = '/';
 export const careers = '/careers';
 export const companies = '/companies';
 // Candidate Dashboard
