@@ -55,3 +55,12 @@ export async function fetchJobs() {
   });
   return data.jobs;
 }
+
+export async function fetchSavedJobs(id) {
+  const { data } = await API.get(ROUTES.APIsavedCompanies, {
+    params: {
+      candidate: id
+    }
+  });
+  return data.jobs;
+}
