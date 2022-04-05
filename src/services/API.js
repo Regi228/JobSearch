@@ -67,6 +67,15 @@ export async function getJobById(id) {
   return data.job;
 }
 
+export async function saveJob(candidateId, jobId) {
+  const { data } = await API.put(ROUTES.APItoggleSaveJob, {
+    'candidate_id': candidateId,
+    'job_id': jobId
+  });
+  return data;
+
+}
+
 export async function getSavedJobs(id) {
   const { data } = await API.get(ROUTES.APIsavedJobs, {
     params: {
