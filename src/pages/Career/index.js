@@ -4,18 +4,19 @@ import bullhornIcon from '../../assets/images/bullhorn.webp'
 import inTulsaIcon from '../../assets/images/inTulsa-logo.webp'
 import { FiEdit } from 'react-icons/fi';
 import { BsBuilding, BsCheckLg } from 'react-icons/bs';
+import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
 import { fetchJobById } from '../../services/API';
 import { CandidateContext } from '../../services/CandidateContext';
 import ResultContainer from '../../components/ResultContainer';
 import ReferralSearch from '../../components/ReferralSearch';
+import AuthService from '../../services/auth';
+import urlDecode from '../../utils/urlDecode';
 
 const mockExtendedCareerData = {
-  isActive: true, // ! ASK: Not in schema
   source: 'bullhorn', // ! ASK: Not in schema
   isFeatured: true, // ! ASK: Not in schema
-  description: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
   topApplicants: [ // ! ASK: Not in schema
     'cb4f35ed-db88-410f-beb0-a6a449135f75',
     'b5a00114-1d3d-40f3-afb9-fc542fa22af6'
@@ -34,8 +35,8 @@ function renderEditIcon(id) {
   )
 }
 
-function renderActiveIcon(isActive) {
-  if (!isActive) {
+function renderActiveIcon(status) {
+  if (status !== 'Active') {
     return null;
   }
   return (
@@ -77,6 +78,12 @@ function renderFeaturedIcon(isFeatured) {
   }
 }
 
+const headerRowStyles = 'flex mb-10 ';
+const headerIconStyles = 'h-12 w-12 mr-3 ';
+const headerRowTextStyles = 'text-xl font-bold ';
+const sectionHeaderStyles = 'font-bold text-h4 text-black70% mb-12 ';
+const hrStyles = 'mb-24 ';
+
 export default function CareerPage() {
   const { candidates } = useContext(CandidateContext); // TODO: API: Remove mock data
   const { id } = useParams();
@@ -87,7 +94,9 @@ export default function CareerPage() {
   useEffect(async () => {
     const career = await fetchJobById(id);
     console.log(career);
-    // const career = careers.find(career => career.id === id); // TODO: API: Remove mock data
+    // Decode url encoded properties on career
+    career.description = urlDecode(career.description);
+    career.clientCorporation = 'Company Name';
     setCareerData({ ...career, ...mockExtendedCareerData });
     const filteredRecommendedCandidates = candidates.filter(candidate => mockExtendedCareerData.recommendedCandidates.includes(candidate.id)); // TODO: API: Remove mock data
     setRecommendedCandidates(filteredRecommendedCandidates);
@@ -98,21 +107,12 @@ export default function CareerPage() {
   const salaryString = careerData.salary ? careerData.salary : 'Not Listed';
   const skillListString = careerData.skillList ? careerData.skillList : 'Not Listed';
 
-  const headerRowStyles = 'flex mb-10 ';
-  const headerIconStyles = 'h-12 w-12 mr-3 ';
-  const headerRowTextStyles = 'text-xl font-bold ';
-  const sectionHeaderStyles = 'font-bold text-h4 text-black70% mb-12 ';
-  const hrStyles = 'mb-24 ';
-
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (
     <>
       {/* Header */}
       <div className='flex items-start'>
-        <img
-          className='w-90 object-contain mr-20'
-          src={careerData.logo} 
-          alt='Company logo' />
+        <CareerIcon className='w-90 h-80 object-contain mr-20' />
         <div className='grow'>
           <div className='flex items-center mb-8'>
             <h2 className='grow text-h2 font-bold'>{careerData.title}</h2>
@@ -122,7 +122,7 @@ export default function CareerPage() {
             <BsBuilding
               className={headerIconStyles}
             />
-            <p className={headerRowTextStyles}>{careerData.company}</p>
+            <p className={headerRowTextStyles}>{careerData.clientCorporation}</p>
           </div>
           <div className={headerRowStyles}>
             <MdLocationOn
@@ -138,15 +138,7 @@ export default function CareerPage() {
           </div>
         </div>
       </div>
-      {/* Status */}
-      <div>
-        <h4 className={sectionHeaderStyles}>Status</h4>
-        <div className='flex mb-16'>
-          { renderActiveIcon(careerData.isActive) }
-          { renderBullhornIcon(careerData.source) }
-          { renderFeaturedIcon(careerData.isFeatured) }
-        </div>
-      </div>
+      { renderStatusSection(careerData) }
       <hr className={hrStyles} />
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
@@ -172,4 +164,23 @@ export default function CareerPage() {
       <ReferralSearch />
     </>
   )
+}
+
+function renderStatusSection(careerData) {
+  const { role } = AuthService.getProfile();
+
+  if (role !== 'coordinator') {
+    return null;
+  }
+  return (<>
+    {/* Status */}
+    <div>
+      <h4 className={sectionHeaderStyles}>Status</h4>
+      <div className='flex mb-16'>
+        { renderActiveIcon(careerData.status) }
+        { renderBullhornIcon(careerData.source) }
+        { renderFeaturedIcon(careerData.isFeatured) }
+      </div>
+    </div>
+  </>)
 }
