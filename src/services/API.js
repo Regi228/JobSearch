@@ -73,7 +73,6 @@ export async function saveJob(candidateId, jobId) {
     'job_id': jobId
   });
   return data;
-
 }
 
 export async function getSavedJobs(id) {
