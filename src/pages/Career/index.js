@@ -49,15 +49,18 @@ export default function CareerPage() {
     career.title = urlDecode(career.title);
     career.description = urlDecode(career.description);
     career.clientCorporation = '{Company Name}';
+
+    // Get company data
+    const careerOwner = career.id.slice(0, 3) + careerData.owner; // sliced career id is the needed prefix for the owner id (i.e. 'bl-' || 'gt-')
+    const companyData = await fetchCompanyById(careerOwner);
+    console.log('companyData: ', companyData); // TODO: API: Need company id along with job
+
     setCareerData({ ...career, ...mockExtendedCareerData });
+    
+    // Set recommended candidates if coordinator
     if ( role === 'coordinator' ) {
       const filteredRecommendedCandidates = candidates.filter(candidate => mockExtendedCareerData.recommendedCandidates.includes(candidate.id)); // TODO: API: Remove mock data
       setRecommendedCandidates(filteredRecommendedCandidates);
-    }
-    if ( role === 'candidate' ) {
-      const careerOwner = career.id.slice(0, 3) + careerData.owner; // sliced career id is the needed prefix for the owner id (i.e. 'bl-' || 'gt-')
-      const companyData = await fetchCompanyById(careerOwner);
-      console.log(companyData); // TODO: API: Need company id along with job
     }
   }, []);
   
