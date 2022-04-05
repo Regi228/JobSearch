@@ -8,7 +8,7 @@ import { RiShareBoxLine } from 'react-icons/ri';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
-import { fetchJobById } from '../../services/API';
+import { fetchJobById, fetchCompanyById } from '../../services/API';
 import { CandidateContext } from '../../services/CandidateContext';
 import ResultContainer from '../../components/ResultContainer';
 import ReferralSearch from '../../components/ReferralSearch';
@@ -112,12 +112,18 @@ export default function CareerPage() {
     const career = await fetchJobById(id);
     console.log(career);
     // Decode url encoded properties on career
+    career.title = urlDecode(career.title);
     career.description = urlDecode(career.description);
-    career.clientCorporation = 'Company Name';
+    career.clientCorporation = '{Company Name}';
     setCareerData({ ...career, ...mockExtendedCareerData });
     if ( role === 'coordinator' ) {
       const filteredRecommendedCandidates = candidates.filter(candidate => mockExtendedCareerData.recommendedCandidates.includes(candidate.id)); // TODO: API: Remove mock data
       setRecommendedCandidates(filteredRecommendedCandidates);
+    }
+    if ( role === 'candidate' ) {
+      const careerOwner = career.id.slice(0, 3) + careerData.owner; // sliced career id is the needed prefix for the owner id (i.e. 'bl-' || 'gt-')
+      const companyData = await fetchCompanyById(careerOwner);
+      console.log(companyData); // TODO: API: Need company id along with job
     }
     setLoading(false);
   }, []);
@@ -171,6 +177,7 @@ export default function CareerPage() {
       {/* Salary */}
       <h4 className={sectionHeaderStyles}>Salary Range</h4>
       <p className='text-xl mb-28'>{ salaryString }</p>
+      { renderAboutCompanySection(careerData, role) }
       { renderApplicantSection(recommendedCandidates, role) }
     </>
   )
@@ -190,6 +197,19 @@ function renderStatusSection(careerData, role) {
         { renderFeaturedIcon(careerData.isFeatured) }
       </div>
     </div>
+  </>)
+}
+
+function renderAboutCompanySection(careerData, role) {
+  if (role !== 'candidate') {
+    return null;
+  }
+  const headerString = `About ${careerData.clientCorporation}`;
+  return (<>
+    <hr className={hrStyles} />
+    {/* About Company */}
+    <h4 className={sectionHeaderStyles}>{headerString}</h4>
+    <p>{careerData.description}</p>
   </>)
 }
 
