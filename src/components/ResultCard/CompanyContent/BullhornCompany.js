@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import { MdLocationOn } from 'react-icons/md';
 import { FaUsers } from 'react-icons/fa';
-import { AiOutlineDollar } from 'react-icons/ai';import Header from '../Header';
+import { AiOutlineDollar } from 'react-icons/ai';
+import Header from '../Header';
 import urlDecode from '../../../utils/urlDecode';
 
 function MobileContent({ data }) {
