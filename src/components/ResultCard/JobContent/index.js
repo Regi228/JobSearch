@@ -86,13 +86,10 @@ JobCardContent.propTypes = {
   data: PropTypes.shape({
     title: PropTypes.string,
     salary: PropTypes.string,
-    listingAge: PropTypes.string,
-    linkedin_url: PropTypes.string,
     jobs_count: PropTypes.number,
     clientCorporation: PropTypes.string,
     address_city: PropTypes.string,
-    address_state: PropTypes.string,
-    specialty: PropTypes.string
+    address_state: PropTypes.string
   }).isRequired,
   isMobile: PropTypes.bool.isRequired
 }
