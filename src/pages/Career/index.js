@@ -10,16 +10,6 @@ import { CareerContext } from '../../services/CareerContext';
 import { CandidateContext } from '../../services/CandidateContext';
 import ResultContainer from '../../components/ResultContainer';
 import ReferralSearch from '../../components/ReferralSearch';
-import History from '../../components/History';
-
-const dateArr = [];
-for (let i = 0; i < 3; i++) {
-  const date = new Date();
-  if (i === 1) { date.setHours(date.getHours() - 2); }
-  else if (i === 2) { date.setDate(date.getDate() - 1); }
-  else { date.setMonth(date.getMonth() - i); }
-  dateArr.push(date);
-}
 
 const mockExtendedCareerData = {
   isActive: true, // ! ASK: Not in schema
@@ -36,23 +26,6 @@ const mockExtendedCareerData = {
   recommendedCandidates: [ // ! ASK: Not in schema
     '53dde141-ac80-4eee-af38-5497ee1c85d5',
     'cb4f35ed-db88-410f-beb0-a6a449135f75'
-  ],
-  history: [ // ! ASK: Not in schema
-    {
-      id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
-      createdAt: dateArr[0].toISOString(),
-      message: 'Updated salary range'
-    },
-    {
-      id: '16425702-cee1-4d4f-b683-65db137d11a0',
-      createdAt: dateArr[1].toISOString(),
-      message: 'Updated job summary'
-    },
-    {
-      id: '0c47ee1e-6695-49f1-87fe-94ff4e9a0cdc',
-      createdAt: dateArr[2].toISOString(),
-      message: 'Job added by Kum N Go'
-    }
   ]
 }
 
@@ -208,13 +181,6 @@ export default function CareerPage() {
       {/* Refer Candidate(s) */}
       <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
       <ReferralSearch />
-      <hr className={hrStyles + 'mt-10'} />
-      {/* History */}
-      <History 
-        historyArr={careerData.history}
-        id={id}
-        headerStyles={sectionHeaderStyles}
-      />
     </>
   )
 }
