@@ -58,6 +58,15 @@ export async function fetchJobs(filterKey, filterValue, count) {
   return data.jobs;
 }
 
+export async function fetchJobById(id) {
+  const { data } = await API.get(ROUTES.APIjobs, {
+    params: {
+      id
+    }
+  });
+  return data.job;
+}
+
 export async function fetchSavedJobs(id) {
   const { data } = await API.get(ROUTES.APIsavedJobs, {
     params: {
