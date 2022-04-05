@@ -27,7 +27,10 @@ const mockExtendedCareerData = {
   ]
 }
 
-function renderEditIcon(id) {
+function renderEditIcon(id, role) {
+  if (role !== 'coordinator') {
+    return null;
+  }
   return (
     <Link to={`/careers/edit/${id}`}>
       <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
@@ -85,6 +88,8 @@ const sectionHeaderStyles = 'font-bold text-h4 text-black70% mb-12 ';
 const hrStyles = 'mb-24 ';
 
 export default function CareerPage() {
+  const { role } = AuthService.getProfile();
+  /* STATE */
   const { candidates } = useContext(CandidateContext); // TODO: API: Remove mock data
   const { id } = useParams();
   const [careerData, setCareerData] = useState({});
@@ -116,7 +121,7 @@ export default function CareerPage() {
         <div className='grow'>
           <div className='flex items-center mb-8'>
             <h2 className='grow text-h2 font-bold'>{careerData.title}</h2>
-            { renderEditIcon(id) }
+            { renderEditIcon(id, role) }
           </div>
           <div className={headerRowStyles}>
             <BsBuilding
@@ -138,7 +143,7 @@ export default function CareerPage() {
           </div>
         </div>
       </div>
-      { renderStatusSection(careerData) }
+      { renderStatusSection(careerData, role) }
       <hr className={hrStyles} />
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
@@ -166,9 +171,7 @@ export default function CareerPage() {
   )
 }
 
-function renderStatusSection(careerData) {
-  const { role } = AuthService.getProfile();
-
+function renderStatusSection(careerData, role) {
   if (role !== 'coordinator') {
     return null;
   }
