@@ -25,17 +25,15 @@ export default function FavoriteButton({ type, data, isMobile }) {
     }
   }
 
-  if ( type === 'job' && !isMobile ) {
-    const iconStyles = 'h-10 w-10 fill-white';
-    return (
-      <div 
-        onClick={ handleFavoriteClick }
-        className='absolute top-0 right-0 flex justify-center items-center h-14 w-14 bg-blue rounded-bl-2xl rounded-tr-2xl'
-      >
-        { isFavorite ? <IoMdHeart className={iconStyles} /> : <IoMdHeartEmpty className={iconStyles} /> }
-      </div>
-    )
-  }
+  const iconStyles = 'h-10 w-10 fill-white';
+  return (
+    <div 
+      onClick={ handleFavoriteClick }
+      className='absolute top-0 right-0 flex justify-center items-center h-14 w-14 bg-blue rounded-bl-2xl rounded-tr-2xl'
+    >
+      { isFavorite ? <IoMdHeart className={iconStyles} /> : <IoMdHeartEmpty className={iconStyles} /> }
+    </div>
+  )
 }
 
 FavoriteButton.propTypes = {
