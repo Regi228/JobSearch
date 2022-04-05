@@ -12,6 +12,7 @@ import { fetchJobById, fetchCompanyById } from '../../services/API';
 import { CandidateContext } from '../../services/CandidateContext';
 import ResultContainer from '../../components/ResultContainer';
 import ReferralSearch from '../../components/ReferralSearch';
+import LoadingSpinner from '../../components/LoadingSpinner';
 import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
 
@@ -28,71 +29,6 @@ const mockExtendedCareerData = {
   ]
 }
 
-function renderEditOrApplyIcon(careerData, role) {
-  const isOwner = AuthService.getProfile().id === careerData.owner;
-  if (role === 'coordinator' || isOwner) {
-    return (
-      <Link to={`/careers/edit/${careerData.id}`}>
-        <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
-      </Link>
-    )
-  } else if (role === 'candidate') {
-    return (
-      <Link to={`/careers/apply/${careerData.id}`}> {/* TODO: Point to correct place */}
-        <button className='flex items-center justify-evenly h-20 w-45 px-3 bg-blue rounded-2xl'>
-          <span className='text-white text-lg font-bold'>Apply</span>
-          <RiShareBoxLine className='h-10 w-10 fill-white' />
-        </button>
-      </Link>
-    )
-  } else {
-    return null;
-  }
-}
-
-function renderActiveIcon(status) {
-  if (status !== 'Active') {
-    return null;
-  }
-  return (
-    <div className='flex items-center mr-20'>
-      <BsCheckLg
-        color='green'
-        className='w-8 h-8 mx-2' 
-      />
-      <p className='font-bold text-xl text-darkGreen'>Active</p>
-    </div>
-  )
-}
-
-function renderBullhornIcon(source) {
-  if (source !== 'bullhorn') {
-    return null;
-  }
-  return (
-    <img 
-      src={bullhornIcon} 
-      alt='bullhorn' 
-      className='h-16 w-24 mr-20' />
-  )
-}
-
-function renderFeaturedIcon(isFeatured) {
-  if (!isFeatured) {
-    return null;
-  } else {
-    return (
-      <div className='flex items-center mr-20'>
-        <img 
-          src={inTulsaIcon} 
-          alt='intulsa' 
-          className='mr-2' />
-        <p className='text-xl font-bold text-cyan'>Featured</p>
-      </div>
-    )
-  }
-}
-
 const headerRowStyles = 'flex mb-10 ';
 const headerIconStyles = 'h-12 w-12 mr-3 ';
 const headerRowTextStyles = 'text-xl font-bold ';
@@ -106,33 +42,33 @@ export default function CareerPage() {
   const { id } = useParams();
   const [careerData, setCareerData] = useState({});
   const [recommendedCandidates, setRecommendedCandidates] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   useEffect(async () => {
     const career = await fetchJobById(id);
-    console.log(career);
     // Decode url encoded properties on career
     career.title = urlDecode(career.title);
     career.description = urlDecode(career.description);
     career.clientCorporation = '{Company Name}';
+
+    // Get company data
+    const careerOwner = career.id.slice(0, 3) + careerData.owner; // sliced career id is the needed prefix for the owner id (i.e. 'bl-' || 'gt-')
+    const companyData = await fetchCompanyById(careerOwner);
+    console.log('companyData: ', companyData); // TODO: API: Need company id along with job
+
     setCareerData({ ...career, ...mockExtendedCareerData });
+    
+    // Set recommended candidates if coordinator
     if ( role === 'coordinator' ) {
       const filteredRecommendedCandidates = candidates.filter(candidate => mockExtendedCareerData.recommendedCandidates.includes(candidate.id)); // TODO: API: Remove mock data
       setRecommendedCandidates(filteredRecommendedCandidates);
     }
-    if ( role === 'candidate' ) {
-      const careerOwner = career.id.slice(0, 3) + careerData.owner; // sliced career id is the needed prefix for the owner id (i.e. 'bl-' || 'gt-')
-      const companyData = await fetchCompanyById(careerOwner);
-      console.log(companyData); // TODO: API: Need company id along with job
-    }
-    setLoading(false);
   }, []);
   
   const locationString = `${careerData.address_city}, ${careerData.address_state}`;
   const salaryString = careerData.salary ? careerData.salary : 'Not Listed';
   const skillListString = careerData.skillList ? careerData.skillList : 'Not Listed';
 
-  if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
+  if ( !careerData.id ) { return <LoadingSpinner /> }
   return (
     <>
       {/* Header */}
@@ -229,4 +165,69 @@ function renderApplicantSection(recommendedCandidates, role) {
     <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
     <ReferralSearch />
   </>)
+}
+
+function renderEditOrApplyIcon(careerData, role) {
+  const isOwner = AuthService.getProfile().id === careerData.owner;
+  if (role === 'coordinator' || isOwner) {
+    return (
+      <Link to={`/careers/edit/${careerData.id}`}>
+        <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
+      </Link>
+    )
+  } else if (role === 'candidate') {
+    return (
+      <Link to={`/careers/apply/${careerData.id}`}> {/* TODO: Point to correct place */}
+        <button className='flex items-center justify-evenly h-20 w-45 px-3 bg-blue rounded-2xl'>
+          <span className='text-white text-lg font-bold'>Apply</span>
+          <RiShareBoxLine className='h-10 w-10 fill-white' />
+        </button>
+      </Link>
+    )
+  } else {
+    return null;
+  }
+}
+
+function renderActiveIcon(status) {
+  if (status !== 'Active') {
+    return null;
+  }
+  return (
+    <div className='flex items-center mr-20'>
+      <BsCheckLg
+        color='green'
+        className='w-8 h-8 mx-2' 
+      />
+      <p className='font-bold text-xl text-darkGreen'>Active</p>
+    </div>
+  )
+}
+
+function renderBullhornIcon(source) {
+  if (source !== 'bullhorn') {
+    return null;
+  }
+  return (
+    <img 
+      src={bullhornIcon} 
+      alt='bullhorn' 
+      className='h-16 w-24 mr-20' />
+  )
+}
+
+function renderFeaturedIcon(isFeatured) {
+  if (!isFeatured) {
+    return null;
+  } else {
+    return (
+      <div className='flex items-center mr-20'>
+        <img 
+          src={inTulsaIcon} 
+          alt='intulsa' 
+          className='mr-2' />
+        <p className='text-xl font-bold text-cyan'>Featured</p>
+      </div>
+    )
+  }
 }
