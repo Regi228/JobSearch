@@ -50,7 +50,7 @@ export default function SavedCompanies() {
 
 async function fetchSavedCompanies(id) {
   const { data } = await API.get(
-    ROUTES.APIsavedCareers,
+    ROUTES.APIsavedJobs,
     {
       params: {
         candidate: id

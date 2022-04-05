@@ -18,6 +18,14 @@ export const jobFilterObject = {
   ]
 };
 
+export const jobStatusFilter = {
+  'Job Status': [
+    'Any',
+    'Open',
+    'Closed'
+  ]
+}
+
 export const candidateFilterObject = {
   'Location': [
     'Any',
