@@ -121,7 +121,9 @@ function renderCardImage(type, data) {
 }
 
 function FavoriteButton({ type, data, isMobile }) {
-  if ( type !== 'job' || isMobile ) {
+  const isJob = type === 'job';
+  const isInactiveJob = isJob && data.status !== 'Active';
+  if ( !isJob || isInactiveJob || isMobile ) {
     return null;
   }
   const { user_id } = AuthService.getProfile();
