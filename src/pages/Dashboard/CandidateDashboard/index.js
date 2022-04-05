@@ -11,7 +11,7 @@ export default function CandidateDashboard() {
   const [dataObj, setDataObj] = useState({
     jobs: [],
     companies: [],
-  });  /* STATE */
+  });
   const [filteredDataObj, setFilteredDataObj] = useState({
     jobs: [],
     companies: []
