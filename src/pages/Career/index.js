@@ -6,7 +6,7 @@ import { FiEdit } from 'react-icons/fi';
 import { BsBuilding, BsCheckLg } from 'react-icons/bs';
 import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
-import { CareerContext } from '../../services/CareerContext';
+import { fetchJobById } from '../../services/API';
 import { CandidateContext } from '../../services/CandidateContext';
 import ResultContainer from '../../components/ResultContainer';
 import ReferralSearch from '../../components/ReferralSearch';
@@ -16,9 +16,6 @@ const mockExtendedCareerData = {
   source: 'bullhorn', // ! ASK: Not in schema
   isFeatured: true, // ! ASK: Not in schema
   description: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  skillList: 'JavaScript, React, PHP, SQL',
-  salaryMin: '$100,000', // ? Will salary from backend be a range or single number?
-  salaryMax: '$200,000', // ? Will salary from backend be a range or single number?
   topApplicants: [ // ! ASK: Not in schema
     'cb4f35ed-db88-410f-beb0-a6a449135f75',
     'b5a00114-1d3d-40f3-afb9-fc542fa22af6'
@@ -81,27 +78,25 @@ function renderFeaturedIcon(isFeatured) {
 }
 
 export default function CareerPage() {
-  const { careers } = useContext(CareerContext); // TODO: API: Remove mock data
   const { candidates } = useContext(CandidateContext); // TODO: API: Remove mock data
   const { id } = useParams();
   const [careerData, setCareerData] = useState({});
-  const [topApplicants, setTopApplicants] = useState([]);
   const [recommendedCandidates, setRecommendedCandidates] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const career = careers.find(career => career.id === id); // TODO: API: Remove mock data
+  useEffect(async () => {
+    const career = await fetchJobById(id);
+    console.log(career);
+    // const career = careers.find(career => career.id === id); // TODO: API: Remove mock data
     setCareerData({ ...career, ...mockExtendedCareerData });
-    const filteredTopApplicants = candidates.filter(candidate => mockExtendedCareerData.topApplicants.includes(candidate.id)); // TODO: API: Remove mock data
-    setTopApplicants(filteredTopApplicants);
     const filteredRecommendedCandidates = candidates.filter(candidate => mockExtendedCareerData.recommendedCandidates.includes(candidate.id)); // TODO: API: Remove mock data
     setRecommendedCandidates(filteredRecommendedCandidates);
     setLoading(false);
   }, []);
   
-  const locationString = `${careerData.location_city}, ${careerData.location_state}`;
-  const onSiteString = careerData.onSite ? 'On-site' : 'Remote';
-  const salaryString = `${careerData.salaryMin} - ${careerData.salaryMax}`;
+  const locationString = `${careerData.address_city}, ${careerData.address_state}`;
+  const salaryString = careerData.salary ? careerData.salary : 'Not Listed';
+  const skillListString = careerData.skillList ? careerData.skillList : 'Not Listed';
 
   const headerRowStyles = 'flex mb-10 ';
   const headerIconStyles = 'h-12 w-12 mr-3 ';
@@ -139,7 +134,7 @@ export default function CareerPage() {
             <HiWifi
               className={headerIconStyles}
             />
-            <p className={headerRowTextStyles}>{onSiteString}</p>
+            <p className={headerRowTextStyles}>{careerData.onSite}</p>
           </div>
         </div>
       </div>
@@ -159,18 +154,12 @@ export default function CareerPage() {
       {/* Keywords */}
       <h4 className={sectionHeaderStyles}>Keywords</h4>
       <p className='text-xl font-bold text-black70% mb-12'>Skills:
-        <span className='italic ml-2'>{ careerData.skillList }</span>
+        <span className='italic ml-2'>{ skillListString }</span>
       </p>
       <hr className={hrStyles} />
       {/* Salary */}
       <h4 className={sectionHeaderStyles}>Salary Range</h4>
       <p className='text-xl mb-28'>{ salaryString }</p>
-      <hr className={hrStyles} />
-      {/* Top Applicants */}
-      <h4 className={sectionHeaderStyles}>Top Applicants</h4>
-      <ResultContainer
-        type='candidate'
-        results={topApplicants} />
       <hr className={hrStyles} />
       {/* Recommended Candidates */}
       <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
