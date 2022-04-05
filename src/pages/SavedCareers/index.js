@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
-import { fetchSavedJobs } from '../../services/API';
+import { getSavedJobs } from '../../services/API';
 import AuthService from '../../services/auth';
 import { jobStatusFilter } from '../../utils/filterObjects';
 import LoadingSpinner from '../../components/LoadingSpinner';
@@ -13,7 +13,7 @@ export default function SavedCareers() {
   const [loading, setLoading] = useState(true);
 
   useEffect(async () => {
-    const savedCareersFromAPI = await fetchSavedJobs(user_id);
+    const savedCareersFromAPI = await getSavedJobs(user_id);
     setfilteredCareers(savedCareersFromAPI);
     setLoading(false);
   }, []);

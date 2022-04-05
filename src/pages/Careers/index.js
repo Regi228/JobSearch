@@ -5,7 +5,7 @@ import SearchBar from '../../components/SearchBar';
 import AddButton from '../../components/AddButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
-import { fetchJobs } from '../../services/API';
+import { getJobs } from '../../services/API';
 import { jobFilterObject } from '../../utils/filterObjects';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
@@ -20,7 +20,7 @@ export default function Careers() {
   const navigate = useNavigate();
 
   useEffect(async () => {
-    const careersFromAPI = await fetchJobs(null, null, 100);
+    const careersFromAPI = await getJobs(null, null, 100);
     setfilteredCareers(careersFromAPI);
     setCareers(careersFromAPI);
   }, []);
