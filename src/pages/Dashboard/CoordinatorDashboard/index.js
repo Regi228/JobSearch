@@ -5,7 +5,7 @@ import SearchBar from '../../../components/SearchBar';
 import Filters from '../../../components/Filters';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import Stats from '../../../components/Stats';
-import { fetchCompanies, fetchJobs } from '../../../services/API';
+import { getCompanies, getJobs } from '../../../services/API';
 import { CandidateContext } from '../../../services/CandidateContext';
 import { jobFilterObject } from '../../../utils/filterObjects';
 import { candidateFilterObject } from '../../../utils/filterObjects';
@@ -43,8 +43,8 @@ export default function CoordinatorDashboard({ userType }) {
   /* API CALL */
   useEffect(async () => {
     // TODO: API: Get data from API
-    const companiesFromAPI = await fetchCompanies();
-    const jobsFromAPI = await fetchJobs();
+    const companiesFromAPI = await getCompanies();
+    const jobsFromAPI = await getJobs();
     setDataObj({
       jobs: jobsFromAPI,
       companies: companiesFromAPI,

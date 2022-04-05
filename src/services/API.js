@@ -23,7 +23,7 @@ API.interceptors.request.use(
 export default API;
 
 /* FETCH FUNCTIONS */
-export async function fetchCompanies(filterKey, filterValue, count) {
+export async function getCompanies(filterKey, filterValue, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
       {
@@ -36,7 +36,7 @@ export async function fetchCompanies(filterKey, filterValue, count) {
   return data.companies;
 }
 
-export async function fetchCompanyById(id) {
+export async function getCompanyById(id) {
   const { data } = await API.get(ROUTES.APIcompanies, {
     params: {
       id
@@ -45,7 +45,7 @@ export async function fetchCompanyById(id) {
   return data.company;
 }
 
-export async function fetchJobs(filterKey, filterValue, count) {
+export async function getJobs(filterKey, filterValue, count) {
   const { data } = await API.post(ROUTES.APIjobs, {
     'filters': [
       {
@@ -58,7 +58,7 @@ export async function fetchJobs(filterKey, filterValue, count) {
   return data.jobs;
 }
 
-export async function fetchJobById(id) {
+export async function getJobById(id) {
   const { data } = await API.get(ROUTES.APIjobs, {
     params: {
       id
@@ -67,7 +67,15 @@ export async function fetchJobById(id) {
   return data.job;
 }
 
-export async function fetchSavedJobs(id) {
+export async function saveJob(candidateId, jobId) {
+  const { data } = await API.put(ROUTES.APItoggleSaveJob, {
+    'candidate_id': candidateId,
+    'job_id': jobId
+  });
+  return data;
+}
+
+export async function getSavedJobs(id) {
   const { data } = await API.get(ROUTES.APIsavedJobs, {
     params: {
       candidate: id

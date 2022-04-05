@@ -4,7 +4,7 @@ import LoadingSpinner from '../../../components/LoadingSpinner';
 import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
-import { fetchCompanies, fetchJobs } from '../../../services/API';
+import { getCompanies, getJobs } from '../../../services/API';
 import { jobFilterObject } from '../../../utils/filterObjects';
 
 export default function CandidateDashboard() {
@@ -22,8 +22,8 @@ export default function CandidateDashboard() {
 
   // TODO: implement API to grab initial results
   useEffect(async () => {
-    const companiesFromAPI = await fetchCompanies();
-    const jobsFromAPI = await fetchJobs();
+    const companiesFromAPI = await getCompanies();
+    const jobsFromAPI = await getJobs();
     setFilteredDataObj({
       jobs: jobsFromAPI,
       companies: companiesFromAPI

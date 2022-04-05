@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import BullhornCompany from './BullhornCompany';
 import GetroCompany from './GetroCompany';
-import { fetchCompanyById } from '../../services/API';
+import { getCompanyById } from '../../services/API';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
 export default function Company() {
@@ -11,7 +11,7 @@ export default function Company() {
   const [loading, setLoading] = useState(true);
 
   useEffect(async () => {
-    const companyFromApi = await fetchCompanyById(id);
+    const companyFromApi = await getCompanyById(id);
     setCompanyData(companyFromApi);
     setLoading(false);
   }, []);

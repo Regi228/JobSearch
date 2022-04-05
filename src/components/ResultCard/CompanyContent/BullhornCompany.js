@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { MdLocationOn } from 'react-icons/md';
 import { FaUsers } from 'react-icons/fa';
-import moneyIcon from '../assets/money-icon.webp';
+import { AiOutlineDollar } from 'react-icons/ai';
 import Header from '../Header';
 import urlDecode from '../../../utils/urlDecode';
 
@@ -37,14 +37,10 @@ function DesktopContent({ data }) {
       >
         <div className='flex w-1/2 lg:w-1/3 items-center'>
           <MdLocationOn className='h-10 w-10 mr-2' />
-          <p className='hidden md:block text-md'>{ decodedAddress }</p>
+          <p className='hidden md:block text-md max-w-85%'>{ decodedAddress }</p>
         </div>
         <div className='flex hidden lg:flex w-1/3 items-center'>
-          <img
-            src={ moneyIcon }
-            alt='money icon'
-            className='max-w-10 max-h-10 mr-2' 
-          />
+          <AiOutlineDollar className='w-10 h-10 mr-2' />
           <p className='text-md'>{ fundingString }</p>
         </div>
         <div className='flex w-1/2 lg:w-1/3 items-center'>

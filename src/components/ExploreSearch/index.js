@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import SearchBar from '../SearchBar';
 import Filters from '../Filters';
-import { fetchCompanies, fetchJobs } from '../../services/API';
+import { getCompanies, getJobs } from '../../services/API';
 import TabbedResultContainer from '../TabbedResultContainer';
 import { jobFilterObject } from '../../utils/filterObjects';
 import LoadingSpinner from '../LoadingSpinner';
@@ -18,8 +18,8 @@ export default function ExploreSearch() {
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(async () => {
-    const companiesFromAPI = await fetchCompanies();
-    const jobsFromAPI = await fetchJobs();
+    const companiesFromAPI = await getCompanies();
+    const jobsFromAPI = await getJobs();
     setFilteredDataObj({
       jobs: jobsFromAPI,
       companies: companiesFromAPI

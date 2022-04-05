@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import CandidateCardContent from './CandidateContent';
 import JobCardContent from './JobContent';
 import CompanyCardContent from './CompanyContent';
+import FavoriteButton from './FavoriteButton';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import { BsBuilding as CompanyIcon } from 'react-icons/bs';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
@@ -27,17 +28,23 @@ export default function ResultCard( { type, data } ) {
   linkTo += `${route}/${data.id}`;
 
   return (
-    <Link
-      to={ linkTo }
-      className={ linkStyles }
-    >
-      <div className='flex h-full justify-center mr-6 w-25%'>
-        { renderCardImage(type, data) }
-      </div>
-      <div className='w-70% font-bold sm:font-normal sm:flex sm:flex-col sm:h-full sm:justify-between'>
-        { renderCardContent( type, data, isMobile ) }
-      </div>
-    </Link>
+    <div className='relative w-full'>
+      <Link
+        to={ linkTo }
+        className={ linkStyles }
+      >
+        <div className='flex h-full justify-center mr-6 w-25%'>
+          { renderCardImage(type, data) }
+        </div>
+        <div className='w-70% font-bold sm:font-normal sm:flex sm:flex-col sm:h-full sm:justify-between'>
+          { renderCardContent( type, data, isMobile ) }
+        </div>
+      </Link>
+      <FavoriteButton
+        type={type}
+        data={data} 
+        isMobile={isMobile} />
+    </div>
   )
 }
 

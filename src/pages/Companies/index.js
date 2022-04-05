@@ -6,7 +6,7 @@ import AddButton from '../../components/AddButton';
 import Filters from '../../components/Filters';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import ResultContainer from '../../components/ResultContainer';
-import { fetchCompanies } from '../../services/API';
+import { getCompanies } from '../../services/API';
 
 const filterObject = {
   'Location': [
@@ -44,7 +44,7 @@ export default function Companies() {
 
   /* INITIAL FETCH */
   useEffect(async () => {
-    const companiesFromAPI = await fetchCompanies();
+    const companiesFromAPI = await getCompanies();
     setCompanies(companiesFromAPI);
     setfilteredCompanies(companiesFromAPI);
     setLoading(false);

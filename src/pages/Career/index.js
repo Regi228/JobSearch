@@ -8,7 +8,7 @@ import { RiShareBoxLine } from 'react-icons/ri';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
-import { fetchJobById, fetchCompanyById } from '../../services/API';
+import { getJobById, getCompanyById } from '../../services/API';
 import { CandidateContext } from '../../services/CandidateContext';
 import ResultContainer from '../../components/ResultContainer';
 import ReferralSearch from '../../components/ReferralSearch';
@@ -44,7 +44,7 @@ export default function CareerPage() {
   const [recommendedCandidates, setRecommendedCandidates] = useState([]);
 
   useEffect(async () => {
-    const career = await fetchJobById(id);
+    const career = await getJobById(id);
     // Decode url encoded properties on career
     career.title = urlDecode(career.title);
     career.description = urlDecode(career.description);
@@ -52,7 +52,7 @@ export default function CareerPage() {
 
     // Get company data
     const careerOwner = career.id.slice(0, 3) + careerData.owner; // sliced career id is the needed prefix for the owner id (i.e. 'bl-' || 'gt-')
-    const companyData = await fetchCompanyById(careerOwner);
+    const companyData = await getCompanyById(careerOwner);
     console.log('companyData: ', companyData); // TODO: API: Need company id along with job
 
     setCareerData({ ...career, ...mockExtendedCareerData });
