@@ -4,6 +4,7 @@ import bullhornIcon from '../../assets/images/bullhorn.webp'
 import inTulsaIcon from '../../assets/images/inTulsa-logo.webp'
 import { FiEdit } from 'react-icons/fi';
 import { BsBuilding, BsCheckLg } from 'react-icons/bs';
+import { RiShareBoxLine } from 'react-icons/ri';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
@@ -27,15 +28,26 @@ const mockExtendedCareerData = {
   ]
 }
 
-function renderEditIcon(id, role) {
-  if (role !== 'coordinator') {
+function renderEditOrApplyIcon(careerData, role) {
+  const isOwner = AuthService.getProfile().id === careerData.owner;
+  if (role === 'coordinator' || isOwner) {
+    return (
+      <Link to={`/careers/edit/${careerData.id}`}>
+        <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
+      </Link>
+    )
+  } else if (role === 'candidate') {
+    return (
+      <Link to={`/careers/apply/${careerData.id}`}> {/* TODO: Point to correct place */}
+        <button className='flex items-center justify-evenly h-20 w-45 px-3 bg-blue rounded-2xl'>
+          <span className='text-white text-lg font-bold'>Apply</span>
+          <RiShareBoxLine className='h-10 w-10 fill-white' />
+        </button>
+      </Link>
+    )
+  } else {
     return null;
   }
-  return (
-    <Link to={`/careers/edit/${id}`}>
-      <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
-    </Link>
-  )
 }
 
 function renderActiveIcon(status) {
@@ -103,8 +115,10 @@ export default function CareerPage() {
     career.description = urlDecode(career.description);
     career.clientCorporation = 'Company Name';
     setCareerData({ ...career, ...mockExtendedCareerData });
-    const filteredRecommendedCandidates = candidates.filter(candidate => mockExtendedCareerData.recommendedCandidates.includes(candidate.id)); // TODO: API: Remove mock data
-    setRecommendedCandidates(filteredRecommendedCandidates);
+    if ( role === 'coordinator' ) {
+      const filteredRecommendedCandidates = candidates.filter(candidate => mockExtendedCareerData.recommendedCandidates.includes(candidate.id)); // TODO: API: Remove mock data
+      setRecommendedCandidates(filteredRecommendedCandidates);
+    }
     setLoading(false);
   }, []);
   
@@ -121,7 +135,7 @@ export default function CareerPage() {
         <div className='grow'>
           <div className='flex items-center mb-8'>
             <h2 className='grow text-h2 font-bold'>{careerData.title}</h2>
-            { renderEditIcon(id, role) }
+            { renderEditOrApplyIcon(careerData, role) }
           </div>
           <div className={headerRowStyles}>
             <BsBuilding
@@ -157,16 +171,7 @@ export default function CareerPage() {
       {/* Salary */}
       <h4 className={sectionHeaderStyles}>Salary Range</h4>
       <p className='text-xl mb-28'>{ salaryString }</p>
-      <hr className={hrStyles} />
-      {/* Recommended Candidates */}
-      <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
-      <ResultContainer
-        type='candidate'
-        results={recommendedCandidates} />
-      <hr className={hrStyles} />
-      {/* Refer Candidate(s) */}
-      <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
-      <ReferralSearch />
+      { renderApplicantSection(recommendedCandidates, role) }
     </>
   )
 }
@@ -185,5 +190,23 @@ function renderStatusSection(careerData, role) {
         { renderFeaturedIcon(careerData.isFeatured) }
       </div>
     </div>
+  </>)
+}
+
+function renderApplicantSection(recommendedCandidates, role) {
+  if (role !== 'coordinator') {
+    return null;
+  }
+  return (<>
+    <hr className={hrStyles} />
+    {/* Recommended Candidates */}
+    <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
+    <ResultContainer
+      type='candidate'
+      results={recommendedCandidates} />
+    <hr className={hrStyles} />
+    {/* Refer Candidate(s) */}
+    <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
+    <ReferralSearch />
   </>)
 }
