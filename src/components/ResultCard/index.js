@@ -1,18 +1,15 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import CandidateCardContent from './CandidateContent';
 import JobCardContent from './JobContent';
 import CompanyCardContent from './CompanyContent';
+import FavoriteButton from './FavoriteButton';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import { BsBuilding as CompanyIcon } from 'react-icons/bs';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
-import { IoMdHeartEmpty, IoMdHeart } from 'react-icons/io';
 import * as ROUTES from '../../routes';
 import { pluralizedTypes } from '../../utils/constants';
-import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
-import { saveJob } from '../../services/API';
 
 export default function ResultCard( { type, data } ) {
   const { width } = useWindowDimensions();
@@ -118,45 +115,4 @@ function renderCardImage(type, data) {
       />
     }
   }
-}
-
-function FavoriteButton({ type, data, isMobile }) {
-  const isJob = type === 'job';
-  const isInactiveJob = isJob && data.status !== 'Active';
-  if ( !isJob || isInactiveJob || isMobile ) {
-    return null;
-  }
-  const { user_id } = AuthService.getProfile();
-  const [isFavorite, setIsFavorite] = useState(false);
-
-  const handleFavoriteClick = async () => {
-    setIsFavorite(!isFavorite);
-    const job_id = data.id;
-    try {
-      await saveJob(user_id, job_id);
-    } catch (error) {
-      console.log(error);
-    }
-  }
-
-  if ( type === 'job' && !isMobile ) {
-    const iconStyles = 'h-10 w-10 fill-white';
-    return (
-      <div 
-        onClick={ handleFavoriteClick }
-        className='absolute top-0 right-0 flex justify-center items-center h-14 w-14 bg-blue rounded-bl-2xl rounded-tr-2xl'
-      >
-        { isFavorite ? <IoMdHeart className={iconStyles} /> : <IoMdHeartEmpty className={iconStyles} /> }
-      </div>
-    )
-  }
-}
-
-FavoriteButton.propTypes = {
-  type: PropTypes.string.isRequired,
-  data: PropTypes.shape({
-    id: PropTypes.string.isRequired,
-    status: PropTypes.string,
-  }).isRequired,
-  isMobile: PropTypes.bool.isRequired
 }
