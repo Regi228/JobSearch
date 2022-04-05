@@ -5,11 +5,13 @@ import AuthService from '../../../services/auth';
 import { saveJob } from '../../../services/API';
 
 export default function FavoriteButton({ type, data, isMobile }) {
+  // Return conditions
   const isJob = type === 'job';
   const isInactiveJob = isJob && data.status !== 'Active';
   if ( !isJob || isInactiveJob || isMobile ) {
     return null;
   }
+
   const { user_id } = AuthService.getProfile();
   const [isFavorite, setIsFavorite] = useState(false);
 
