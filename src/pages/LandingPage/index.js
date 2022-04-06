@@ -17,7 +17,7 @@ export default function LandingPage() {
   return (
     <main>
       {/* Hero image */}
-      <section className={heroStyles + 'bg-tulsa-3'}>
+      <section className={heroStyles + 'bg-tulsa-3 mt-20'}>
         <div className={heroMainBlockStyles}>
           <span className={heroMainTextStyles}>
             Connecting People To Opportunity.

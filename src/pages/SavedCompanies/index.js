@@ -21,7 +21,7 @@ export default function SavedCompanies() {
 
   useEffect(async () => {
     console.log('id: ', userId);
-    const companiesFromAPI = await fetchSavedCompanies(userId);
+    const companiesFromAPI = await getSavedCompanies(userId);
     console.log(companiesFromAPI);
     setfilteredCompanies(companiesFromAPI);
     setLoading(false);
@@ -48,9 +48,9 @@ export default function SavedCompanies() {
   )
 }
 
-async function fetchSavedCompanies(id) {
+async function getSavedCompanies(id) {
   const { data } = await API.get(
-    ROUTES.APIsavedCareers,
+    ROUTES.APIsavedJobs,
     {
       params: {
         candidate: id

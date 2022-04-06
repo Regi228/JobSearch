@@ -1,25 +1,20 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
-import { CareerContext } from '../../services/CareerContext';
-
-const filterObject = {
-  'Job Status': [
-    'Any',
-    'Open',
-    'Closed'
-  ]
-}
+import { getSavedJobs } from '../../services/API';
+import AuthService from '../../services/auth';
+import { jobStatusFilter } from '../../utils/filterObjects';
+import LoadingSpinner from '../../components/LoadingSpinner';
 
 export default function SavedCareers() {
+  const { user_id } = AuthService.getProfile();
   const [filteredCareers, setfilteredCareers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { careers } = useContext(CareerContext);
 
-  useEffect(() => {
-    console.log('API call to get user\'s saved careers'); // TODO: API: get saved careers
-    setfilteredCareers([careers[0]]);
+  useEffect(async () => {
+    const savedCareersFromAPI = await getSavedJobs(user_id);
+    setfilteredCareers(savedCareersFromAPI);
     setLoading(false);
   }, []);
 
@@ -28,14 +23,14 @@ export default function SavedCareers() {
   }
 
   if (loading) {
-    return <div>Loading...</div>
+    return <LoadingSpinner />
   }
   return (
     <section>
       <DashboardHeader headerText='Your Saved Careers' />
       <Filters
         handleFilterChange={handleFilterChange}
-        filterObject={filterObject} />
+        filterObject={jobStatusFilter} />
       <ResultContainer
         results={filteredCareers}
         type='job'

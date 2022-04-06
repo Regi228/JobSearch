@@ -1,8 +1,10 @@
 import { useState, useEffect, useContext } from 'react';
+import { Navigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { CandidateContext } from '../../services/CandidateContext';
+import AuthService from '../../services/auth';
 
 const filterObject = {
   'Status': [
@@ -13,6 +15,12 @@ const filterObject = {
 }
 
 export default function SavedCandidates() {
+  // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
+  const { role } = AuthService.getProfile();
+  if (role === 'candidate') {
+    return <Navigate to='/' />
+  }
+  
   const [filteredCandidates, setFilteredCandidates] = useState([]);
   const [loading, setLoading] = useState(true);
   const { candidates } = useContext(CandidateContext);

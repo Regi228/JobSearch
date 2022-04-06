@@ -9,6 +9,8 @@ import { BsBuilding as CompanyIcon } from 'react-icons/bs';
 export const candidateChoices = {
   'Dashboard': DashboardIcon,
   'Applications': ApplicationIcon,
+  'Careers': CareerIcon,
+  'Companies': CompanyIcon,
   'Saved Careers': CareerIcon,
   'Saved Companies': CompanyIcon,
   'Alerts': AlertIcon,
