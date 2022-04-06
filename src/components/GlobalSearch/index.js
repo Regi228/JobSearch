@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import PropTypes from 'prop-types';
 import debounce from 'lodash/debounce';
 import SearchBar from '../SearchBar';
+import LoadingSpinner from '../LoadingSpinner';
 import { getCompanies, getJobs } from '../../services/API';
 
 export default function GlobalSearch({ placeholder }) {
@@ -9,12 +10,14 @@ export default function GlobalSearch({ placeholder }) {
   const [ results, setResults ] = useState({
     jobs: [],
     companies: [],
-    candidates: []
+    candidates: [],
+    loading: false,
   });
 
   /* EVENT HANDLERS */
   function handleSearchChange( searchTerm ) {
     setSearchTerm( searchTerm );
+    setResults({ ...results, loading: true });
     debounceSearchTermFunction( searchTerm );
   }
 
@@ -32,7 +35,7 @@ export default function GlobalSearch({ placeholder }) {
       });
     }
 
-    // TODO: API: Candidates
+    // TODO: API: Candidates if role === 'company' || 'coordinator'
     const [jobResults, companyResults] = await Promise.all([
       getJobs( searchTerm ),
       getCompanies( searchTerm ),
@@ -41,7 +44,8 @@ export default function GlobalSearch({ placeholder }) {
     const resultsObject = {
       jobs: jobResults.length ? jobResults : [],
       companies: companyResults.length ? companyResults : [],
-      candidates: []
+      candidates: [], // TODO: ^^
+      loading: false,
     };
 
     setResults( resultsObject );
@@ -61,7 +65,7 @@ export default function GlobalSearch({ placeholder }) {
         setSearchTerm={ handleSearchChange }
         placeholder={ placeholder } 
         alternateStylesObject={ stylesObject } />
-      { renderResults( results ) }
+      { renderResultsContainer( results, searchTerm ) }
     </div>
   )
 }
@@ -70,9 +74,29 @@ GlobalSearch.propTypes = {
   placeholder: PropTypes.string
 }
 
-function renderResults( results ) {
-  const { jobs, companies, candidates } = results;
-  if ( !jobs.length && !companies.length && !candidates.length ) {
+function renderResultsContainer( results, searchTerm ) {
+  if ( !searchTerm ) { // if no searchTerm, no results to display
     return null;
   }
+  // const { jobs, companies, candidates } = results;
+  return (
+    <div className='absolute z-20 top-full w-full flex justify-center items-center min-h-50 rounded-2xl shadow-resultCardShadow bg-white '>
+      { renderResults( results ) }
+    </div>
+  )
+}
+
+function renderResults( results ) {
+  if ( results.loading ) {
+    return <LoadingSpinner
+      height='75'
+      width='75' 
+    />;
+  }
+  // const { jobs, companies, candidates } = results;
+  return (
+    <div className=''>
+      Some of dem results, homie
+    </div>
+  )
 }
