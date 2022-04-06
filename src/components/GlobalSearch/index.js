@@ -1,19 +1,29 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import SearchBar from '../SearchBar';
-export default function GlobalSearch({ placeholder, handleNewResults }) {
-  const [ searchTerm, setSearchTerm ] = useState('')
+
+export default function GlobalSearch({ placeholder }) {
+  const [ searchTerm, setSearchTerm ] = useState('');
+  const [ results, setResults ] = useState({
+    jobs: [],
+    companies: [],
+    candidates: []
+  });
 
   useEffect( () => {
     // TODO: API: send searchTerm to backend
-    searchTerm; // Filter by search term
-    const results = [];
-    handleNewResults(results);
-  }, [])
+    if ( searchTerm === '' ) {
+      return setResults({
+        jobs: [],
+        companies: [],
+        candidates: []
+      });
+    }
+    console.log('results');
+  }, [searchTerm])
 
-  function handleSearchChange(searchTerm) {
-    // Filter?
-    setSearchTerm(searchTerm)
+  function handleSearchChange( searchTerm ) {
+    setSearchTerm( searchTerm );
   }
   
   const stylesObject = {
@@ -23,17 +33,24 @@ export default function GlobalSearch({ placeholder, handleNewResults }) {
   }
 
   return (
-    <>
+    <div className='relative'>
       <SearchBar
         searchTerm={ searchTerm }
         setSearchTerm={ handleSearchChange }
         placeholder={ placeholder } 
         alternateStylesObject={ stylesObject } />
-    </>
+      { renderResults( results ) }
+    </div>
   )
 }
 
 GlobalSearch.propTypes = {
-  placeholder: PropTypes.string,
-  handleNewResults: PropTypes.func.isRequired
+  placeholder: PropTypes.string
+}
+
+function renderResults( results ) {
+  const { jobs, companies, candidates } = results;
+  if ( !jobs.length && !companies.length && !candidates.length ) {
+    return null;
+  }
 }
