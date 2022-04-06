@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import PropTypes from 'prop-types';
+import debounce from 'lodash/debounce';
 import SearchBar from '../SearchBar';
+import { getCompanies, getJobs } from '../../services/API';
 
 export default function GlobalSearch({ placeholder }) {
   const [ searchTerm, setSearchTerm ] = useState('');
@@ -10,8 +12,17 @@ export default function GlobalSearch({ placeholder }) {
     candidates: []
   });
 
-  useEffect( () => {
-    // TODO: API: send searchTerm to backend
+  function handleSearchChange( searchTerm ) {
+    setSearchTerm( searchTerm );
+    debounceSearchTermFunction( searchTerm );
+  }
+
+  const debounceSearchTermFunction = useCallback(
+    debounce( handleDebounce, 300 ),
+    []
+  );
+
+  async function handleDebounce( searchTerm ) {
     if ( searchTerm === '' ) {
       return setResults({
         jobs: [],
@@ -19,11 +30,14 @@ export default function GlobalSearch({ placeholder }) {
         candidates: []
       });
     }
-    console.log('results');
-  }, [searchTerm])
 
-  function handleSearchChange( searchTerm ) {
-    setSearchTerm( searchTerm );
+    const [jobResults, companyResults] = await Promise.all([
+      getJobs( searchTerm ),
+      getCompanies( searchTerm ),
+    ]);
+
+    console.log(jobResults);
+    console.log(companyResults);
   }
   
   const stylesObject = {
