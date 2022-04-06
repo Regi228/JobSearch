@@ -19,7 +19,9 @@ export default function BullhornCompany({ companyData, stylesObject }) {
   if ( companyData.name.includes('(mc)') ) { // Remove (mc) from companyData.name if exists
     companyData.name = companyData.name.replace(' (mc)', '');
   }
-  companyData.businessSectorList = companyData.businessSectorList.replace(',', ', '); // Add space after commas
+  if ( companyData.businessSectorList ) {
+    companyData.businessSectorList = companyData.businessSectorList.replace(',', ', '); // Add space after commas
+  }
   const fundingString = companyData.funding === 'not applicable' ? 'Funding N/A' : companyData.funding;
   
   return (
