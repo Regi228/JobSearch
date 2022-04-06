@@ -3,6 +3,7 @@ import { FiEdit } from 'react-icons/fi';
 import { MdLocationOn } from 'react-icons/md';
 import { BsBuilding } from 'react-icons/bs';
 import PropTypes from 'prop-types';
+import urlDecode from '../../utils/urlDecode';
 
 function renderEditIcon(id) {
   return (
@@ -13,8 +14,12 @@ function renderEditIcon(id) {
 }
 
 export default function BullhornCompany({ companyData, stylesObject }) {
-  const slicedName = companyData.name.slice(0, companyData.name.length - 5); // Removes ' (mc)' from company name
-  const businessSectorString = companyData.businessSectorList.replace(',', ', '); // Add space after commas
+  // Format data
+  companyData.name = urlDecode(companyData.name);
+  if ( companyData.name.includes('(mc)') ) { // Remove (mc) from companyData.name if exists
+    companyData.name = companyData.name.replace(' (mc)', '');
+  }
+  companyData.businessSectorList = companyData.businessSectorList.replace(',', ', '); // Add space after commas
   const fundingString = companyData.funding === 'not applicable' ? 'Funding N/A' : companyData.funding;
   
   return (
@@ -24,7 +29,7 @@ export default function BullhornCompany({ companyData, stylesObject }) {
         <BsBuilding className='w-90 h-50 mr-20' />
         <div className='grow'>
           <div className='flex items-center mb-8'>
-            <h2 className='grow text-h2 font-bold'>{slicedName}</h2>
+            <h2 className='grow text-h2 font-bold'>{companyData.name}</h2>
             { renderEditIcon(companyData.id) }
           </div>
           <div className={stylesObject.headerRowStyles}>
@@ -42,7 +47,7 @@ export default function BullhornCompany({ companyData, stylesObject }) {
       <hr className={stylesObject.hrStyles} />
       {/* Business Sectors */}
       <h4 className={stylesObject.sectionHeaderStyles}>Business Sectors</h4>
-      <p className='text-xl mb-10'>{businessSectorString}</p>
+      <p className='text-xl mb-10'>{companyData.businessSectorList}</p>
       <hr className={stylesObject.hrStyles} />
       {/* Funding */}
       <h4 className={stylesObject.sectionHeaderStyles}>Funding</h4>

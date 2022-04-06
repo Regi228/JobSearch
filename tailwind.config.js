@@ -12,6 +12,7 @@ module.exports = {
       },
       colors: {
         cyan: '#30BFD4',
+        'blue70%': '#216bb2b3',
         blue: '#216BB2',
         darkBlue: '#001B3C',
         green: '#5CCC6E',
@@ -24,6 +25,7 @@ module.exports = {
         charcoalGray: '#333332',
         darkGray: '#292938',
         'black70%': '#000000b3',
+        'black50%': '#00000080',
       },
       backgroundImage: {
         'tulsa-3': 'url(\'./assets/images/tulsa-3.webp\')',
@@ -123,6 +125,7 @@ module.exports = {
       '400': '100rem',
     },
     minHeight: {
+      '50': '12.5rem',
       '280': '70rem',
     },
     maxheight: {
