@@ -17,11 +17,11 @@ import * as ROUTES from './routes';
 
 
 export default function Auth() {
-  const userRole = AuthService.getProfile().role;
-
   if (!AuthService.loggedIn()) {
     return <Navigate to="/landing-page" />
   }
+  const userRole = AuthService.getProfile().role;
+
   return (
     <main className='mt-30 px-10 xl:px-20 xl:flex'>
       <SideNav userType={userRole} />
