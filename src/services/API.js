@@ -23,7 +23,7 @@ API.interceptors.request.use(
 export default API;
 
 /* FETCH FUNCTIONS */
-export async function getCompanies(filterKey, filterValue, count) {
+export async function getCompanies(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
       {
@@ -45,7 +45,7 @@ export async function getCompanyById(id) {
   return data.company;
 }
 
-export async function getJobs(filterKey, filterValue, count) {
+export async function getJobs(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIjobs, {
     'filters': [
       {

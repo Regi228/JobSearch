@@ -4,25 +4,19 @@ import GlobalSearch from '../GlobalSearch';
 import NavMenu from '../NavMenu';
 import AuthService from '../../services/auth';
 import * as ROUTES from '../../routes';
-import PropTypes from 'prop-types';
 import useWindowDimensions from '../../hooks/windowDimensions';
 
 export default function NavBar() {
   const { width } = useWindowDimensions();
-
-  function handleNewResults(resultsArr) {
-    // TODO: Display results under search bar
-    console.log(resultsArr);
-  }
   
   if ( width < 900 ) {
-    return <MobileNavBarLayout handleNewResults={ handleNewResults } />
+    return <MobileNavBarLayout />
   } else {
-    return <DesktopNavBarLayout handleNewResults={ handleNewResults } />
+    return <DesktopNavBarLayout />
   }
 }
 
-function MobileNavBarLayout({ handleNewResults }) {
+function MobileNavBarLayout() {
   return (
     <nav className=''>
       <div className='h-30 pl-16 pr-20 flex justify-between items-center'>
@@ -37,17 +31,13 @@ function MobileNavBarLayout({ handleNewResults }) {
       </div>
       {/* Global Search */}
       <div className='flex justify-center'>
-        { renderGlobalSearch(handleNewResults) }
+        { renderGlobalSearch() }
       </div>
     </nav>
   )
 }
 
-MobileNavBarLayout.propTypes = {
-  handleNewResults: PropTypes.func.isRequired
-}
-
-function DesktopNavBarLayout({ handleNewResults }) {
+function DesktopNavBarLayout() {
   return (
     <nav className='h-30 pl-16 pr-20 flex justify-between items-center'>
       <Link to={ROUTES.root}>
@@ -57,23 +47,18 @@ function DesktopNavBarLayout({ handleNewResults }) {
         />
       </Link>
       {/* Global Search */}
-      { renderGlobalSearch(handleNewResults) }
+      { renderGlobalSearch() }
       {/* Nav Menu */}
       <NavMenu />
     </nav>
   )
 }
 
-DesktopNavBarLayout.propTypes = {
-  handleNewResults: PropTypes.func.isRequired
-}
-
-function renderGlobalSearch(handleNewResults) {
+function renderGlobalSearch() {
   const loggedIn = AuthService.loggedIn();
   
   if ( loggedIn ) {
     return <GlobalSearch 
-      handleNewResults={handleNewResults}
       placeholder='Search...' />
   }
   return null;
