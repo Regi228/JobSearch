@@ -1,42 +1,84 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
+import debounce from 'lodash/debounce';
 import SearchBar from '../SearchBar';
 import Filters from '../Filters';
 import { getCompanies, getJobs } from '../../services/API';
 import TabbedResultContainer from '../TabbedResultContainer';
 import { jobFilterObject } from '../../utils/filterObjects';
-import LoadingSpinner from '../LoadingSpinner';
 
 export default function ExploreSearch() {
+  const [activeTab, setActiveTab] = useState('jobs');
   const [dataObj, setDataObj] = useState({
     jobs: [],
     companies: [],
-  });
-  const [filteredDataObj, setFilteredDataObj] = useState({
-    jobs: [],
-    companies: []
+    loading: false,
   });
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(async () => {
-    const companiesFromAPI = await getCompanies();
-    const jobsFromAPI = await getJobs();
-    setFilteredDataObj({
-      jobs: jobsFromAPI,
-      companies: companiesFromAPI
-    });
-    setDataObj({
-      jobs: jobsFromAPI,
-      companies: companiesFromAPI
-    });
+    if ( activeTab === 'jobs' ) {
+      const jobsFromAPI = await getJobs();
+      setDataObj({
+        jobs: jobsFromAPI,
+        companies: []
+      });
+    } else {
+      const companiesFromAPI = await getCompanies();
+      setDataObj({
+        jobs: [],
+        companies: companiesFromAPI
+      });
+    }
   }, []);
 
-  function handleSearchChange(searchTerm) {
-    const filteredJobs = dataObj.jobs.filter(job => job.title.toLowerCase().includes(searchTerm.toLowerCase()));
-    setSearchTerm(searchTerm);
-    setFilteredDataObj((prevState) => ({
-      ...prevState,
-      jobs: filteredJobs
-    }));
+  // Request new results when tab changes
+  useEffect(async () => {
+    if ( activeTab === 'jobs' ) {
+      const jobsFromAPI = await getJobs(searchTerm);
+      setDataObj({
+        jobs: jobsFromAPI,
+        companies: []
+      });
+    } else {
+      const companiesFromAPI = await getCompanies(searchTerm);
+      setDataObj({
+        jobs: [],
+        companies: companiesFromAPI
+      });
+    }
+  }, [activeTab]);
+
+  /* EVENT HANDLERS */
+  function handleSearchChange( searchTerm ) {
+    setSearchTerm( searchTerm );
+    setDataObj({ ...dataObj, loading: true });
+    debounceSearchTermFunction( searchTerm );
+  }
+
+  /* Debounce functions will wait until user stops typing to send API call */
+  const debounceSearchTermFunction = useCallback(
+    debounce( handleDebounce, 300 ),
+    []
+  );
+
+  async function handleDebounce( searchTerm ) {
+    // TODO: API: Candidates if role === 'company' || 'coordinator'
+    if ( activeTab === 'jobs' ) {
+      const jobsFromAPI = await getJobs( searchTerm );
+      return setDataObj({
+        jobs: jobsFromAPI,
+        companies: [],
+        loading: false
+      });
+    } else {
+      const companiesFromAPI = await getCompanies( searchTerm );
+      console.log(companiesFromAPI);
+      return setDataObj({
+        jobs: [],
+        companies: companiesFromAPI,
+        loading: false
+      });
+    }
   }
 
   // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
@@ -44,16 +86,18 @@ export default function ExploreSearch() {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     if ( choice === 'Any' ) {
-      setFilteredDataObj({...filteredDataObj, jobs: dataObj.jobs});
+      setDataObj({...dataObj, jobs: dataObj.jobs});
     } else {
       const filteredJobs = dataObj.jobs.filter(job => job[filterType].includes(choice));
-      setFilteredDataObj({...filteredDataObj, jobs: filteredJobs});
+      setDataObj({...dataObj, jobs: filteredJobs});
     }
   }
-  
-  if (dataObj.jobs.length === 0) {
-    return <LoadingSpinner />;
+
+  function handleTabChange(tab) {
+    setActiveTab(tab);
+    setDataObj({ ...dataObj, loading: true });
   }
+  
   return (
     <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
       <SearchBar 
@@ -65,9 +109,18 @@ export default function ExploreSearch() {
         handleFilterChange={handleFilterChange}
         filterObject={jobFilterObject} />
       {/* Search Results */}
-      <TabbedResultContainer 
-        key={filteredDataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
-        dataObj={filteredDataObj} />
+      { renderResultsContainer(dataObj, activeTab, handleTabChange) }
     </div>
+  )
+}
+
+function renderResultsContainer(dataObj, activeTab, handleTabChange) {
+  const dataProp = { jobs: dataObj.jobs, companies: dataObj.companies }
+  return (
+    <TabbedResultContainer 
+      dataObj={dataProp}
+      loading={dataObj.loading}
+      activeTab={activeTab}
+      setActiveTab={handleTabChange} />
   )
 }
