@@ -54,8 +54,8 @@ export default function GlobalSearch({ placeholder }) {
     ]);
 
     const resultsObject = {
-      jobs: jobResults.length ? jobResults : [],
-      companies: companyResults.length ? companyResults.slice(0, 3) : [], //!!! TODO: Get rid of slice when Donnie has count filter working for companies
+      jobs: jobResults && jobResults.length ? jobResults : [],
+      companies: companyResults && companyResults.length ? companyResults.slice(0, 3) : [], //!!! TODO: Get rid of slice when Donnie has count filter working for companies
       candidates: [], // TODO: ^^
       loading: false,
     };
@@ -123,6 +123,9 @@ function renderResults( results ) {
   }
 
   const { jobs, companies, candidates } = results;
+  if ( !jobs.length || !companies.length || !candidates.length ) {
+    return <div className='text-center text-h6 text-black70% font-bold font-spaceGrotesk'>No results found</div>;
+  }
   return (<>
     <CandidateResults candidates={ candidates } />
     <CompanyResults companies={ companies } />
