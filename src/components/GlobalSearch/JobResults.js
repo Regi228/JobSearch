@@ -24,7 +24,12 @@ export default function JobResults({ jobs }) {
 }
 
 JobResults.propTypes = {
-  jobs: PropTypes.array,
+  jobs: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string,
+      title: PropTypes.string,
+    })
+  ).isRequired,
 }
 
 function JobResult({ job }) {
@@ -45,5 +50,8 @@ function JobResult({ job }) {
 }
 
 JobResult.propTypes = {
-  job: PropTypes.object,
+  job: PropTypes.shape({
+    id: PropTypes.string,
+    title: PropTypes.string,
+  }).isRequired,
 }
