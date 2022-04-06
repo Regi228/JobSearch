@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import ResultCard from '../ResultCard';
+import LoadingSpinner from '../LoadingSpinner';
 
 function getTypeByTabName(tabName) {
   switch(tabName) {
@@ -15,9 +16,8 @@ function getTypeByTabName(tabName) {
   }
 }
 
-export default function TabbedResultContainer({ dataObj, setParentActiveTabState }) {
+export default function TabbedResultContainer({ dataObj, activeTab, setActiveTab, loading }) {
   const availableTabs = Object.keys(dataObj);
-  const [activeTab, setActiveTab] = useState(availableTabs[0]);
   const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5)); // slice ensures we only show 5 results
   
   useEffect(() => {
@@ -32,9 +32,6 @@ export default function TabbedResultContainer({ dataObj, setParentActiveTabState
     setActiveTab(tab);
     setActiveData(dataObj[tab].slice(0, 5));
     // set parent state if function to do so is passed in
-    if ( setParentActiveTabState ) {
-      setParentActiveTabState(tab);
-    }
   }
 
   const resultsContainerStyles = 'w-full border-solid border-2 border-blue rounded-2xl';
@@ -64,26 +61,41 @@ export default function TabbedResultContainer({ dataObj, setParentActiveTabState
         }
         )}
       </div>
-      <div className='px-10 '>
-        {activeData.map(result => 
-          <ResultCard
-            key={result.id}
-            type={getTypeByTabName(activeTab)}
-            data={result} 
-          />
-        )}
-      </div>
-      <Link 
-        to={`/${activeTab}`}
-        className={linkStyles}
-      >
-        {'View All >'}
-      </Link>
+      { renderResults(activeData, activeTab, loading, linkStyles) }
     </div>
   )
 }
 
 TabbedResultContainer.propTypes = {
   dataObj: PropTypes.objectOf(PropTypes.array).isRequired,
-  setParentActiveTabState: PropTypes.func
+  activeTab: PropTypes.string.isRequired,
+  setActiveTab: PropTypes.func.isRequired,
+  loading: PropTypes.bool
+}
+
+function renderResults(activeData, activeTab, loading, linkStyles) {
+  if ( loading ) {
+    return (
+      <div className='h-200'>
+        <LoadingSpinner />
+      </div>
+    );
+  }
+  return (<>
+    <div className='px-10 '>
+      {activeData.map(result => 
+        <ResultCard
+          key={result.id}
+          type={getTypeByTabName(activeTab)}
+          data={result} 
+        />
+      )}
+    </div>
+    <Link 
+      to={`/${activeTab}`}
+      className={linkStyles}
+    >
+      {'View All >'}
+    </Link>
+  </>)
 }
