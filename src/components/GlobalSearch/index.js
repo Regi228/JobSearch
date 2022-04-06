@@ -3,6 +3,10 @@ import PropTypes from 'prop-types';
 import debounce from 'lodash/debounce';
 import SearchBar from '../SearchBar';
 import LoadingSpinner from '../LoadingSpinner';
+import CandidateResults from './CandidateResults';
+import CompanyResults from './CompanyResults';
+import JobResults from './JobResults';
+
 import { getCompanies, getJobs } from '../../services/API';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
@@ -43,13 +47,13 @@ export default function GlobalSearch({ placeholder }) {
 
     // TODO: API: Candidates if role === 'company' || 'coordinator'
     const [jobResults, companyResults] = await Promise.all([
-      getJobs( searchTerm ),
-      getCompanies( searchTerm ),
+      getJobs( searchTerm, 'title', 3 ),
+      getCompanies( searchTerm, 'name', 3 ),
     ]);
 
     const resultsObject = {
       jobs: jobResults.length ? jobResults : [],
-      companies: companyResults.length ? companyResults : [],
+      companies: companyResults.length ? companyResults.slice(0, 3) : [], //!!! TODO: Get rid of slice when Donnie has count filter working for companies
       candidates: [], // TODO: ^^
       loading: false,
     };
@@ -95,9 +99,9 @@ function renderResultsContainer( results, searchTerm ) {
   if ( !searchTerm || results.forceHidden ) { // if no searchTerm, no results to display
     return null;
   }
-  // const { jobs, companies, candidates } = results;
+  
   return (
-    <div className='absolute z-20 top-full w-full flex justify-center items-center min-h-50 rounded-2xl shadow-resultCardShadow bg-white '>
+    <div className='absolute z-20 top-full w-full flex flex-col justify-center items-center min-h-50 px-6 py-4 rounded-2xl shadow-resultCardShadow bg-white '>
       { renderResults( results ) }
     </div>
   )
@@ -110,11 +114,11 @@ function renderResults( results ) {
       width='75' 
     />;
   }
-  // const { jobs, companies, candidates } = results;
-  console.log(results);
-  return (
-    <div className=''>
-      Some of dem results, homie
-    </div>
-  )
+
+  const { jobs, companies, candidates } = results;
+  return (<>
+    <CandidateResults candidates={ candidates } />
+    <CompanyResults companies={ companies } />
+    <JobResults jobs={ jobs } />
+  </>)
 }
