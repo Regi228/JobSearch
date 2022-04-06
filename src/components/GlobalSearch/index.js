@@ -12,6 +12,7 @@ export default function GlobalSearch({ placeholder }) {
     candidates: []
   });
 
+  /* EVENT HANDLERS */
   function handleSearchChange( searchTerm ) {
     setSearchTerm( searchTerm );
     debounceSearchTermFunction( searchTerm );
@@ -31,15 +32,22 @@ export default function GlobalSearch({ placeholder }) {
       });
     }
 
+    // TODO: API: Candidates
     const [jobResults, companyResults] = await Promise.all([
       getJobs( searchTerm ),
       getCompanies( searchTerm ),
     ]);
 
-    console.log(jobResults);
-    console.log(companyResults);
+    const resultsObject = {
+      jobs: jobResults.length ? jobResults : [],
+      companies: companyResults.length ? companyResults : [],
+      candidates: []
+    };
+
+    setResults( resultsObject );
   }
   
+  /* STYLES & RENDER */
   const stylesObject = {
     containerStyles: 'flex flex-row-reverse items-center justify-evenly p-3 pl-6 h-18 w-135 xs:w-160 bg-white border-solid border-2 border-lightGray rounded-2xl ',
     searchIconStyles: 'h-12 w-12 ml-6 bg-blue rounded-full flex justify-center items-center',
