@@ -22,7 +22,7 @@ export default function SavedCompanies() {
     return <LoadingSpinner />
   }
   return (
-    <section>
+    <section className='mr-20'>
       <DashboardHeader headerText='Your Saved Companies' />
       <ResultContainer
         results={companies}

@@ -26,7 +26,7 @@ export default function SavedCareers() {
     return <LoadingSpinner />
   }
   return (
-    <section>
+    <section className='mr-20'>
       <DashboardHeader headerText='Your Saved Careers' />
       <Filters
         handleFilterChange={handleFilterChange}
