@@ -64,10 +64,10 @@ export default function BullhornCompanyContent({ data, isMobile }) {
   if ( decodedName.includes('(mc)') ) { // Remove the ' (mc)' from the end of name if exists
     decodedName = decodedName.slice( 0, decodedName.length - 5 );
   }
-  const businessSectorList = data.businessSectorList.replace( ',', ', ' ); // Add a space between commas
-
+  if ( data.businessSectorList ) {
+    data.businessSectorList = data.businessSectorList.replace(',', ', '); // Add space after commas
+  }
   data.name = decodedName;
-  data.businessSectorList = businessSectorList;
 
   if ( isMobile ) {
     return <MobileContent data={ data } />
