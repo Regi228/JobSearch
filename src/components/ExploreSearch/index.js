@@ -11,27 +11,11 @@ export default function ExploreSearch() {
   const [dataObj, setDataObj] = useState({
     jobs: [],
     companies: [],
-    loading: false,
+    loading: true,
   });
   const [searchTerm, setSearchTerm] = useState('');
 
-  useEffect(async () => {
-    if ( activeTab === 'jobs' ) {
-      const jobsFromAPI = await getJobs();
-      setDataObj({
-        jobs: jobsFromAPI,
-        companies: []
-      });
-    } else {
-      const companiesFromAPI = await getCompanies();
-      setDataObj({
-        jobs: [],
-        companies: companiesFromAPI
-      });
-    }
-  }, []);
-
-  // Request new results when tab changes
+  // Request new results on initial load and when tab changes
   useEffect(async () => {
     if ( activeTab === 'jobs' ) {
       const jobsFromAPI = await getJobs(searchTerm);
@@ -94,6 +78,7 @@ export default function ExploreSearch() {
   }
 
   function handleTabChange(tab) {
+    console.log(tab);
     setActiveTab(tab);
     setDataObj({ ...dataObj, loading: true });
   }
