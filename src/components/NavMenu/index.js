@@ -61,7 +61,7 @@ function Menu({ menuOpen, handleOptionClick, setMenuOpen }) {
   }
   return (
     <div 
-      className='absolute right-0 w-90 border-blue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow z-10'
+      className='absolute right-0 w-90 border-blue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow bg-white z-10'
       ref={menuRef}
     >
       <ChoicesContainer 
