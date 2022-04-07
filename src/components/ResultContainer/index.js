@@ -2,8 +2,9 @@ import PropTypes from 'prop-types';
 import ResultCard from '../ResultCard';
 import ViewAllLink from '../ViewAllLink';
 import { pluralizedTypes } from '../../utils/constants';
+import LoadingSpinner from '../LoadingSpinner';
 
-export default function ResultContainer({header, results, type, limit}) {
+export default function ResultContainer({results, loading, type, limit, header}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
   const resultsContainerStyles = 'flex flex-col items-center justify-center w-full py-5 ';
 
@@ -34,13 +35,7 @@ export default function ResultContainer({header, results, type, limit}) {
       { renderHeader() }
       <div
         className={resultsContainerStyles}>
-        {results.map(result => 
-          <ResultCard
-            key={result.id}
-            type={type}
-            data={result} 
-          />
-        )}
+        { renderResults(results, loading, type) }
       </div>
       { renderFooter() }
     </div>
@@ -48,8 +43,29 @@ export default function ResultContainer({header, results, type, limit}) {
 }
 
 ResultContainer.propTypes = {
-  header: PropTypes.string,
   results: PropTypes.arrayOf(PropTypes.object).isRequired,
+  loading: PropTypes.bool.isRequired,
   type: PropTypes.string.isRequired,
-  limit: PropTypes.number
+  limit: PropTypes.number,
+  header: PropTypes.string
+}
+
+function renderResults(results, loading, type) {
+  if ( loading ) {
+    return <div className='h-200'>
+      <LoadingSpinner />
+    </div>;
+  }
+
+  if ( !results.length ) {
+    return <p className='text-center text-lightGray'>No results found</p>;
+  }
+
+  return results.map(result => 
+    <ResultCard
+      key={result.id}
+      type={type}
+      data={result} 
+    />
+  )
 }

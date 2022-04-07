@@ -128,7 +128,8 @@ export default function CoordinatorDashboard({ userType }) {
         <TabbedResultContainer 
           key={filteredDataObj}
           dataObj={filteredDataObj}
-          setParentActiveTabState={setActiveTab} />
+          activeTab={activeTab}
+          setActiveTab={setActiveTab} />
       </div>
     </>
   )
