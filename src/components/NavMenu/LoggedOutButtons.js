@@ -9,7 +9,7 @@ export default function LoggedOutButtons({ handleOptionClick, stylesObject }) {
     <Link 
       to={ROUTES.login}
       onClick={handleOptionClick}
-      className={stylesObject.baseLinkStyles}
+      className={stylesObject.topLinkStyles}
     >
       <MdLogin className={stylesObject.iconStyles} />
       <span className={stylesObject.spanStyles}>Login</span>
