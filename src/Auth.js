@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import Dashboard from './pages/Dashboard';
 import Candidate from './pages/Candidate';
 import Career from './pages/Career';
@@ -9,63 +10,53 @@ import SavedCompanies from './pages/SavedCompanies';
 import SavedCandidates from './pages/SavedCandidates';
 import ActiveCareers from './pages/ActiveCareers';
 import Candidates from './pages/Candidates';
-import Careers from './pages/Careers';
-import Companies from './pages/Companies';
 import AuthService from './services/auth';
-import SideNav from './components/SideNav';
 import * as ROUTES from './routes';
 
 
-export default function Auth() {
+export default function Auth({ userRole }) {
   if (!AuthService.loggedIn()) {
     return <Navigate to="/landing-page" />
   }
-  const userRole = AuthService.getProfile().role;
 
-  return (
-    <main className='mt-30 px-10 xl:px-20 xl:flex'>
-      <SideNav userType={userRole} />
-      <div className='xl:ml-24 grow min-h-280'>
-        <Routes>
-          <Route
-            path='/'
-            element={<Dashboard userType={userRole} />} 
-          />
-          <Route
-            path={`${ROUTES.candidates}/:id`}
-            element={<Candidate />} />
-          <Route
-            path={`${ROUTES.careers}/:id`}
-            element={<Career />} />
-          <Route
-            path={`${ROUTES.companies}/:id`}
-            element={<Company />} />
-          <Route
-            path={ROUTES.applications}
-            element={<Applications />} />
-          <Route
-            path={ROUTES.savedCareers}
-            element={<SavedCareers />} />
-          <Route
-            path={ROUTES.savedCompanies}
-            element={<SavedCompanies />} />
-          <Route
-            path={ROUTES.savedCandidates}
-            element={<SavedCandidates />} />
-          <Route
-            path={ROUTES.activeCareers}
-            element={<ActiveCareers />} />
-          <Route
-            path={ROUTES.candidates}
-            element={<Candidates />} />
-          <Route
-            path={ROUTES.careers}
-            element={<Careers />} />
-          <Route
-            path={ROUTES.companies}
-            element={<Companies />} />
-        </Routes>
-      </div>
-    </main>
+  return (<div className='xl:ml-24 grow min-h-280'>
+    <Routes>
+      <Route
+        path='/'
+        element={<Dashboard userType={userRole} />} 
+      />
+      <Route
+        path={`${ROUTES.candidates}/:id`}
+        element={<Candidate />} />
+      <Route
+        path={`${ROUTES.careers}/:id`}
+        element={<Career />} />
+      <Route
+        path={`${ROUTES.companies}/:id`}
+        element={<Company />} />
+      <Route
+        path={ROUTES.applications}
+        element={<Applications />} />
+      <Route
+        path={ROUTES.savedCareers}
+        element={<SavedCareers />} />
+      <Route
+        path={ROUTES.savedCompanies}
+        element={<SavedCompanies />} />
+      <Route
+        path={ROUTES.savedCandidates}
+        element={<SavedCandidates />} />
+      <Route
+        path={ROUTES.activeCareers}
+        element={<ActiveCareers />} />
+      <Route
+        path={ROUTES.candidates}
+        element={<Candidates />} />
+    </Routes>
+  </div>   
   )
+}
+
+Auth.propTypes = {
+  userRole: PropTypes.string.isRequired
 }
