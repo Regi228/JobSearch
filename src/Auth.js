@@ -2,8 +2,6 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import Dashboard from './pages/Dashboard';
 import Candidate from './pages/Candidate';
-import Career from './pages/Career';
-import Company from './pages/Company';
 import Applications from './pages/Applications';
 import SavedCareers from './pages/SavedCareers';
 import SavedCompanies from './pages/SavedCompanies';
@@ -28,12 +26,6 @@ export default function Auth({ userRole }) {
       <Route
         path={`${ROUTES.candidates}/:id`}
         element={<Candidate />} />
-      <Route
-        path={`${ROUTES.careers}/:id`}
-        element={<Career />} />
-      <Route
-        path={`${ROUTES.companies}/:id`}
-        element={<Company />} />
       <Route
         path={ROUTES.applications}
         element={<Applications />} />

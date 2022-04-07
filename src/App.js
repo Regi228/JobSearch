@@ -8,6 +8,8 @@ import {
   Careers,
   Companies
 } from './pages';
+import Career from './pages/Career';
+import Company from './pages/Company';
 import { NavBar, Footer, SideNav } from './components';
 import AuthService from './services/auth';
 
@@ -35,6 +37,12 @@ function App() {
           <Route
             path={ROUTES.companies}
             element={<Companies />} />
+          <Route
+            path={`${ROUTES.careers}/:id`}
+            element={<Career />} />
+          <Route
+            path={`${ROUTES.companies}/:id`}
+            element={<Company />} />
           <Route
             path={ROUTES.root + '*'}
             element={<Auth userRole={userRole} />} />
