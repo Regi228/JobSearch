@@ -39,7 +39,7 @@ export default function Careers() {
   );
 
   async function handleDebounce( searchTerm ) {
-    const careersFromAPI = await getJobs(searchTerm);
+    const careersFromAPI = await getJobs(searchTerm, null, 100);
     setCareers(careersFromAPI);
     setLoading(false);
   }
