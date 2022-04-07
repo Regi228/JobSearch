@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import {
   candidateChoices,
@@ -9,6 +10,7 @@ import Choice from './Choice';
 import LoggedOutButtons from './LoggedOutButtons';
 import LoggedInButtons from './LoggedInButtons';
 import useWindowDimensions from '../../hooks/windowDimensions';
+import * as ROUTES from '../../routes';
 
 const baseLinkStyles = 'flex items-center w-full h-20 pl-6 bg-white hover:bg-blue text-blue hover:text-white cursor-pointer ';
 const topLinkStyles = baseLinkStyles + 'rounded-tl-xl ';
@@ -62,9 +64,11 @@ ChoicesContainer.propTypes = {
 }
 
 function renderRoleChoices({ menuChoicesByRole, handleOptionClick }) {
+  const { pathname } = useLocation();
   const { width } = useWindowDimensions();
 
-  if ( width > 1280 ) {
+  const forceShowPages = [ ROUTES.login, ROUTES.signup, ROUTES.landingPage ];
+  if ( width > 1280 && !forceShowPages.includes(pathname) ) {
     return null;
   }
   return Object.entries(menuChoicesByRole).map( ([key, value], index) => {

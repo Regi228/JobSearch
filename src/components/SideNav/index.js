@@ -8,10 +8,11 @@ import {
   findSelectedFromPath
 } from './utils';
 import useWindowDimensions from '../../hooks/windowDimensions';
+import * as ROUTES from '../../routes';
 
 export default function SideNav({ userType }) {
   const { pathname } = useLocation();
-  const hiddenPages = ['/login', '/signup', '/landing-page'];
+  const hiddenPages = [ ROUTES.login, ROUTES.signup, ROUTES.landingPage ];
   if ( hiddenPages.includes(pathname) ) {
     return null;
   }
