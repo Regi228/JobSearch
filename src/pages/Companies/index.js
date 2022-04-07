@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import debounce from 'lodash/debounce';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
-import AddButton from '../../components/AddButton';
+import AddEntityButton from '../../components/AddEntityButton';
 import ResultContainer from '../../components/ResultContainer';
 import { getCompanies } from '../../services/API';
 
@@ -55,7 +55,7 @@ export default function Companies() {
           setSearchTerm={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
-        <AddButton 
+        <AddEntityButton 
           entity={ ENTITY }
           handleClick={handleAddClick} />
       </div>

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import debounce from 'lodash/debounce';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
-import AddButton from '../../components/AddButton';
+import AddEntityButton from '../../components/AddEntityButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { getJobs } from '../../services/API';
@@ -62,7 +62,7 @@ export default function Careers() {
           setSearchTerm={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
-        <AddButton 
+        <AddEntityButton 
           entity={ ENTITY }
           handleClick={handleAddClick} />
       </div>
