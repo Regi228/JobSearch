@@ -10,17 +10,18 @@ import {
 import useWindowDimensions from '../../hooks/windowDimensions';
 
 export default function SideNav({ userType }) {
-  const { width } = useWindowDimensions();
   const { pathname } = useLocation();
-  if ( pathname === '/landing-page' ) {
+  const hiddenPages = ['/login', '/signup', '/landing-page'];
+  if ( hiddenPages.includes(pathname) ) {
     return null;
   }
-
+  
+  const { width } = useWindowDimensions();
   if ( width < 1280 ) {
     return null;
   }
   return (
-    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow'>
+    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow ml-10 xl:ml-20 2xl:mr-24'>
       { renderChoices(userType) }
     </aside>
   )
