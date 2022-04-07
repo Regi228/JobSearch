@@ -17,7 +17,7 @@ export default function Auth({ userRole }) {
     return <Navigate to="/landing-page" />
   }
 
-  return (<div className='xl:ml-24 grow min-h-280'>
+  return ( 
     <Routes>
       <Route
         path='/'
@@ -45,7 +45,6 @@ export default function Auth({ userRole }) {
         path={ROUTES.candidates}
         element={<Candidates />} />
     </Routes>
-  </div>   
   )
 }
 
