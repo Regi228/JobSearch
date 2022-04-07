@@ -83,3 +83,12 @@ export async function getSavedJobs(id) {
   });
   return data.jobs;
 }
+
+export async function getSavedCompanies(id) {
+  const { data } = await API.get(ROUTES.APIsavedJobs, { // TODO: change endpoint when Donnie has saved companies route done
+    params: {
+      candidate: id
+    }
+  });
+  return data.jobs;
+}
