@@ -5,9 +5,11 @@ import Filters from '../Filters';
 import { getCompanies, getJobs } from '../../services/API';
 import TabbedResultContainer from '../TabbedResultContainer';
 import { jobFilterObject } from '../../utils/filterObjects';
+import createPersistedState from 'use-persisted-state';
+const useActiveTabState = createPersistedState('activeTab');
 
 export default function ExploreSearch() {
-  const [activeTab, setActiveTab] = useState('jobs');
+  const [activeTab, setActiveTab] = useActiveTabState();
   const [dataObj, setDataObj] = useState({
     jobs: [],
     companies: [],
@@ -42,7 +44,7 @@ export default function ExploreSearch() {
   /* Debounce functions will wait until user stops typing to send API call */
   const debounceSearchTermFunction = useCallback(
     debounce( handleDebounce, 300 ),
-    []
+    [activeTab]
   );
 
   async function handleDebounce( searchTerm ) {
@@ -56,7 +58,6 @@ export default function ExploreSearch() {
       });
     } else {
       const companiesFromAPI = await getCompanies( searchTerm );
-      console.log(companiesFromAPI);
       return setDataObj({
         jobs: [],
         companies: companiesFromAPI,
@@ -78,7 +79,6 @@ export default function ExploreSearch() {
   }
 
   function handleTabChange(tab) {
-    console.log(tab);
     setActiveTab(tab);
     setDataObj({ ...dataObj, loading: true });
   }
