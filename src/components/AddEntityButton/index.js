@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { MdAddCircle } from 'react-icons/md';
 import AuthService from '../../services/auth';
 
-export default function AddButton({ entity, handleClick }) {
+export default function AddEntityButton({ entity, handleClick }) {
   // Hide the button amongst the shadows if user is a guest or candidate
   const role = AuthService.getUserRole();
   if ( role === 'guest' || role === 'candidate' ) {
@@ -28,7 +28,7 @@ export default function AddButton({ entity, handleClick }) {
   )
 }
 
-AddButton.propTypes = {
+AddEntityButton.propTypes = {
   entity: PropTypes.string.isRequired,
   handleClick: PropTypes.func.isRequired,
 }
