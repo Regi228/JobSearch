@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import {
   candidateChoices,
@@ -11,6 +11,10 @@ import useWindowDimensions from '../../hooks/windowDimensions';
 
 export default function SideNav({ userType }) {
   const { width } = useWindowDimensions();
+  const { pathname } = useLocation();
+  if ( pathname === '/landing-page' ) {
+    return null;
+  }
 
   if ( width < 1280 ) {
     return null;
