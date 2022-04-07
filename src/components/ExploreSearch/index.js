@@ -100,7 +100,7 @@ export default function ExploreSearch() {
 }
 
 function renderResultsContainer(dataObj, activeTab, handleTabChange) {
-  const dataProp = { jobs: dataObj.jobs, companies: dataObj.companies }
+  const dataProp = { jobs: dataObj.jobs, companies: dataObj.companies } // Object without 'loading' property to pass into TabbedResultContainer
   return (
     <TabbedResultContainer 
       dataObj={dataProp}
