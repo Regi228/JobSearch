@@ -2,8 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import accountIcon from '../../assets/images/account-icon-blue.svg';
 import AuthService from '../../services/auth';
-import LoggedOutButtons from './LoggedOutButtons';
-import LoggedInButtons from './LoggedInButtons';
+import ChoicesContainer from './ChoicesContainer';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
 export default function NavMenu() {
@@ -48,6 +47,7 @@ export default function NavMenu() {
 }
 
 function Menu({ menuOpen, handleOptionClick, setMenuOpen }) {
+  const userRole =  AuthService.getUserRole();
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
 
@@ -64,7 +64,9 @@ function Menu({ menuOpen, handleOptionClick, setMenuOpen }) {
       className='absolute right-0 w-90 border-blue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow z-10'
       ref={menuRef}
     >
-      { renderMenuButtons(handleOptionClick) }
+      <ChoicesContainer 
+        userRole={userRole}
+        handleOptionClick={handleOptionClick} />
     </div>
   )
 }
@@ -73,16 +75,4 @@ Menu.propTypes = {
   menuOpen: PropTypes.bool.isRequired,
   handleOptionClick: PropTypes.func.isRequired,
   setMenuOpen: PropTypes.func.isRequired,
-}
-
-function renderMenuButtons(handleOptionClick) {
-  const loggedIn = AuthService.loggedIn();
-
-  if ( loggedIn ) {
-    const userRole = AuthService.getProfile().role;
-    return <LoggedInButtons 
-      userRole={userRole}
-      handleOptionClick={handleOptionClick} />
-  } 
-  return <LoggedOutButtons handleOptionClick={handleOptionClick} />
 }

@@ -4,6 +4,7 @@ import {
   candidateChoices,
   companyChoices,
   coordinatorChoices,
+  guestChoices,
   findSelectedFromPath
 } from './utils';
 import useWindowDimensions from '../../hooks/windowDimensions';
@@ -54,13 +55,16 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
 function renderChoices(userType) {
   let choicesToRender;
   if ( userType === 'coordinator' ) {
-    choicesToRender = coordinatorChoices 
+    choicesToRender = coordinatorChoices; 
   }
   else if ( userType === 'company' ) {
-    choicesToRender = companyChoices
+    choicesToRender = companyChoices;
   }
-  else { // fall back to candidate choices
-    choicesToRender = candidateChoices
+  else if ( userType === 'candidate' ) {
+    choicesToRender = candidateChoices;
+  }
+  else { // fall back to guest choices
+    choicesToRender = guestChoices
   }
   
   const choicesLength = Object.keys(choicesToRender).length;
