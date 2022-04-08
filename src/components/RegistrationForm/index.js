@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import FormInput from '../FormInput';
@@ -8,61 +8,104 @@ import {
   roles as roleChoices,
   skills as skillChoices,
 } from '../../utils/skillHierarchyMap';
+import { MdCheckCircle } from 'react-icons/md';
 import * as ROUTES from '../../routes';
 import API from '../../services/API';
+import LoadingSpinner from '../LoadingSpinner';
 
+const defaultState = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  expertise: '',
+  roles: [],
+  skills: [],
+  experienceYears: '',
+  workspace: '',
+  linkedin: '',
+  referredBy: '',
+  resumeFile: {},
+  password: '',
+  verifyPassword: '',
+};
 export default function RegistrationForm() {
-  const [formObj, setFormObj] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    expertise: '',
-    roles: [],
-    skills: [],
-    experienceYears: '',
-    workspace: '',
-    linkedin: '',
-    referredBy: '',
-    resumeFile: {},
-    password: '',
-    verifyPassword: '',
-  });
+  const [formObj, setFormObj] = useState(defaultState);
   const [errors, setErrors] = useState([]);
   const [errorBlock, setErrorBlock] = useState('');
+  const [submissionObject, setSubmissionObject] = useState({
+    loading: false,
+    success: false,
+  });
 
   const navigate = useNavigate();
   const location = useLocation();
 
+  useEffect(async () => {
+    // If loading object has been set to 'submitted', validate object and submit
+    if ( submissionObject.loading ) {
+      // Validation
+      const newErrors = inputValidation(formObj);
+      // Return and Re-render with errors if any are found
+      if ( newErrors.length > 0 ) {
+        setErrors(newErrors);
+        setSubmissionObject({
+          loading: false,
+          success: false,
+        });
+        return; 
+      }
+      
+      // Attempt to upload resume before submitting user data
+      const resumeURL = await uploadResume(formObj.resumeFile);
+      formObj.resume = resumeURL;
+      delete formObj.resumeFile;
+      
+      // Format formObj
+      const formattedFormObj = formatFormObj(formObj);
+
+      // Submit to backend
+      const response = await API.post('/register', formattedFormObj);
+      if ( response.data.result === true ) {
+        if ( location.pathname === '/add-candidate' ) {
+          return setSubmissionObject({
+            loading: false,
+            success: true,
+          })
+        }
+        return navigate(ROUTES.login);
+      } else {
+        console.log('Error: ', response.data.error);
+        setErrorBlock(response.data.error);
+        setSubmissionObject({
+          loading: false,
+          success: false,
+        });
+      }
+    }
+  }, [submissionObject]);
+
+  useEffect(async () => {
+    if ( submissionObject.success === true ) {
+      console.log('useEffect');
+      setTimeout(() => {
+        console.log('setTimeout');
+        setFormObj(defaultState);
+        setSubmissionObject({
+          loading: false,
+          success: false,
+        });
+      }, 2000);
+    }
+  }, [submissionObject.success])
+
   async function handleSubmit(event) {
     event.preventDefault();
-    
-    // Validation
-    const newErrors = inputValidation(formObj);
-    // Return and Re-render with errors if any are found
-    if ( newErrors.length > 0 ) {
-      setErrors(newErrors);
-      return; 
-    }
-    
-    // Attempt to upload resume before submitting user data
-    const resumeURL = await uploadResume(formObj.resumeFile);
-    formObj.resume = resumeURL;
-    delete formObj.resumeFile;
-    
-    // Format formObj
-    const formattedFormObj = formatFormObj(formObj);
-
-    // Submit to backend
-    const response = await API.post('/register', formattedFormObj);
-    if ( response.data.result === true ) {
-      if ( location.pathname === '/add-candidate' ) {
-        return navigate(ROUTES.root);
-      }
-      return navigate(ROUTES.login);
-    } else {
-      console.log('Error: ', response.data.error);
-      setErrorBlock(response.data.error);
-    }
+    setErrorBlock('');
+    setErrors([]);
+    setSubmissionObject({
+      loading: true,
+      success: false,
+    });
   }
 
   function handleChange(name, value) {
@@ -226,17 +269,29 @@ export default function RegistrationForm() {
         </div>
       </div>
       { renderErrorBlock(errorBlock) }
-      <button 
-        className={buttonStyles}
-        type='submit'>
-        {buttonString}
-      </button>
+      { renderButtonOrLoading(submissionObject, buttonString, buttonStyles) }
     </form>
   )
 }
 
 RegistrationForm.propTypes = {
   header: PropTypes.string,
+}
+
+function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
+  if ( submissionObject.loading ) {
+    return <LoadingSpinner />
+  }
+  if ( submissionObject.success ) {
+    return <MdCheckCircle className='w-30 h-30 fill-emerald-500' />
+  }
+  return (
+    <button 
+      className={buttonStyles}
+      type='submit'>
+      {buttonString}
+    </button>
+  )
 }
 
 function renderErrorBlock(errorBlock) {
