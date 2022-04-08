@@ -3,7 +3,7 @@ import * as ROUTES from '../routes';
 
 // TODO: Fill in API details
 const API = axios.create({
-  baseURL: 'http://54.159.73.211:5000'
+  baseURL: 'http://intulsadev.com:5000'
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
