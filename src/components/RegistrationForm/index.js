@@ -66,13 +66,15 @@ export default function RegistrationForm() {
       // Submit to backend
       const response = await API.post('/register', formattedFormObj);
       if ( response.data.result === true ) {
+        // Set success to true if on add-candidate page, navigate user to login if not
         if ( location.pathname === '/add-candidate' ) {
           return setSubmissionObject({
             loading: false,
             success: true,
           })
+        } else {
+          return navigate(ROUTES.login);
         }
-        return navigate(ROUTES.login);
       } else {
         console.log('Error: ', response.data.error);
         setErrorBlock(response.data.error);
