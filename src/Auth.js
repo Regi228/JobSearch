@@ -21,36 +21,38 @@ export default function Auth({ userRole }) {
   }
 
   return ( 
-    <Routes>
-      <Route
-        path='/'
-        element={<Dashboard userType={userRole} />} 
-      />
-      <Route
-        path={`${ROUTES.candidates}/:id`}
-        element={<Candidate />} />
-      <Route
-        path={ROUTES.applications}
-        element={<Applications />} />
-      <Route
-        path={ROUTES.savedCareers}
-        element={<SavedCareers />} />
-      <Route
-        path={ROUTES.savedCompanies}
-        element={<SavedCompanies />} />
-      <Route
-        path={ROUTES.savedCandidates}
-        element={<SavedCandidates />} />
-      <Route
-        path={ROUTES.activeCareers}
-        element={<ActiveCareers />} />
-      <Route
-        path={ROUTES.candidates}
-        element={<Candidates />} />
-      <Route
-        path={ROUTES.addCandidate}
-        element={<AddCandidate />} />
-    </Routes>
+    <div className='px-20'>
+      <Routes>
+        <Route
+          path='/'
+          element={<Dashboard userType={userRole} />} 
+        />
+        <Route
+          path={`${ROUTES.candidates}/:id`}
+          element={<Candidate />} />
+        <Route
+          path={ROUTES.applications}
+          element={<Applications />} />
+        <Route
+          path={ROUTES.savedCareers}
+          element={<SavedCareers />} />
+        <Route
+          path={ROUTES.savedCompanies}
+          element={<SavedCompanies />} />
+        <Route
+          path={ROUTES.savedCandidates}
+          element={<SavedCandidates />} />
+        <Route
+          path={ROUTES.activeCareers}
+          element={<ActiveCareers />} />
+        <Route
+          path={ROUTES.candidates}
+          element={<Candidates />} />
+        <Route
+          path={ROUTES.addCandidate}
+          element={<AddCandidate />} />
+      </Routes>
+    </div>
   )
 }
 
