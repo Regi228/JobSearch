@@ -1,13 +1,15 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import Dashboard from './pages/Dashboard';
-import Candidate from './pages/Candidate';
-import Applications from './pages/Applications';
-import SavedCareers from './pages/SavedCareers';
-import SavedCompanies from './pages/SavedCompanies';
-import SavedCandidates from './pages/SavedCandidates';
-import ActiveCareers from './pages/ActiveCareers';
-import Candidates from './pages/Candidates';
+import {
+  Dashboard,
+  Candidate,
+  Applications,
+  SavedCareers,
+  SavedCompanies,
+  SavedCandidates,
+  ActiveCareers,
+  Candidates
+} from './pages';
 import AuthService from './services/auth';
 import * as ROUTES from './routes';
 

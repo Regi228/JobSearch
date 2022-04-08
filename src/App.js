@@ -5,11 +5,11 @@ import {
   LandingPage,
   SignUp,
   Login,
+  Career,
   Careers,
+  Company,
   Companies
 } from './pages';
-import Career from './pages/Career';
-import Company from './pages/Company';
 import { NavBar, Footer, SideNav } from './components';
 import AuthService from './services/auth';
 
