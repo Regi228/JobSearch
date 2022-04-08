@@ -1,0 +1,80 @@
+import { MdCheckCircle } from 'react-icons/md';
+import LoadingSpinner from '../../LoadingSpinner';
+import API from '../../../services/API';
+
+export function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
+  if ( submissionObject.loading ) {
+    return <LoadingSpinner />
+  }
+  if ( submissionObject.success ) {
+    return <MdCheckCircle className='w-30 h-30 fill-emerald-500' />
+  }
+  return (
+    <button 
+      className={buttonStyles}
+      type='submit'>
+      {buttonString}
+    </button>
+  )
+}
+
+export function renderErrorBlock(errorBlock) {
+  if (errorBlock) {
+    return (
+      <div className='flex flex-col items-center justify-center w-full'>
+        <p className='text-rose-500 text-sm font-bold'>{errorBlock}</p>
+      </div>
+    )
+  }
+}
+
+export function inputValidation(formObj) {
+  // TODO: Change errors to modal (or snackbar?)
+  const newErrors = [];
+
+  Object.entries(formObj).forEach(([key, value]) => {
+    // If value is empty string or empty array, add to errors
+    if (value === '' || (Array.isArray(value) && value.length === 0)) {
+      newErrors.push(key);
+    }
+  });
+  if ( !(formObj.resumeFile instanceof File) ) {
+    newErrors.push('resumeFile');
+  }
+  if (formObj.password !== formObj.verifyPassword) {
+    newErrors.push('password', 'verifyPassword');
+  }
+  if (formObj.skills.length < 3 ) {
+    newErrors.push('skills');
+  }
+  return newErrors;
+}
+
+export function formatFormObj(formObj) {
+  const newFormObj = { ...formObj };
+  delete newFormObj.verifyPassword;
+  newFormObj.firstname = newFormObj.firstName;
+  newFormObj.lastname = newFormObj.lastName;
+  delete newFormObj.firstName;
+  delete newFormObj.lastName;
+  newFormObj.roles = newFormObj.roles.join(', ');
+  newFormObj.skills = newFormObj.skills.join(', ');
+  newFormObj.role = 'candidate';
+
+  return newFormObj;
+}
+
+export async function uploadResume(resumeFile) {
+  const formData = new FormData();
+  formData.append('file', resumeFile);
+  const { data } = await API.post('/api/upload', formData);
+  return data.file;
+}
+
+export const referralChoices = [
+  'LinkedIn',
+  'Indeed',
+  'Google',
+  'Friend',
+  'Other',
+];
