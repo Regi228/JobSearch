@@ -9,6 +9,8 @@ import { getCompanies, getJobs } from '../../../services/API';
 import { CandidateContext } from '../../../services/CandidateContext';
 import { jobFilterObject } from '../../../utils/filterObjects';
 import { candidateFilterObject } from '../../../utils/filterObjects';
+import createPersistedState from 'use-persisted-state';
+const useActiveTabState = createPersistedState('activeTab');
 
 function renderFilters( activeTab, handleFilterChange ) {
   if ( activeTab === 'jobs' || activeTab === 'candidates' ) {
@@ -31,7 +33,7 @@ export default function CoordinatorDashboard({ userType }) {
     companies: [],
     candidates: [],
   });
-  const [activeTab, setActiveTab] = useState('jobs');
+  const [activeTab, setActiveTab] = useActiveTabState('jobs');
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredDataObj, setFilteredDataObj] = useState({
     jobs: [],

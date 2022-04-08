@@ -5,10 +5,12 @@ import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CandidateContext } from '../../../services/CandidateContext';
 import { candidateFilterObject } from '../../../utils/filterObjects';
+import createPersistedState from 'use-persisted-state';
+const useActiveTabState = createPersistedState('activeTab');
 // TODO: import API
 
 export default function CompanyDashboard() {
-  const [activeTab, setActiveTab] = useState('candidates');
+  const [activeTab, setActiveTab] = useActiveTabState('candidates');
   const { candidates } = useContext(CandidateContext);
   const [filteredCandidates, setFilteredCandidates] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
