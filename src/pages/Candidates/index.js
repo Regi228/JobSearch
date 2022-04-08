@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from 'react';
-import { useNavigate, Navigate } from 'react-router-dom';
+import {  Navigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
 import AddEntityButton from '../../components/AddEntityButton';
@@ -8,6 +8,7 @@ import ResultContainer from '../../components/ResultContainer';
 import { CandidateContext } from '../../services/CandidateContext';
 import { candidateFilterObject } from '../../utils/filterObjects';
 import AuthService from '../../services/auth';
+import * as ROUTES from '../../routes';
 
 const PLACE_HOLDER = 'Search Candidates...';
 const ENTITY = 'Candidate';
@@ -23,7 +24,6 @@ export default function Candidates() {
   const [filteredCandidates, setfilteredCandidates] = useState([]);
   const [loading, setLoading] = useState(true);
   const { candidates } = useContext(CandidateContext);
-  const navigate = useNavigate();
 
   useEffect(() => {
     console.log('API call to get  candidates'); // TODO: API: get candidates
@@ -39,15 +39,11 @@ export default function Candidates() {
     console.log('BARK'); // TODO: API: filter by correct properties
   }
 
-  function handleAddClick() {
-    navigate('/candidates/new');
-  }
-
   if (loading) {
     return <div>Loading...</div>
   }
   return (
-    <section>
+    <section className='mr-20'>
       <DashboardHeader headerText='Candidates' />
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
@@ -56,7 +52,7 @@ export default function Candidates() {
           additionalStyles='mr-14 mt-2' />
         <AddEntityButton 
           entity={ ENTITY }
-          handleClick={handleAddClick}
+          route={ROUTES.addCandidate}
         />
       </div>
       <Filters

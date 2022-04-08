@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
 import debounce from 'lodash/debounce';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
@@ -8,6 +7,7 @@ import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { getJobs } from '../../services/API';
 import { jobFilterObject } from '../../utils/filterObjects';
+import * as ROUTES from '../../routes';
 
 const PLACE_HOLDER = 'Search Careers...';
 const ENTITY = 'Career';
@@ -17,7 +17,6 @@ export default function Careers() {
   const [careers, setCareers] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
 
   useEffect(async () => {
     const careersFromAPI = await getJobs(null, null, 100);
@@ -49,10 +48,6 @@ export default function Careers() {
     setCareers(careers);
   }
 
-  function handleAddClick() {
-    navigate('/careers/new');
-  }
-
   return (
     <section className='mr-20'>
       <DashboardHeader headerText='Careers' />
@@ -64,7 +59,7 @@ export default function Careers() {
           additionalStyles='mr-14 mt-2' />
         <AddEntityButton 
           entity={ ENTITY }
-          handleClick={handleAddClick} />
+          route={ROUTES.addCareer} />
       </div>
       <Filters
         handleFilterChange={handleFilterChange}
