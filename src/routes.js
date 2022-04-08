@@ -21,6 +21,7 @@ export const candidates = '/candidates';
 export const savedCandidates = '/saved-candidates';
 export const activeCareers = '/active-careers';
 // Coordinator Dashboard
+export const addCandidate = '/add-candidate';
 export const alerts = '/alerts';
 
 export const careerSeekers = '/career-seeker';
