@@ -20,8 +20,10 @@ export const savedCompanies = '/saved-companies';
 export const candidates = '/candidates';
 export const savedCandidates = '/saved-candidates';
 export const activeCareers = '/active-careers';
+export const addCareer = '/add-career';
 // Coordinator Dashboard
 export const addCandidate = '/add-candidate';
+export const addCompany = '/add-company';
 export const alerts = '/alerts';
 
 export const careerSeekers = '/career-seeker';
