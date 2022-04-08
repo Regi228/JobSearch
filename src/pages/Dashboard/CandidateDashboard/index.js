@@ -10,7 +10,7 @@ import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
 
 export default function CandidateDashboard() {
-  const [activeTab, setActiveTab] = useActiveTabState();
+  const [activeTab, setActiveTab] = useActiveTabState('jobs');
   const [dataObj, setDataObj] = useState({
     jobs: [],
     companies: [],
