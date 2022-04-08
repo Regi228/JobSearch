@@ -40,7 +40,7 @@ export default function RegistrationForm() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  useEffect(async () => {
+  useEffect(async () => { // Submit data
     // If loading object has been set to 'submitted', validate object and submit
     if ( submissionObject.loading ) {
       // Validation
@@ -82,13 +82,11 @@ export default function RegistrationForm() {
         });
       }
     }
-  }, [submissionObject]);
+  }, [submissionObject.loading]);
 
-  useEffect(async () => {
-    if ( submissionObject.success === true ) {
-      console.log('useEffect');
+  useEffect(async () => { // Clear state after a couple seconds
+    if ( submissionObject.success ) {
       setTimeout(() => {
-        console.log('setTimeout');
         setFormObj(defaultState);
         setSubmissionObject({
           loading: false,
@@ -102,7 +100,7 @@ export default function RegistrationForm() {
     event.preventDefault();
     setErrorBlock('');
     setErrors([]);
-    setSubmissionObject({
+    setSubmissionObject({ // Setting loading to true triggers register API call in useEffect
       loading: true,
       success: false,
     });
