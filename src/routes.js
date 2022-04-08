@@ -20,8 +20,10 @@ export const savedCompanies = '/saved-companies';
 export const candidates = '/candidates';
 export const savedCandidates = '/saved-candidates';
 export const activeCareers = '/active-careers';
+export const addCareer = '/add-career';
 // Coordinator Dashboard
-// TODO: ASK: /coor-candidates? /candidates exists above
+export const addCandidate = '/add-candidate';
+export const addCompany = '/add-company';
 export const alerts = '/alerts';
 
 export const careerSeekers = '/career-seeker';
@@ -47,13 +49,15 @@ export const APIlogin = '/login';
 export const APIregister = '/register';
 export const APIupload = '/api/upload';
 // Companies
-export const APIcompanies = '/api/company/search';
-export const APItoggleSaveCompany = '/api/company/save';
-export const APIsavedCompanies = '/api/company/savedCompanies';
+const APIcompanyBase = '/api/company';
+export const APIcompanies = APIcompanyBase + '/search';
+export const APItoggleSaveCompany = APIcompanyBase + '/save';
+export const APIsavedCompanies = APIcompanyBase + '/savedCompanies';
 // Careers/Jobs
-export const APIjobs = '/api/job/search';
-export const APItoggleSaveJob = '/api/job/save';
-export const APIsavedJobs = '/api/job/savedJobs';
+const APIjobBase = '/api/job';
+export const APIjobs = APIjobBase + '/search';
+export const APItoggleSaveJob = APIjobBase + '/save';
+export const APIsavedJobs = APIjobBase + '/savedJobs';
 
 /* Social Links */
 export const linkedin = 'https://www.linkedin.com/company/talent-intulsa/?utm_source=talentwebsite&utm_medium=web&utm_campaign=footer-menu';

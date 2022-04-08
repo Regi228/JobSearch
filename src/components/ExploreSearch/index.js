@@ -5,33 +5,19 @@ import Filters from '../Filters';
 import { getCompanies, getJobs } from '../../services/API';
 import TabbedResultContainer from '../TabbedResultContainer';
 import { jobFilterObject } from '../../utils/filterObjects';
+import createPersistedState from 'use-persisted-state';
+const useActiveTabState = createPersistedState('landing-page-active-tab');
 
 export default function ExploreSearch() {
-  const [activeTab, setActiveTab] = useState('jobs');
+  const [activeTab, setActiveTab] = useActiveTabState('jobs');
   const [dataObj, setDataObj] = useState({
     jobs: [],
     companies: [],
-    loading: false,
+    loading: true,
   });
   const [searchTerm, setSearchTerm] = useState('');
 
-  useEffect(async () => {
-    if ( activeTab === 'jobs' ) {
-      const jobsFromAPI = await getJobs();
-      setDataObj({
-        jobs: jobsFromAPI,
-        companies: []
-      });
-    } else {
-      const companiesFromAPI = await getCompanies();
-      setDataObj({
-        jobs: [],
-        companies: companiesFromAPI
-      });
-    }
-  }, []);
-
-  // Request new results when tab changes
+  // Request new results on initial load and when tab changes
   useEffect(async () => {
     if ( activeTab === 'jobs' ) {
       const jobsFromAPI = await getJobs(searchTerm);
@@ -58,7 +44,7 @@ export default function ExploreSearch() {
   /* Debounce functions will wait until user stops typing to send API call */
   const debounceSearchTermFunction = useCallback(
     debounce( handleDebounce, 300 ),
-    []
+    [activeTab]
   );
 
   async function handleDebounce( searchTerm ) {
@@ -72,7 +58,6 @@ export default function ExploreSearch() {
       });
     } else {
       const companiesFromAPI = await getCompanies( searchTerm );
-      console.log(companiesFromAPI);
       return setDataObj({
         jobs: [],
         companies: companiesFromAPI,
@@ -98,6 +83,7 @@ export default function ExploreSearch() {
     setDataObj({ ...dataObj, loading: true });
   }
   
+  const dataProp = { jobs: dataObj.jobs, companies: dataObj.companies } // Object without 'loading' property to pass into TabbedResultContainer
   return (
     <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
       <SearchBar 
@@ -109,18 +95,11 @@ export default function ExploreSearch() {
         handleFilterChange={handleFilterChange}
         filterObject={jobFilterObject} />
       {/* Search Results */}
-      { renderResultsContainer(dataObj, activeTab, handleTabChange) }
+      <TabbedResultContainer 
+        dataObj={dataProp}
+        loading={dataObj.loading}
+        activeTab={activeTab}
+        setActiveTab={handleTabChange} />
     </div>
-  )
-}
-
-function renderResultsContainer(dataObj, activeTab, handleTabChange) {
-  const dataProp = { jobs: dataObj.jobs, companies: dataObj.companies }
-  return (
-    <TabbedResultContainer 
-      dataObj={dataProp}
-      loading={dataObj.loading}
-      activeTab={activeTab}
-      setActiveTab={handleTabChange} />
   )
 }

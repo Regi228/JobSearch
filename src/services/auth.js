@@ -5,7 +5,15 @@ class AuthService {
     return decode(this.getToken());
   }
 
-  loggedIn() {
+  getUserRole() {
+    let role = 'guest';
+    if (this.loggedIn()) {
+      role = this.getProfile().role;
+    }
+    return role;
+  }
+
+  loggedIn() {    
     // Checks if there is a saved token and it's still valid
     const token = this.getToken();
     return !!token && !this.isTokenExpired(token); // handwaiving here

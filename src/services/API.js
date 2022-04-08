@@ -3,7 +3,7 @@ import * as ROUTES from '../routes';
 
 // TODO: Fill in API details
 const API = axios.create({
-  baseURL: 'http://54.159.73.211:5000'
+  baseURL: 'http://intulsadev.com:5000'
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -77,6 +77,15 @@ export async function saveJob(candidateId, jobId) {
 
 export async function getSavedJobs(id) {
   const { data } = await API.get(ROUTES.APIsavedJobs, {
+    params: {
+      candidate: id
+    }
+  });
+  return data.jobs;
+}
+
+export async function getSavedCompanies(id) {
+  const { data } = await API.get(ROUTES.APIsavedJobs, { // TODO: change endpoint when Donnie has saved companies route done
     params: {
       candidate: id
     }

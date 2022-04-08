@@ -28,6 +28,10 @@ export const coordinatorChoices = {
   'Companies': CompanyIcon,
   'Alerts': AlertIcon,
 };
+export const guestChoices = {
+  'Careers': CareerIcon,
+  'Companies': CompanyIcon,
+};
 
 export function findSelectedFromPath() {
   const path = useLocation().pathname;
