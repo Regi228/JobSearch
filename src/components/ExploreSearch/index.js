@@ -6,10 +6,10 @@ import { getCompanies, getJobs } from '../../services/API';
 import TabbedResultContainer from '../TabbedResultContainer';
 import { jobFilterObject } from '../../utils/filterObjects';
 import createPersistedState from 'use-persisted-state';
-const useActiveTabState = createPersistedState('activeTab');
+const useActiveTabState = createPersistedState('landing-page-active-tab');
 
 export default function ExploreSearch() {
-  const [activeTab, setActiveTab] = useActiveTabState();
+  const [activeTab, setActiveTab] = useActiveTabState('jobs');
   const [dataObj, setDataObj] = useState({
     jobs: [],
     companies: [],
