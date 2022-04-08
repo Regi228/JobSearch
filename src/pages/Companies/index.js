@@ -1,11 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
 import debounce from 'lodash/debounce';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
 import AddEntityButton from '../../components/AddEntityButton';
 import ResultContainer from '../../components/ResultContainer';
 import { getCompanies } from '../../services/API';
+import * as ROUTES from '../../routes';
 
 const PLACE_HOLDER = 'Search Companies...';
 const ENTITY = 'Company';
@@ -15,7 +15,6 @@ export default function Companies() {
   const [companies, setCompanies] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
 
   /* INITIAL FETCH */
   useEffect(async () => {
@@ -43,9 +42,6 @@ export default function Companies() {
     setLoading(false);
   }
 
-  function handleAddClick() {
-    navigate('/companies/new');
-  }
   return (
     <section className='mr-20'>
       <DashboardHeader headerText='Companies' />
@@ -57,7 +53,7 @@ export default function Companies() {
           additionalStyles='mr-14 mt-2' />
         <AddEntityButton 
           entity={ ENTITY }
-          handleClick={handleAddClick} />
+          route={ROUTES.addCompany} />
       </div>
       <ResultContainer
         results={companies}

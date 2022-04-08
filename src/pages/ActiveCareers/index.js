@@ -1,11 +1,11 @@
 import { useState, useEffect, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
 import AddEntityButton from '../../components/AddEntityButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { CareerContext } from '../../services/CareerContext';
+import * as ROUTES from '../../routes';
 
 const filterObject = {
   'Job Status': [
@@ -38,7 +38,6 @@ export default function ActiveCareers() {
   const [filteredCareers, setfilteredCareers] = useState([]);
   const [loading, setLoading] = useState(true);
   const { careers } = useContext(CareerContext);
-  const navigate = useNavigate();
 
   useEffect(() => {
     console.log('API call to get company\'s active careers'); // TODO: API: get active careers
@@ -55,10 +54,6 @@ export default function ActiveCareers() {
     console.log('BARK'); // TODO: API: filter by correct properties
   }
 
-  function handleAddClick() {
-    navigate('/active-careers/new');
-  }
-
   if (loading) {
     return <div>Loading...</div>
   }
@@ -72,7 +67,7 @@ export default function ActiveCareers() {
           additionalStyles='mr-14 mt-2' />
         <AddEntityButton 
           entity={ ENTITY }
-          handleClick={handleAddClick} />
+          route={ROUTES.addCareer} />
       </div>
       <Filters
         handleFilterChange={handleFilterChange}

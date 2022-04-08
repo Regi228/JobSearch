@@ -30,5 +30,6 @@ export default function AddEntityButton({ entity, handleClick }) {
 
 AddEntityButton.propTypes = {
   entity: PropTypes.string.isRequired,
-  handleClick: PropTypes.func.isRequired,
+  route: PropTypes.string,
+  handleClick: PropTypes.func,
 }
