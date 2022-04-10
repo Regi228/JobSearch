@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { startCase } from 'lodash';
 import EditSummaryForm from './EditSummaryForm';
 import EditSkillsForm from './EditSkillsForm';
+import EditExpertiseForm from './EditExpertiseForm';
 
 export default function EditSectionForm({ contentObject, handlePropertyChange }) {
   function handleChange(e) {
@@ -10,7 +11,7 @@ export default function EditSectionForm({ contentObject, handlePropertyChange })
   const singleProperty = Object.keys(contentObject).length === 1;
   const propertyName = singleProperty ? Object.keys(contentObject)[0] : '';
   
-  if ( singleProperty && propertyName === 'bio' ) {
+  if ( propertyName === 'bio' ) {
     return <EditSummaryForm 
       summaryText={contentObject[propertyName]}
       setSummary={handleChange} />
@@ -18,6 +19,11 @@ export default function EditSectionForm({ contentObject, handlePropertyChange })
   if ( propertyName === 'primarySkills' ) {
     return <EditSkillsForm 
       skills={contentObject[propertyName]}
+      handleChange={handleChange} />
+  }
+  if ( propertyName === 'expertise' ) {
+    return <EditExpertiseForm 
+      expertise={contentObject[propertyName]}
       handleChange={handleChange} />
   }
   return (

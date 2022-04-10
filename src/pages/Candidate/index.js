@@ -154,6 +154,12 @@ export default function Candidate() {
       <h4 className={headerStyles}>Expertise</h4>
       <p className='text-xl'>{candidateData.expertise}</p>
     </section>
+    <EditableSection
+      entityID={id}
+      header='Expertise'
+      contentObjectProp={ { expertise: candidateData.expertise } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
     {/* Resume */}
     <section className='mb-14'>
