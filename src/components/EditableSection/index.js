@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import { startCase } from 'lodash';
 import AuthService from '../../services/auth';
+import SectionContent from './components/SectionContent';
+import EditSectionForm from './components/EditSectionForm';
 import { FiEdit } from 'react-icons/fi';
 import { MdCancel, MdCheckCircle } from 'react-icons/md';
 
@@ -39,119 +40,7 @@ EditableSection.propTypes = {
   headerStyles: PropTypes.string.isRequired,
 }
 
-/* Components */
-function UnlabeledContent({ contentText }) {
-  return <p className='text-xl'>{contentText}</p>
-}
-
-UnlabeledContent.propTypes = {
-  contentText: PropTypes.string,
-}
-
-function EditSummaryForm({ summaryText, setSummary }) {
-  return <textarea 
-    className='w-full h-96 text-xl resize-none border-lightGray border-solid border-2 rounded-2xl p-4'
-    name='bio'
-    onChange={setSummary}
-    value={summaryText} />
-}
-
-EditSummaryForm.propTypes = {
-  summaryText: PropTypes.string.isRequired,
-  setSummary: PropTypes.func.isRequired,
-}
-
-function SectionContent({ contentObject }) {
-  const singleProperty = Object.keys(contentObject).length === 1;
-  const propertyName = singleProperty ? Object.keys(contentObject)[0] : '';
-  
-  const unlabeledContent = ['bio', 'primarySkills'];
-  if ( singleProperty && unlabeledContent.includes(propertyName) ) {
-    const contentString = !contentObject[propertyName] ? 'None provided' : contentObject[propertyName];
-    return <UnlabeledContent unlabeledContent={contentString} />
-  }
-  return renderMultipleProperties(contentObject);
-}
-
-SectionContent.propTypes = {
-  contentObject: PropTypes.object.isRequired,
-}
-
-function EditSectionForm({ contentObject, handlePropertyChange }) {
-  function handleChange(e) {
-    handlePropertyChange(e.target.name, e.target.value);
-  }
-  const singleProperty = Object.keys(contentObject).length === 1;
-  const propertyName = singleProperty ? Object.keys(contentObject)[0] : '';
-  
-  if ( singleProperty && propertyName === 'bio' ) {
-    return <EditSummaryForm 
-      summaryText={contentObject[propertyName]}
-      setSummary={handleChange} />
-  }
-  // if ( propertyName === 'primarySkills' ) {
-  //   return <EditSkillsForm 
-  //     skills={contentObject[propertyName]}
-  //     handleChange={handleChange} />
-  // }
-  return (
-    <div className='flex flex-col justify-items-between w-140'>
-      { Object.entries(contentObject).map(([key, value]) => {
-        const capitalizedKey = startCase(key);
-        const labelString = `${capitalizedKey}:`;
-        return (
-          <div 
-            key={key}
-            className='flex justify-between items-center w-full mb-4'
-          >
-            <label 
-              className='text-xl font-bold text-blue'
-              htmlFor={key}
-            >
-              {labelString}
-            </label>
-            <input 
-              className='w-100 text-xl border-lightGray border-solid border-2 rounded-2xl px-4 py-2'
-              key={key}
-              name={key}
-              onChange={handleChange}
-              value={value}
-            />
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
-EditSectionForm.propTypes = {
-  contentObject: PropTypes.object.isRequired,
-  handlePropertyChange: PropTypes.func.isRequired,
-}
-
 /* Render functions */
-function renderMultipleProperties(contentObject) {
-  return (<>
-    { Object.entries(contentObject).map(([key, value]) => {
-      if ( !value ) {
-        return null;
-      }
-      const capitalizedKey = startCase(key);
-      const labelString = `${capitalizedKey}:`;
-      return (
-        <div 
-          key={key}
-          className='flex text-xl text-black70% mb-2'
-        >
-          <p className='font-bold'>
-            {labelString}
-          </p>
-          <span className='ml-4'>{value}</span>
-        </div>
-      )
-    }) }
-  </>)
-}
 
 function renderTextOrInputs(editMode, contentObject, handlePropertyChange) {
   if (editMode) {

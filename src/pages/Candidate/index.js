@@ -136,10 +136,12 @@ export default function Candidate() {
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
     {/* Skills */}
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Keywords</h4>
-      <p className='text-xl font-bold text-black70%'>Skills: <span className='text-cyan'>{candidateData.primarySkills}</span></p>
-    </section>
+    <EditableSection
+      entityID={id}
+      header='Skills'
+      contentObjectProp={ { primarySkills: candidateData.primarySkills } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
     {/* Refer Jobs */}
     <section className='mb-14'>
