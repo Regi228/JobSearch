@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { startCase } from 'lodash';
 import EditSummaryForm from './EditSummaryForm';
+import EditSkillsForm from './EditSkillsForm';
 
 export default function EditSectionForm({ contentObject, handlePropertyChange }) {
   function handleChange(e) {
@@ -14,11 +15,11 @@ export default function EditSectionForm({ contentObject, handlePropertyChange })
       summaryText={contentObject[propertyName]}
       setSummary={handleChange} />
   }
-  // if ( propertyName === 'primarySkills' ) {
-  //   return <EditSkillsForm 
-  //     skills={contentObject[propertyName]}
-  //     handleChange={handleChange} />
-  // }
+  if ( propertyName === 'primarySkills' ) {
+    return <EditSkillsForm 
+      skills={contentObject[propertyName]}
+      handleChange={handleChange} />
+  }
   return (
     <div className='flex flex-col justify-items-between w-140'>
       { Object.entries(contentObject).map(([key, value]) => {
