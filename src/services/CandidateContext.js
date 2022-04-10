@@ -12,7 +12,7 @@ const mockCandidateData = [
     companyName: 'Aerovision',
     address_city: 'Tulsa',
     address_state: 'OK',
-    skillSet: 'JavaScript, React, PHP, SQL',
+    primarySkills: 'JavaScript, React, PHP, SQL',
     school: 'Oklahoma State',
     isLooking: true,
     isWarm: true,
@@ -27,7 +27,7 @@ const mockCandidateData = [
     companyName: 'Aerovision',
     address_city: 'Tulsa',
     address_state: 'OK',
-    skillSet: 'JavaScript, React, PHP, SQL',
+    primarySkills: 'JavaScript, React, PHP, SQL',
     school: 'Oklahoma State',
     isLooking: false,
     isWarm: true,
@@ -42,7 +42,7 @@ const mockCandidateData = [
     companyName: 'Aerovision',
     address_city: 'Tulsa',
     address_state: 'OK',
-    skillSet: 'JavaScript, React, PHP, SQL',
+    primarySkills: 'JavaScript, React, PHP, SQL',
     school: 'Oklahoma',
     isLooking: false,
     isWarm: false,
@@ -57,7 +57,7 @@ const mockCandidateData = [
     companyName: 'Aerovision',
     address_city: 'Tulsa',
     address_state: 'OK',
-    skillSet: 'JavaScript, React, PHP, SQL',
+    primarySkills: 'JavaScript, React, PHP, SQL',
     school: 'Oklahoma State',
     isLooking: true,
     isWarm: false,
@@ -72,7 +72,7 @@ const mockCandidateData = [
     companyName: 'Aerovision',
     address_city: 'Tulsa',
     address_state: 'OK',
-    skillSet: 'JavaScript, React, PHP, SQL',
+    primarySkills: 'JavaScript, React, PHP, SQL',
     school: 'Oklahoma State',
     isLooking: false,
     isWarm: false,
@@ -87,7 +87,7 @@ const mockCandidateData = [
     companyName: 'Apline Strategies',
     address_city: 'Tulsa',
     address_state: 'OK',
-    skillSet: 'JavaScript, React, PHP, SQL',
+    primarySkills: 'JavaScript, React, PHP, SQL',
     school: 'Oklahoma State',
     isLooking: false,
     isWarm: false,
@@ -103,8 +103,16 @@ const CandidateProvider = ({children}) => {
     setCandidates(value);
   }
 
+  const handleCandidateUpdate = (updatedValues) => {
+    const currentCandidateData = candidates.find(candidate => candidate.id === updatedValues.id);
+    const updatedCandidate = { ...currentCandidateData, ...updatedValues };
+
+    const filteredCandidates = candidates.filter(candidate => candidate.id !== updatedValues.id);
+    setCandidates([...filteredCandidates, updatedCandidate]);
+  }
+
   return (
-    <CandidateContext.Provider value={{ candidates, handleCandidatesChange }}>
+    <CandidateContext.Provider value={{ candidates, handleCandidatesChange, handleCandidateUpdate }}>
       {children}
     </CandidateContext.Provider>
   )

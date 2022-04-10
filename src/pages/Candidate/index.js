@@ -1,6 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import Header from './Header';
+import EditableSection from '../../components/EditableSection';
 import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
 import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
@@ -87,23 +88,30 @@ export default function Candidate() {
     return <Navigate to='/' />
   }
 
-  const { candidates } = useContext(CandidateContext); // TODO: API: Remove mock data
+  const { candidates, handleCandidateUpdate } = useContext(CandidateContext); // TODO: API: Remove mock data
   const { id } = useParams();
   const [candidateData, setCandidateData] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const candidate = candidates.find(candidate => candidate.id === id); // TODO: API: Remove mock data
-    setCandidateData({ ...candidate, ...mockExtendedCandidateData });
+    setCandidateData({ id, ...candidate, ...mockExtendedCandidateData });
     setLoading(false);
-  }, []);
+  }, [candidates]);
 
   const hrStyles = 'mb-12 ';
   const headerStyles = 'text-h4 font-bold text-black70% mb-12';
+
+  const contactInfoObj = {
+    phone: candidateData.phone,
+    email: candidateData.email,
+  };
   
   if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
   return (<>
-    <Header candidateData={candidateData} />
+    <Header 
+      candidateData={candidateData}
+      handleCandidateUpdate={handleCandidateUpdate} />
     <hr className={hrStyles} />
     <History 
       historyArr={candidateData.history}
@@ -111,32 +119,45 @@ export default function Candidate() {
       headerStyles={headerStyles}
     />
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Summary</h4>
-      <p className='text-xl'>{candidateData.bio}</p>
-    </section>
+    {/* Summary */}
+    <EditableSection
+      entityID={id}
+      header='Summary'
+      contentObjectProp={ { bio: candidateData.bio } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Contact Info</h4>
-      <p className='text-xl'>{candidateData.phone}</p>
-      <p className='text-xl'>{candidateData.email}</p>
-    </section>
+    {/* Contact Info */}
+    <EditableSection
+      entityID={id}
+      header='Contact Info'
+      contentObjectProp={contactInfoObj}
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Keywords</h4>
-      <p className='text-xl font-bold text-black70%'>Skills: <span className='text-cyan'>{candidateData.primarySkills}</span></p>
-    </section>
+    {/* Skills */}
+    <EditableSection
+      entityID={id}
+      header='Skills'
+      contentObjectProp={ { primarySkills: candidateData.primarySkills } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
+    {/* Refer Jobs */}
     <section className='mb-14'>
       <h4 className={headerStyles}>{'Refer Job(s)'}</h4>{/* Needs to be a string in brackets, otherwise parentheses cause an error */}
       <ReferralSearch />
     </section>
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Expertise</h4>
-      <p className='text-xl'>{candidateData.expertise}</p>
-    </section>
+    {/* Expertise */}
+    <EditableSection
+      entityID={id}
+      header='Expertise'
+      contentObjectProp={ { expertise: candidateData.expertise } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
+    {/* Resume */}
     <section className='mb-14'>
       <h4 className={headerStyles}>Resume</h4>
       { renderResumePreview(candidateData.resumeURL) }

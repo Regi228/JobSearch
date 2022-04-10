@@ -7,29 +7,7 @@ import { IoIosMail } from 'react-icons/io';
 import { FiEdit } from 'react-icons/fi';
 import bullhornIcon from '../../assets/images/bullhorn.webp';
 import EditHeaderForm from './EditHeaderForm';
-
-function renderBullHornIcon() {
-  return (
-    <img 
-      src={ bullhornIcon }
-      className='h-20 w-30'
-      alt="bullhorn"
-    />
-  );
-}
-
-function renderAdditionalIcons(setEditMode) {
-  const handleClick = () => {
-    setEditMode(true);
-  }
-
-  return <div className='flex'>
-    { renderBullHornIcon() }
-    <FiEdit 
-      className='h-20 w-20 ml-4 stroke-blue cursor-pointer'
-      onClick={handleClick} />
-  </div>;
-}
+import AuthService from '../../services/auth';
 
 function buildAddress(candidateData) {
   const { address_address1, address_address2, address_city, address_state, address_zip } = candidateData;
@@ -56,7 +34,10 @@ function HeaderContent({ candidateData, setEditMode }) {
       <div className='grow font-bold'>
         <div className='flex items-center justify-between'>
           <h2 className='text-h2'>{candidateData.firstName} {candidateData.lastName}</h2>
-          { renderAdditionalIcons(setEditMode) }
+          <div className='flex'>
+            { renderBullHornIcon() }
+            { renderEditIcon(candidateData, setEditMode) }
+          </div>
         </div>
         <p className={subtextStyles + 'mb-10'}>{candidateData.occupation} @ {candidateData.companyName}</p>
         <div className='flex items-center mb-10'>
@@ -109,10 +90,27 @@ HeaderContent.propTypes = {
   setEditMode: PropTypes.func.isRequired
 }
 
-function renderHeaderContent(candidateData, editMode, setEditMode) {
+export default function Header({ candidateData, handleCandidateUpdate }) {
+  const [editMode, setEditMode] = useState(false);
+  return (
+    <>
+      <section className='flex w-full mb-10'>
+        { renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) }
+      </section>
+    </>
+  )
+}
+
+Header.propTypes = {
+  candidateData: PropTypes.object.isRequired,
+  handleCandidateUpdate: PropTypes.func.isRequired
+}
+
+function renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) {
   if (editMode) {
     return <EditHeaderForm 
-      candidateData={candidateData} 
+      candidateData={candidateData}
+      handleCandidateUpdate={handleCandidateUpdate} 
       setEditMode={setEditMode}
       iconStyles={iconStyles} />
   }
@@ -121,18 +119,26 @@ function renderHeaderContent(candidateData, editMode, setEditMode) {
     setEditMode={setEditMode} />
 }
 
-export default function Header({ candidateData }) {
-  const [editMode, setEditMode] = useState(false);
-
+function renderBullHornIcon() {
   return (
-    <>
-      <section className='flex w-full mb-10'>
-        { renderHeaderContent(candidateData, editMode, setEditMode) }
-      </section>
-    </>
-  )
+    <img 
+      src={ bullhornIcon }
+      className='h-20 w-30'
+      alt="bullhorn"
+    />
+  );
 }
 
-Header.propTypes = {
-  candidateData: PropTypes.object.isRequired
+function renderEditIcon(candidateData, setEditMode) {
+  const handleClick = () => {
+    setEditMode(true);
+  }
+  const isProfileOwner = candidateData.id === AuthService.getProfile().id;
+  const isCoordinator = AuthService.getProfile().role === 'coordinator';
+  if ( !isProfileOwner && !isCoordinator ) {
+    return null;
+  }
+  return <FiEdit 
+    className='h-20 w-20 ml-4 stroke-blue cursor-pointer'
+    onClick={handleClick} />
 }
