@@ -9,7 +9,7 @@ export default function SectionContent({ contentObject }) {
   const unlabeledContent = ['bio', 'primarySkills'];
   if ( singleProperty && unlabeledContent.includes(propertyName) ) {
     const contentString = !contentObject[propertyName] ? 'None provided' : contentObject[propertyName];
-    return <UnlabeledContent unlabeledContent={contentString} />
+    return <UnlabeledContent contentText={contentString} />
   }
   return renderMultipleProperties(contentObject);
 }
