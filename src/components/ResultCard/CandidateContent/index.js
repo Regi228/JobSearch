@@ -87,7 +87,7 @@ export default function CandidateCardContent({ data, isMobile }) {
           </div>
           <div className='w-1/2 flex'>
             <p className='text-sm font-bold'>Skills: 
-              <span className='italic ml-2'>{data.skillSet}</span>
+              <span className='italic ml-2'>{data.primarySkills}</span>
             </p>
           </div>
           <div className='w-1/4 flex'>
@@ -114,7 +114,7 @@ CandidateCardContent.propTypes = {
     companyName: PropTypes.string,
     address_city: PropTypes.string,
     address_state: PropTypes.string,
-    skillSet: PropTypes.string,
+    primarySkills: PropTypes.string,
     school: PropTypes.string,
     isLooking: PropTypes.bool,
     isWarm: PropTypes.bool
