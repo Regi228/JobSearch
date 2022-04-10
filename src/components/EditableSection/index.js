@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
+import { startCase } from 'lodash';
 import AuthService from '../../services/auth';
 import { FiEdit } from 'react-icons/fi';
 import { MdCancel, MdCheckCircle } from 'react-icons/md';
@@ -39,12 +40,12 @@ EditableSection.propTypes = {
 }
 
 /* Components */
-function SummaryText({ summaryText }) {
-  return <p className='text-xl'>{summaryText}</p>
+function UnlabeledContent({ contentText }) {
+  return <p className='text-xl'>{contentText}</p>
 }
 
-SummaryText.propTypes = {
-  summaryText: PropTypes.string.isRequired,
+UnlabeledContent.propTypes = {
+  contentText: PropTypes.string,
 }
 
 function EditSummaryForm({ summaryText, setSummary }) {
@@ -64,8 +65,10 @@ function SectionContent({ contentObject }) {
   const singleProperty = Object.keys(contentObject).length === 1;
   const propertyName = singleProperty ? Object.keys(contentObject)[0] : '';
   
-  if ( singleProperty && propertyName === 'bio' ) {
-    return <SummaryText summaryText={contentObject[propertyName]} />
+  const unlabeledContent = ['bio', 'primarySkills'];
+  if ( singleProperty && unlabeledContent.includes(propertyName) ) {
+    const contentString = !contentObject[propertyName] ? 'None provided' : contentObject[propertyName];
+    return <UnlabeledContent unlabeledContent={contentString} />
   }
   return renderMultipleProperties(contentObject);
 }
@@ -86,10 +89,15 @@ function EditSectionForm({ contentObject, handlePropertyChange }) {
       summaryText={contentObject[propertyName]}
       setSummary={handleChange} />
   }
+  // if ( propertyName === 'primarySkills' ) {
+  //   return <EditSkillsForm 
+  //     skills={contentObject[propertyName]}
+  //     handleChange={handleChange} />
+  // }
   return (
     <div className='flex flex-col justify-items-between w-140'>
       { Object.entries(contentObject).map(([key, value]) => {
-        const capitalizedKey = key.charAt(0).toUpperCase() + key.slice(1);
+        const capitalizedKey = startCase(key);
         const labelString = `${capitalizedKey}:`;
         return (
           <div 
@@ -125,7 +133,10 @@ EditSectionForm.propTypes = {
 function renderMultipleProperties(contentObject) {
   return (<>
     { Object.entries(contentObject).map(([key, value]) => {
-      const capitalizedKey = key.charAt(0).toUpperCase() + key.slice(1);
+      if ( !value ) {
+        return null;
+      }
+      const capitalizedKey = startCase(key);
       const labelString = `${capitalizedKey}:`;
       return (
         <div 
