@@ -17,6 +17,11 @@ export default function EditableSection({ entityID, header, contentObjectProp, h
     // handleContentUpdate(entityID, contentObject);
   }
 
+  function handleCancel() {
+    setContentObject(contentObjectProp);
+    setEditMode(false);
+  }
+
   function handlePropertyChange(property, value) {
     setContentObject({ ...contentObject, [property]: value });
   }
@@ -25,7 +30,7 @@ export default function EditableSection({ entityID, header, contentObjectProp, h
     <section className='relative mb-14'>
       <div>
         <h4 className={headerStyles}>{header}</h4>
-        { renderEditIcons(editMode, setEditMode, entityID, handleSubmit) }
+        { renderEditIcons(editMode, setEditMode, entityID, handleSubmit, handleCancel) }
       </div>
       { renderTextOrInputs(editMode, contentObject, handlePropertyChange) }
     </section>
@@ -51,16 +56,12 @@ function renderTextOrInputs(editMode, contentObject, handlePropertyChange) {
   return <SectionContent contentObject={contentObject} />
 }
 
-function renderEditIcons(editMode, setEditMode, entityID, handleSubmit) {
+function renderEditIcons(editMode, setEditMode, entityID, handleSubmit, handleCancel) {
   const isCoordinator = AuthService.getProfile().role === 'coordinator';
   const isProfileOwner = AuthService.getProfile().id === entityID;
 
   function handleEditClick() {
     setEditMode(true);
-  }
-
-  function handleCancel() {
-    setEditMode(false);
   }
 
   function handleSave() {
