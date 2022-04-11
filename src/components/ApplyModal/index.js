@@ -1,14 +1,35 @@
+import { useState, useEffect } from 'react';
 import Modal from 'react-modal';
 import PropTypes from 'prop-types';
 import Dropdown from '../FormInput/Dropdown';
+import AuthService from '../../services/auth';
+import { getCandidateById } from '../../services/API';
 
 Modal.setAppElement('#root');
 
 export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
+  const { user_id } = AuthService.getProfile();
+  const [userProfile, setUserProfile] = useState({});
+  userProfile;
+
+  useEffect(async () => { // TODO: ENHANCEMENT: Store all profile data in JWT, no need for fetch call then
+    try {
+      const profileFromAPI = await getCandidateById(user_id);
+      console.log('profileFromAPI', profileFromAPI);
+      setUserProfile(profileFromAPI);
+    } catch(e) {
+      console.log('error', e);
+    }
+  }, []);
+
   function toggleModal() {
     setIsOpen(isOpen => !isOpen);
   }
   
+  const labelStyles = 'text-xl text-blue font-semibold font-spaceGrotesk ';
+  const inputStyles = 'w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 ';
+  const inputHeight = 'h-16 ';
+  const marginBottom = 'mb-4 ';
   jobId;
   return (
     <Modal
@@ -34,66 +55,66 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
       >
         <form className='flex flex-col items-center px-10 mt-10'>
           <label htmlFor='phone'>
-            <p className='text-xl text-blue font-semibold font-spaceGrotesk'>Phone</p>
+            <p className={labelStyles}>Phone</p>
             <input
               type='text'
               name='phone'
               id='phone'
               placeholder='(555) 555-5555'
-              className='w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2'
+              className={inputStyles}
             />
           </label>
           <p className='text-lg font-semibold mt-6'>Voluntary Self-Identification</p>
           <label htmlFor='race'>
-            <p className='text-xl text-blue font-semibold font-spaceGrotesk'>Race</p>
+            <p className={labelStyles}>Race</p>
             <Dropdown
               type='single-select'
               name='race'
               id='race'
               choices={['a', 'b', 'c']}
               currentChosen={['a']}
-              inputHeight={'h-16'}
-              marginBottom={'mb-4 '}
-              baseStyles='w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2'
+              inputHeight={inputHeight}
+              marginBottom={marginBottom}
+              baseStyles={inputStyles}
             />
           </label>
           <label htmlFor='gender'>
-            <p className='text-xl text-blue font-semibold font-spaceGrotesk'>Gender</p>
+            <p className={labelStyles}>Gender</p>
             <Dropdown
               type='single-select'
               name='gender'
               id='gender'
               choices={['a', 'b', 'c']}
               currentChosen={['a']}
-              inputHeight={'h-16'}
-              marginBottom={'mb-4 '}
-              baseStyles='w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2'
+              inputHeight={inputHeight}
+              marginBottom={marginBottom}
+              baseStyles={inputStyles}
             />
           </label>
           <label htmlFor='citizen'>
-            <p className='text-xl text-blue font-semibold font-spaceGrotesk'>US Citizen</p>
+            <p className={labelStyles}>US Citizen</p>
             <Dropdown
               type='single-select'
               name='citizen'
               id='citizen'
               choices={['a', 'b', 'c']}
               currentChosen={['a']}
-              inputHeight={'h-16'}
-              marginBottom={'mb-4 '}
-              baseStyles='w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2'
+              inputHeight={inputHeight}
+              marginBottom={marginBottom}
+              baseStyles={inputStyles}
             />
           </label>
           <label htmlFor='disability'>
-            <p className='text-xl text-blue font-semibold font-spaceGrotesk'>Disabilities</p>
+            <p className={labelStyles}>Disabilities</p>
             <Dropdown
               type='single-select'
               name='disability'
               id='disability'
               choices={['a', 'b', 'c']}
               currentChosen={['a']}
-              inputHeight={'h-16'}
-              marginBottom={'mb-4 '}
-              baseStyles='w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2'
+              inputHeight={inputHeight}
+              marginBottom={marginBottom}
+              baseStyles={inputStyles}
             />
           </label>
           <button

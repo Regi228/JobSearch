@@ -23,6 +23,15 @@ API.interceptors.request.use(
 export default API;
 
 /* FETCH FUNCTIONS */
+export async function getCandidateById(id) {
+  const { data } = await API.get(ROUTES.APIcandidates, {
+    params: {
+      id
+    }
+  });
+  return data.candidate;
+}
+
 export async function getCompanies(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
