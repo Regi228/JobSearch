@@ -5,6 +5,9 @@ import AuthService from '../../../services/auth';
 import { saveJob } from '../../../services/API';
 
 export default function FavoriteButton({ type, data, isMobile }) {
+  if ( !AuthService.loggedIn() ) {
+    return null;
+  }
   // Return conditions
   const isJob = type === 'job';
   const isInactiveJob = isJob && data.status !== 'Active';

@@ -1,0 +1,61 @@
+import PropTypes from 'prop-types';
+import ChoiceTag from '../../ChoiceTag';
+import TypeaheadDropdown from '../../FormInput/TypeaheadDropdown';
+import { skills as skillChoices } from '../../../utils/skillHierarchyMap';
+
+export default function EditSkillsForm({ skills, handleChange }) {
+  const splitSkills = skills.split(', ');
+
+  function onChange(inputName, newValues) {
+    // Handle change expects event object, make fake one
+    const fakeEvent = {
+      target: {
+        name: inputName,
+        value: newValues.join(', '),
+      },
+    };
+    handleChange(fakeEvent);
+  }
+
+  const inputHeight = 'h-24 ';
+  const baseStyles = 'w-100 xs:w-120 sm:w-140 border-lightGray border-2 border-solid rounded-2xl p-4 xs:text-lg ' + inputHeight;
+  return <>
+    { renderChosen(splitSkills, onChange) }
+    <TypeaheadDropdown
+      type='typeahead'
+      dropdownType='tags'
+      name='primarySkills'
+      placeholder='Add/Remove Skills'
+      choices={skillChoices}
+      currentChosen={splitSkills}
+      onChange={onChange}
+      baseStyles={baseStyles}
+      inputHeight={inputHeight}
+    />
+  </>
+}
+
+EditSkillsForm.propTypes = {
+  skills: PropTypes.string.isRequired,
+  handleChange: PropTypes.func.isRequired,
+}
+
+function renderChosen(skills, onChange) {
+  return (
+    <div className='flex flex-wrap mt-4 mb-16 w-full'>
+      {skills.length > 0 ? skills.map(skill => {
+        function handleClick() {
+          onChange('primarySkills', skills.filter(s => s !== skill))
+        }
+        return (
+          <ChoiceTag
+            key={skill}
+            label={skill}
+            isActive={true}
+            handleClick={handleClick}
+          />
+        )
+      }) : <p className='text-blue text-md'>No skills selected</p>}
+    </div>
+  )
+}

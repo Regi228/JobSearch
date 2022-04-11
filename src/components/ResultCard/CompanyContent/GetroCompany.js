@@ -61,8 +61,8 @@ function DesktopContent({ data }) {
         id='middle-row'
         className='flex justify-between'
       >
-        <p className='w-1/4 hidden md:block '>{locationString}</p>
-        <div className='w-40% flex'>
+        <p className='w-1/3 hidden md:block '>{locationString}</p>
+        <div className='w-1/3 flex'>
           <img
             src={jobIcon}
             alt='job icon'
