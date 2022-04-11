@@ -55,6 +55,7 @@ function renderChoices(choices, currentChosen, isOpen, handleClick) {
 export default function Dropdown(props) {
   const { 
     baseStyles, 
+    marginBottom,
     choices, 
     currentChosen, 
     inputHeight,
@@ -103,11 +104,13 @@ export default function Dropdown(props) {
     return ''
   }
 
+  let containerStyles = 'flex items-center relative h-20 w-full ';
+  containerStyles += marginBottom ? marginBottom : 'mb-16 ';
   return (
     <div 
       id={name}
       ref={menuRef}
-      className={'flex items-center relative mb-16 h-20 w-full'}
+      className={containerStyles}
     >
       <div
         className={baseStyles + inputHeight + 'text-blue mb-0 flex items-center cursor-pointer'}
@@ -131,5 +134,6 @@ Dropdown.propTypes = {
   onChange: PropTypes.func.isRequired,
   placeholder: PropTypes.string.isRequired,
   baseStyles: PropTypes.string.isRequired,
+  marginBottom: PropTypes.string,
   inputHeight: PropTypes.string.isRequired
 }
