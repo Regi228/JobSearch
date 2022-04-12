@@ -1,7 +1,6 @@
 import axios from 'axios';
 import * as ROUTES from '../routes';
 
-// TODO: Fill in API details
 const API = axios.create({
   baseURL: 'http://intulsadev.com:5000'
 });
@@ -23,6 +22,21 @@ API.interceptors.request.use(
 export default API;
 
 /* FETCH FUNCTIONS */
+export async function getCandidateById(id) {
+  const { data } = await API.get(ROUTES.APIcandidates, {
+    params: {
+      id
+    }
+  });
+  return data.candidate;
+}
+
+export async function updateCandidate(newData, id) { // id is optional, if no id is passed it will update the user attached to the auth token
+  const body = id ? { id, ...newData } : newData;
+  const { data } = await API.post(ROUTES.APIcandidateUpdate, body);
+  return data.result;
+}
+
 export async function getCompanies(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [

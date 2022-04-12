@@ -10,6 +10,7 @@ import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
 import { getJobById, getCompanyById } from '../../services/API';
 import { CandidateContext } from '../../services/CandidateContext';
+import ApplyModal from '../../components/ApplyModal';
 import ResultContainer from '../../components/ResultContainer';
 import ReferralSearch from '../../components/ReferralSearch';
 import LoadingSpinner from '../../components/LoadingSpinner';
@@ -42,6 +43,7 @@ export default function CareerPage() {
   const { id } = useParams();
   const [careerData, setCareerData] = useState({});
   const [recommendedCandidates, setRecommendedCandidates] = useState([]);
+  const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(async () => {
     const career = await getJobById(id);
@@ -70,14 +72,19 @@ export default function CareerPage() {
 
   if ( !careerData.id ) { return <LoadingSpinner /> }
   return (
-    <>
+    <section className='pr-20'>
+      <ApplyModal
+        isOpen={modalOpen}
+        setIsOpen={setModalOpen}
+        jobId={'1'}
+      />
       {/* Header */}
       <div className='flex items-start'>
         <CareerIcon className='w-90 h-80 object-contain mr-20' />
         <div className='grow'>
           <div className='flex items-center mb-8'>
             <h2 className='grow text-h2 font-bold'>{careerData.title}</h2>
-            { renderEditOrApplyIcon(careerData, role) }
+            { renderEditOrApplyIcon(careerData, role, setModalOpen) }
           </div>
           <div className={headerRowStyles}>
             <BsBuilding
@@ -115,7 +122,7 @@ export default function CareerPage() {
       <p className='text-xl mb-28'>{ salaryString }</p>
       { renderAboutCompanySection(careerData, role) }
       { renderApplicantSection(recommendedCandidates, role) }
-    </>
+    </section>
   )
 }
 
@@ -167,8 +174,13 @@ function renderApplicantSection(recommendedCandidates, role) {
   </>)
 }
 
-function renderEditOrApplyIcon(careerData, role) {
+function renderEditOrApplyIcon(careerData, role, setModalOpen) {
   const isOwner = AuthService.getProfile().id === careerData.owner;
+
+  function openModal() {
+    setModalOpen(true);
+  }
+  
   if (role === 'coordinator' || isOwner) {
     return (
       <Link to={`/careers/edit/${careerData.id}`}>
@@ -177,12 +189,13 @@ function renderEditOrApplyIcon(careerData, role) {
     )
   } else if (role === 'candidate') {
     return (
-      <Link to={`/careers/apply/${careerData.id}`}> {/* TODO: Point to correct place */}
-        <button className='flex items-center justify-evenly h-20 w-45 px-3 bg-blue rounded-2xl'>
-          <span className='text-white text-lg font-bold'>Apply</span>
-          <RiShareBoxLine className='h-10 w-10 fill-white' />
-        </button>
-      </Link>
+      <button 
+        className='flex items-center justify-evenly h-20 w-45 px-3 bg-blue rounded-2xl'
+        onClick={openModal}
+      >
+        <span className='text-white text-lg font-bold'>Apply</span>
+        <RiShareBoxLine className='h-10 w-10 fill-white' />
+      </button>
     )
   } else {
     return null;
