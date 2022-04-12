@@ -149,7 +149,8 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
           >
             <div className='flex justify-evenly w-full pb-20'>
               <div>
-                <p className='text-h6 text-blue font-semibold mt-6 mb-2'>Info</p>
+                <p className='text-h6 text-blue font-semibold mt-6 mb-2'>Personal</p>
+                <p className='text-h6 text-blue font-semibold mb-2'>Info</p>
                 <label htmlFor='firstname'>
                   <p className={labelStyles}>First Name</p>
                   <input
@@ -196,7 +197,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={applicationObject.willRelocate}
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
-                    required
                   />
                 </label>
                 <label htmlFor='referral'>
@@ -207,7 +207,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={applicationObject.referral}
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
-                    required
                   />
                 </label>
                 <label htmlFor='newResume'>
@@ -234,7 +233,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={ applicationObject.ethnicity }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
-                    required
                   />
                 </label>
                 <label htmlFor='gender'>
@@ -245,7 +243,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={ applicationObject.gender }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
-                    required
                   />
                 </label>
                 <label htmlFor='workAuthorized'>
@@ -256,7 +253,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={ applicationObject.workAuthorized }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
-                    required
                   />
                 </label>
                 <label htmlFor='locatedInUS'>
@@ -267,7 +263,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={ applicationObject.locatedInUS }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
-                    required
                   />
                 </label>
                 <label htmlFor='veteran'>
@@ -278,7 +273,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={ applicationObject.veteran }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
-                    required
                   />
                 </label>
                 <label htmlFor='disabilityChoice'>
@@ -289,7 +283,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={ applicationObject.disabilityChoice }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
-                    required
                   />
                 </label>
                 <label htmlFor='disabilities'>
@@ -332,6 +325,7 @@ function BetterDropdown({ inputStyles, name, choices, currentChosen, handleChang
       name={ name }
       onChange={ handleChange }
       multiple={ !!multiselect }
+      required
     >
       {/* Placeholder Option */}
       <option
