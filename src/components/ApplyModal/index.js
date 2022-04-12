@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Modal from 'react-modal';
 import PropTypes from 'prop-types';
+import PhoneInput from 'react-phone-number-input/input'
 import AuthService from '../../services/auth';
 import { getCandidateById } from '../../services/API';
 
@@ -51,6 +52,10 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   function handleInputChange(e) {
     const { name, value } = e.target;
     setApplicationObject({ ...applicationObject, [name]: value });
+  }
+
+  function handlePhoneInputChange(value) {
+    setApplicationObject({ ...applicationObject, phone: value });
   }
   
   const labelStyles = 'text-lg font-semibold font-spaceGrotesk mt-4 ';
@@ -118,15 +123,14 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                 </label>
                 <label htmlFor='phone'>
                   <p className={labelStyles}>Phone</p>
-                  <input
-                    type='text'
+                  <PhoneInput
+                    country="US"
                     name='phone'
-                    id='phone'
-                    placeholder='(555) 555-5555'
-                    value={applicationObject.phone}
-                    onChange={handleInputChange}
+                    international
+                    withCountryCallingCode
                     className={inputStyles}
-                  />
+                    value={applicationObject.phone}
+                    onChange={handlePhoneInputChange}/>
                 </label>
                 <label htmlFor='referral'>
                   <p className={labelStyles}>Referred By</p>
@@ -290,7 +294,7 @@ const defaultState = {
   lastname: '',
   phone: '',
   willingToRelocate: 'Yes',
-  referral: jobReferralChoices[0],
+  referral: '',
   resumeFile: '',
   race: 'Prefer Not To Answer',
   gender: 'Prefer Not To Answer',
