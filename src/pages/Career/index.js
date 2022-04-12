@@ -43,6 +43,7 @@ export default function CareerPage() {
   const { id } = useParams();
   const [careerData, setCareerData] = useState({});
   const [recommendedCandidates, setRecommendedCandidates] = useState([]);
+  const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(async () => {
     const career = await getJobById(id);
@@ -73,8 +74,8 @@ export default function CareerPage() {
   return (
     <section className='pr-20'>
       <ApplyModal
-        isOpen={true}
-        setIsOpen={() => {}}
+        isOpen={modalOpen}
+        setIsOpen={setModalOpen}
         jobId={'1'}
       />
       {/* Header */}
@@ -83,7 +84,7 @@ export default function CareerPage() {
         <div className='grow'>
           <div className='flex items-center mb-8'>
             <h2 className='grow text-h2 font-bold'>{careerData.title}</h2>
-            { renderEditOrApplyIcon(careerData, role) }
+            { renderEditOrApplyIcon(careerData, role, setModalOpen) }
           </div>
           <div className={headerRowStyles}>
             <BsBuilding
@@ -173,8 +174,13 @@ function renderApplicantSection(recommendedCandidates, role) {
   </>)
 }
 
-function renderEditOrApplyIcon(careerData, role) {
+function renderEditOrApplyIcon(careerData, role, setModalOpen) {
   const isOwner = AuthService.getProfile().id === careerData.owner;
+
+  function openModal() {
+    setModalOpen(true);
+  }
+  
   if (role === 'coordinator' || isOwner) {
     return (
       <Link to={`/careers/edit/${careerData.id}`}>
@@ -183,7 +189,10 @@ function renderEditOrApplyIcon(careerData, role) {
     )
   } else if (role === 'candidate') {
     return (
-      <button className='flex items-center justify-evenly h-20 w-45 px-3 bg-blue rounded-2xl'>
+      <button 
+        className='flex items-center justify-evenly h-20 w-45 px-3 bg-blue rounded-2xl'
+        onClick={openModal}
+      >
         <span className='text-white text-lg font-bold'>Apply</span>
         <RiShareBoxLine className='h-10 w-10 fill-white' />
       </button>

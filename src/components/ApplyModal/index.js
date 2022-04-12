@@ -36,6 +36,14 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     }
   }, []);
 
+  useEffect(() => {
+    if ( isOpen ) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+  }, [ isOpen ]);
+
   function toggleModal() {
     setIsOpen(isOpen => !isOpen);
   }
@@ -45,10 +53,8 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     setApplicationObject({ ...applicationObject, [name]: value });
   }
   
-  const labelStyles = 'text-lg font-semibold font-spaceGrotesk ';
-  const inputStyles = 'block w-90 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 disabled:bg-lightGray disabled:cursor-not-allowed ';
-  // const inputHeight = 'h-16 ';
-  // const marginBottom = 'mb-4 ';
+  const labelStyles = 'text-lg font-semibold font-spaceGrotesk mt-4 ';
+  const inputStyles = 'block w-90 h-16 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 cursor-pointer disabled:bg-lightGray disabled:cursor-not-allowed ';
   jobId;
   console.log('applicationObject: ', applicationObject);
   // Don't allow user to list disabilities if they didn't chose to disclose them
@@ -57,7 +63,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     <Modal
       id='apply_modal'
       isOpen={isOpen}
-      className='w-300 bg-white border-lightGray border-2 border-solid rounded-2xl absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 py-10 '
+      className='w-300 h-80% bg-white overflow-y-hidden border-lightGray border-2 border-solid rounded-2xl absolute relative top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 '
       closeTimeoutMS={150}
       contentLabel='Job Apply Form'
       shouldCloseOnOverlayClick={true}
@@ -66,140 +72,148 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
         labelledby: 'heading',
         describedby: 'fulldescription'
       }}>
-      <h2 
-        id='heading'
-        className='text-h2 text-blue font-bold font-spaceGrotesk text-center'  
-      >Apply</h2>
-      <div 
-        id='fulldescription' 
-        tabIndex='0' 
-        role='document'
-      >
-        <form className='flex flex-col items-center px-10 mt-10'>
-          <div className='flex justify-evenly w-full pb-20'>
-            <div>
-              <p className='text-h6 text-blue font-semibold mt-6 mb-2'>Info</p>
-              <label htmlFor='firstname'>
-                <p className={labelStyles}>First Name</p>
-                <input
-                  type='text'
-                  name='firstname'
-                  id='firstname'
-                  placeholder='First Name'
-                  value={applicationObject.firstname}
-                  onChange={handleInputChange}
-                  className={inputStyles}
-                />
-              </label>
-              <label htmlFor='lastname'>
-                <p className={labelStyles}>Last Name</p>
-                <input
-                  type='text'
-                  name='lastname'
-                  id='lastname'
-                  placeholder='Last Name'
-                  value={applicationObject.lastname}
-                  onChange={handleInputChange}
-                  className={inputStyles}
-                />
-              </label>
-              <label htmlFor='phone'>
-                <p className={labelStyles}>Phone</p>
-                <input
-                  type='text'
-                  name='phone'
-                  id='phone'
-                  placeholder='(555) 555-5555'
-                  value={applicationObject.phone}
-                  onChange={handleInputChange}
-                  className={inputStyles}
-                />
-              </label>
-              <label htmlFor='referral'>
-                <p className={labelStyles}>Referred By</p>
-                <BetterDropdown
-                  name='referral'
-                  choices={jobReferralChoices}
-                  currentChosen={applicationObject.referral}
-                  handleChange={ handleInputChange }
-                  inputStyles={ inputStyles }
-                />
-              </label>
-              <label htmlFor='willingToRelocate'>
-                <p className={labelStyles}>Willing to Relocate?</p>
-                <BetterDropdown
-                  name='willingToRelocate'
-                  choices={['Yes', 'No']}
-                  currentChosen={applicationObject.willingToRelocate}
-                  handleChange={ handleInputChange }
-                  inputStyles={ inputStyles }
-                />
-              </label>
+      <div className='h-full scrollbar-minimal overflow-y-scroll py-10'>
+        <button 
+          onClick={toggleModal}
+          className='absolute top-0 right-4 p-4 text-h6 font-bold text-lightGray hover:text-lightGray-hover cursor-pointer'
+        >
+        X
+        </button>
+        <h2 
+          id='heading'
+          className='text-h2 text-blue font-bold font-spaceGrotesk text-center'  
+        >Apply</h2>
+        <div 
+          id='fulldescription' 
+          tabIndex='0' 
+          role='document'
+        >
+          <form className='flex flex-col items-center px-10 mt-10'>
+            <div className='flex justify-evenly w-full pb-20'>
+              <div>
+                <p className='text-h6 text-blue font-semibold mt-6 mb-2'>Info</p>
+                <label htmlFor='firstname'>
+                  <p className={labelStyles}>First Name</p>
+                  <input
+                    type='text'
+                    name='firstname'
+                    id='firstname'
+                    placeholder='First Name'
+                    value={applicationObject.firstname}
+                    onChange={handleInputChange}
+                    className={inputStyles}
+                  />
+                </label>
+                <label htmlFor='lastname'>
+                  <p className={labelStyles}>Last Name</p>
+                  <input
+                    type='text'
+                    name='lastname'
+                    id='lastname'
+                    placeholder='Last Name'
+                    value={applicationObject.lastname}
+                    onChange={handleInputChange}
+                    className={inputStyles}
+                  />
+                </label>
+                <label htmlFor='phone'>
+                  <p className={labelStyles}>Phone</p>
+                  <input
+                    type='text'
+                    name='phone'
+                    id='phone'
+                    placeholder='(555) 555-5555'
+                    value={applicationObject.phone}
+                    onChange={handleInputChange}
+                    className={inputStyles}
+                  />
+                </label>
+                <label htmlFor='referral'>
+                  <p className={labelStyles}>Referred By</p>
+                  <BetterDropdown
+                    name='referral'
+                    choices={jobReferralChoices}
+                    currentChosen={applicationObject.referral}
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                  />
+                </label>
+                <label htmlFor='willingToRelocate'>
+                  <p className={labelStyles}>Willing to Relocate?</p>
+                  <BetterDropdown
+                    name='willingToRelocate'
+                    choices={['Yes', 'No']}
+                    currentChosen={applicationObject.willingToRelocate}
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                  />
+                </label>
+              </div>
+              <div>
+                <p className='text-h6 text-blue font-semibold mt-6'>Voluntary</p>
+                <p className='text-h6 text-blue font-semibold mb-3'>Self-Identification</p>
+                <label htmlFor='ethnicity'>
+                  <p className={labelStyles}>Ethnicity</p>
+                  <BetterDropdown
+                    name='ethnicity'
+                    choices={ ethnicityChoices }
+                    currentChosen={ applicationObject.gender }
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                  />
+                </label>
+                <label htmlFor='gender'>
+                  <p className={labelStyles}>Gender</p>
+                  <BetterDropdown
+                    name='gender'
+                    choices={ [ 'Prefer Not To Answer', 'Male', 'Female', 'Non-Binary', 'Other' ] }
+                    currentChosen={ applicationObject.gender }
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                  />
+                </label>
+                <label htmlFor='USworkAuth'>
+                  <p className={labelStyles}>Authorized to work in U.S.</p>
+                  <BetterDropdown
+                    name='USworkAuth'
+                    choices={ [ 'Yes', 'No' ] }
+                    currentChosen={ applicationObject.USworkAuth }
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                  />
+                </label>
+                <label htmlFor='disabilityChoice'>
+                  <p className={labelStyles}>Disabilities</p>
+                  <BetterDropdown
+                    name='disabilityChoice'
+                    choices={ [ 'Prefer Not To Answer', 'Yes (list below)', 'None' ] }
+                    currentChosen={ applicationObject.disabilityChoice }
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                  />
+                </label>
+                <label htmlFor='disabilities'>
+                  <input
+                    type='text'
+                    name='disabilities'
+                    id='disabilities'
+                    placeholder='List Disabilities Here'
+                    value={applicationObject.disabilities}
+                    onChange={handleInputChange}
+                    className={inputStyles}
+                    disabled={disableDisabilityTextInput}
+                  />
+                </label>
+              </div>
             </div>
-            <div>
-              <p className='text-h6 text-blue font-semibold mt-6'>Voluntary</p>
-              <p className='text-h6 text-blue font-semibold mb-3'>Self-Identification</p>
-              <label htmlFor='ethnicity'>
-                <p className={labelStyles}>Ethnicity</p>
-                <BetterDropdown
-                  name='ethnicity'
-                  choices={ ethnicityChoices }
-                  currentChosen={ applicationObject.gender }
-                  handleChange={ handleInputChange }
-                  inputStyles={ inputStyles }
-                />
-              </label>
-              <label htmlFor='gender'>
-                <p className={labelStyles}>Gender</p>
-                <BetterDropdown
-                  name='gender'
-                  choices={ [ 'Prefer Not To Answer', 'Male', 'Female', 'Non-Binary', 'Other' ] }
-                  currentChosen={ applicationObject.gender }
-                  handleChange={ handleInputChange }
-                  inputStyles={ inputStyles }
-                />
-              </label>
-              <label htmlFor='USworkAuth'>
-                <p className={labelStyles}>Authorized to work in U.S.</p>
-                <BetterDropdown
-                  name='USworkAuth'
-                  choices={ [ 'Yes', 'No' ] }
-                  currentChosen={ applicationObject.USworkAuth }
-                  handleChange={ handleInputChange }
-                  inputStyles={ inputStyles }
-                />
-              </label>
-              <label htmlFor='disabilityChoice'>
-                <p className={labelStyles}>Disabilities</p>
-                <BetterDropdown
-                  name='disabilityChoice'
-                  choices={ [ 'Prefer Not To Answer', 'Yes (list below)', 'None' ] }
-                  currentChosen={ applicationObject.disabilityChoice }
-                  handleChange={ handleInputChange }
-                  inputStyles={ inputStyles }
-                />
-              </label>
-              <label htmlFor='disabilities'>
-                <input
-                  type='text'
-                  name='disabilities'
-                  id='disabilities'
-                  placeholder='List Disabilities Here'
-                  value={applicationObject.disabilities}
-                  onChange={handleInputChange}
-                  className={inputStyles}
-                  disabled={disableDisabilityTextInput}
-                />
-              </label>
-            </div>
-          </div>
-          <button
-            type='submit'
-            className='w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2'
-          >
+            <button
+              type='submit'
+              className='w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2'
+            >
             Send
-          </button>
-        </form>
+            </button>
+          </form>
+        </div>
       </div>
     </Modal>
   );
