@@ -301,7 +301,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
             </div>
             <button
               type='submit'
-              className='w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2'
+              className='w-80 text-lg bg-blue font-semibold text-white rounded-2xl px-4 py-4 mt-2 font-spaceGrotesk'
             >
             Send
             </button>
