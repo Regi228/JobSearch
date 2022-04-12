@@ -6,10 +6,12 @@ import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { getCompanies, getJobs } from '../../../services/API';
 import { jobFilterObject } from '../../../utils/filterObjects';
+import useLocationChange, { clearPersistedState } from '../../../hooks/useLocationChange';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
 
 export default function CandidateDashboard() {
+  useLocationChange(() => clearPersistedState('activeTab')); // Clear activeTab when route changes
   const [activeTab, setActiveTab] = useActiveTabState('jobs');
   const [dataObj, setDataObj] = useState({
     jobs: [],
