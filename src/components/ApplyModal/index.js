@@ -147,7 +147,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
             className='flex flex-col items-center px-10 mt-10'
             onSubmit={handleSubmit}
           >
-            <div className='flex justify-evenly w-full pb-20'>
+            <div className='flex justify-around w-full pb-20'>
               <div>
                 <p className='text-h6 text-blue font-semibold mt-6 mb-2'>Personal</p>
                 <p className='text-h6 text-blue font-semibold mb-2'>Info</p>
