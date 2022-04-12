@@ -3,7 +3,7 @@ import Modal from 'react-modal';
 import PropTypes from 'prop-types';
 import PhoneInput from 'react-phone-number-input/input'
 import AuthService from '../../services/auth';
-import { getCandidateById } from '../../services/API';
+import { getCandidateById, updateCandidate } from '../../services/API';
 
 Modal.setAppElement('#root');
 
@@ -66,8 +66,9 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
       }
     }
     if ( Object.keys(valuesToUpdate).length > 0 ) {
-      console.log('valuesToUpdate: ', valuesToUpdate);
-      // TODO: API: Update candidate profile
+      console.log('Updating user with new values:', valuesToUpdate);
+      updateCandidate(valuesToUpdate) // Using .then vs await since the response isn't needed for functionality, no need to wait for it
+        .then(res => console.log('Updated user: ', res));
     }
     // Format object for API
     const formattedObject = { ...applicationObject };
