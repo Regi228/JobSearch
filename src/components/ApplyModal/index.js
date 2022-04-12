@@ -20,6 +20,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
         race: 'White/Caucasian',
         gender: 'Decline',
         citizen: 'Yes',
+        disabilities: ''
       }
       if ( mockExtendedCandidateData.willingToRelocate === 'true' ) {
         mockExtendedCandidateData.willingToRelocate = 'Yes';
@@ -46,11 +47,13 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   }
   
   const labelStyles = 'text-xl font-semibold font-spaceGrotesk ';
-  const inputStyles = 'w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 ';
+  const inputStyles = 'block w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 disabled:bg-lightGray disabled:cursor-not-allowed ';
   const inputHeight = 'h-16 ';
   const marginBottom = 'mb-4 ';
   jobId;
   console.log('applicationObject: ', applicationObject);
+  // Don't allow user to list disabilities if they didn't chose to disclose them
+  const disableDisabilityTextInput = applicationObject.disabilityChoice !== 'Yes (list below)';
   return (
     <Modal
       id='apply_modal'
@@ -183,26 +186,26 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                   baseStyles={inputStyles}
                 />
               </label>
-              <label htmlFor='disability'>
+              <label htmlFor='disabilityChoice'>
                 <p className={labelStyles}>Disabilities</p>
-                <Dropdown
-                  type='single-select'
-                  name='disability'
-                  id='disability'
-                  choices={['a', 'b', 'c']}
-                  currentChosen={['a']}
-                  inputHeight={inputHeight}
-                  marginBottom={marginBottom}
-                  baseStyles={inputStyles}
+                <BetterDropdown
+                  name='disabilityChoice'
+                  choices={ [ 'Yes (list below)', 'None', 'Decline to Answer'] }
+                  currentChosen={ '' }
+                  handleChange={ handleInputChange }
+                  inputStyles={ inputStyles }
                 />
               </label>
-              <label htmlFor='better'>
-                <p className={labelStyles}>Better</p>
-                <BetterDropdown
-                  inputStyles={inputStyles}
-                  name='better'
-                  choices={ [ 'Good', 'Better', 'Best'] }
-                  currentChosen={ '' }
+              <label htmlFor='disabilities'>
+                <input
+                  type='text'
+                  name='disabilities'
+                  id='disabilities'
+                  placeholder='List Disabilities Here'
+                  value={applicationObject.disabilities}
+                  onChange={handleInputChange}
+                  className={inputStyles}
+                  disabled={disableDisabilityTextInput}
                 />
               </label>
             </div>
@@ -225,16 +228,13 @@ ApplyModal.propTypes = {
   jobId: PropTypes.string.isRequired
 }
 
-function BetterDropdown({ inputStyles, name, choices, currentChosen, }) { //  handleChange
-  function handleChange(e) {
-    console.log(e.target.name, e.target.value);
-  }
-
+function BetterDropdown({ inputStyles, name, choices, currentChosen, handleChange, multiselect }) { 
   return (
     <select 
       className={ inputStyles + 'bg-white' }
       name={ name }
       onChange={ handleChange }
+      multiple={ !!multiselect }
     >
       {/* Placeholder Option */}
       <option
@@ -265,6 +265,8 @@ BetterDropdown.propTypes = {
   name: PropTypes.string.isRequired,
   choices: PropTypes.array.isRequired,
   currentChosen: PropTypes.string.isRequired,
+  handleChange: PropTypes.func.isRequired,
+  multiselect: PropTypes.bool
 }
 
 const jobReferralChoices = [
@@ -285,5 +287,6 @@ const defaultState = {
   race: '',
   gender: '',
   citizen: '',
+  disabilityChoice: '',
   disabilities: ''
 }
