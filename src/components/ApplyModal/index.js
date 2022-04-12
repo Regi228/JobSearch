@@ -9,6 +9,7 @@ Modal.setAppElement('#root');
 
 export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   const { user_id } = AuthService.getProfile();
+  const [originalObject, setOriginalObject] = useState({});
   const [applicationObject, setApplicationObject] = useState(defaultState);
   const [useExistingResume, setUseExistingResume] = useState(false);
 
@@ -16,10 +17,8 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     try {
       const profileFromAPI = await getCandidateById(user_id);
       const mockExtendedCandidateData = {
-        phone: '572-455-6846',
-        race: 'White/Caucasian',
-        gender: 'Decline',
-        USworkAuth: 'Yes',
+        ethnicity: 'White/Caucasian',
+        workAuthorized: 'Yes',
         disabilities: ''
       }
       if ( mockExtendedCandidateData.willRelocate === 'true' ) {
@@ -27,15 +26,23 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
       } else {
         mockExtendedCandidateData.willRelocate = 'No';
       }
+      if ( profileFromAPI.customInt6 === 'true' ) {
+        mockExtendedCandidateData.locatedInUS = 'Yes';
+      } else {
+        mockExtendedCandidateData.locatedInUS = 'No';
+      }
       // If resume exists, select "Use Existing Resume" checkbox by default
       if ( profileFromAPI.resume ) {
         setUseExistingResume(true);
       }
-      setApplicationObject({ 
+      const stateObject = { 
         ...applicationObject,
         ...profileFromAPI, 
         ...mockExtendedCandidateData,
-      });
+      };
+
+      setOriginalObject(stateObject);
+      setApplicationObject(stateObject);
     } catch(e) {
       console.log('error', e);
     }
@@ -48,6 +55,45 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
       document.body.style.overflow = 'unset';
     }
   }, [ isOpen ]);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    // Check if any values have changed, update user with new values if so
+    const valuesToUpdate = {};
+    for ( let key in applicationObject ) {
+      if ( applicationObject[key] !== originalObject[key] ) {
+        valuesToUpdate[key] = applicationObject[key];
+      }
+    }
+    if ( Object.keys(valuesToUpdate).length > 0 ) {
+      console.log('valuesToUpdate: ', valuesToUpdate);
+      // TODO: API: Update candidate profile
+    }
+    // Format object for API
+    const formattedObject = { ...applicationObject };
+    console.log('object at submit: ', applicationObject);
+    // Adjust relocation property to correct format
+    if ( formattedObject.willRelocate === 'Yes' ) {
+      formattedObject.willRelocate = 'true';
+    } else {
+      formattedObject.willRelocate = 'false';
+    }
+    // Adjust locatedInUS property to correct format and name
+    if ( formattedObject.locatedInUS === 'Yes' ) {
+      formattedObject.customInt6 = 'true';
+    } else {
+      formattedObject.customInt6 = 'false';
+    }
+    delete formattedObject.workAuthorized;
+    // TODO: Format disabilities
+    if ( !useExistingResume ) {
+      // TODO: API: Upload resume
+      formattedObject.resume = applicationObject.newResume.file;
+    }
+    delete formattedObject.newResume;
+
+    console.log('formatted Object: ', formattedObject);
+  }
 
   function toggleModal() {
     setIsOpen(isOpen => !isOpen);
@@ -97,7 +143,10 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
           tabIndex='0' 
           role='document'
         >
-          <form className='flex flex-col items-center px-10 mt-10'>
+          <form 
+            className='flex flex-col items-center px-10 mt-10'
+            onSubmit={handleSubmit}
+          >
             <div className='flex justify-evenly w-full pb-20'>
               <div>
                 <p className='text-h6 text-blue font-semibold mt-6 mb-2'>Info</p>
@@ -111,6 +160,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     value={applicationObject.firstname}
                     onChange={handleInputChange}
                     className={inputStyles}
+                    required
                   />
                 </label>
                 <label htmlFor='lastname'>
@@ -123,6 +173,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     value={applicationObject.lastname}
                     onChange={handleInputChange}
                     className={inputStyles}
+                    required
                   />
                 </label>
                 <label htmlFor='phone'>
@@ -134,7 +185,8 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     withCountryCallingCode
                     className={inputStyles}
                     value={applicationObject.phone}
-                    onChange={handlePhoneInputChange}/>
+                    onChange={handlePhoneInputChange}
+                    required/>
                 </label>
                 <label htmlFor='willRelocate'>
                   <p className={labelStyles}>Willing to Relocate?</p>
@@ -144,6 +196,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={applicationObject.willRelocate}
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
+                    required
                   />
                 </label>
                 <label htmlFor='referral'>
@@ -154,14 +207,15 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={applicationObject.referral}
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
+                    required
                   />
                 </label>
-                <label htmlFor='resume'>
+                <label htmlFor='newResume'>
                   <p className={labelStyles}>Resume</p>
                   { renderUseExistingResumeCheckbox( useExistingResume, setUseExistingResume) }
                   <input
                     type='file'
-                    name='resume'
+                    name='newResume'
                     placeholder='Resume'
                     className={inputStyles}
                     handleChange={ handleInputChange }
@@ -180,6 +234,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={ applicationObject.ethnicity }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
+                    required
                   />
                 </label>
                 <label htmlFor='gender'>
@@ -190,26 +245,40 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={ applicationObject.gender }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
+                    required
                   />
                 </label>
-                <label htmlFor='customInt6'>
+                <label htmlFor='workAuthorized'>
                   <p className={labelStyles}>Authorized to work in U.S.</p>
                   <BetterDropdown
-                    name='customInt6'
+                    name='workAuthorized'
                     choices={ [ 'Yes', 'No' ] }
-                    currentChosen={ applicationObject.customInt6 }
+                    currentChosen={ applicationObject.workAuthorized }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
+                    required
                   />
                 </label>
-                <label htmlFor='customInt6'>
-                  <p className={labelStyles}>U.S. Veteran</p>
+                <label htmlFor='locatedInUS'>
+                  <p className={labelStyles}>Located in U.S.</p>
                   <BetterDropdown
-                    name='customInt6'
-                    choices={ [ 'Prefer Not To Answer', 'Yes', 'No' ] }
-                    currentChosen={ applicationObject.customInt6 }
+                    name='locatedInUS'
+                    choices={ [ 'Yes', 'No' ] }
+                    currentChosen={ applicationObject.locatedInUS }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
+                    required
+                  />
+                </label>
+                <label htmlFor='veteran'>
+                  <p className={labelStyles}>U.S. Veteran</p>
+                  <BetterDropdown
+                    name='veteran'
+                    choices={ [ 'Prefer Not To Answer', 'Yes', 'No' ] }
+                    currentChosen={ applicationObject.veteran }
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                    required
                   />
                 </label>
                 <label htmlFor='disabilityChoice'>
@@ -220,6 +289,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     currentChosen={ applicationObject.disabilityChoice }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
+                    required
                   />
                 </label>
                 <label htmlFor='disabilities'>
@@ -322,9 +392,11 @@ const defaultState = {
   willRelocate: 'Yes',
   referral: '',
   resume: '',
-  race: 'Prefer Not To Answer',
+  newResume: {},
+  ethnicity: 'Prefer Not To Answer',
   gender: 'Prefer Not To Answer',
-  USworkAuth: '',
+  locatedInUS: '',
+  workAuthorized: '',
   disabilityChoice: 'Prefer Not To Answer',
   disabilities: ''
 }
