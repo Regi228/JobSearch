@@ -1,7 +1,6 @@
 import axios from 'axios';
 import * as ROUTES from '../routes';
 
-// TODO: Fill in API details
 const API = axios.create({
   baseURL: 'http://intulsadev.com:5000'
 });
@@ -30,6 +29,12 @@ export async function getCandidateById(id) {
     }
   });
   return data.candidate;
+}
+
+export async function updateCandidate(id, data) {
+  const body = id ? { id, ...data } : data;
+  const { result } = await API.post(ROUTES.APIcandidateUpdate, body);
+  return result;
 }
 
 export async function getCompanies(filterValue, filterKey, count) {
