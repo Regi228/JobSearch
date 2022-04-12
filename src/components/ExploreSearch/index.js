@@ -91,9 +91,7 @@ export default function ExploreSearch() {
         setSearchTerm={handleSearchChange}
         marginBottom='30' />
       {/* Filters */}
-      <Filters 
-        handleFilterChange={handleFilterChange}
-        filterObject={jobFilterObject} />
+      { renderFilters(activeTab, handleFilterChange) }
       {/* Search Results */}
       <TabbedResultContainer 
         dataObj={dataProp}
@@ -101,5 +99,16 @@ export default function ExploreSearch() {
         activeTab={activeTab}
         setActiveTab={handleTabChange} />
     </div>
+  )
+}
+
+function renderFilters(activeTab, handleFilterChange) {
+  if ( activeTab !== 'jobs' ) {
+    return null;
+  }
+  return (
+    <Filters 
+      handleFilterChange={handleFilterChange}
+      filterObject={jobFilterObject} />
   )
 }
