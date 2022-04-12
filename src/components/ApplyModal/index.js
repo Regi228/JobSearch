@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import Modal from 'react-modal';
 import PropTypes from 'prop-types';
-import Dropdown from '../FormInput/Dropdown';
 import AuthService from '../../services/auth';
 import { getCandidateById } from '../../services/API';
 
@@ -19,7 +18,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
         willingToRelocate: 'true',
         race: 'White/Caucasian',
         gender: 'Decline',
-        citizen: 'Yes',
+        USworkAuth: 'Yes',
         disabilities: ''
       }
       if ( mockExtendedCandidateData.willingToRelocate === 'true' ) {
@@ -46,10 +45,10 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     setApplicationObject({ ...applicationObject, [name]: value });
   }
   
-  const labelStyles = 'text-xl font-semibold font-spaceGrotesk ';
-  const inputStyles = 'block w-80 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 disabled:bg-lightGray disabled:cursor-not-allowed ';
-  const inputHeight = 'h-16 ';
-  const marginBottom = 'mb-4 ';
+  const labelStyles = 'text-lg font-semibold font-spaceGrotesk ';
+  const inputStyles = 'block w-90 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 disabled:bg-lightGray disabled:cursor-not-allowed ';
+  // const inputHeight = 'h-16 ';
+  // const marginBottom = 'mb-4 ';
   jobId;
   console.log('applicationObject: ', applicationObject);
   // Don't allow user to list disabilities if they didn't chose to disclose them
@@ -118,80 +117,64 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
               </label>
               <label htmlFor='referral'>
                 <p className={labelStyles}>Referred By</p>
-                <Dropdown
-                  type='single-select'
+                <BetterDropdown
                   name='referral'
-                  id='referral'
-                  placeholder='Choose One...'
                   choices={jobReferralChoices}
                   currentChosen={applicationObject.referral}
-                  inputHeight={inputHeight}
-                  marginBottom='mb-0'
-                  baseStyles={inputStyles}
+                  handleChange={ handleInputChange }
+                  inputStyles={ inputStyles }
                 />
               </label>
               <label htmlFor='willingToRelocate'>
-                <p className={labelStyles}>Can Relocate?</p>
-                <Dropdown
-                  type='single-select'
-                  name='race'
-                  id='race'
+                <p className={labelStyles}>Willing to Relocate?</p>
+                <BetterDropdown
+                  name='willingToRelocate'
                   choices={['Yes', 'No']}
                   currentChosen={applicationObject.willingToRelocate}
-                  inputHeight={inputHeight}
-                  marginBottom='mb-0'
-                  baseStyles={inputStyles}
+                  handleChange={ handleInputChange }
+                  inputStyles={ inputStyles }
                 />
               </label>
             </div>
             <div>
               <p className='text-h6 text-blue font-semibold mt-6'>Voluntary</p>
               <p className='text-h6 text-blue font-semibold mb-3'>Self-Identification</p>
-              <label htmlFor='race'>
-                <p className={labelStyles}>Race</p>
-                <Dropdown
-                  type='single-select'
-                  name='race'
-                  id='race'
-                  choices={['a', 'b', 'c']}
-                  currentChosen={['a']}
-                  inputHeight={inputHeight}
-                  marginBottom={marginBottom}
-                  baseStyles={inputStyles}
+              <label htmlFor='ethnicity'>
+                <p className={labelStyles}>Ethnicity</p>
+                <BetterDropdown
+                  name='ethnicity'
+                  choices={ ethnicityChoices }
+                  currentChosen={ applicationObject.gender }
+                  handleChange={ handleInputChange }
+                  inputStyles={ inputStyles }
                 />
               </label>
               <label htmlFor='gender'>
                 <p className={labelStyles}>Gender</p>
-                <Dropdown
-                  type='single-select'
+                <BetterDropdown
                   name='gender'
-                  id='gender'
-                  choices={['a', 'b', 'c']}
-                  currentChosen={['a']}
-                  inputHeight={inputHeight}
-                  marginBottom={marginBottom}
-                  baseStyles={inputStyles}
+                  choices={ [ 'Prefer Not To Answer', 'Male', 'Female', 'Non-Binary', 'Other' ] }
+                  currentChosen={ applicationObject.gender }
+                  handleChange={ handleInputChange }
+                  inputStyles={ inputStyles }
                 />
               </label>
-              <label htmlFor='citizen'>
-                <p className={labelStyles}>US Citizen</p>
-                <Dropdown
-                  type='single-select'
-                  name='citizen'
-                  id='citizen'
-                  choices={['a', 'b', 'c']}
-                  currentChosen={['a']}
-                  inputHeight={inputHeight}
-                  marginBottom={marginBottom}
-                  baseStyles={inputStyles}
+              <label htmlFor='USworkAuth'>
+                <p className={labelStyles}>Authorized to work in U.S.</p>
+                <BetterDropdown
+                  name='USworkAuth'
+                  choices={ [ 'Yes', 'No' ] }
+                  currentChosen={ applicationObject.USworkAuth }
+                  handleChange={ handleInputChange }
+                  inputStyles={ inputStyles }
                 />
               </label>
               <label htmlFor='disabilityChoice'>
                 <p className={labelStyles}>Disabilities</p>
                 <BetterDropdown
                   name='disabilityChoice'
-                  choices={ [ 'Yes (list below)', 'None', 'Decline to Answer'] }
-                  currentChosen={ '' }
+                  choices={ [ 'Prefer Not To Answer', 'Yes (list below)', 'None' ] }
+                  currentChosen={ applicationObject.disabilityChoice }
                   handleChange={ handleInputChange }
                   inputStyles={ inputStyles }
                 />
@@ -277,6 +260,17 @@ const jobReferralChoices = [
   'Other',
 ];
 
+const ethnicityChoices = [
+  'Prefer Not To Answer',
+  'American Indian/Alaskan Native',
+  'Asian',
+  'Black or African American',
+  'Hispanic or Latino',
+  'Pacific Islander',
+  'White',
+  'Two or More Races'
+]
+
 const defaultState = {
   firstname: '',
   lastname: '',
@@ -284,9 +278,9 @@ const defaultState = {
   willingToRelocate: 'Yes',
   referral: jobReferralChoices[0],
   resumeFile: '',
-  race: '',
-  gender: '',
-  citizen: '',
-  disabilityChoice: '',
+  race: 'Prefer Not To Answer',
+  gender: 'Prefer Not To Answer',
+  USworkAuth: '',
+  disabilityChoice: 'Prefer Not To Answer',
   disabilities: ''
 }
