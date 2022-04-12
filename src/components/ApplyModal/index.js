@@ -10,22 +10,26 @@ Modal.setAppElement('#root');
 export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   const { user_id } = AuthService.getProfile();
   const [applicationObject, setApplicationObject] = useState(defaultState);
+  const [useExistingResume, setUseExistingResume] = useState(false);
 
   useEffect(async () => { // TODO: ENHANCEMENT: Store all profile data in JWT, no need for fetch call then
     try {
       const profileFromAPI = await getCandidateById(user_id);
       const mockExtendedCandidateData = {
         phone: '572-455-6846',
-        willingToRelocate: 'true',
         race: 'White/Caucasian',
         gender: 'Decline',
         USworkAuth: 'Yes',
         disabilities: ''
       }
-      if ( mockExtendedCandidateData.willingToRelocate === 'true' ) {
-        mockExtendedCandidateData.willingToRelocate = 'Yes';
+      if ( mockExtendedCandidateData.willRelocate === 'true' ) {
+        mockExtendedCandidateData.willRelocate = 'Yes';
       } else {
-        mockExtendedCandidateData.willingToRelocate = 'No';
+        mockExtendedCandidateData.willRelocate = 'No';
+      }
+      // If resume exists, select "Use Existing Resume" checkbox by default
+      if ( profileFromAPI.resume ) {
+        setUseExistingResume(true);
       }
       setApplicationObject({ 
         ...applicationObject,
@@ -132,6 +136,16 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     value={applicationObject.phone}
                     onChange={handlePhoneInputChange}/>
                 </label>
+                <label htmlFor='willRelocate'>
+                  <p className={labelStyles}>Willing to Relocate?</p>
+                  <BetterDropdown
+                    name='willRelocate'
+                    choices={['Yes', 'No']}
+                    currentChosen={applicationObject.willRelocate}
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                  />
+                </label>
                 <label htmlFor='referral'>
                   <p className={labelStyles}>Referred By</p>
                   <BetterDropdown
@@ -142,14 +156,16 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     inputStyles={ inputStyles }
                   />
                 </label>
-                <label htmlFor='willingToRelocate'>
-                  <p className={labelStyles}>Willing to Relocate?</p>
-                  <BetterDropdown
-                    name='willingToRelocate'
-                    choices={['Yes', 'No']}
-                    currentChosen={applicationObject.willingToRelocate}
+                <label htmlFor='resume'>
+                  <p className={labelStyles}>Resume</p>
+                  { renderUseExistingResumeCheckbox( useExistingResume, setUseExistingResume) }
+                  <input
+                    type='file'
+                    name='resume'
+                    placeholder='Resume'
+                    className={inputStyles}
                     handleChange={ handleInputChange }
-                    inputStyles={ inputStyles }
+                    disabled={ useExistingResume }
                   />
                 </label>
               </div>
@@ -157,11 +173,11 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                 <p className='text-h6 text-blue font-semibold mt-6'>Voluntary</p>
                 <p className='text-h6 text-blue font-semibold mb-3'>Self-Identification</p>
                 <label htmlFor='ethnicity'>
-                  <p className={labelStyles}>Ethnicity</p>
+                  <p className={labelStyles}>Race / Ethnicity</p>
                   <BetterDropdown
                     name='ethnicity'
                     choices={ ethnicityChoices }
-                    currentChosen={ applicationObject.gender }
+                    currentChosen={ applicationObject.ethnicity }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
                   />
@@ -176,12 +192,22 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                     inputStyles={ inputStyles }
                   />
                 </label>
-                <label htmlFor='USworkAuth'>
+                <label htmlFor='customInt6'>
                   <p className={labelStyles}>Authorized to work in U.S.</p>
                   <BetterDropdown
-                    name='USworkAuth'
+                    name='customInt6'
                     choices={ [ 'Yes', 'No' ] }
-                    currentChosen={ applicationObject.USworkAuth }
+                    currentChosen={ applicationObject.customInt6 }
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                  />
+                </label>
+                <label htmlFor='customInt6'>
+                  <p className={labelStyles}>U.S. Veteran</p>
+                  <BetterDropdown
+                    name='customInt6'
+                    choices={ [ 'Prefer Not To Answer', 'Yes', 'No' ] }
+                    currentChosen={ applicationObject.customInt6 }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
                   />
@@ -293,12 +319,33 @@ const defaultState = {
   firstname: '',
   lastname: '',
   phone: '',
-  willingToRelocate: 'Yes',
+  willRelocate: 'Yes',
   referral: '',
-  resumeFile: '',
+  resume: '',
   race: 'Prefer Not To Answer',
   gender: 'Prefer Not To Answer',
   USworkAuth: '',
   disabilityChoice: 'Prefer Not To Answer',
   disabilities: ''
+}
+
+function renderUseExistingResumeCheckbox(useExistingResume, setUseExistingResume) {
+  function handleChange(e) {
+    setUseExistingResume(e.target.checked);
+  }
+  return (
+    <label 
+      htmlFor='useExistingResume'
+      className='flex items-center'
+    >
+      <input
+        type='checkbox'
+        name='useExistingResume'
+        className='h-8 w-8 ml-2'
+        checked={ useExistingResume }
+        onChange={ handleChange }
+      />
+      <p className='text-md ml-2'>Use existing resume</p>
+    </label>
+  )
 }
