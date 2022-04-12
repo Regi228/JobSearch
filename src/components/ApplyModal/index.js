@@ -72,7 +72,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     }
     // Format object for API
     const formattedObject = { ...applicationObject };
-    console.log('object at submit: ', applicationObject);
     // Adjust relocation property to correct format
     if ( formattedObject.willRelocate === 'Yes' ) {
       formattedObject.willRelocate = 'true';
@@ -94,6 +93,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     delete formattedObject.newResume;
 
     console.log('formatted Object: ', formattedObject);
+    // TODO: API: Submit application
   }
 
   function toggleModal() {
