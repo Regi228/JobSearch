@@ -196,6 +196,15 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                   baseStyles={inputStyles}
                 />
               </label>
+              <label htmlFor='better'>
+                <p className={labelStyles}>Better</p>
+                <BetterDropdown
+                  inputStyles={inputStyles}
+                  name='better'
+                  choices={ [ 'Good', 'Better', 'Best'] }
+                  currentChosen={ '' }
+                />
+              </label>
             </div>
           </div>
           <button
@@ -214,6 +223,48 @@ ApplyModal.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   setIsOpen: PropTypes.func.isRequired,
   jobId: PropTypes.string.isRequired
+}
+
+function BetterDropdown({ inputStyles, name, choices, currentChosen, }) { //  handleChange
+  function handleChange(e) {
+    console.log(e.target.name, e.target.value);
+  }
+
+  return (
+    <select 
+      className={ inputStyles + 'bg-white' }
+      name={ name }
+      onChange={ handleChange }
+    >
+      {/* Placeholder Option */}
+      <option
+        value=''
+        selected={ currentChosen === '' }
+        disabled={true}
+      >
+        Choose One...
+      </option>
+      {/* Generate options from choices */}
+      {choices.map( choice => {
+        return (
+          <option 
+            key={ choice }
+            value={ choice }
+            selected={ choice === currentChosen }
+          >
+            { choice }
+          </option>
+        )
+      })}
+    </select>
+  )
+}
+
+BetterDropdown.propTypes = {
+  inputStyles: PropTypes.string.isRequired,
+  name: PropTypes.string.isRequired,
+  choices: PropTypes.array.isRequired,
+  currentChosen: PropTypes.string.isRequired,
 }
 
 const jobReferralChoices = [
