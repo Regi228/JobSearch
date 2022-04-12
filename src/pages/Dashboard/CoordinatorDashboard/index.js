@@ -9,6 +9,7 @@ import { getCompanies, getJobs } from '../../../services/API';
 import { CandidateContext } from '../../../services/CandidateContext';
 import { jobFilterObject } from '../../../utils/filterObjects';
 import { candidateFilterObject } from '../../../utils/filterObjects';
+import useLocationChange, { clearPersistedState } from '../../../hooks/useLocationChange';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
 
@@ -27,6 +28,7 @@ function renderFilters( activeTab, handleFilterChange ) {
   }
 }
 export default function CoordinatorDashboard({ userType }) {
+  useLocationChange(() => clearPersistedState('activeTab')); // Clear activeTab when route changes
   const { candidates } = useContext(CandidateContext);
   const [dataObj, setDataObj] = useState({
     jobs: [],

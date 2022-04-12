@@ -5,11 +5,13 @@ import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import { CandidateContext } from '../../../services/CandidateContext';
 import { candidateFilterObject } from '../../../utils/filterObjects';
+import useLocationChange, { clearPersistedState } from '../../../hooks/useLocationChange';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
 // TODO: import API
 
 export default function CompanyDashboard() {
+  useLocationChange(() => clearPersistedState('activeTab')); // Clear activeTab when route changes
   const [activeTab, setActiveTab] = useActiveTabState('candidates');
   const { candidates } = useContext(CandidateContext);
   const [filteredCandidates, setFilteredCandidates] = useState([]);
