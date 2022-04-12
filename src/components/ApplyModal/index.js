@@ -402,7 +402,7 @@ function renderUseExistingResumeCheckbox(useExistingResume, setUseExistingResume
   return (
     <label 
       htmlFor='useExistingResume'
-      className='flex items-center'
+      className='mt-3 mb-4 flex items-center'
     >
       <input
         type='checkbox'
