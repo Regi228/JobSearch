@@ -150,7 +150,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
           >
             <div className='flex justify-around w-full pb-20'>
               <div>
-                <p className='text-h6 text-blue font-semibold mt-6 mb-2'>Personal</p>
+                <p className='text-h6 text-blue font-semibold mt-6'>Personal</p>
                 <p className='text-h6 text-blue font-semibold mb-2'>Info</p>
                 <label htmlFor='firstname'>
                   <p className={labelStyles}>First Name</p>
@@ -403,7 +403,7 @@ function renderUseExistingResumeCheckbox(useExistingResume, setUseExistingResume
   return (
     <label 
       htmlFor='useExistingResume'
-      className='mt-3 mb-4 flex items-center'
+      className='mt-4 mb-5 flex items-center'
     >
       <input
         type='checkbox'
