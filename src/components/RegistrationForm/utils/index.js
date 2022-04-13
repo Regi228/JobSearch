@@ -1,5 +1,6 @@
 import { MdCheckCircle } from 'react-icons/md';
 import LoadingSpinner from '../../LoadingSpinner';
+import { experienceMap } from '../../../utils/dbFieldMapping';
 import API from '../../../services/API';
 
 export function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
@@ -60,7 +61,11 @@ export function formatFormObj(formObj) {
   newFormObj.roles = newFormObj.roles.join(', ');
   newFormObj.skills = newFormObj.skills.join(', ');
   newFormObj.role = 'candidate';
-
+  for(let [key, value] of Object.entries(newFormObj)) {
+    if ( newFormObj.experience === value ) {
+      newFormObj.experience = experienceMap[key];
+    }
+  }
   return newFormObj;
 }
 
