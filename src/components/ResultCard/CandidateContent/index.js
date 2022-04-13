@@ -43,7 +43,6 @@ function renderActiveOrWarm(isLooking, isWarm) {
 }
 
 export default function CandidateCardContent({ data, isMobile }) {
-  console.log(data);
   const headerWidthCalculation = 'max-w-[calc(100%_-_4rem)] ';
   const headerStyles = headerWidthCalculation + 'flex items-center text-md sm:font-bold sm:text-xl truncate mr-4 ';
   if ( isMobile ) {

@@ -92,7 +92,6 @@ export default function CoordinatorDashboard({ userType }) {
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
 
-  console.log(dataObj);
   return (
     <>
       <Stats 
