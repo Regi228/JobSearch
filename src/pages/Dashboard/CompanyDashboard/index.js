@@ -7,7 +7,6 @@ import { getCandidates } from '../../../services/API';
 import useLocationChange, { clearPersistedState } from '../../../hooks/useLocationChange';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
-// TODO: import API
 
 export default function CompanyDashboard() {
   useLocationChange(() => clearPersistedState('activeTab')); // Clear activeTab when route changes
