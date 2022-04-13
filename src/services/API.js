@@ -22,6 +22,19 @@ API.interceptors.request.use(
 export default API;
 
 /* FETCH FUNCTIONS */
+export async function getCandidates(filterValue, filterKey, count) {
+  const { data } = await API.post(ROUTES.APIcandidates, {
+    'filters': [
+      {
+        'key': filterKey || 'name',
+        'value': filterValue || ''
+      }
+    ],
+    'count': count || 5
+  });
+  return data.candidates;
+}
+
 export async function getCandidateById(id) {
   const { data } = await API.get(ROUTES.APIcandidates, {
     params: {
