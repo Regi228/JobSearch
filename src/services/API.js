@@ -119,3 +119,14 @@ export async function getSavedCompanies(id) {
   });
   return data.jobs;
 }
+
+export async function uploadResume(resumeFile) {
+  try {
+    const formData = new FormData();
+    formData.append('file', resumeFile);
+    const { data } = await API.post(ROUTES.APIupload, formData);
+    return data.file;
+  } catch(err) {
+    console.log(err);
+  }
+}
