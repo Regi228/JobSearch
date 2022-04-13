@@ -3,9 +3,16 @@ import Modal from 'react-modal';
 import PropTypes from 'prop-types';
 import PhoneInput from 'react-phone-number-input/input'
 import AuthService from '../../services/auth';
-import { getCandidateById, updateCandidate } from '../../services/API';
+import { getCandidateById } from '../../services/API';
+import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../utils/dbFieldMapping';
+import { updateCandidateIfNeeded } from './utils';
 
 Modal.setAppElement('#root');
+
+const ethnicityChoices = Object.values(ethnicityMap);
+const genderChoices = Object.values(genderMap);
+const veteranStatusChoices = Object.values(veteranStatusMap);
+const disabilityChoices = Object.values(disabilityMap);
 
 export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   const { user_id } = AuthService.getProfile();
@@ -59,17 +66,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   function handleSubmit(e) {
     e.preventDefault();
     // Check if any values have changed, update user with new values if so
-    const valuesToUpdate = {};
-    for ( let key in applicationObject ) {
-      if ( applicationObject[key] !== originalObject[key] ) {
-        valuesToUpdate[key] = applicationObject[key];
-      }
-    }
-    if ( Object.keys(valuesToUpdate).length > 0 ) {
-      console.log('Updating user with new values:', valuesToUpdate);
-      updateCandidate(valuesToUpdate) // Using .then vs await since the response isn't needed for functionality, no need to wait for it
-        .then(res => console.log('Updated user: ', res));
-    }
+    updateCandidateIfNeeded(applicationObject, originalObject);
     // Format object for API
     const formattedObject = { ...applicationObject };
     // Adjust relocation property to correct format
@@ -112,9 +109,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   const labelStyles = 'text-lg font-semibold font-spaceGrotesk mt-4 ';
   const inputStyles = 'block w-90 h-16 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 cursor-pointer disabled:bg-lightGray disabled:cursor-not-allowed ';
   jobId;
-  console.log('applicationObject: ', applicationObject);
   // Don't allow user to list disabilities if they didn't chose to disclose them
-  const disableDisabilityTextInput = applicationObject.disabilityChoice !== 'Yes (list below)';
   return (
     <Modal
       id='apply_modal'
@@ -240,7 +235,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                   <p className={labelStyles}>Gender</p>
                   <BetterDropdown
                     name='gender'
-                    choices={ [ 'Prefer Not To Answer', 'Male', 'Female', 'Non-Binary', 'Other' ] }
+                    choices={ genderChoices }
                     currentChosen={ applicationObject.gender }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
@@ -270,7 +265,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                   <p className={labelStyles}>U.S. Veteran</p>
                   <BetterDropdown
                     name='veteran'
-                    choices={ [ 'Prefer Not To Answer', 'Yes', 'No' ] }
+                    choices={ veteranStatusChoices }
                     currentChosen={ applicationObject.veteran }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
@@ -280,22 +275,10 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                   <p className={labelStyles}>Disabilities</p>
                   <BetterDropdown
                     name='disabilityChoice'
-                    choices={ [ 'Prefer Not To Answer', 'Yes (list below)', 'None' ] }
+                    choices={ disabilityChoices }
                     currentChosen={ applicationObject.disabilityChoice }
                     handleChange={ handleInputChange }
                     inputStyles={ inputStyles }
-                  />
-                </label>
-                <label htmlFor='disabilities'>
-                  <input
-                    type='text'
-                    name='disabilities'
-                    id='disabilities'
-                    placeholder='List Disabilities Here'
-                    value={applicationObject.disabilities}
-                    onChange={handleInputChange}
-                    className={inputStyles}
-                    disabled={disableDisabilityTextInput}
                   />
                 </label>
               </div>
@@ -369,17 +352,6 @@ const jobReferralChoices = [
   'Other',
 ];
 
-const ethnicityChoices = [
-  'Prefer Not To Answer',
-  'American Indian/Alaskan Native',
-  'Asian',
-  'Black or African American',
-  'Hispanic or Latino',
-  'Pacific Islander',
-  'White',
-  'Two or More Races'
-]
-
 const defaultState = {
   firstname: '',
   lastname: '',
@@ -388,11 +360,11 @@ const defaultState = {
   referral: '',
   resume: '',
   newResume: {},
-  ethnicity: 'Prefer Not To Answer',
-  gender: 'Prefer Not To Answer',
+  ethnicity: '',
+  gender: '',
   locatedInUS: '',
   workAuthorized: '',
-  disabilityChoice: 'Prefer Not To Answer',
+  disabilityChoice: '',
   disabilities: ''
 }
 
