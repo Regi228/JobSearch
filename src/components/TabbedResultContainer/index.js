@@ -18,6 +18,9 @@ function getTypeByTabName(tabName) {
 
 export default function TabbedResultContainer({ dataObj, activeTab, setActiveTab, loading }) {
   const availableTabs = Object.keys(dataObj);
+  if ( availableTabs.includes('loading') ) {
+    availableTabs.splice(availableTabs.indexOf('loading'), 1);
+  }
   const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5)); // slice ensures we only show 5 results
   
   useEffect(() => {
@@ -67,7 +70,12 @@ export default function TabbedResultContainer({ dataObj, activeTab, setActiveTab
 }
 
 TabbedResultContainer.propTypes = {
-  dataObj: PropTypes.objectOf(PropTypes.array).isRequired,
+  dataObj: PropTypes.shape({
+    candidates: PropTypes.arrayOf(PropTypes.object),
+    companies: PropTypes.arrayOf(PropTypes.object),
+    jobs: PropTypes.arrayOf(PropTypes.object),
+    loading: PropTypes.bool,
+  }).isRequired,
   activeTab: PropTypes.string.isRequired,
   setActiveTab: PropTypes.func.isRequired,
   loading: PropTypes.bool
