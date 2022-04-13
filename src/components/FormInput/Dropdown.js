@@ -113,7 +113,7 @@ export default function Dropdown(props) {
       className={containerStyles}
     >
       <div
-        className={baseStyles + inputHeight + ' mb-0 flex items-center cursor-pointer'}
+        className={baseStyles + inputHeight + 'text-blue mb-0 flex items-center cursor-pointer'}
         onClick={() => setIsOpen(isOpen => !isOpen)}
       >
         { renderValue(type, name, currentChosen, placeholder) }

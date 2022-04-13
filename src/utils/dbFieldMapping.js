@@ -1,31 +1,32 @@
 export const disabilityMap = {
+  U: 'I prefer not to say',
   Y: 'I am a person with a disability',
   H: 'I am a person with a history of a disability',
   A: 'I can perform the essential functions of my remote work with a reasonable accomodation',
   R: 'I need a reasonable accomodation to perform the essential function of my remote work',
-  U: 'I prefer not to say',
   N: 'None of the above'
 };
 
 export const veteranStatusMap = {
+  U: 'I prefer not to say',
   A: 'I have applied for membership in the uniformed service',
   R: 'I am present memeber of the uniformed service',
   S: 'I am a past member of the uniformed service',
   O: 'I am obligated to serve in the uniformed service',
   D: 'I am a veteran with a disability',
-  U: 'I prefer not to say',
   N: 'None of the above'
 };
 
 export const genderMap = {
+  U: 'Prefer not to say',
   M: 'Male',
   F: 'Female',
   N: 'Non-Binary',
-  O: 'Other',
-  U: 'Prefer not to say'
+  O: 'Other'
 };
 
 export const ethnicityMap = {
+  U: 'Prefer not to say',
   BL: 'Black or African American',
   NP: 'Native Hawaiian or other Pacific Islander',
   WH: 'White or Caucasian',
@@ -33,8 +34,7 @@ export const ethnicityMap = {
   HL: 'Hispanic or Latina/Latino or LatinX',
   AS: 'Asian',
   M: 'Multiracial',
-  O: 'Other',
-  U: 'Prefer not to say'
+  O: 'Other'
 };
 
 export const experienceMap = {
