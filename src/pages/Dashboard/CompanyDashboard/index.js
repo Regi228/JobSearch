@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import LoadingSpinner from '../../../components/LoadingSpinner';
 import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
@@ -65,9 +64,6 @@ export default function CompanyDashboard() {
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
 
-  if ( dataObj.loading) {
-    return <LoadingSpinner />
-  }
   const candidatesObj = { candidates: dataObj.candidates }; // TabbedResultContainer expects an object
   return (
     <>
@@ -92,6 +88,7 @@ export default function CompanyDashboard() {
             dataObj={ candidatesObj }
             activeTab={activeTab}
             setActiveTab={setActiveTab}
+            loading={dataObj.loading}
           />
         </div>
       </div>

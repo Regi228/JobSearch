@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import universityIcon from '../assets/university-icon.webp';
-import linkedinIcon from '../assets/linkedIn-black.webp';
 import { BsCheckLg } from 'react-icons/bs';
 import warmIcon from '../assets/bullseye.webp';
 import { MdLocationOn } from 'react-icons/md';
@@ -44,13 +43,14 @@ function renderActiveOrWarm(isLooking, isWarm) {
 }
 
 export default function CandidateCardContent({ data, isMobile }) {
+  console.log(data);
   const headerWidthCalculation = 'max-w-[calc(100%_-_4rem)] ';
   const headerStyles = headerWidthCalculation + 'flex items-center text-md sm:font-bold sm:text-xl truncate mr-4 ';
   if ( isMobile ) {
     return (
       <>
         <h3 className={headerStyles}>
-          { data.firstName + ' ' + data.lastName }
+          { data.firstname + ' ' + data.lastname }
         </h3>
         <h4 className='text-md text-black70%'>
           { data.occupation + ' @ ' + data.companyName }
@@ -61,18 +61,9 @@ export default function CandidateCardContent({ data, isMobile }) {
     return (
       <>
         <div className='flex relative'>
-          <div className='flex w-2/3'>
-            <h4 className={headerStyles}>
-              { data.firstName + ' ' + data.lastName }
-            </h4>
-            <div className='flex w-12 h-12'>
-              <img
-                src={linkedinIcon}
-                alt='linkedIn icon'
-                className='w-12 h-12' 
-              />
-            </div>
-          </div>
+          <h4 className={headerStyles}>
+            { data.firstname + ' ' + data.lastname }
+          </h4>
           { /* Actively Looking or Warm Lead image */ }
           { renderActiveOrWarm(data.isLooking, data.isWarm)}
         </div>
@@ -107,8 +98,8 @@ export default function CandidateCardContent({ data, isMobile }) {
 CandidateCardContent.propTypes = {
   type: PropTypes.string.isRequired,
   data: PropTypes.shape({
-    firstName: PropTypes.string,
-    lastName: PropTypes.string,
+    firstname: PropTypes.string,
+    lastname: PropTypes.string,
     linkedin_url: PropTypes.string,
     occupation: PropTypes.string,
     companyName: PropTypes.string,

@@ -26,11 +26,11 @@ export async function getCandidates(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': [
       {
-        'key': filterKey || 'name',
+        'key': filterKey || 'firstname',
         'value': filterValue || ''
       }
     ],
-    'count': count || 5
+    'count': count || 5,
   });
   return data.candidates;
 }
