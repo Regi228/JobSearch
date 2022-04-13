@@ -61,7 +61,7 @@ export function formatFormObj(formObj) {
   newFormObj.roles = newFormObj.roles.join(', ');
   newFormObj.skills = newFormObj.skills.join(', ');
   newFormObj.role = 'candidate';
-  for(let [key, value] of Object.entries(newFormObj)) {
+  for(let [key, value] of Object.entries(experienceMap)) {
     if ( newFormObj.experience === value ) {
       newFormObj.experience = experienceMap[key];
     }
