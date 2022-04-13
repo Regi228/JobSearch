@@ -19,12 +19,15 @@ export default function CompanyDashboard() {
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(async () => {
-    const candidatesFromAPI = await getCandidates(searchTerm);
-    setDataObj({
-      candidates: candidatesFromAPI,
-      loading: false,
-    })
-  }, []);
+    if ( dataObj.loading ) {
+      // Filter candidates where search term is found in first name or last name
+      const candidatesFromAPI = await getCandidates(searchTerm);
+      setDataObj({
+        candidates: candidatesFromAPI,
+        loading: false,
+      })
+    }
+  }, [dataObj.loading]);
 
   // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
   async function handleFilterChange(filterType, choice) {
@@ -44,17 +47,6 @@ export default function CompanyDashboard() {
       })
     }
   }
-
-  useEffect(async ()=> {
-    if ( dataObj.loading ) {
-      // Filter candidates where search term is found in first name or last name
-      const candidatesFromAPI = await getCandidates(searchTerm);
-      setDataObj({
-        candidates: candidatesFromAPI,
-        loading: false,
-      })
-    }
-  }, [dataObj.loading]);
 
   function handleSearchChange(searchTerm) {
     setDataObj({ ...dataObj, loading: true });
