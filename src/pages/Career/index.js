@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams,Link } from 'react-router-dom';
 import bullhornIcon from '../../assets/images/bullhorn.webp'
 import inTulsaIcon from '../../assets/images/inTulsa-logo.webp'
@@ -9,10 +9,7 @@ import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
 import { getJobById, getCompanyById } from '../../services/API';
-import { CandidateContext } from '../../services/CandidateContext';
 import ApplyModal from '../../components/ApplyModal';
-import ResultContainer from '../../components/ResultContainer';
-import ReferralSearch from '../../components/ReferralSearch';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
@@ -20,14 +17,6 @@ import urlDecode from '../../utils/urlDecode';
 const mockExtendedCareerData = {
   source: 'bullhorn', // ! ASK: Not in schema
   isFeatured: true, // ! ASK: Not in schema
-  topApplicants: [ // ! ASK: Not in schema
-    'cb4f35ed-db88-410f-beb0-a6a449135f75',
-    'b5a00114-1d3d-40f3-afb9-fc542fa22af6'
-  ],
-  recommendedCandidates: [ // ! ASK: Not in schema
-    '53dde141-ac80-4eee-af38-5497ee1c85d5',
-    'cb4f35ed-db88-410f-beb0-a6a449135f75'
-  ]
 }
 
 const headerRowStyles = 'flex mb-10 ';
@@ -39,10 +28,8 @@ const hrStyles = 'mb-24 ';
 export default function CareerPage() {
   const { role } = AuthService.getProfile();
   /* STATE */
-  const { candidates } = useContext(CandidateContext); // TODO: API: Remove mock data
   const { id } = useParams();
   const [careerData, setCareerData] = useState({});
-  const [recommendedCandidates, setRecommendedCandidates] = useState([]);
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(async () => {
@@ -58,12 +45,6 @@ export default function CareerPage() {
     console.log('companyData: ', companyData); // TODO: API: Need company id along with job
 
     setCareerData({ ...career, ...mockExtendedCareerData });
-    
-    // Set recommended candidates if coordinator
-    if ( role === 'coordinator' ) {
-      const filteredRecommendedCandidates = candidates.filter(candidate => mockExtendedCareerData.recommendedCandidates.includes(candidate.id)); // TODO: API: Remove mock data
-      setRecommendedCandidates(filteredRecommendedCandidates);
-    }
   }, []);
   
   const locationString = `${careerData.address_city}, ${careerData.address_state}`;
@@ -73,11 +54,7 @@ export default function CareerPage() {
   if ( !careerData.id ) { return <LoadingSpinner /> }
   return (
     <section className='pr-20'>
-      <ApplyModal
-        isOpen={modalOpen}
-        setIsOpen={setModalOpen}
-        jobId={'1'}
-      />
+      {renderApplyModal(modalOpen, setModalOpen, role)}
       {/* Header */}
       <div className='flex items-start'>
         <CareerIcon className='w-90 h-80 object-contain mr-20' />
@@ -121,7 +98,6 @@ export default function CareerPage() {
       <h4 className={sectionHeaderStyles}>Salary Range</h4>
       <p className='text-xl mb-28'>{ salaryString }</p>
       { renderAboutCompanySection(careerData, role) }
-      { renderApplicantSection(recommendedCandidates, role) }
     </section>
   )
 }
@@ -156,24 +132,6 @@ function renderAboutCompanySection(careerData, role) {
   </>)
 }
 
-function renderApplicantSection(recommendedCandidates, role) {
-  if (role !== 'coordinator') {
-    return null;
-  }
-  return (<>
-    <hr className={hrStyles} />
-    {/* Recommended Candidates */}
-    <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
-    <ResultContainer
-      type='candidate'
-      results={recommendedCandidates} />
-    <hr className={hrStyles} />
-    {/* Refer Candidate(s) */}
-    <h4 className={sectionHeaderStyles}>Recommended Applicants</h4>
-    <ReferralSearch />
-  </>)
-}
-
 function renderEditOrApplyIcon(careerData, role, setModalOpen) {
   const isOwner = AuthService.getProfile().id === careerData.owner;
 
@@ -199,6 +157,16 @@ function renderEditOrApplyIcon(careerData, role, setModalOpen) {
     )
   } else {
     return null;
+  }
+}
+
+function renderApplyModal(modalOpen, setModalOpen, role) {
+  if ( role === 'candidate' ) {
+    return <ApplyModal
+      isOpen={modalOpen}
+      setIsOpen={setModalOpen}
+      jobId={'1'}
+    />
   }
 }
 
