@@ -14,17 +14,20 @@ export default function FavoriteButton({ type, data, isMobile }) {
   if ( !isJob || isInactiveJob || isMobile ) {
     return null;
   }
-
+  
+  const savedJobs = AuthService.getSavedJobIDs();
+  const isSaved = savedJobs.includes(data.id);
   const { user_id } = AuthService.getProfile();
-  const [isFavorite, setIsFavorite] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(isSaved);
 
   const handleFavoriteClick = async () => {
-    setIsFavorite(!isFavorite);
+    setIsFavorite(isFavorite => !isFavorite);
     const job_id = data.id;
     try {
       await saveJob(user_id, job_id);
     } catch (error) {
       console.log(error);
+      setIsFavorite(isFavorite => isFavorite);
     }
   }
 

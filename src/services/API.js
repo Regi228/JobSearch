@@ -1,4 +1,5 @@
 import axios from 'axios';
+import AuthService from './auth';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
@@ -109,6 +110,12 @@ export async function saveJob(candidateId, jobId) {
     'candidate_id': candidateId,
     'job_id': jobId
   });
+  console.log(data);
+  if ( data.messsage === 'saved job' ) { // TODO: Fix typo on backend
+    AuthService.toggleSavedJob(jobId, 'save');
+  } else {
+    AuthService.toggleSavedJob(jobId, 'unsave');
+  }
   return data;
 }
 
