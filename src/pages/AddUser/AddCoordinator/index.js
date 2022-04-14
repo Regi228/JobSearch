@@ -11,6 +11,7 @@ export default function AddCoordinator() {
     errors: {},
   });
   
+  // Submit form data when submissionObject.loading is set to true
   useEffect(async () => {
     if ( submissionObject.loading ) {
       const formObjectCopy = { ...formObject };
@@ -32,6 +33,20 @@ export default function AddCoordinator() {
       }
     }
   }, [submissionObject.loading]);
+
+  // Clear form and success icon after 2 seconds
+  useEffect(() => {
+    if ( submissionObject.success ) {
+      setTimeout(() => {
+        setFormObject( defaultState );
+        setSubmissionObject({
+          loading: false,
+          success: false,
+          errors: {},
+        });
+      }, 2000);
+    }
+  }, [submissionObject.success]);
 
   function handleInputChange(e) {
     const { name, value } = e.target;
@@ -58,6 +73,7 @@ export default function AddCoordinator() {
   function handleSubmit(e) {
     e.preventDefault();
 
+    // Check errors and set state appropriately
     const errors = validateObject(formObject);
     if ( Object.keys(errors).length > 0 ) {
       setSubmissionObject({ ...submissionObject, errors: errors });
