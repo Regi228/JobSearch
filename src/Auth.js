@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import {
   ActiveCareers,
   AddCandidate,
+  AddUser,
   Applications,
   Candidate,
   Candidates,
@@ -51,6 +52,9 @@ export default function Auth({ userRole }) {
         <Route
           path={ROUTES.addCandidate}
           element={<AddCandidate />} />
+        <Route
+          path={ROUTES.addUser}
+          element={<AddUser />} />
       </Routes>
     </div>
   )
