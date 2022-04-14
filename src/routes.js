@@ -48,6 +48,10 @@ export const search = '/search';
 export const APIlogin = '/login';
 export const APIregister = '/register';
 export const APIupload = '/api/upload';
+// Candidates
+const APIcandidateBase = '/api/candidate';
+export const APIcandidates = APIcandidateBase + '/search';
+export const APIcandidateUpdate = '/user/update';
 // Companies
 const APIcompanyBase = '/api/company';
 export const APIcompanies = APIcompanyBase + '/search';
@@ -56,6 +60,7 @@ export const APIsavedCompanies = APIcompanyBase + '/savedCompanies';
 // Careers/Jobs
 const APIjobBase = '/api/job';
 export const APIjobs = APIjobBase + '/search';
+export const APIjobApply = APIjobBase + '/apply';
 export const APItoggleSaveJob = APIjobBase + '/save';
 export const APIsavedJobs = APIjobBase + '/savedJobs';
 

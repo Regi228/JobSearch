@@ -5,10 +5,12 @@ import Filters from '../Filters';
 import { getCompanies, getJobs } from '../../services/API';
 import TabbedResultContainer from '../TabbedResultContainer';
 import { jobFilterObject } from '../../utils/filterObjects';
+import useLocationChange, { clearPersistedState } from '../../hooks/useLocationChange';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('landing-page-active-tab');
 
 export default function ExploreSearch() {
+  useLocationChange(() => clearPersistedState('activeTab')); // Clear activeTab when route changes
   const [activeTab, setActiveTab] = useActiveTabState('jobs');
   const [dataObj, setDataObj] = useState({
     jobs: [],
@@ -92,9 +94,7 @@ export default function ExploreSearch() {
         setSearchTerm={handleSearchChange}
         marginBottom='30' />
       {/* Filters */}
-      <Filters 
-        handleFilterChange={handleFilterChange}
-        filterObject={jobFilterObject} />
+      { renderFilters(activeTab, handleFilterChange) }
       {/* Search Results */}
       <TabbedResultContainer 
         dataObj={dataProp}
@@ -102,5 +102,16 @@ export default function ExploreSearch() {
         activeTab={activeTab}
         setActiveTab={handleTabChange} />
     </div>
+  )
+}
+
+function renderFilters(activeTab, handleFilterChange) {
+  if ( activeTab !== 'jobs' ) {
+    return null;
+  }
+  return (
+    <Filters 
+      handleFilterChange={handleFilterChange}
+      filterObject={jobFilterObject} />
   )
 }

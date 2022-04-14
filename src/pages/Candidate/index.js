@@ -1,14 +1,14 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import Header from './Header';
 import EditableSection from '../../components/EditableSection';
 import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
+import LoadingSpinner from '../../components/LoadingSpinner';
 import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
-// TODO: API: import API from '../../services/api';
+import { getCandidateById } from '../../services/API';
 import dummyPDF from '../../temp/dummy.pdf';
 // import dummyDOCX from '../../temp/dummy.docx';
-import { CandidateContext } from '../../services/CandidateContext'; // TODO: API: Remove mock data
 import AuthService from '../../services/auth';
 
 // Mock date generator
@@ -24,9 +24,11 @@ for (let i = 0; i < 6; i++) {
 const mockExtendedCandidateData = {
   address_address1: '301 E Archer St',
   address_address2: 'Unit A',
+  address_city: 'Tulsa',
+  address_state: 'Oklahoma',
   address_zip: '74120',
-  bio: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  phone: '918-867-5309', // maybe 'mobile' instead?
+  comments: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
+  phone: '918-867-5309',
   email: 'johndoe@email.com',
   expertise: 'Software and Engineering',
   resumeURL: dummyPDF,
@@ -88,16 +90,19 @@ export default function Candidate() {
     return <Navigate to='/' />
   }
 
-  const { candidates, handleCandidateUpdate } = useContext(CandidateContext); // TODO: API: Remove mock data
   const { id } = useParams();
   const [candidateData, setCandidateData] = useState({});
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const candidate = candidates.find(candidate => candidate.id === id); // TODO: API: Remove mock data
+  useEffect(async () => {
+    const candidate = await getCandidateById(id);
     setCandidateData({ id, ...candidate, ...mockExtendedCandidateData });
     setLoading(false);
-  }, [candidates]);
+  }, []);
+
+  function handleCandidateUpdate(value) {
+    console.log('handleCandidateUpdate', value);
+  }
 
   const hrStyles = 'mb-12 ';
   const headerStyles = 'text-h4 font-bold text-black70% mb-12';
@@ -107,7 +112,7 @@ export default function Candidate() {
     email: candidateData.email,
   };
   
-  if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
+  if (loading) { return <LoadingSpinner /> }
   return (<>
     <Header 
       candidateData={candidateData}

@@ -1,7 +1,6 @@
 import axios from 'axios';
 import * as ROUTES from '../routes';
 
-// TODO: Fill in API details
 const API = axios.create({
   baseURL: 'http://intulsadev.com:5000'
 });
@@ -23,6 +22,34 @@ API.interceptors.request.use(
 export default API;
 
 /* FETCH FUNCTIONS */
+export async function getCandidates(filterValue, filterKey, count) {
+  const { data } = await API.post(ROUTES.APIcandidates, {
+    'filters': [
+      {
+        'key': filterKey || 'firstname',
+        'value': filterValue || ''
+      }
+    ],
+    'count': count || 5,
+  });
+  return data.candidates;
+}
+
+export async function getCandidateById(id) {
+  const { data } = await API.get(ROUTES.APIcandidates, {
+    params: {
+      id
+    }
+  });
+  return data.candidate;
+}
+
+export async function updateCandidate(newData, id) { // id is optional, if no id is passed it will update the user attached to the auth token
+  const body = id ? { id, ...newData } : newData;
+  const { data } = await API.post(ROUTES.APIcandidateUpdate, body);
+  return data.result;
+}
+
 export async function getCompanies(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
@@ -67,6 +94,16 @@ export async function getJobById(id) {
   return data.job;
 }
 
+export async function applyToJob(jobId, candidateId) {
+  const { data } = await API.get(ROUTES.APIjobApply, {
+    params: {
+      job: jobId,
+      candidate: candidateId
+    }
+  });
+  return data.result;
+}
+
 export async function saveJob(candidateId, jobId) {
   const { data } = await API.put(ROUTES.APItoggleSaveJob, {
     'candidate_id': candidateId,
@@ -91,4 +128,15 @@ export async function getSavedCompanies(id) {
     }
   });
   return data.jobs;
+}
+
+export async function uploadResume(resumeFile) {
+  try {
+    const formData = new FormData();
+    formData.append('file', resumeFile);
+    const { data } = await API.post(ROUTES.APIupload, formData);
+    return data.file;
+  } catch(err) {
+    console.log(err);
+  }
 }

@@ -8,7 +8,7 @@ import CandidateResults from './CandidateResults';
 import CompanyResults from './CompanyResults';
 import JobResults from './JobResults';
 
-import { getCompanies, getJobs } from '../../services/API';
+import { getCompanies, getJobs, getCandidates } from '../../services/API';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
 export default function GlobalSearch({ placeholder }) {
@@ -48,15 +48,16 @@ export default function GlobalSearch({ placeholder }) {
     }
 
     // TODO: API: Candidates if role === 'company' || 'coordinator'
-    const [jobResults, companyResults] = await Promise.all([
+    const [jobResults, companyResults, CandidateResults] = await Promise.all([
       getJobs( searchTerm, 'title', 3 ),
       getCompanies( searchTerm, 'name', 3 ),
+      getCandidates( searchTerm, 'firstname', 3 )
     ]);
 
     const resultsObject = {
       jobs: jobResults && jobResults.length ? jobResults : [],
       companies: companyResults && companyResults.length ? companyResults.slice(0, 3) : [], //!!! TODO: Get rid of slice when Donnie has count filter working for companies
-      candidates: [], // TODO: ^^
+      candidates: CandidateResults && CandidateResults.length ? CandidateResults : [],
       loading: false,
     };
 
