@@ -2,7 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import {
   ActiveCareers,
-  AddCandidate,
+  AddUser,
   Applications,
   Candidate,
   Candidates,
@@ -49,8 +49,8 @@ export default function Auth({ userRole }) {
           path={ROUTES.candidates}
           element={<Candidates />} />
         <Route
-          path={ROUTES.addCandidate}
-          element={<AddCandidate />} />
+          path={ROUTES.addUser}
+          element={<AddUser />} />
       </Routes>
     </div>
   )

@@ -44,7 +44,6 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   }
 
   return (
-    // TODO: add onClick handler (or wrap in Link?)
     <Link 
       to={choiceLink}
       className={'w-125 h-32 flex items-center cursor-pointer ' + (selectedChoice ? selectedClass : '')}

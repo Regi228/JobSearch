@@ -13,10 +13,11 @@ import {
   formatFormObj,
   renderButtonOrLoading,
   renderErrorBlock,
+  renderHeader,
   referralChoices
 } from './utils';
 import * as ROUTES from '../../routes';
-import API, { uploadResume } from '../../services/API';
+import { uploadResume, registerUser } from '../../services/API';
 
 const defaultState = {
   firstName: '',
@@ -69,8 +70,8 @@ export default function RegistrationForm() {
       const formattedFormObj = formatFormObj(formObj);
 
       // Submit to backend
-      const response = await API.post('/register', formattedFormObj);
-      if ( response.data.result === true ) {
+      const result = await registerUser(formattedFormObj);
+      if ( result === true ) {
         // Set success to true if on add-candidate page, navigate user to login if not
         if ( location.pathname === '/add-candidate' ) {
           return setSubmissionObject({
@@ -81,8 +82,8 @@ export default function RegistrationForm() {
           return navigate(ROUTES.login);
         }
       } else {
-        console.log('Error: ', response.data.error);
-        setErrorBlock(response.data.error);
+        console.log('Error: ', result);
+        setErrorBlock(result);
         setSubmissionObject({
           loading: false,
           success: false,
@@ -121,8 +122,7 @@ export default function RegistrationForm() {
   }
 
   // Alter header and pronoun based on who is registering the new user
-  const addType = location.pathname === '/add-candidate' ? 'coordinator' : 'candidate';
-  const headerString = addType === 'candidate' ? 'Let\'s create your account' : 'Add a new candidate';
+  const addType = location.pathname === '/add-user' ? 'coordinator' : 'candidate';
   const pronoun = addType === 'candidate' ? 'you' : 'they';
   const buttonString = addType === 'candidate' ? 'Join' : 'Add Candidate';
 
@@ -139,7 +139,7 @@ export default function RegistrationForm() {
     <form 
       className={containerStyles} 
       onSubmit={handleSubmit}>
-      <h2 className='text-h4 md:text-h2 text-blue font-bold mb-16 text-center'>{ headerString }</h2>
+      { renderHeader(addType) }
       <div className={midpointFlex}>
         <div className={flexWidth}>
           <FormInput
@@ -282,3 +282,4 @@ export default function RegistrationForm() {
 RegistrationForm.propTypes = {
   header: PropTypes.string,
 }
+

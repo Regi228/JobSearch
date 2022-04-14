@@ -24,6 +24,7 @@ export const addCareer = '/add-career';
 // Coordinator Dashboard
 export const addCandidate = '/add-candidate';
 export const addCompany = '/add-company';
+export const addUser = '/add-user';
 export const alerts = '/alerts';
 
 export const careerSeekers = '/career-seeker';
