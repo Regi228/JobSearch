@@ -2,15 +2,14 @@ import { useState } from 'react';
 import { MdLocationOn, MdCancel, MdCheckCircle } from 'react-icons/md';
 import PropTypes from 'prop-types';
 import { FaPhoneAlt } from 'react-icons/fa';
-import { FaUniversity } from 'react-icons/fa';
 import { IoIosMail } from 'react-icons/io';
 import { FiEdit } from 'react-icons/fi';
 
 export default function EditHeaderForm({ candidateData, handleCandidateUpdate, setEditMode, iconStyles }) {
   const [formData, setFormData] = useState({
     id: candidateData.id,
-    firstName: candidateData.firstName,
-    lastName: candidateData.lastName,
+    firstname: candidateData.firstname,
+    lastname: candidateData.lastname,
     occupation: candidateData.occupation,
     companyName: candidateData.companyName,
     address_address1: candidateData.address_address1,
@@ -19,7 +18,6 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
     address_state: candidateData.address_state,
     address_zip: candidateData.address_zip,
     phone: candidateData.phone,
-    school: candidateData.school,
     email: candidateData.email,
   });
 
@@ -29,11 +27,9 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
   }
 
   const handleCancel = () => {
-    console.log('cancel');
     setEditMode(false);
   }
   const handleSubmit = () => {
-    console.log('submit for user id: ', candidateData.id);
     handleCandidateUpdate(formData);
     setEditMode(false);
   }
@@ -63,7 +59,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             onChange={handleInputChange}
             id='firstName'
             name='firstName'
-            placeholder={candidateData.firstName}
+            placeholder={candidateData.firstname}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Last Name */}
@@ -78,7 +74,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             onChange={handleInputChange}
             id='lastName'
             name='lastName'
-            placeholder={candidateData.lastName}
+            placeholder={candidateData.lastname}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Occupation */}
@@ -208,23 +204,6 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             placeholder={candidateData.phone}
             className={inputStyles + 'ml-10 text-h6'} />
         </div>
-        {/* School */}
-        <div className='flex items-center justify-between mb-4'>
-          <label
-            className='text-h6 text-blue flex items-center'
-            htmlFor='school'
-          >
-            <FaUniversity
-              className={iconStyles + 'fill-blue'} />
-              School:
-          </label>
-          <input 
-            type='text'
-            onChange={handleInputChange}
-            id='school'
-            placeholder={candidateData.school}
-            className={inputStyles + 'ml-10 text-h6'} />
-        </div>
         {/* Email */}
         <div className='flex items-center justify-between mb-4'>
           <label
@@ -260,8 +239,8 @@ EditHeaderForm.propTypes = {
   candidateData: PropTypes.shape({
     id: PropTypes.string,
     avatar_url: PropTypes.string.isRequired,
-    firstName: PropTypes.string.isRequired,
-    lastName: PropTypes.string.isRequired,
+    firstname: PropTypes.string.isRequired,
+    lastname: PropTypes.string.isRequired,
     occupation: PropTypes.string.isRequired,
     companyName: PropTypes.string.isRequired,
     address_address1: PropTypes.string.isRequired,
@@ -270,7 +249,6 @@ EditHeaderForm.propTypes = {
     address_state: PropTypes.string.isRequired,
     address_zip: PropTypes.string.isRequired,
     phone: PropTypes.string.isRequired,
-    school: PropTypes.string.isRequired,
     email: PropTypes.string.isRequired
   }),
   handleCandidateUpdate: PropTypes.func.isRequired,
