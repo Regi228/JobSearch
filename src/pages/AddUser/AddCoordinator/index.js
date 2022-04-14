@@ -1,77 +1,134 @@
 import { useState, useEffect } from 'react';
 import { renderButtonOrLoading } from '../../../components/RegistrationForm/utils';
+import { registerUser } from '../../../services/API';
+import { validateInput } from '../utils';
 
 export default function AddCoordinator() {
   const [formObject, setFormObject] = useState( defaultState );
   const [submissionObject, setSubmissionObject] = useState({
     loading: false,
     success: false,
+    errors: {},
   });
   
-  useEffect(() => {
+  useEffect(async () => {
     if ( submissionObject.loading ) {
-      console.log('Call to add coordinator');
+      const formObjectCopy = { ...formObject };
+      delete formObjectCopy.verifyPassword;
+      const data = await registerUser(formObject);
+      if ( data.result === true ) {
+        setSubmissionObject({
+          loading: false,
+          success: true,
+          errors: {},
+        });
+      } else {
+        const error = { submit: data.error }
+        setSubmissionObject({
+          loading: false,
+          success: false,
+          errors: error,
+        });
+      }
     }
   }, [submissionObject.loading]);
 
   function handleInputChange(e) {
     const { name, value } = e.target;
+
+    // Error checking
+    const newErrors = validateInput(
+      name,
+      value,
+      submissionObject.errors,
+      formObject.password
+    );
+
+    // Add errors to state if there are any
+    if ( Object.keys(newErrors).length > 0 ) {
+      setSubmissionObject({
+        ...submissionObject,
+        errors: newErrors,
+      });
+    }
+    // Update form object with new value
     setFormObject({ ...formObject, [name]: value });
   }
 
   function handleSubmit(e) {
     e.preventDefault();
-    setSubmissionObject({ ...submissionObject, loading: true });
+
+    const errors = validateObject(formObject);
+    if ( Object.keys(errors).length > 0 ) {
+      setSubmissionObject({ ...submissionObject, errors: errors });
+      return;
+    } else {
+      setSubmissionObject({ ...submissionObject, loading: true });
+    }
   }
 
-  const inputStyles = 'w-80 md:w-100 h-20 pl-4 mb-4 text-md md:text-lg font-bold font-spaceGrotesk border-lightGray border-solid border-2 rounded-2xl ';
-  const buttonStyles = 'w-80 text-md md:text-lg bg-blue font-semibold text-white rounded-2xl px-4 py-4 mt-8 font-spaceGrotesk';
+  const inputStyles = 'w-80 md:w-100 h-20 pl-4 mt-4 text-md md:text-lg font-bold font-spaceGrotesk border-solid border-2 rounded-2xl ';
+  const validInputStyles = inputStyles + 'border-lightGray ';
+  const invalidInputStyles = inputStyles + 'border-rose-500 ';
+  const buttonStyles = 'w-80 text-md md:text-lg bg-blue font-semibold text-white rounded-2xl px-4 py-4 font-spaceGrotesk';
   const buttonString = 'Add Coordinator';
   return (
     <form 
       className='flex flex-col items-center w-full xl:max-w-400 px-15 xl:px-0 3xl:ml-10'
       onSubmit={handleSubmit}  
     >
+      {/* First Name */}
       <input
         type='text'
-        className={ inputStyles }
+        className={ submissionObject.errors.firstname ? invalidInputStyles : validInputStyles }
         name='firstname'
         placeholder='First Name'
         value={formObject.firstname}
         onChange={handleInputChange}
       />
+      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk'>{ submissionObject.errors.firstname }</p>
+      {/* Last Name */}
       <input
         type='text'
-        className={ inputStyles }
+        className={ submissionObject.errors.lastname ? invalidInputStyles : validInputStyles }
         name='lastname'
         placeholder='Last Name'
         value={formObject.lastname}
         onChange={handleInputChange}
       />
+      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk'>{ submissionObject.errors.lastname }</p>
+      {/* Email */}
       <input
         type='text'
-        className={ inputStyles }
+        className={ submissionObject.errors.email ? invalidInputStyles : validInputStyles }
         name='email'
         placeholder='Email'
         value={formObject.email}
         onChange={handleInputChange}
       />
+      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk'>{ submissionObject.errors.email }</p>
+      {/* Password */}
       <input
         type='password'
-        className={ inputStyles }
+        className={ submissionObject.errors.password ? invalidInputStyles : validInputStyles }
         name='password'
         placeholder='Password'
         value={formObject.password}
         onChange={handleInputChange}
       />
+      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk'>{ submissionObject.errors.password }</p>
+      {/* Verify Password */}
       <input
         type='password'
-        className={ inputStyles }
+        className={ submissionObject.errors.verifyPassword ? invalidInputStyles : validInputStyles }
         name='verifyPassword'
         placeholder='Verify Password'
         value={formObject.verifyPassword}
         onChange={handleInputChange}
       />
+      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk'>{ submissionObject.errors.verifyPassword }</p>
+      {/* Add Button / Loading Spinner */}
+      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk mt-12'>{ submissionObject.errors.submit }</p>
       { renderButtonOrLoading( submissionObject, buttonString, buttonStyles ) }
     </form>
   )
@@ -84,4 +141,28 @@ const defaultState = {
   password: '',
   verifyPassword: '',
   role: 'coordinator'
+}
+
+function validateObject(formObject) {
+  const errors = {};
+  if ( !formObject.firstname ) {
+    errors.firstname = 'First Name is required';
+  }
+  if ( !formObject.lastname ) {
+    errors.lastname = 'Last Name is required';
+  }
+  if ( !formObject.email ) {
+    errors.email = 'Email is required';
+  }
+  if ( !formObject.password ) {
+    errors.password = 'Password is required';
+  }
+  if ( !formObject.verifyPassword ) {
+    errors.verifyPassword = 'Please verify password';
+  }
+  if ( formObject.password !== formObject.verifyPassword ) {
+    errors.password = 'Passwords do not match';
+    errors.verifyPassword = 'Passwords do not match';
+  }
+  return errors;
 }

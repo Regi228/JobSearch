@@ -145,7 +145,7 @@ export async function uploadResume(resumeFile) {
 export async function registerUser(userObject) {
   try {
     const { data } = await API.post(ROUTES.APIregister, userObject);
-    return data.result;
+    return data;
   } catch(err) {
     console.log(err);
     return err;
