@@ -74,7 +74,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   useEffect(async () => {
     if ( submissionObject.loading ) {
       const result = await submitData();
-      console.log('result: ', result);
       setSubmissionObject({
         loading: false,
         success: result,
@@ -93,8 +92,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     // Check if any values have changed, update user with new values if so
     updateCandidateIfNeeded(formattedObject, originalObject);
 
-    console.log('jobId: ', jobId);
-    console.log('candidateId: ', formattedObject.id);
     const result = await applyToJob(jobId, formattedObject.id);
     return result
   }
