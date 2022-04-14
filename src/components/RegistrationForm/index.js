@@ -13,6 +13,7 @@ import {
   formatFormObj,
   renderButtonOrLoading,
   renderErrorBlock,
+  renderHeader,
   referralChoices
 } from './utils';
 import * as ROUTES from '../../routes';
@@ -122,7 +123,6 @@ export default function RegistrationForm() {
 
   // Alter header and pronoun based on who is registering the new user
   const addType = location.pathname === '/add-user' ? 'coordinator' : 'candidate';
-  const headerString = addType === 'candidate' ? 'Let\'s create your account' : 'Add a new candidate';
   const pronoun = addType === 'candidate' ? 'you' : 'they';
   const buttonString = addType === 'candidate' ? 'Join' : 'Add Candidate';
 
@@ -139,7 +139,7 @@ export default function RegistrationForm() {
     <form 
       className={containerStyles} 
       onSubmit={handleSubmit}>
-      <h2 className='text-h4 md:text-h2 text-blue font-bold mb-16 text-center'>{ headerString }</h2>
+      { renderHeader(addType) }
       <div className={midpointFlex}>
         <div className={flexWidth}>
           <FormInput
@@ -282,3 +282,4 @@ export default function RegistrationForm() {
 RegistrationForm.propTypes = {
   header: PropTypes.string,
 }
+

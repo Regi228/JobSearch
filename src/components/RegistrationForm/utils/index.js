@@ -28,6 +28,14 @@ export function renderErrorBlock(errorBlock) {
   }
 }
 
+export function renderHeader(addType) {
+  if ( addType === 'candidate' ) {
+    return (
+      <h2 className='text-h4 md:text-h2 text-blue font-bold mb-16 text-center'>{ 'Let\'s create your account' }</h2>
+    )
+  }
+}
+
 export function inputValidation(formObj) {
   // TODO: Change errors to modal (or snackbar?)
   const newErrors = [];
