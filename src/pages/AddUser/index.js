@@ -4,6 +4,7 @@ import Dropdown from '../../components/UniversalDropdown';
 import AuthService from '../../services/auth';
 import * as ROUTES from '../../routes';
 import AddCandidate from './AddCandidate';
+import AddCoordinator from './AddCoordinator';
 
 export default function AddUser() {
   // TODO: Add params to initiate with correct form when being routed from other page
@@ -11,17 +12,16 @@ export default function AddUser() {
     return <Navigate to={ROUTES.root} />
   }
 
-  const [formType, setFormType] = useState('candidate');
+  const [formType, setFormType] = useState('Candidate');
   function handleDropdownChange(e) {
-    console.log(e.target);
+    setFormType(e.target.value);
   }
 
-  setFormType; //!
   return (<>
     <h2 className='text-h4 md:text-h2 text-blue font-bold mb-16 text-center'>
       <span>Add a new</span>
       <Dropdown
-        inputStyles='text-h3 font-bold mx-4 p-2 border-lightGray border-solid border-2 rounded-2xl'
+        inputStyles='text-h5 md:text-h3 font-bold mx-4 p-2 border-lightGray border-solid border-2 rounded-2xl'
         name='formType'
         currentChosen={formType}
         choices={['Candidate', 'Company', 'Coordinator']}
@@ -38,8 +38,10 @@ export default function AddUser() {
 
 function renderFormByType(formType) {
   switch (formType) {
-    case 'candidate':
+    case 'Candidate':
       return <AddCandidate />
+    case 'Coordinator':
+      return <AddCoordinator />
     default:
       return <AddCandidate />
   }
