@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { renderButtonOrLoading } from '../../../components/RegistrationForm/utils';
 
 export default function AddCoordinator() {
@@ -7,7 +7,12 @@ export default function AddCoordinator() {
     loading: false,
     success: false,
   });
-  setSubmissionObject; //!
+  
+  useEffect(() => {
+    if ( submissionObject.loading ) {
+      console.log('Call to add coordinator');
+    }
+  }, [submissionObject.loading]);
 
   function handleInputChange(e) {
     const { name, value } = e.target;
@@ -16,7 +21,7 @@ export default function AddCoordinator() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    console.log(formObject);
+    setSubmissionObject({ ...submissionObject, loading: true });
   }
 
   const inputStyles = 'w-80 md:w-100 h-20 pl-4 mb-4 text-md md:text-lg font-bold font-spaceGrotesk border-lightGray border-solid border-2 rounded-2xl ';
