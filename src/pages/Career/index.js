@@ -54,7 +54,7 @@ export default function CareerPage() {
   if ( !careerData.id ) { return <LoadingSpinner /> }
   return (
     <section className='pr-20'>
-      {renderApplyModal(modalOpen, setModalOpen, role)}
+      {renderApplyModal(modalOpen, setModalOpen, role, id)}
       {/* Header */}
       <div className='flex items-start'>
         <CareerIcon className='w-90 h-80 object-contain mr-20' />
@@ -160,12 +160,12 @@ function renderEditOrApplyIcon(careerData, role, setModalOpen) {
   }
 }
 
-function renderApplyModal(modalOpen, setModalOpen, role) {
+function renderApplyModal(modalOpen, setModalOpen, role, id) {
   if ( role === 'candidate' ) {
     return <ApplyModal
       isOpen={modalOpen}
       setIsOpen={setModalOpen}
-      jobId={'1'}
+      jobId={id}
     />
   }
 }

@@ -13,6 +13,7 @@ export function updateCandidateIfNeeded( applicationObject, originalObject ) {
     updateCandidate(valuesToUpdate) // Using .then vs await since the response isn't needed for functionality, no need to wait for it
       .then(res => console.log('Updated user: ', res));
   }
+  return;
 }
 
 export async function formatApplicationObject( applicationObject, useExistingResume ) {
@@ -69,7 +70,6 @@ export async function formatApplicationObject( applicationObject, useExistingRes
   if ( !useExistingResume ) {
     console.log('Uploading resume...', formattedObject.newResume);
     const newResumePath = await uploadResume(formattedObject.newResume);
-    console.log('New resume path: ', newResumePath);
     formattedObject.resume = newResumePath;
   }
   delete formattedObject.newResume;

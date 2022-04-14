@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import PhoneInput from 'react-phone-number-input/input'
 import LoadingSpinner from '../LoadingSpinner';
 import AuthService from '../../services/auth';
-import { getCandidateById } from '../../services/API';
+import { getCandidateById, applyToJob } from '../../services/API';
 import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../utils/dbFieldMapping';
 import { formatApplicationObject, updateCandidateIfNeeded } from './utils';
 
@@ -73,8 +73,10 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     // Check if any values have changed, update user with new values if so
     updateCandidateIfNeeded(formattedObject, originalObject);
 
-    console.log('formatted Object: ', formattedObject);
-    // TODO: API: Submit application
+    console.log('jobId: ', jobId);
+    console.log('candidateId: ', formattedObject.id);
+    const result = await applyToJob(jobId, formattedObject.id);
+    console.log('result: ', result);
   }
 
   function toggleModal() {
@@ -97,7 +99,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   
   const labelStyles = 'text-lg font-semibold font-spaceGrotesk mt-4 ';
   const inputStyles = 'block w-90 h-16 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 cursor-pointer disabled:bg-lightGray disabled:cursor-not-allowed ';
-  jobId;
+
   return (
     <Modal
       id='apply_modal'
