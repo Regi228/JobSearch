@@ -101,8 +101,13 @@ export default function Candidate() {
   }, []);
 
   async function handleCandidateUpdate(updateObject) {
-    console.log('submit for user id: ', candidateData.id);
-    console.log('handleCandidateUpdate', updateObject);
+    const formattedUpdateObject = { id: candidateData.id };
+    Object.keys(updateObject).forEach(key => {
+      if (updateObject[key] !== candidateData[key]) {
+        formattedUpdateObject[key] = updateObject[key];
+      }
+    });
+    console.log(formattedUpdateObject);
     setCandidateData({ ...candidateData, ...updateObject });
     const result = await updateCandidate(updateObject, candidateData.id);
     console.log('result', result);
