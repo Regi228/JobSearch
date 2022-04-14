@@ -6,7 +6,7 @@ import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
-import { getCandidateById } from '../../services/API';
+import { getCandidateById, updateCandidate } from '../../services/API';
 import dummyPDF from '../../temp/dummy.pdf';
 // import dummyDOCX from '../../temp/dummy.docx';
 import AuthService from '../../services/auth';
@@ -100,8 +100,12 @@ export default function Candidate() {
     setLoading(false);
   }, []);
 
-  function handleCandidateUpdate(value) {
-    console.log('handleCandidateUpdate', value);
+  async function handleCandidateUpdate(updateObject) {
+    console.log('submit for user id: ', candidateData.id);
+    console.log('handleCandidateUpdate', updateObject);
+    setCandidateData({ ...candidateData, ...updateObject });
+    const result = await updateCandidate(updateObject, candidateData.id);
+    console.log('result', result);
   }
 
   const hrStyles = 'mb-12 ';
@@ -124,11 +128,11 @@ export default function Candidate() {
       headerStyles={headerStyles}
     />
     <hr className={hrStyles} />
-    {/* Summary */}
+    {/* Comments */}
     <EditableSection
       entityID={id}
-      header='Summary'
-      contentObjectProp={ { bio: candidateData.bio } }
+      header='Comments'
+      contentObjectProp={ { comments: candidateData.comments } }
       handleContentUpdate={handleCandidateUpdate}
       headerStyles={headerStyles} />
     <hr className={hrStyles} />

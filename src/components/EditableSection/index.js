@@ -12,9 +12,7 @@ export default function EditableSection({ entityID, header, contentObjectProp, h
 
   function handleSubmit() {
     setEditMode(false);
-    handleContentUpdate; // TODO: API
-    console.log(entityID, contentObject);
-    // handleContentUpdate(entityID, contentObject);
+    handleContentUpdate(contentObject);
   }
 
   function handleCancel() {
