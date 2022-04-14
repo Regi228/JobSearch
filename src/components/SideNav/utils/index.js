@@ -27,7 +27,7 @@ export const coordinatorChoices = {
   'Candidates': ApplicationIcon,
   'Careers': CareerIcon,
   'Companies': CompanyIcon,
-  'Add Users': UserIcon,
+  'Add User': UserIcon,
   'Alerts': AlertIcon,
 };
 export const guestChoices = {
@@ -36,6 +36,7 @@ export const guestChoices = {
 };
 
 export function findSelectedFromPath() {
+  // TODO: ENHANCEMENT: Just split at the dashes in the pathname and capitalize each word
   const path = useLocation().pathname;
   switch (path.split('/')[1]) {
     case 'applications':
@@ -54,8 +55,8 @@ export function findSelectedFromPath() {
       return 'Careers';
     case 'companies':
       return 'Companies';
-    case 'add-users':
-      return 'Add Users';
+    case 'add-user':
+      return 'Add User';
     case 'alerts':
       return 'Alerts';
     default:

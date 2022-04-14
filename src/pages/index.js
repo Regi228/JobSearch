@@ -1,5 +1,4 @@
 export {default as ActiveCareers} from './ActiveCareers';
-export {default as AddCandidate} from './AddCandidate';
 export {default as AddUser} from './AddUser';
 export {default as Applications} from './Applications';
 export {default as Candidate} from './Candidate';

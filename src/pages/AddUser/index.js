@@ -1,7 +1,7 @@
 import { Navigate } from 'react-router-dom';
 import AuthService from '../../services/auth';
 import * as ROUTES from '../../routes';
-import RegistrationForm from '../../components/RegistrationForm';
+import AddCandidate from './AddCandidate';
 
 export default function AddUser() {
   if ( AuthService.getUserRole() !== 'coordinator' ) {
@@ -10,7 +10,7 @@ export default function AddUser() {
 
   return (
     <div className='flex w-full xl:max-w-400 px-15 xl:px-0 3xl:ml-10'>
-      <RegistrationForm />
+      <AddCandidate />
     </div>
   )
 }

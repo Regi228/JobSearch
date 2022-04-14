@@ -1,7 +1,7 @@
 import { Navigate } from 'react-router-dom';
-import AuthService from '../../services/auth';
-import * as ROUTES from '../../routes';
-import RegistrationForm from '../../components/RegistrationForm';
+import AuthService from '../../../services/auth';
+import * as ROUTES from '../../../routes';
+import RegistrationForm from '../../../components/RegistrationForm';
 
 export default function AddCandidate() {
   if ( AuthService.getUserRole() !== 'coordinator' ) {
