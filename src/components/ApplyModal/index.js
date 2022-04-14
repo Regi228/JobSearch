@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import PhoneInput from 'react-phone-number-input/input'
 import { MdCheckCircle } from 'react-icons/md';
 import LoadingSpinner from '../LoadingSpinner';
+import Dropdown from '../UniversalDropdown';
 import AuthService from '../../services/auth';
 import { getCandidateById, applyToJob } from '../../services/API';
 import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../utils/dbFieldMapping';
@@ -201,7 +202,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       </label>
                       <label htmlFor='willRelocate'>
                         <p className={labelStyles}>Willing to Relocate?</p>
-                        <BetterDropdown
+                        <Dropdown
                           name='willRelocate'
                           choices={['Yes', 'No']}
                           currentChosen={applicationObject.willRelocate}
@@ -211,7 +212,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       </label>
                       <label htmlFor='referral'>
                         <p className={labelStyles}>Referred By</p>
-                        <BetterDropdown
+                        <Dropdown
                           name='referral'
                           choices={jobReferralChoices}
                           currentChosen={applicationObject.referral}
@@ -237,7 +238,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       <p className='text-h6 text-blue font-semibold mb-3'>Self-Identification</p>
                       <label htmlFor='ethnicity'>
                         <p className={labelStyles}>Race / Ethnicity</p>
-                        <BetterDropdown
+                        <Dropdown
                           name='ethnicity'
                           choices={ ethnicityChoices }
                           currentChosen={ applicationObject.ethnicity }
@@ -247,7 +248,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       </label>
                       <label htmlFor='gender'>
                         <p className={labelStyles}>Gender</p>
-                        <BetterDropdown
+                        <Dropdown
                           name='gender'
                           choices={ genderChoices }
                           currentChosen={ applicationObject.gender }
@@ -257,7 +258,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       </label>
                       <label htmlFor='workAuthorized'>
                         <p className={labelStyles}>Authorized to work in U.S.</p>
-                        <BetterDropdown
+                        <Dropdown
                           name='workAuthorized'
                           choices={ [ 'Yes', 'No' ] }
                           currentChosen={ applicationObject.workAuthorized }
@@ -267,7 +268,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       </label>
                       <label htmlFor='locatedInUS'>
                         <p className={labelStyles}>Located in U.S.</p>
-                        <BetterDropdown
+                        <Dropdown
                           name='locatedInUS'
                           choices={ [ 'Yes', 'No' ] }
                           currentChosen={ applicationObject.locatedInUS }
@@ -277,7 +278,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       </label>
                       <label htmlFor='veteran'>
                         <p className={labelStyles}>U.S. Veteran</p>
-                        <BetterDropdown
+                        <Dropdown
                           name='veteran'
                           choices={ veteranStatusChoices }
                           currentChosen={ applicationObject.veteran }
@@ -287,7 +288,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       </label>
                       <label htmlFor='disability'>
                         <p className={labelStyles}>Disabilities</p>
-                        <BetterDropdown
+                        <Dropdown
                           name='disability'
                           choices={ disabilityChoices }
                           currentChosen={ applicationObject.disability }
@@ -311,48 +312,6 @@ ApplyModal.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   setIsOpen: PropTypes.func.isRequired,
   jobId: PropTypes.string.isRequired
-}
-
-function BetterDropdown({ inputStyles, name, choices, currentChosen, handleChange, multiselect }) { 
-  return (
-    <select 
-      className={ inputStyles + 'bg-white' }
-      name={ name }
-      onChange={ handleChange }
-      multiple={ !!multiselect }
-      required
-    >
-      {/* Placeholder Option */}
-      <option
-        value=''
-        selected={ currentChosen === '' }
-        disabled={true}
-      >
-        Choose One...
-      </option>
-      {/* Generate options from choices */}
-      {choices.map( choice => {
-        return (
-          <option 
-            key={ choice }
-            value={ choice }
-            selected={ choice === currentChosen }
-          >
-            { choice }
-          </option>
-        )
-      })}
-    </select>
-  )
-}
-
-BetterDropdown.propTypes = {
-  inputStyles: PropTypes.string.isRequired,
-  name: PropTypes.string.isRequired,
-  choices: PropTypes.array.isRequired,
-  currentChosen: PropTypes.string.isRequired,
-  handleChange: PropTypes.func.isRequired,
-  multiselect: PropTypes.bool
 }
 
 const jobReferralChoices = [
