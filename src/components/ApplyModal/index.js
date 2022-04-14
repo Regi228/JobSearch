@@ -41,6 +41,11 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
         } else {
           mockExtendedCandidateData.locatedInUS = 'No';
         }
+        // Turn API IDs into appropriate values
+        profileFromAPI.ethnicity = ethnicityMap[profileFromAPI.ethnicity];
+        profileFromAPI.gender = genderMap[profileFromAPI.gender];
+        profileFromAPI.disability = disabilityMap[profileFromAPI.disability];
+        profileFromAPI.veteran = veteranStatusMap[profileFromAPI.veteran];
         // If resume exists, select "Use Existing Resume" checkbox by default
         if ( profileFromAPI.resume ) {
           setUseExistingResume(true);
@@ -61,10 +66,10 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     }
   }, [ isOpen ]);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     // Format object for API
-    const formattedObject = formatApplicationObject(applicationObject, useExistingResume);
+    const formattedObject = await formatApplicationObject(applicationObject, useExistingResume);
     // Check if any values have changed, update user with new values if so
     updateCandidateIfNeeded(formattedObject, originalObject);
 
@@ -83,6 +88,11 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
 
   function handlePhoneInputChange(value) {
     setApplicationObject({ ...applicationObject, phone: value });
+  }
+
+  function handleFileInputChange(e) {
+    const { name, files } = e.target;
+    setApplicationObject({ ...applicationObject, [name]: files[0] });
   }
   
   const labelStyles = 'text-lg font-semibold font-spaceGrotesk mt-4 ';
@@ -198,7 +208,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                           name='newResume'
                           placeholder='Resume'
                           className={inputStyles}
-                          handleChange={ handleInputChange }
+                          onChange={ handleFileInputChange }
                           disabled={ useExistingResume }
                         />
                       </label>
