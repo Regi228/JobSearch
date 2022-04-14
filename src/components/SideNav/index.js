@@ -33,7 +33,6 @@ SideNav.propTypes = {
 }
 
 function renderChoice(choice, Icon, selected, index, choicesLength) {
-  console.log(choice, selected);
   const selectedChoice = choice === selected;
   let selectedClass = 'bg-blue text-white ';
   if (index === 0) selectedClass += 'rounded-t-2xl'; // round top card if selected
