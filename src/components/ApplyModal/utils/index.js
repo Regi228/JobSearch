@@ -1,4 +1,4 @@
-import { updateCandidate } from '../../../services/API';
+import { updateCandidate, uploadResume } from '../../../services/API';
 import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../../utils/dbFieldMapping';
 
 export function updateCandidateIfNeeded( applicationObject, originalObject ) {
@@ -13,9 +13,10 @@ export function updateCandidateIfNeeded( applicationObject, originalObject ) {
     updateCandidate(valuesToUpdate) // Using .then vs await since the response isn't needed for functionality, no need to wait for it
       .then(res => console.log('Updated user: ', res));
   }
+  return;
 }
 
-export function formatApplicationObject( applicationObject, useExistingResume ) {
+export async function formatApplicationObject( applicationObject, useExistingResume ) {
   const formattedObject = { ...applicationObject };
   delete formattedObject.loading;
   // Adjust relocation property to correct format
@@ -67,8 +68,9 @@ export function formatApplicationObject( applicationObject, useExistingResume ) 
     }
   }
   if ( !useExistingResume ) {
-    // TODO: API: Upload resume
-    formattedObject.resume = applicationObject.newResume.file;
+    console.log('Uploading resume...', formattedObject.newResume);
+    const newResumePath = await uploadResume(formattedObject.newResume);
+    formattedObject.resume = newResumePath;
   }
   delete formattedObject.newResume;
   return formattedObject;

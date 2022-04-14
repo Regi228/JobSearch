@@ -10,14 +10,13 @@ import {
 } from '../../utils/skillHierarchyMap';
 import {
   inputValidation,
-  uploadResume,
   formatFormObj,
   renderButtonOrLoading,
   renderErrorBlock,
   referralChoices
 } from './utils';
 import * as ROUTES from '../../routes';
-import API from '../../services/API';
+import API, { uploadResume } from '../../services/API';
 
 const defaultState = {
   firstName: '',

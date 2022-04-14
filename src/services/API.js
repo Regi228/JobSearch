@@ -94,6 +94,16 @@ export async function getJobById(id) {
   return data.job;
 }
 
+export async function applyToJob(jobId, candidateId) {
+  const { data } = await API.get(ROUTES.APIjobApply, {
+    params: {
+      job: jobId,
+      candidate: candidateId
+    }
+  });
+  return data.result;
+}
+
 export async function saveJob(candidateId, jobId) {
   const { data } = await API.put(ROUTES.APItoggleSaveJob, {
     'candidate_id': candidateId,
@@ -118,4 +128,15 @@ export async function getSavedCompanies(id) {
     }
   });
   return data.jobs;
+}
+
+export async function uploadResume(resumeFile) {
+  try {
+    const formData = new FormData();
+    formData.append('file', resumeFile);
+    const { data } = await API.post(ROUTES.APIupload, formData);
+    return data.file;
+  } catch(err) {
+    console.log(err);
+  }
 }

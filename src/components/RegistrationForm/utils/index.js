@@ -1,7 +1,6 @@
 import { MdCheckCircle } from 'react-icons/md';
 import LoadingSpinner from '../../LoadingSpinner';
 import { experienceMap } from '../../../utils/dbFieldMapping';
-import API from '../../../services/API';
 
 export function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
   if ( submissionObject.loading ) {
@@ -67,13 +66,6 @@ export function formatFormObj(formObj) {
     }
   }
   return newFormObj;
-}
-
-export async function uploadResume(resumeFile) {
-  const formData = new FormData();
-  formData.append('file', resumeFile);
-  const { data } = await API.post('/api/upload', formData);
-  return data.file;
 }
 
 export const referralChoices = [

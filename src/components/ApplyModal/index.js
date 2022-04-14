@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react';
 import Modal from 'react-modal';
 import PropTypes from 'prop-types';
 import PhoneInput from 'react-phone-number-input/input'
+import { MdCheckCircle } from 'react-icons/md';
 import LoadingSpinner from '../LoadingSpinner';
 import AuthService from '../../services/auth';
-import { getCandidateById } from '../../services/API';
+import { getCandidateById, applyToJob } from '../../services/API';
 import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../utils/dbFieldMapping';
 import { formatApplicationObject, updateCandidateIfNeeded } from './utils';
 
@@ -20,6 +21,10 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   const [originalObject, setOriginalObject] = useState({});
   const [applicationObject, setApplicationObject] = useState(defaultState);
   const [useExistingResume, setUseExistingResume] = useState(false);
+  const [submissionObject, setSubmissionObject] = useState({
+    loading: false,
+    success: false,
+  });
 
   useEffect(async () => { // TODO: ENHANCEMENT: Store all profile data in JWT, no need for fetch call then
     if ( isOpen ) {
@@ -41,6 +46,11 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
         } else {
           mockExtendedCandidateData.locatedInUS = 'No';
         }
+        // Turn API IDs into appropriate values
+        profileFromAPI.ethnicity = ethnicityMap[profileFromAPI.ethnicity];
+        profileFromAPI.gender = genderMap[profileFromAPI.gender];
+        profileFromAPI.disability = disabilityMap[profileFromAPI.disability];
+        profileFromAPI.veteran = veteranStatusMap[profileFromAPI.veteran];
         // If resume exists, select "Use Existing Resume" checkbox by default
         if ( profileFromAPI.resume ) {
           setUseExistingResume(true);
@@ -61,15 +71,29 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     }
   }, [ isOpen ]);
 
+  useEffect(async () => {
+    if ( submissionObject.loading ) {
+      const result = await submitData();
+      setSubmissionObject({
+        loading: false,
+        success: result,
+      });
+    }
+  }, [submissionObject.loading])
+
   function handleSubmit(e) {
     e.preventDefault();
+    setSubmissionObject({ loading: true });
+  }
+
+  async function submitData() {
     // Format object for API
-    const formattedObject = formatApplicationObject(applicationObject, useExistingResume);
+    const formattedObject = await formatApplicationObject(applicationObject, useExistingResume);
     // Check if any values have changed, update user with new values if so
     updateCandidateIfNeeded(formattedObject, originalObject);
 
-    console.log('formatted Object: ', formattedObject);
-    // TODO: API: Submit application
+    const result = await applyToJob(jobId, formattedObject.id);
+    return result
   }
 
   function toggleModal() {
@@ -84,10 +108,15 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   function handlePhoneInputChange(value) {
     setApplicationObject({ ...applicationObject, phone: value });
   }
+
+  function handleFileInputChange(e) {
+    const { name, files } = e.target;
+    setApplicationObject({ ...applicationObject, [name]: files[0] });
+  }
   
   const labelStyles = 'text-lg font-semibold font-spaceGrotesk mt-4 ';
   const inputStyles = 'block w-90 h-16 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 cursor-pointer disabled:bg-lightGray disabled:cursor-not-allowed ';
-  jobId;
+
   return (
     <Modal
       id='apply_modal'
@@ -198,7 +227,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                           name='newResume'
                           placeholder='Resume'
                           className={inputStyles}
-                          handleChange={ handleInputChange }
+                          onChange={ handleFileInputChange }
                           disabled={ useExistingResume }
                         />
                       </label>
@@ -268,12 +297,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       </label>
                     </div>
                   </div>
-                  <button
-                    type='submit'
-                    className='w-80 text-lg bg-blue font-semibold text-white rounded-2xl px-4 py-4 mt-2 font-spaceGrotesk'
-                  >
-                    Send
-                  </button>
+                  { renderButtonOrLoading(submissionObject, 'Send', 'w-80 text-lg bg-blue font-semibold text-white rounded-2xl px-4 py-4 mt-2 font-spaceGrotesk') }
                 </form>
               </div>
             </div>
@@ -374,5 +398,22 @@ function renderUseExistingResumeCheckbox(useExistingResume, setUseExistingResume
       />
       <p className='text-md ml-2'>Use existing resume</p>
     </label>
+  )
+}
+
+function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
+  console.log(submissionObject);
+  if ( submissionObject.loading ) {
+    return <LoadingSpinner />
+  }
+  if ( submissionObject.success ) {
+    return <MdCheckCircle className='w-30 h-30 fill-emerald-500' />
+  }
+  return (
+    <button 
+      className={buttonStyles}
+      type='submit'>
+      {buttonString}
+    </button>
   )
 }
