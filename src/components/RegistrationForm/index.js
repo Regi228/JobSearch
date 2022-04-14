@@ -17,7 +17,7 @@ import {
   referralChoices
 } from './utils';
 import * as ROUTES from '../../routes';
-import API, { uploadResume } from '../../services/API';
+import { uploadResume, registerUser } from '../../services/API';
 
 const defaultState = {
   firstName: '',
@@ -70,8 +70,8 @@ export default function RegistrationForm() {
       const formattedFormObj = formatFormObj(formObj);
 
       // Submit to backend
-      const response = await API.post('/register', formattedFormObj);
-      if ( response.data.result === true ) {
+      const result = await registerUser(formattedFormObj);
+      if ( result === true ) {
         // Set success to true if on add-candidate page, navigate user to login if not
         if ( location.pathname === '/add-candidate' ) {
           return setSubmissionObject({
@@ -82,8 +82,8 @@ export default function RegistrationForm() {
           return navigate(ROUTES.login);
         }
       } else {
-        console.log('Error: ', response.data.error);
-        setErrorBlock(response.data.error);
+        console.log('Error: ', result);
+        setErrorBlock(result);
         setSubmissionObject({
           loading: false,
           success: false,
