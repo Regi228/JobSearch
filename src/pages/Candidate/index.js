@@ -161,11 +161,11 @@ export default function Candidate() {
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
     {/* Resume */}
-    <EditableSection
+    {/* <EditableSection
       entityID={id}
       header='Resume'
       contentObjectProp={ { resume: candidateData.resume } }
       handleContentUpdate={handleCandidateUpdate}
-      headerStyles={headerStyles} />
+      headerStyles={headerStyles} /> */}
   </>)
 }
