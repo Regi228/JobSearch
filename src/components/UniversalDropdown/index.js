@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-export default function UniversalDropdown({ inputStyles, name, choices, currentChosen, handleChange, multiselect, noDefault }) { 
+export default function UniversalDropdown({ inputStyles, optionStyles, name, choices, currentChosen, handleChange, multiselect, noDefault }) { 
   return (
     <select 
       className={ inputStyles + ' bg-white cursor-pointer' }
@@ -18,7 +18,7 @@ export default function UniversalDropdown({ inputStyles, name, choices, currentC
             key={ choice }
             value={ choice }
             selected={ choice === currentChosen }
-            className='text-h6'
+            className={ optionStyles }
           >
             { choice }
           </option>
@@ -28,8 +28,14 @@ export default function UniversalDropdown({ inputStyles, name, choices, currentC
   )
 }
 
+UniversalDropdown.defaultProps = {
+  inputStyles: '',
+  optionStyles: '',
+}
+
 UniversalDropdown.propTypes = {
   inputStyles: PropTypes.string.isRequired,
+  optionStyles: PropTypes.string,
   name: PropTypes.string.isRequired,
   choices: PropTypes.array.isRequired,
   currentChosen: PropTypes.string.isRequired,
