@@ -6,7 +6,7 @@ import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { getCandidateById, updateCandidate } from '../../services/API';
-import dummyPDF from '../../temp/dummy.pdf';
+// import dummyPDF from '../../temp/dummy.pdf';
 // import dummyDOCX from '../../temp/dummy.docx';
 import AuthService from '../../services/auth';
 
@@ -30,7 +30,6 @@ const mockExtendedCandidateData = {
   phone: '918-867-5309',
   email: 'johndoe@email.com',
   expertise: 'Software and Engineering',
-  resumeURL: dummyPDF,
   history: [
     {
       id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
@@ -96,6 +95,7 @@ export default function Candidate() {
       }
     });
     console.log(formattedUpdateObject);
+    console.log('handleCandidateUpdate', { ...candidateData, ...updateObject });
     setCandidateData({ ...candidateData, ...updateObject });
     const result = await updateCandidate(updateObject, candidateData.id);
     console.log('result', result);
@@ -164,7 +164,7 @@ export default function Candidate() {
     <EditableSection
       entityID={id}
       header='Resume'
-      contentObjectProp={ { resume: candidateData.resumeURL } }
+      contentObjectProp={ { resume: candidateData.resume } }
       handleContentUpdate={handleCandidateUpdate}
       headerStyles={headerStyles} />
   </>)

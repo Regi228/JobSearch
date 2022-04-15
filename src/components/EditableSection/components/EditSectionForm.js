@@ -3,7 +3,10 @@ import { startCase } from 'lodash';
 import EditSummaryForm from './EditSummaryForm';
 import EditSkillsForm from './EditSkillsForm';
 import EditExpertiseForm from './EditExpertiseForm';
+import EditResumeForm from './EditResumeForm';
 import Property from './Property';
+
+// const SECONDARY_FORM_TYPES = ['comments', 'primarySkills', 'expertise', 'resume'];
 
 export default function EditSectionForm({ contentObject, handlePropertyChange }) {
   function handleChange(e) {
@@ -25,6 +28,10 @@ export default function EditSectionForm({ contentObject, handlePropertyChange })
   if ( propertyName === 'expertise' ) {
     return <EditExpertiseForm 
       expertise={contentObject[propertyName]}
+      handleChange={handleChange} />
+  }
+  if ( propertyName === 'resume' ) {
+    return <EditResumeForm
       handleChange={handleChange} />
   }
   return (
