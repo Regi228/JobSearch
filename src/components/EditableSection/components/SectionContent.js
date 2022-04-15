@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import UnlabeledContent from './UnlabeledContent';
-import { startCase } from 'lodash';
+import Property from './Property';
 
 export default function SectionContent({ contentObject }) {
   const singleProperty = Object.keys(contentObject).length === 1;
@@ -24,19 +24,11 @@ function renderMultipleProperties(contentObject) {
       if ( !value ) {
         return null;
       }
-      const capitalizedKey = startCase(key);
-      const labelString = `${capitalizedKey}:`;
-      return (
-        <div 
-          key={key}
-          className='flex text-xl text-black70% mb-2'
-        >
-          <p className='font-bold'>
-            {labelString}
-          </p>
-          <span className='ml-4'>{value}</span>
-        </div>
-      )
+      return <Property
+        key={key}
+        name={key}
+        value={value}
+      />
     }) }
   </>)
 }
