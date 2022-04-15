@@ -5,7 +5,6 @@ import EditableSection from '../../components/EditableSection';
 import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
 import LoadingSpinner from '../../components/LoadingSpinner';
-import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
 import { getCandidateById, updateCandidate } from '../../services/API';
 import dummyPDF from '../../temp/dummy.pdf';
 // import dummyDOCX from '../../temp/dummy.docx';
@@ -72,17 +71,6 @@ const mockExtendedCandidateData = {
   ]
 };
 
-function renderResumePreview(resumeURL) {
-  return <DocViewer 
-    documents={ [{ uri: resumeURL}] } // Requires an array of objects with URIs 
-    pluginRenderers={ DocViewerRenderers }
-    config={{
-      header: {
-        disableFileName: true,
-      }
-    }}/>;
-}
-
 export default function Candidate() {
   // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
   const { role } = AuthService.getProfile();
@@ -114,7 +102,8 @@ export default function Candidate() {
   }
 
   const hrStyles = 'mb-12 ';
-  const headerStyles = 'text-h4 font-bold text-black70% mb-12';
+  const baseHeaderStyles = 'text-h4 font-bold text-black70% ';
+  const headerStyles = baseHeaderStyles + 'mb-12';
 
   const contactInfoObj = {
     phone: candidateData.phone,
@@ -172,9 +161,11 @@ export default function Candidate() {
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
     {/* Resume */}
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Resume</h4>
-      { renderResumePreview(candidateData.resumeURL) }
-    </section>
+    <EditableSection
+      entityID={id}
+      header='Resume'
+      contentObjectProp={ { resume: candidateData.resumeURL } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
   </>)
 }
