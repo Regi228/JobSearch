@@ -27,9 +27,6 @@ const mockExtendedCandidateData = {
   address_state: 'Oklahoma',
   address_zip: '74120',
   comments: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  phone: '918-867-5309',
-  email: 'johndoe@email.com',
-  expertise: 'Software and Engineering',
   history: [
     {
       id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
