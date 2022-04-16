@@ -12,7 +12,6 @@ export default function Login() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     const { email, password } = event.target;
-    console.log(email);
     const res = await API.get(ROUTES.APIlogin, {
       params: {
         email: email.value,
