@@ -2,7 +2,7 @@ import officeImg from './assets/tulsa-14.webp';
 import ExploreSearch from '../../components/ExploreSearch';
 
 // Styles
-const heroStyles = 'h-100 xs:h-110 md:h-120 lg:h-180 xl:h-230 relative bg-cover ';
+const heroStyles = 'h-100 xs:h-110 md:h-120 lg:h-180 xl:h-230 relative -z-10 bg-cover ';
 const heroMainBlockStyles = 'h-15 w-105 xs:h-22 xs:w-160 md:h-30 md:w-210 lg:h-45 lg:w-315 xl:h-60 xl:w-420 bg-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
 const heroMainTextStyles = 'font-spaceGrotesk text-white text-center font-bold text-xs xs:text-md md:text-xl lg:text-h4 xl:text-h1 w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
 const heroSubBlockStyles = 'bg-white h-10 w-80 xs:h-15 xs:w-100 md:h-20 md:w-120 lg:h-30 lg:w-180 xl:h-40 xl:w-240 absolute left-40% ';
