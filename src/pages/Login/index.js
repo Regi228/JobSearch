@@ -34,7 +34,7 @@ export default function Login() {
   }
 
   return (
-    <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex flex-col items-center pt-24 pb-76'>
+    <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex flex-col items-center sm:pt-24 sm:pb-76'>
       <div className='w-full sm:w-210 bg-white flex justify-center'>
         <form 
           className='w-3/4 sm:w-64% font-spaceGrotesk' 
