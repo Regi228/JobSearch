@@ -39,7 +39,7 @@ function MobileNavBarLayout() {
 
 function DesktopNavBarLayout() {
   return (
-    <nav className='h-30 pl-16 pr-20 flex justify-between items-center shadow-md bg-white fixed top-0 left-0 right-0 '>
+    <nav className='h-30 pl-16 pr-20 flex justify-between items-center shadow-md bg-white fixed top-0 left-0 right-0 z-50 '>
       <Link to={ROUTES.root}>
         <img
           src={inTulsaLogoText}
