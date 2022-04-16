@@ -7,16 +7,16 @@ import API from '../../services/API';
 import AuthService from '../../services/auth';
 
 export default function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    const { email, password } = event.target;
+    console.log(email);
     const res = await API.get(ROUTES.APIlogin, {
       params: {
-        email,
-        password,
+        email: email.value,
+        password: password.value,
       }
     });
 
@@ -24,14 +24,6 @@ export default function Login() {
       AuthService.login(res.data.token);
     } else {
       setError(res.data.error);
-    }
-  };
-
-  const handleChange = (name, value) => {
-    if ( name === 'email' ) {
-      setEmail(value);
-    } else {
-      setPassword(value);
     }
   };
 
@@ -53,15 +45,11 @@ export default function Login() {
             type='text'
             name='email'
             placeholder='Email'
-            value={email}
-            onChange={handleChange}
           />
           <FormInput 
             type='password'
             name='password'
             placeholder='Password'
-            value={password}
-            onChange={handleChange}
           />
           <button 
             className='w-full h-20 bg-blue text-center text-white mb-14'

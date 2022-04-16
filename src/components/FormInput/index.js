@@ -67,7 +67,7 @@ FormInput.propTypes = {
     PropTypes.array,
     PropTypes.object
   ]),
-  onChange: PropTypes.func.isRequired,
+  onChange: PropTypes.func,
   choices: PropTypes.array,
   error: PropTypes.bool
 }
