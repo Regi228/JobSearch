@@ -18,7 +18,7 @@ export default function NavBar() {
 
 function MobileNavBarLayout() {
   return (
-    <nav className=''>
+    <nav className='shadow-md pb-4'>
       <div className='h-30 pl-16 pr-20 flex justify-between items-center'>
         <Link to={ROUTES.root}>
           <img
@@ -39,7 +39,7 @@ function MobileNavBarLayout() {
 
 function DesktopNavBarLayout() {
   return (
-    <nav className='h-30 pl-16 pr-20 flex justify-between items-center'>
+    <nav className='h-30 pl-16 pr-20 flex justify-between items-center shadow-md '>
       <Link to={ROUTES.root}>
         <img
           src={inTulsaLogoText}
