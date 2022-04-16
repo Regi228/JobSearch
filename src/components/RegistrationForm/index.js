@@ -20,9 +20,6 @@ import * as ROUTES from '../../routes';
 import { uploadResume, registerUser } from '../../services/API';
 
 const defaultState = {
-  firstName: '',
-  lastName: '',
-  email: '',
   expertise: '',
   roles: [],
   skills: [],
@@ -106,8 +103,18 @@ export default function RegistrationForm() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    const { firstName, lastName, email, linkedin, password, verifyPassword } = event.target;
     setErrorBlock('');
     setErrors([]);
+    setFormObj({
+      ...formObj,
+      firstName: firstName.value,
+      lastName: lastName.value,
+      email: email.value,
+      linkedin: linkedin.value,
+      password: password.value,
+      verifyPassword: verifyPassword.value,
+    });
     setSubmissionObject({ // Setting loading to true triggers register API call in useEffect
       loading: true,
       success: false,
@@ -146,24 +153,18 @@ export default function RegistrationForm() {
             type='text'
             name='firstName'
             placeholder='First name' 
-            value={formObj.firstName}
-            onChange={handleChange}
             error={errors.includes('firstName')}
           />
           <FormInput
             type='text'
             name='lastName'
             placeholder='Last name' 
-            value={formObj.lastName}
-            onChange={handleChange}
             error={errors.includes('lastName')}
           />
           <FormInput
             type='text'
             name='email'
             placeholder='Email' 
-            value={formObj.email}
-            onChange={handleChange}
             error={errors.includes('email')}
           />
           <FormInput
@@ -233,8 +234,6 @@ export default function RegistrationForm() {
             type='text'
             name='linkedin'
             placeholder='LinkedIn URL' 
-            value={formObj.linkedin}
-            onChange={handleChange}
             error={errors.includes('linkedin')}
           />
           <FormInput
