@@ -21,7 +21,7 @@ export default function Auth({ userRole }) {
   }
 
   return ( 
-    <div className='px-20'>
+    <div>
       <Routes>
         <Route
           path='/'
