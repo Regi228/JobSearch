@@ -6,6 +6,7 @@ import CandidateContext from './services/CandidateContext';
 import CompanyContext from './services/CompanyContext';
 import CareerContext from './services/CareerContext';
 import UserContext from './services/UserContext';
+import ScrollToTop from './hooks/scrollToTop';
 import App from './App';
 import './index.css';
 
@@ -15,6 +16,7 @@ ReactDOM.render(
       <CompanyContext>
         <CareerContext>
           <UserContext>
+            <ScrollToTop />
             <App />
           </UserContext>
         </CareerContext>
