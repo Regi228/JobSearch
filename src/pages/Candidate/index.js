@@ -7,8 +7,6 @@ import ReferralSearch from '../../components/ReferralSearch';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
 import { getCandidateById, updateCandidate } from '../../services/API';
-import dummyPDF from '../../temp/dummy.pdf';
-// import dummyDOCX from '../../temp/dummy.docx';
 import AuthService from '../../services/auth';
 import { formatCandidateData, formatPhoneNumber } from '../../utils/formatFunctions';
 
@@ -24,7 +22,6 @@ for (let i = 0; i < 6; i++) {
 
 const mockExtendedCandidateData = {
   comments: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  resumeURL: dummyPDF,
   history: [
     {
       id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
@@ -65,9 +62,18 @@ const mockExtendedCandidateData = {
   ]
 };
 
-function renderResumePreview(resumeURL) {
+function renderResumePreview(resume) {
+  let falsey = false;
+  if (!resume) { falsey = true; }
+  if ( resume[0] !== '/' ) { falsey = true; }
+
+  if ( falsey ) {
+    return (<div>
+      <p className='text-xl'>No resume uploaded</p>
+    </div>)
+  }
   return <DocViewer 
-    documents={ [{ uri: resumeURL}] } // Requires an array of objects with URIs 
+    documents={ [{ uri: resume}] } // Requires an array of objects with URIs 
     pluginRenderers={ DocViewerRenderers }
     config={{
       header: {
@@ -163,7 +169,7 @@ export default function Candidate() {
     {/* Resume */}
     <section className='mb-14'>
       <h4 className={headerStyles}>Resume</h4>
-      { renderResumePreview(candidateData.resumeURL) }
+      { renderResumePreview(candidateData.resume) }
     </section>
   </>)
 }
