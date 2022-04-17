@@ -106,8 +106,31 @@ function formatCandidateData(candidateData) {
     const companyName = candidateData.companyName || 'N/A';
     formattedData.occupationString = `${occupation} at ${companyName}`;
   }
+  console.log(candidateData.phone);
+  formattedData.phone = formatPhoneNumber(candidateData.phone);
   return formattedData;
 }
+
+function formatPhoneNumber(phoneNumberString) {
+  if ( phoneNumberString.includes('-') ) { // Reset dashes. Will re-add dashes in correct format
+    phoneNumberString = phoneNumberString.replace(/-/g, '');
+  }
+  if (phoneNumberString.length === 10) {
+    const areaCode = phoneNumberString.slice(0, 3);
+    const firstThree = phoneNumberString.slice(3, 6);
+    const lastFour = phoneNumberString.slice(6, 10);
+    return `(${areaCode}) ${firstThree}-${lastFour}`;
+  }
+  if ( phoneNumberString[0] === '+' ) {
+    const internationalCode = phoneNumberString.slice(0, 2);
+    const areaCode = phoneNumberString.slice(2, 5);
+    const firstThree = phoneNumberString.slice(5, 8);
+    const lastFour = phoneNumberString.slice(8, 12);
+    return `${internationalCode} (${areaCode}) ${firstThree}-${lastFour}`;
+  }
+  return phoneNumberString;
+}
+
 
 function buildAddress(candidateData) {
   const { address_address1, address_address2, address_city, address_state, address_zip } = candidateData;
@@ -119,7 +142,7 @@ function buildAddress(candidateData) {
     }
   });
   if ( address === '' ) {
-    address = 'No Address Provided';
+    return 'No Address Provided';
   }
   return address.slice(0, -2);
 }
