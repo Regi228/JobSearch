@@ -1,0 +1,53 @@
+export function formatCandidateData(candidateData) {
+  const formattedData = {...candidateData};
+  formattedData.address = buildAddress(candidateData);
+  formattedData.avatar_url = candidateData.avatar_url || `https://ui-avatars.com/api/?name=${candidateData.firstname}+${candidateData.lastname}&background=0D8ABC&color=fff&size=256`
+  if ( !candidateData.occupation && !candidateData.companyName ) {
+    formattedData.occupationString = 'No Occupation Provided';
+  } else {
+    const occupation = candidateData.occupation || 'N/A';
+    const companyName = candidateData.companyName || 'N/A';
+    formattedData.occupationString = `${occupation} at ${companyName}`;
+  }
+  formattedData.phone = formatPhoneNumber(candidateData.phone);
+  formattedData.expertise = candidateData.expertise || 'No Expertise Chosen';
+  return formattedData;
+}
+
+export function formatPhoneNumber(phoneNumberString) {
+  if ( !phoneNumberString ) {
+    return 'No Phone Number Provided';
+  }
+  if ( phoneNumberString.includes('-') ) { // Reset dashes. Will re-add dashes in correct format
+    phoneNumberString = phoneNumberString.replace(/-/g, '');
+  }
+  if (phoneNumberString.length === 10) {
+    const areaCode = phoneNumberString.slice(0, 3);
+    const firstThree = phoneNumberString.slice(3, 6);
+    const lastFour = phoneNumberString.slice(6, 10);
+    return `(${areaCode}) ${firstThree}-${lastFour}`;
+  }
+  if ( phoneNumberString[0] === '+' ) {
+    const internationalCode = phoneNumberString.slice(0, 2);
+    const areaCode = phoneNumberString.slice(2, 5);
+    const firstThree = phoneNumberString.slice(5, 8);
+    const lastFour = phoneNumberString.slice(8, 12);
+    return `${internationalCode} (${areaCode}) ${firstThree}-${lastFour}`;
+  }
+  return phoneNumberString;
+}
+
+export function buildAddress(candidateData) {
+  const { address_address1, address_address2, address_city, address_state, address_zip } = candidateData;
+  const addressArr = [address_address1, address_address2, address_city, address_state, address_zip];
+  let address = '';
+  addressArr.forEach(line => {
+    if (line) {
+      address += `${line}, `;
+    }
+  });
+  if ( address === '' ) {
+    return 'No Address Provided';
+  }
+  return address.slice(0, -2);
+}
