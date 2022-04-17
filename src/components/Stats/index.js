@@ -46,9 +46,9 @@ function StatCard({ stat, value }) {
   return (
     <div 
       key={stat} 
-      className='flex flex-col justify-between h-64 w-70 mr-5 mb-5 shadow-resultCardShadow rounded-2xl pl-4 pb-4 pt-8'
+      className='flex flex-col justify-between h-56 w-56 2xs:h-64 2xs:w-64 mr-5 mb-5 shadow-resultCardShadow rounded-2xl pl-4 pb-4 pt-8'
     >
-      <div className='font-spaceGrotesk font-bold ml-4'>
+      <div className='font-spaceGrotesk font-bold 2xs:ml-4'>
         <p className='text-sm'>{stat}</p>
         <h4 className='text-h4'>{value.count}</h4>
       </div>
@@ -92,8 +92,8 @@ export default function Stats({ headerStyles, userType }) {
   }, [timeframe])
 
   return (
-    <div className='mb-30'>
-      <div className='flex items-center mb-12'>
+    <div className='mb-20 sm:mb-30'>
+      <div className='flex items-center mb-8'>
         <h2 className={headerStyles}>Stats</h2>
         <div 
           id='dropdown-container'

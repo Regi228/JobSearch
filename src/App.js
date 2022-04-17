@@ -19,7 +19,7 @@ function App() {
   return (
     <div className="App">
       <NavBar />
-      <main className='mt-30 xl:flex'>
+      <main className='mt-60 ml:mt-40 xl:flex'>
         <SideNav userType={userRole} />
         <div className='grow min-h-280'>
           <Routes>

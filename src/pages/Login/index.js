@@ -12,7 +12,6 @@ export default function Login() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     const { email, password } = event.target;
-    console.log(email);
     const res = await API.get(ROUTES.APIlogin, {
       params: {
         email: email.value,
@@ -34,7 +33,7 @@ export default function Login() {
   }
 
   return (
-    <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex flex-col items-center pt-24 pb-76'>
+    <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex flex-col items-center sm:pt-24 sm:pb-76'>
       <div className='w-full sm:w-210 bg-white flex justify-center'>
         <form 
           className='w-3/4 sm:w-64% font-spaceGrotesk' 
@@ -68,7 +67,7 @@ export default function Login() {
       <div className='bg-lightGray w-3/4 sm:w-210 h-24 flex justify-center items-center'>
         <a
           href='mailto:help@intulsa.com'
-          className='text-blue font-bold text-sm'
+          className='text-blue font-bold text-sm text-center'
         >
           For help, please contact: help@intulsa.com
         </a>
