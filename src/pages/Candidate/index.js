@@ -102,7 +102,7 @@ export default function Candidate() {
   };
   
   if (loading) { return <LoadingSpinner /> }
-  return (<>
+  return (<div className='pr-20'>
     <Header 
       candidateData={candidateData}
       handleCandidateUpdate={handleCandidateUpdate} />
@@ -158,5 +158,5 @@ export default function Candidate() {
       contentObjectProp={ { resume: candidateData.resume } }
       handleContentUpdate={handleCandidateUpdate}
       headerStyles={headerStyles} /> */}
-  </>)
+  </div>)
 }
