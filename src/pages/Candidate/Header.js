@@ -44,7 +44,7 @@ function HeaderContent({ candidateData, setEditMode }) {
             <FaUniversity
               className={iconStyles}
               color='lightGray' />
-            <p className={subtextStyles}>{ candidateData.school || 'N/A' }</p>
+            <p className={subtextStyles}>{ candidateData.school || 'None Listed' }</p>
           </div>
         </div>
         <div className='flex items-center mb-28'>
