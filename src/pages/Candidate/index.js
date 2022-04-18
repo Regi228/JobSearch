@@ -5,9 +5,8 @@ import EditableSection from '../../components/EditableSection';
 import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
 import LoadingSpinner from '../../components/LoadingSpinner';
-import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
 import { getCandidateById, updateCandidate } from '../../services/API';
-import dummyPDF from '../../temp/dummy.pdf';
+// import dummyPDF from '../../temp/dummy.pdf';
 // import dummyDOCX from '../../temp/dummy.docx';
 import AuthService from '../../services/auth';
 
@@ -28,10 +27,6 @@ const mockExtendedCandidateData = {
   address_state: 'Oklahoma',
   address_zip: '74120',
   comments: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  phone: '918-867-5309',
-  email: 'johndoe@email.com',
-  expertise: 'Software and Engineering',
-  resumeURL: dummyPDF,
   history: [
     {
       id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
@@ -72,17 +67,6 @@ const mockExtendedCandidateData = {
   ]
 };
 
-function renderResumePreview(resumeURL) {
-  return <DocViewer 
-    documents={ [{ uri: resumeURL}] } // Requires an array of objects with URIs 
-    pluginRenderers={ DocViewerRenderers }
-    config={{
-      header: {
-        disableFileName: true,
-      }
-    }}/>;
-}
-
 export default function Candidate() {
   // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
   const { role } = AuthService.getProfile();
@@ -101,15 +85,22 @@ export default function Candidate() {
   }, []);
 
   async function handleCandidateUpdate(updateObject) {
-    console.log('submit for user id: ', candidateData.id);
-    console.log('handleCandidateUpdate', updateObject);
+    const formattedUpdateObject = { id: candidateData.id };
+    Object.keys(updateObject).forEach(key => {
+      if (updateObject[key] !== candidateData[key]) {
+        formattedUpdateObject[key] = updateObject[key];
+      }
+    });
+    console.log(formattedUpdateObject);
+    console.log('handleCandidateUpdate', { ...candidateData, ...updateObject });
     setCandidateData({ ...candidateData, ...updateObject });
     const result = await updateCandidate(updateObject, candidateData.id);
     console.log('result', result);
   }
 
   const hrStyles = 'mb-12 ';
-  const headerStyles = 'text-h4 font-bold text-black70% mb-12';
+  const baseHeaderStyles = 'text-h4 font-bold text-black70% ';
+  const headerStyles = baseHeaderStyles + 'mb-12';
 
   const contactInfoObj = {
     phone: candidateData.phone,
@@ -167,9 +158,11 @@ export default function Candidate() {
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
     {/* Resume */}
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Resume</h4>
-      { renderResumePreview(candidateData.resumeURL) }
-    </section>
+    {/* <EditableSection
+      entityID={id}
+      header='Resume'
+      contentObjectProp={ { resume: candidateData.resume } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} /> */}
   </>)
 }
