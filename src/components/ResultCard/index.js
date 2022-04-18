@@ -11,6 +11,7 @@ import * as ROUTES from '../../routes';
 import { pluralizedTypes } from '../../utils/constants';
 import { formatAvatarUrl } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
+import { appendPathToBaseUrl } from '../../services/API';
 
 export default function ResultCard( { type, data } ) {
   const id = data.id ? data.id : data.bh_id;
@@ -83,9 +84,10 @@ function renderCardContent(type, data, isMobile) {
 function renderCardImage(type, data) {
   if ( type === 'candidate' ) {
     const avatarUrl = formatAvatarUrl(data.avatar, data.firstname, data.lastname);
+    const formattedAvatarUrl = appendPathToBaseUrl(avatarUrl);
     const altText = `${data.id} icon`;
     return <img
-      src={ avatarUrl }
+      src={ formattedAvatarUrl }
       alt={ altText }
       className='object-contain' 
     />

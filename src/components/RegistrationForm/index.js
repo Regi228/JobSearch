@@ -17,7 +17,7 @@ import {
   referralChoices
 } from './utils';
 import * as ROUTES from '../../routes';
-import { uploadResume, registerUser } from '../../services/API';
+import { uploadFile, registerUser } from '../../services/API';
 
 const defaultState = {
   expertise: '',
@@ -59,7 +59,7 @@ export default function RegistrationForm() {
       }
       
       // Attempt to upload resume before submitting user data
-      const resumeURL = await uploadResume(formObj.resumeFile);
+      const resumeURL = await uploadFile('resumes', formObj.resumeFile);
       formObj.resume = resumeURL;
       delete formObj.resumeFile;
       
