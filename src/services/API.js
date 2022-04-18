@@ -130,10 +130,12 @@ export async function getSavedCompanies(id) {
   return data.jobs;
 }
 
-export async function uploadResume(resumeFile) {
+export async function uploadFile(folderType, file) {
+  console.log(`Uploading ${folderType}...`);
   try {
     const formData = new FormData();
-    formData.append('file', resumeFile);
+    formData.append('folder', folderType);
+    formData.append('file', file);
     const { data } = await API.post(ROUTES.APIupload, formData);
     return data.file;
   } catch(err) {
