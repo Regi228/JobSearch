@@ -1,3 +1,5 @@
+import isStringFalsey from './falseyString';
+
 export function formatCandidateData(candidateData) {
   const formattedData = {...candidateData};
   formattedData.address = buildAddress(candidateData);
@@ -38,11 +40,11 @@ export function formatPhoneNumber(phoneNumberString) {
 }
 
 export function buildAddress(candidateData) {
-  const { address_address1, address_address2, address_city, address_state, address_zip } = candidateData;
-  const addressArr = [address_address1, address_address2, address_city, address_state, address_zip];
+  const { address1, address2, city, state, zip } = candidateData;
+  const addressArr = [address1, address2, city, state, zip];
   let address = '';
   addressArr.forEach(line => {
-    if (line) {
+    if (line && !isStringFalsey(line)) {
       address += `${line}, `;
     }
   });
