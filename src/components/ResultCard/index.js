@@ -9,6 +9,7 @@ import { BsBuilding as CompanyIcon } from 'react-icons/bs';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import * as ROUTES from '../../routes';
 import { pluralizedTypes } from '../../utils/constants';
+import { formatAvatarUrl } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
 
 export default function ResultCard( { type, data } ) {
@@ -81,9 +82,10 @@ function renderCardContent(type, data, isMobile) {
 
 function renderCardImage(type, data) {
   if ( type === 'candidate' ) {
-    const altText = `${data.avatar_url} icon`;
+    const avatarUrl = formatAvatarUrl(data.avatar, data.firstname, data.lastname);
+    const altText = `${data.id} icon`;
     return <img
-      src={ data.avatar_url }
+      src={ avatarUrl }
       alt={ altText }
       className='object-contain' 
     />

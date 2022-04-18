@@ -2,24 +2,35 @@ import isStringFalsey from './falseyString';
 
 export function formatCandidateData(candidateData) {
   const formattedData = {...candidateData};
+
   for (const key in formattedData) {
     if (isStringFalsey(formattedData[key])) {
       formattedData[key] = undefined;
     }
   }
+
   formattedData.address = buildAddress(candidateData);
-  formattedData.avatar = candidateData.avatar || `https://ui-avatars.com/api/?name=${candidateData.firstname}+${candidateData.lastname}&background=0D8ABC&color=fff&size=256`
-  if ( !candidateData.occupation && !candidateData.companyName ) {
+  formattedData.avatar = formatAvatarUrl(candidateData.avatar, candidateData.firstname, candidateData.lastname);
+  if ( isStringFalsey(candidateData.occupation) && isStringFalsey(candidateData.companyName) ) {
     formattedData.occupationString = 'No Occupation Provided';
   } else {
-    const occupation = candidateData.occupation || 'N/A';
-    const companyName = candidateData.companyName || 'N/A';
+    const occupation = !isStringFalsey(candidateData.occupation) ? candidateData.occupation : 'N/A';
+    const companyName = !isStringFalsey(candidateData.companyName) ? candidateData.companyName : 'N/A';
     formattedData.occupationString = `${occupation} at ${companyName}`;
   }
   formattedData.comments = candidateData.comments || 'No comments provided';
   formattedData.phone = formatPhoneNumber(candidateData.phone);
   formattedData.expertise = candidateData.expertise || 'No Expertise Chosen';
+  formattedData.skills = candidateData.skills || 'No Skills Chosen';
+
   return formattedData;
+}
+
+export function formatAvatarUrl(avatarUrl, firstName = 'A', lastName = 'A') {
+  if ( avatarUrl && !isStringFalsey(avatarUrl) ) {
+    return avatarUrl;
+  }
+  return `https://ui-avatars.com/api/?name=${firstName}+${lastName}&background=0D8ABC&color=fff&size=256`;
 }
 
 export function formatPhoneNumber(phoneNumberString) {
