@@ -8,15 +8,17 @@ import { FiEdit } from 'react-icons/fi';
 import bullhornIcon from '../../assets/images/bullhorn.webp';
 import EditHeaderForm from './EditHeaderForm';
 import AuthService from '../../services/auth';
+import { appendPathToBaseUrl } from '../../services/API';
 const iconStyles = 'w-12 h-12 mr-5 ';
 const subtextStyles = 'text-black70% text-xl ';
 
 function HeaderContent({ candidateData, setEditMode }) {
+  const avatarUrl = appendPathToBaseUrl(candidateData.avatar);
   return (
     <>
       <img
-        className='w-100 h-100 mr-12'
-        src={candidateData.avatar}
+        className='w-90 h-90 mr-12'
+        src={avatarUrl}
         alt='Candidate Avatar' />
       <div className='grow font-bold'>
         <div className='flex items-center justify-between'>

@@ -21,6 +21,13 @@ API.interceptors.request.use(
 
 export default API;
 
+export function appendPathToBaseUrl(path) {
+  if ( path.slice(0, 4) === 'http' ) {
+    return path; // It's already a full URL
+  }
+  return API.defaults.baseURL + path;
+}
+
 /* FETCH FUNCTIONS */
 export async function getCandidates(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcandidates, {
@@ -134,7 +141,7 @@ export async function uploadFile(folderType, file) {
   console.log(`Uploading ${folderType}...`);
   try {
     const formData = new FormData();
-    formData.append('folder', folderType);
+    formData.append('type', folderType);
     formData.append('file', file);
     const { data } = await API.post(ROUTES.APIupload, formData);
     return normalizeData(data.file);

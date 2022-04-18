@@ -3,11 +3,12 @@ import { MdLocationOn, MdCancel, MdCheckCircle } from 'react-icons/md';
 import PropTypes from 'prop-types';
 import { FaPhoneAlt } from 'react-icons/fa';
 import { IoIosMail } from 'react-icons/io';
-import { FiEdit } from 'react-icons/fi';
+import { uploadFile, appendPathToBaseUrl } from '../../services/API';
 
 export default function EditHeaderForm({ candidateData, handleCandidateUpdate, setEditMode, iconStyles }) {
   const [formData, setFormData] = useState({
     id: candidateData.id,
+    avatar: candidateData.avatar,
     firstname: candidateData.firstname,
     lastname: candidateData.lastname,
     occupation: candidateData.occupation,
@@ -21,8 +22,14 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
     email: candidateData.email,
   });
 
-  const handleInputChange = (event) => {
+  const handleInputChange = async (event) => {
     const { name, value } = event.target;
+    if ( name === 'avatar' ) {
+      const imageToUpload = event.target.files[0];
+      const newPath = await uploadFile('avatars', imageToUpload);
+      console.log(newPath);
+      return setFormData({ ...formData, [name]: newPath });
+    }
     setFormData({ ...formData, [name]: value });
   }
 
@@ -34,17 +41,24 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
     setEditMode(false);
   }
   
+  const avatarUrl = appendPathToBaseUrl(formData.avatar);
   const inputStyles = 'border-lightGray border-solid border-2 rounded-2xl pl-4 ';
-
   return (
     <>
-      <div className='relative mr-12'>
+      <div className='flex flex-col mr-12'>
         {/* Avatar */}
         <img
           className='w-100 h-100'
-          src={candidateData.avatar}
+          src={avatarUrl}
           alt='Candidate Avatar' />
-        <FiEdit className='absolute top-0 right-0 h-12 w-12 stroke-blue' />
+        <div className='mt-4'>
+          <input 
+            className={inputStyles + 'w-100 py-2'}
+            type='file'
+            name='avatar'
+            onChange={handleInputChange}
+          />
+        </div>
       </div>
       <div className='grow font-bold'>
         {/* First Name */}
@@ -59,7 +73,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             onChange={handleInputChange}
             id='firstname'
             name='firstname'
-            value={candidateData.firstname}
+            value={formData.firstname}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Last Name */}
@@ -74,7 +88,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             onChange={handleInputChange}
             id='lastname'
             name='lastname'
-            value={candidateData.lastname}
+            value={formData.lastname}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Occupation */}
@@ -89,7 +103,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             onChange={handleInputChange}
             id='occupation' 
             name='occupation' 
-            value={candidateData.occupation}
+            value={formData.occupation}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Company */}
@@ -104,7 +118,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             onChange={handleInputChange}
             id='companyName' 
             name='companyName' 
-            value={candidateData.companyName}
+            value={formData.companyName}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Address */}
@@ -126,7 +140,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
                 onChange={handleInputChange}
                 id='address1'
                 name='address1'
-                value={candidateData.address1}
+                value={formData.address1}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
@@ -140,7 +154,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
                 onChange={handleInputChange}
                 id='address2'
                 name='address2'
-                value={candidateData.address2}
+                value={formData.address2}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
@@ -154,7 +168,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
                 onChange={handleInputChange}
                 id='city'
                 name='city'
-                value={candidateData.city}
+                value={formData.city}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
@@ -168,7 +182,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
                 onChange={handleInputChange}
                 id='state'
                 name='state'
-                value={candidateData.state}
+                value={formData.state}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
@@ -182,7 +196,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
                 onChange={handleInputChange}
                 id='zip'
                 name='zip'
-                value={candidateData.zip}
+                value={formData.zip}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
           </div>
@@ -201,7 +215,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             type='text'
             onChange={handleInputChange}
             id='phone'
-            value={candidateData.phone}
+            value={formData.phone}
             className={inputStyles + 'ml-10 text-h6'} />
         </div>
         {/* Email */}
@@ -218,7 +232,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             type='text'
             onChange={handleInputChange}
             id='email'
-            value={candidateData.email}
+            value={formData.email}
             className={inputStyles + 'ml-10 text-h6'} />
         </div>
         {/* Cancel/Save Buttons */}
