@@ -37,7 +37,7 @@ function CandidateResult({ candidate }) {
     const companyName = candidate.companyName || 'N/A';
     occupationString = `${occupation} at ${companyName}`;
   }
-  const toLink = `${ROUTES.companies}/${candidate.id}`;
+  const toLink = `${ROUTES.candidates}/${candidate.id}`;
 
   return (
     <Link

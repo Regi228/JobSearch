@@ -111,8 +111,8 @@ export default function Candidate() {
       historyArr={candidateData.history}
       id={id}
       headerStyles={headerStyles}
+      hrStyles={hrStyles}
     />
-    <hr className={hrStyles} />
     {/* Comments */}
     <EditableSection
       entityID={id}

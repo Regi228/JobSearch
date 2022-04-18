@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
-import universityIcon from '../assets/university-icon.webp';
 import { BsCheckLg } from 'react-icons/bs';
 import warmIcon from '../assets/bullseye.webp';
 import { MdLocationOn } from 'react-icons/md';
+import { formatCandidateData } from '../../../utils/formatFunctions';
 
 function renderActive(isLooking) {
   if ( isLooking ) {
@@ -43,50 +43,52 @@ function renderActiveOrWarm(isLooking, isWarm) {
 }
 
 export default function CandidateCardContent({ data, isMobile }) {
+  const formattedData = formatCandidateData(data);
+  const name = formattedData.firstname + ' ' + formattedData.lastname;
+  
   const headerWidthCalculation = 'max-w-[calc(100%_-_4rem)] ';
   const headerStyles = headerWidthCalculation + 'flex items-center text-md sm:font-bold sm:text-xl truncate mr-4 ';
   if ( isMobile ) {
     return (
       <>
         <h3 className={headerStyles}>
-          { data.firstname + ' ' + data.lastname }
+          { name }
         </h3>
         <h4 className='text-md text-black70%'>
-          { data.occupation + ' @ ' + data.companyName }
+          { formattedData.occupationString }
         </h4>
+        <div className='flex'>
+          <MdLocationOn
+            className='w-8 h-8 mr-1' 
+            color='lightGray'
+          />
+          <p className='font-bold'>{formattedData.address}</p>
+        </div>
       </>
     )
   } else {
     return (
       <>
-        <div className='flex relative'>
+        <div className='flex relative md:pt-4'>
           <h4 className={headerStyles}>
-            { data.firstname + ' ' + data.lastname }
+            { name }
           </h4>
           { /* Actively Looking or Warm Lead image */ }
-          { renderActiveOrWarm(data.isLooking, data.isWarm)}
+          { renderActiveOrWarm(formattedData.isLooking, formattedData.isWarm)}
         </div>
-        <p className='hidden md:block font-bold text-md text-black70%'>{data.occupation + ' @ ' + data.companyName}</p>
+        <p className='font-bold text-md text-black70%'>{formattedData.occupationString}</p>
         <div className='flex justify-between items-start text-black70%'>
-          <div className='w-1/4 flex'>
+          <div className='w-1/2 flex'>
             <MdLocationOn
               className='w-10 h-10 mr-1' 
               color='lightGray'
             />
-            <p className='font-bold text-sm'>{data.address_city + ', ' + data.address_state}</p>
+            <p className='font-bold'>{formattedData.address}</p>
           </div>
-          <div className='w-1/2 flex'>
+          <div className='w-1/2 flex md:pb-4'>
             <p className='text-sm font-bold'>Skills: 
-              <span className='italic ml-2'>{data.primarySkills}</span>
+              <span className='italic ml-2'>{formattedData.skills}</span>
             </p>
-          </div>
-          <div className='w-1/4 flex'>
-            <img
-              src={universityIcon}
-              alt='university icon'
-              className='max-w-10 max-h-10 mr-2' 
-            />
-            <p className='text-sm font-bold'>{data.school}</p>
           </div>
         </div>
       </>
@@ -102,9 +104,9 @@ CandidateCardContent.propTypes = {
     linkedin_url: PropTypes.string,
     occupation: PropTypes.string,
     companyName: PropTypes.string,
-    address_city: PropTypes.string,
-    address_state: PropTypes.string,
-    primarySkills: PropTypes.string,
+    city: PropTypes.string,
+    state: PropTypes.string,
+    skills: PropTypes.string,
     school: PropTypes.string,
     isLooking: PropTypes.bool,
     isWarm: PropTypes.bool

@@ -22,7 +22,7 @@ function HeaderContent({ candidateData, setEditMode }) {
         <div className='flex items-center justify-between'>
           <h2 className='text-h2'>{candidateData.firstname} {candidateData.lastname}</h2>
           <div className='flex'>
-            { renderBullHornIcon() }
+            { renderBullHornIcon(candidateData.role) }
             { renderEditIcon(candidateData, setEditMode) }
           </div>
         </div>
@@ -68,7 +68,8 @@ HeaderContent.propTypes = {
     address: PropTypes.string,
     phone: PropTypes.string,
     school: PropTypes.string,
-    email: PropTypes.string
+    email: PropTypes.string,
+    role: PropTypes.string
   }),
   setEditMode: PropTypes.func.isRequired
 }
@@ -103,6 +104,10 @@ function renderHeaderContent(candidateData, handleCandidateUpdate, editMode, set
 }
 
 function renderBullHornIcon() {
+  const isCoordinator = AuthService.getProfile().role === 'coordinator';
+  if ( !isCoordinator ) {
+    return null;
+  }
   return (
     <img 
       src={ bullhornIcon }
