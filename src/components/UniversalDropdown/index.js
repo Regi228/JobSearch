@@ -5,6 +5,7 @@ export default function UniversalDropdown({ inputStyles, optionStyles, name, cho
     <select 
       className={ inputStyles + ' bg-white cursor-pointer' }
       name={ name }
+      value={ currentChosen }
       onChange={ handleChange }
       multiple={ !!multiselect }
       required
@@ -17,7 +18,6 @@ export default function UniversalDropdown({ inputStyles, optionStyles, name, cho
           <option 
             key={ choice }
             value={ choice }
-            selected={ choice === currentChosen }
             className={ optionStyles }
           >
             { choice }
