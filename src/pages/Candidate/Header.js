@@ -16,7 +16,7 @@ function HeaderContent({ candidateData, setEditMode }) {
     <>
       <img
         className='w-100 h-100 mr-12'
-        src={candidateData.avatar_url}
+        src={candidateData.avatar}
         alt='Candidate Avatar' />
       <div className='grow font-bold'>
         <div className='flex items-center justify-between'>
@@ -60,7 +60,7 @@ function HeaderContent({ candidateData, setEditMode }) {
 
 HeaderContent.propTypes = {
   candidateData: PropTypes.shape({
-    avatar_url: PropTypes.string,
+    avatar: PropTypes.string,
     firstname: PropTypes.string,
     lastname: PropTypes.string,
     occupationString: PropTypes.string,

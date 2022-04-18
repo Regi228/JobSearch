@@ -2,8 +2,13 @@ import isStringFalsey from './falseyString';
 
 export function formatCandidateData(candidateData) {
   const formattedData = {...candidateData};
+  for (const key in formattedData) {
+    if (isStringFalsey(formattedData[key])) {
+      formattedData[key] = undefined;
+    }
+  }
   formattedData.address = buildAddress(candidateData);
-  formattedData.avatar_url = candidateData.avatar_url || `https://ui-avatars.com/api/?name=${candidateData.firstname}+${candidateData.lastname}&background=0D8ABC&color=fff&size=256`
+  formattedData.avatar = candidateData.avatar || `https://ui-avatars.com/api/?name=${candidateData.firstname}+${candidateData.lastname}&background=0D8ABC&color=fff&size=256`
   if ( !candidateData.occupation && !candidateData.companyName ) {
     formattedData.occupationString = 'No Occupation Provided';
   } else {
