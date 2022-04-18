@@ -5,7 +5,6 @@ import EditableSection from '../../components/EditableSection';
 import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
 import LoadingSpinner from '../../components/LoadingSpinner';
-import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
 import { getCandidateById, updateCandidate } from '../../services/API';
 import AuthService from '../../services/auth';
 import { formatCandidateData, formatPhoneNumber } from '../../utils/formatFunctions';
@@ -62,26 +61,6 @@ const mockExtendedCandidateData = {
   ]
 };
 
-function renderResumePreview(resume) {
-  let falsey = false;
-  if (!resume) { falsey = true; }
-  if ( resume[0] !== '/' ) { falsey = true; }
-
-  if ( falsey ) {
-    return (<div>
-      <p className='text-xl'>No resume uploaded</p>
-    </div>)
-  }
-  return <DocViewer 
-    documents={ [{ uri: resume}] } // Requires an array of objects with URIs 
-    pluginRenderers={ DocViewerRenderers }
-    config={{
-      header: {
-        disableFileName: true,
-      }
-    }}/>;
-}
-
 export default function Candidate() {
   // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
   const { role } = AuthService.getProfile();
@@ -101,15 +80,22 @@ export default function Candidate() {
   }, []);
 
   async function handleCandidateUpdate(updateObject) {
-    console.log('submit for user id: ', candidateData.id);
-    console.log('handleCandidateUpdate', updateObject);
+    const formattedUpdateObject = { id: candidateData.id };
+    Object.keys(updateObject).forEach(key => {
+      if (updateObject[key] !== candidateData[key]) {
+        formattedUpdateObject[key] = updateObject[key];
+      }
+    });
+    console.log(formattedUpdateObject);
+    console.log('handleCandidateUpdate', { ...candidateData, ...updateObject });
     setCandidateData({ ...candidateData, ...updateObject });
     const result = await updateCandidate(updateObject, candidateData.id);
     console.log('result', result);
   }
 
   const hrStyles = 'mb-12 ';
-  const headerStyles = 'text-h4 font-bold text-black70% mb-12';
+  const baseHeaderStyles = 'text-h4 font-bold text-black70% ';
+  const headerStyles = baseHeaderStyles + 'mb-12';
 
   const contactInfoObj = {
     phone: formatPhoneNumber(candidateData.phone),
@@ -167,9 +153,11 @@ export default function Candidate() {
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
     {/* Resume */}
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Resume</h4>
-      { renderResumePreview(candidateData.resume) }
-    </section>
+    {/* <EditableSection
+      entityID={id}
+      header='Resume'
+      contentObjectProp={ { resume: candidateData.resume } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} /> */}
   </>)
 }

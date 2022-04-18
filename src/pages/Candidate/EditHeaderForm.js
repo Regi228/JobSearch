@@ -51,14 +51,14 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
         <div className='mb-6'>
           <label 
             className='text-h6 text-blue w-full'
-            htmlFor='firstName'>
+            htmlFor='firstname'>
           First Name
           </label>
           <input 
             type='text'
             onChange={handleInputChange}
-            id='firstName'
-            name='firstName'
+            id='firstname'
+            name='firstname'
             placeholder={candidateData.firstname}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
@@ -66,14 +66,14 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
         <div className='mb-6'>
           <label 
             className='text-h6 text-blue w-full'
-            htmlFor='lastName'>
+            htmlFor='lastname'>
           Last Name
           </label>
           <input 
             type='text'
             onChange={handleInputChange}
-            id='lastName'
-            name='lastName'
+            id='lastname'
+            name='lastname'
             placeholder={candidateData.lastname}
             className={inputStyles + 'text-h6 w-full'} />
         </div>

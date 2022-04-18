@@ -26,32 +26,32 @@ function HeaderContent({ candidateData, setEditMode }) {
             { renderEditIcon(candidateData, setEditMode) }
           </div>
         </div>
-        <p className={subtextStyles + 'mb-10'}>{ candidateData.occupationString }</p>
+        <p className={subtextStyles + 'mb-10'}>{ formattedData.occupationString || 'N/A' }</p>
         <div className='flex items-center mb-10'>
           <MdLocationOn
             className={iconStyles}
             color='lightGray' />
-          <p className={subtextStyles}>{ candidateData.address }</p>
+          <p className={subtextStyles}>{ formattedData.address || 'N/A' }</p>
         </div>
         <div className='flex items-center mb-10'>
           <div className='flex items-center mr-20'>
             <FaPhoneAlt
               className={iconStyles}
               color='lightGray' />
-            <p className={subtextStyles}>{candidateData.phone}</p>
+            <p className={subtextStyles}>{ formattedData.phone || 'N/A' }</p>
           </div>
           <div className='flex items-center'>
             <FaUniversity
               className={iconStyles}
               color='lightGray' />
-            <p className={subtextStyles}>{candidateData.school}</p>
+            <p className={subtextStyles}>{ formattedData.school || 'N/A' }</p>
           </div>
         </div>
         <div className='flex items-center mb-28'>
           <IoIosMail
             className={iconStyles}
             color='lightGray' />
-          <p className={subtextStyles}>{candidateData.email}</p>
+          <p className={subtextStyles}>{ formattedData.email || 'N/A' }</p>
         </div>
       </div>
     </>
