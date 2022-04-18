@@ -32,7 +32,7 @@ export async function getCandidates(filterValue, filterKey, count) {
     ],
     'count': count || 5,
   });
-  return data.candidates;
+  return normalizeData(data.candidates);
 }
 
 export async function getCandidateById(id) {
@@ -41,13 +41,13 @@ export async function getCandidateById(id) {
       id
     }
   });
-  return data.candidate;
+  return normalizeData(data.candidate);
 }
 
 export async function updateCandidate(newData, id) { // id is optional, if no id is passed it will update the user attached to the auth token
   const body = id ? { id, ...newData } : newData;
   const { data } = await API.post(ROUTES.APIcandidateUpdate, body);
-  return data.result;
+  return normalizeData(data.result);
 }
 
 export async function getCompanies(filterValue, filterKey, count) {
@@ -60,7 +60,7 @@ export async function getCompanies(filterValue, filterKey, count) {
     ],
     'count': count || 5
   });
-  return data.companies;
+  return normalizeData(data.companies);
 }
 
 export async function getCompanyById(id) {
@@ -69,7 +69,7 @@ export async function getCompanyById(id) {
       id
     }
   });
-  return data.company;
+  return normalizeData(data.company);
 }
 
 export async function getJobs(filterValue, filterKey, count) {
@@ -82,7 +82,7 @@ export async function getJobs(filterValue, filterKey, count) {
     ],
     'count': count || 5
   });
-  return data.jobs;
+  return normalizeData(data.jobs);
 }
 
 export async function getJobById(id) {
@@ -91,7 +91,7 @@ export async function getJobById(id) {
       id
     }
   });
-  return data.job;
+  return normalizeData(data.job);
 }
 
 export async function applyToJob(jobId, candidateId) {
@@ -101,7 +101,7 @@ export async function applyToJob(jobId, candidateId) {
       candidate: candidateId
     }
   });
-  return data.result;
+  return normalizeData(data.result);
 }
 
 export async function saveJob(candidateId, jobId) {
@@ -109,7 +109,7 @@ export async function saveJob(candidateId, jobId) {
     'candidate_id': candidateId,
     'job_id': jobId
   });
-  return data;
+  return normalizeData(data);
 }
 
 export async function getSavedJobs(id) {
@@ -118,7 +118,7 @@ export async function getSavedJobs(id) {
       candidate: id
     }
   });
-  return data.jobs;
+  return normalizeData(data.jobs);
 }
 
 export async function getSavedCompanies(id) {
@@ -127,7 +127,7 @@ export async function getSavedCompanies(id) {
       candidate: id
     }
   });
-  return data.jobs;
+  return normalizeData(data.jobs);
 }
 
 export async function uploadFile(folderType, file) {
@@ -137,7 +137,7 @@ export async function uploadFile(folderType, file) {
     formData.append('folder', folderType);
     formData.append('file', file);
     const { data } = await API.post(ROUTES.APIupload, formData);
-    return data.file;
+    return normalizeData(data.file);
   } catch(err) {
     console.log(err);
     return err;
@@ -147,9 +147,26 @@ export async function uploadFile(folderType, file) {
 export async function registerUser(userObject) {
   try {
     const { data } = await API.post(ROUTES.APIregister, userObject);
-    return data;
+    return normalizeData(data);
   } catch(err) {
     console.log(err);
     return err;
   }
+}
+
+function normalizeData(data) {
+  if (Array.isArray(data)) {
+    return data.map(fixStringNulls);
+  } else {
+    return fixStringNulls(data);
+  }
+}
+
+function fixStringNulls(data) {
+  for (let key in data) {
+    if (data[key] === 'null' || data[key] === 'undefined') {
+      data[key] == null;
+    }
+  }
+  return data;
 }

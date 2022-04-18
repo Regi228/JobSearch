@@ -1,21 +1,13 @@
-import isStringFalsey from './falseyString';
-
 export function formatCandidateData(candidateData) {
   const formattedData = {...candidateData};
 
-  for (const key in formattedData) {
-    if (isStringFalsey(formattedData[key])) {
-      formattedData[key] = undefined;
-    }
-  }
-
   formattedData.address = buildAddress(candidateData);
   formattedData.avatar = formatAvatarUrl(candidateData.avatar, candidateData.firstname, candidateData.lastname);
-  if ( isStringFalsey(candidateData.occupation) && isStringFalsey(candidateData.companyName) ) {
+  if ( !candidateData.occupation && !candidateData.companyName ) {
     formattedData.occupationString = 'No Occupation Provided';
   } else {
-    const occupation = !isStringFalsey(candidateData.occupation) ? candidateData.occupation : 'N/A';
-    const companyName = !isStringFalsey(candidateData.companyName) ? candidateData.companyName : 'N/A';
+    const occupation = candidateData.occupation || 'N/A';
+    const companyName = candidateData.companyName || 'N/A';
     formattedData.occupationString = `${occupation} at ${companyName}`;
   }
   formattedData.comments = candidateData.comments || 'No comments provided';
@@ -27,7 +19,7 @@ export function formatCandidateData(candidateData) {
 }
 
 export function formatAvatarUrl(avatarUrl, firstName = 'A', lastName = 'A') {
-  if ( avatarUrl && !isStringFalsey(avatarUrl) ) {
+  if ( avatarUrl ) {
     return avatarUrl;
   }
   return `https://ui-avatars.com/api/?name=${firstName}+${lastName}&background=0D8ABC&color=fff&size=256`;
@@ -61,7 +53,7 @@ export function buildAddress(candidateData) {
   const addressArr = [address1, address2, city, state, zip];
   let address = '';
   addressArr.forEach(line => {
-    if (line && !isStringFalsey(line)) {
+    if (line && line !== 'N/A') {
       address += `${line}, `;
     }
   });
