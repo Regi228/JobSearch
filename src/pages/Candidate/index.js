@@ -6,9 +6,8 @@ import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { getCandidateById, updateCandidate } from '../../services/API';
-// import dummyPDF from '../../temp/dummy.pdf';
-// import dummyDOCX from '../../temp/dummy.docx';
 import AuthService from '../../services/auth';
+import { formatCandidateData, formatPhoneNumber } from '../../utils/formatFunctions';
 
 // Mock date generator
 const dateArr = [];
@@ -21,11 +20,6 @@ for (let i = 0; i < 6; i++) {
 }
 
 const mockExtendedCandidateData = {
-  address_address1: '301 E Archer St',
-  address_address2: 'Unit A',
-  address_city: 'Tulsa',
-  address_state: 'Oklahoma',
-  address_zip: '74120',
   comments: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
   history: [
     {
@@ -80,7 +74,8 @@ export default function Candidate() {
 
   useEffect(async () => {
     const candidate = await getCandidateById(id);
-    setCandidateData({ id, ...candidate, ...mockExtendedCandidateData });
+    const formattedCandidate = formatCandidateData({id, ...candidate, ...mockExtendedCandidateData})
+    setCandidateData(formattedCandidate);
     setLoading(false);
   }, []);
 
@@ -103,7 +98,7 @@ export default function Candidate() {
   const headerStyles = baseHeaderStyles + 'mb-12';
 
   const contactInfoObj = {
-    phone: candidateData.phone,
+    phone: formatPhoneNumber(candidateData.phone),
     email: candidateData.email,
   };
   

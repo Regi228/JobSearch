@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import { MdLocationOn } from 'react-icons/md';
 import { FaUsers } from 'react-icons/fa';
-import { AiOutlineDollar } from 'react-icons/ai';
 import Header from '../Header';
 import urlDecode from '../../../utils/urlDecode';
 
@@ -14,6 +13,8 @@ export default function CompanyContent({ data, isMobile }) {
   //   data.businessSectorList = data.businessSectorList.replace(',', ', '); // Add space after commas
   // }
   data.name = decodedName;
+  data.location = data.bh_location || data.getro_locations
+  data.description = data.getro_description || data.bh_description;
 
   if ( isMobile ) {
     return <MobileContent data={ data } />
@@ -25,6 +26,12 @@ export default function CompanyContent({ data, isMobile }) {
 CompanyContent.propTypes = {
   data: PropTypes.shape({
     name: PropTypes.string,
+    bh_location: PropTypes.string,
+    getro_locations: PropTypes.string,
+    location: PropTypes.string,
+    bh_description: PropTypes.string,
+    getro_description: PropTypes.string,
+    description: PropTypes.string,
   }).isRequired,
   isMobile: PropTypes.bool.isRequired
 }
@@ -34,8 +41,9 @@ function MobileContent({ data }) {
     <>
       <Header 
         company={ data.name } 
+        location={ data.location }
         isMobile={ true } />
-      <p className='font-bold text-black70%'>{ data.bh_location }</p>
+      <p className='font-bold text-black70% truncate'>{ data.location }</p>
     </>
   )
 }
@@ -43,13 +51,11 @@ function MobileContent({ data }) {
 MobileContent.propTypes = {
   data: PropTypes.shape({
     name: PropTypes.string,
-    bh_location: PropTypes.string,
+    location: PropTypes.string,
   }).isRequired
 }
 
 function DesktopContent({ data }) {
-  const decodedAddress = urlDecode( data.address_address1 );
-  const fundingString = data.funding === 'not applicable' ? 'Funding N/A' : urlDecode(data.funding);
   const employeeString = data.numEmployees ? `${data.numEmployees} Employees` : 'Employees N/A';
 
   return (
@@ -61,22 +67,16 @@ function DesktopContent({ data }) {
         id='middle-row'
         className='flex justify-between'
       >
-        <div className='flex w-1/2 lg:w-1/3 items-center'>
+        <div className='flex w-1/2 items-center pr-1'>
           <MdLocationOn className='h-10 w-10 mr-2' />
-          <p className='hidden md:block text-md max-w-85%'>{ decodedAddress }</p>
+          <p className='hidden sm:block text-md text-black70%  max-w-85% truncate'>{ data.location }</p>
         </div>
-        <div className='flex hidden lg:flex w-1/3 items-center'>
-          <AiOutlineDollar className='w-10 h-10 mr-2' />
-          <p className='text-md'>{ fundingString }</p>
-        </div>
-        <div className='flex w-1/2 lg:w-1/3 items-center'>
+        <div className='flex w-1/2 items-center pr-1'>
           <FaUsers className='h-10 w-10 mr-2' />
-          <p className='hidden md:block text-md'>{ employeeString }</p>
+          <p className='hidden sm:block text-md text-black70% truncate'>{ employeeString }</p>
         </div>
       </div>
-      <p className='font-bold text-md'>Business Sectors: 
-        <span className='ml-2 font-normal'>{ data.businessSectorList }</span>
-      </p>
+      <p className=' font-spaceGrotesk italic text-black70% font-bold text-md line-clamp-2'>{ data.description }</p>
     </>
   )
 }

@@ -8,24 +8,22 @@ import { FiEdit } from 'react-icons/fi';
 import bullhornIcon from '../../assets/images/bullhorn.webp';
 import EditHeaderForm from './EditHeaderForm';
 import AuthService from '../../services/auth';
-
 const iconStyles = 'w-12 h-12 mr-5 ';
 const subtextStyles = 'text-black70% text-xl ';
 
 function HeaderContent({ candidateData, setEditMode }) {
-  const formattedData = formatCandidateData(candidateData);
   return (
     <>
       <img
         className='w-100 h-100 mr-12'
-        src={formattedData.avatar_url}
+        src={candidateData.avatar_url}
         alt='Candidate Avatar' />
       <div className='grow font-bold'>
         <div className='flex items-center justify-between'>
-          <h2 className='text-h2'>{formattedData.firstname} {formattedData.lastname}</h2>
+          <h2 className='text-h2'>{candidateData.firstname} {candidateData.lastname}</h2>
           <div className='flex'>
             { renderBullHornIcon() }
-            { renderEditIcon(formattedData, setEditMode) }
+            { renderEditIcon(candidateData, setEditMode) }
           </div>
         </div>
         <p className={subtextStyles + 'mb-10'}>{ formattedData.occupationString || 'N/A' }</p>
@@ -65,13 +63,9 @@ HeaderContent.propTypes = {
     avatar_url: PropTypes.string,
     firstname: PropTypes.string,
     lastname: PropTypes.string,
-    occupation: PropTypes.string,
+    occupationString: PropTypes.string,
     companyName: PropTypes.string,
-    address_address1: PropTypes.string,
-    address_address2: PropTypes.string,
-    address_city: PropTypes.string,
-    address_state: PropTypes.string,
-    address_zip: PropTypes.string,
+    address: PropTypes.string,
     phone: PropTypes.string,
     school: PropTypes.string,
     email: PropTypes.string
@@ -93,35 +87,6 @@ export default function Header({ candidateData, handleCandidateUpdate }) {
 Header.propTypes = {
   candidateData: PropTypes.object.isRequired,
   handleCandidateUpdate: PropTypes.func.isRequired
-}
-
-function formatCandidateData(candidateData) {
-  const formattedData = {...candidateData};
-  formattedData.address = buildAddress(candidateData);
-  formattedData.avatar_url = candidateData.avatar_url || `https://ui-avatars.com/api/?name=${candidateData.firstname}+${candidateData.lastname}&background=0D8ABC&color=fff&size=256`
-  if ( !candidateData.occupation && !candidateData.companyName ) {
-    formattedData.occupationString = 'No Occupation Provided';
-  } else {
-    const occupation = candidateData.occupation || 'N/A';
-    const companyName = candidateData.companyName || 'N/A';
-    formattedData.occupationString = `${occupation} at ${companyName}`;
-  }
-  return formattedData;
-}
-
-function buildAddress(candidateData) {
-  const { address_address1, address_address2, address_city, address_state, address_zip } = candidateData;
-  const addressArr = [address_address1, address_address2, address_city, address_state, address_zip];
-  let address = '';
-  addressArr.forEach(line => {
-    if (line) {
-      address += `${line}, `;
-    }
-  });
-  if ( address === '' ) {
-    address = 'No Address Provided';
-  }
-  return address.slice(0, -2);
 }
 
 function renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) {
