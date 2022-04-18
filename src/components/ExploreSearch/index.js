@@ -81,7 +81,6 @@ export default function ExploreSearch() {
   }
 
   function handleTabChange(tab) {
-    console.log(tab);
     setActiveTab(tab);
     setDataObj({ ...dataObj, loading: true });
   }

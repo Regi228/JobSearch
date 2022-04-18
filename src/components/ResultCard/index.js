@@ -12,6 +12,7 @@ import { pluralizedTypes } from '../../utils/constants';
 import urlDecode from '../../utils/urlDecode';
 
 export default function ResultCard( { type, data } ) {
+  const id = data.id ? data.id : data.bh_id;
   const { width } = useWindowDimensions();
   const isMobile = width < 640;
 
@@ -25,7 +26,7 @@ export default function ResultCard( { type, data } ) {
   let linkTo = '';
   let pluralizedType = pluralizedTypes[type];
   let route = ROUTES[pluralizedType]
-  linkTo += `${route}/${data.id}`;
+  linkTo += `${route}/${id}`;
 
   return (
     <div className='relative w-full'>
@@ -51,12 +52,8 @@ export default function ResultCard( { type, data } ) {
 ResultCard.propTypes = {
   type: PropTypes.string.isRequired,
   data: PropTypes.shape({
-    id: PropTypes.string.isRequired,
-    logo: PropTypes.string,
-    avatar_url: PropTypes.string,
-    company: PropTypes.string,
-    location: PropTypes.string,
-    title: PropTypes.string,
+    id: PropTypes.string,
+    bh_id: PropTypes.string,
     status: PropTypes.string,
   }).isRequired
 }
@@ -102,17 +99,15 @@ function renderCardImage(type, data) {
     }
     return <CareerIcon className='h-full w-full fill-blue' />
   } else if ( type === 'company' ) {
-    const companySource = data.id.slice(0, 3) === 'bl-' ? 'bullhorn' : 'getro';
-    if ( companySource === 'bullhorn' ) {
+    if ( !data.logo ) {
       return <CompanyIcon className='h-full w-full'/>;
-    } else {
-      const altText = `${data.logo_url} logo`;
-      const urlEncodeFix = urlDecode(data.logo_url);
-      return <img
-        src={ urlEncodeFix }
-        alt={ altText }
-        className='object-contain' 
-      />
     }
+    const altText = `${data.name} logo`;
+    const urlEncodeFix = urlDecode(data.logo);
+    return <img
+      src={ urlEncodeFix }
+      alt={ altText }
+      className='object-contain' 
+    />
   }
 }
