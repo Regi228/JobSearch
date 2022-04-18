@@ -16,8 +16,7 @@ export default function ResultCard( { type, data } ) {
   const { width } = useWindowDimensions();
   const isMobile = width < 640;
 
-  const articlePadding = type === 'candidate' ? 'sm:py-8 ' : 'sm:py-12 ';
-  let linkStyles = 'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 ' + articlePadding;
+  let linkStyles = 'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 sm:py-8 ';
   const isInactiveJob = type === 'job' && data.status !== 'Active';
   if ( isInactiveJob ) {
     linkStyles += 'bg-lightGray ';
@@ -34,7 +33,7 @@ export default function ResultCard( { type, data } ) {
         to={ linkTo }
         className={ linkStyles }
       >
-        <div className='flex h-full justify-center mr-6 w-25%'>
+        <div className='flex h-full justify-center mr-6 w-25% py-4'>
           { renderCardImage(type, data) }
         </div>
         <div className='w-70% font-bold sm:font-normal sm:flex sm:flex-col sm:h-full sm:justify-between'>
