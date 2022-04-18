@@ -56,7 +56,6 @@ MobileContent.propTypes = {
 }
 
 function DesktopContent({ data }) {
-  console.log(data);
   const employeeString = data.numEmployees ? `${data.numEmployees} Employees` : 'Employees N/A';
 
   return (
