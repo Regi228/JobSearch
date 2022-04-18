@@ -153,9 +153,9 @@ export async function registerUser(userObject) {
 }
 
 function normalizeData(data) {
-  if(Array.isArray(data)) {
+  if (Array.isArray(data)) {
     return data.map(fixStringNulls);
-  }else{
+  } else {
     return fixStringNulls(data);
   }
 }
