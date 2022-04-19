@@ -5,7 +5,7 @@ export default function FileInput({type, name, placeholder, value, onChange, bas
   const inputRef = useRef(null);
 
   function handleKeyDown(e) {
-    if ( e.key === ' ' ) {
+    if ( e.key === ' ' || e.key === 'Enter' ) {
       e.preventDefault();
       inputRef.current.click();
     }
