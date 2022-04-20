@@ -1,11 +1,9 @@
 import { useState, useEffect, useContext } from 'react';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
-import AddEntityButton from '../../components/AddEntityButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { CareerContext } from '../../services/CareerContext';
-import * as ROUTES from '../../routes';
 
 const filterObject = {
   'Job Status': [
@@ -31,7 +29,6 @@ const filterObject = {
 }
 
 const PLACE_HOLDER = 'Search Active Careers...';
-const ENTITY = 'career';
 const RESULT_CONTAINER_TYPE = 'job';
 
 export default function ActiveCareers() {
@@ -65,9 +62,6 @@ export default function ActiveCareers() {
           handleSearchChange={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
-        <AddEntityButton 
-          entity={ ENTITY }
-          route={ROUTES.addCareer} />
       </div>
       <Filters
         handleFilterChange={handleFilterChange}
