@@ -71,12 +71,8 @@ export async function getCompanies(filterValue, filterKey, count) {
 }
 
 export async function getCompanyById(id) {
-  const { data } = await API.get(ROUTES.APIcompanies, {
-    params: {
-      id
-    }
-  });
-  return normalizeData(data.company);
+  const companies = await getCompanies(id, 'id', 1);
+  return normalizeData(companies[0]);
 }
 
 export async function getJobs(filterValue, filterKey, count) {
