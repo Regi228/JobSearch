@@ -13,17 +13,36 @@ const filterObject = {
 }
 
 export default function Applications() {
-  const [filteredCareers, setfilteredCareers] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [appliedJobsObject, setAppliedJobsObject] = useState({
+    jobs: [],
+    filteredJobs: [],
+    loading: true
+  });
 
   useEffect( async () => {
     const appliedJobs = await getAppliedJobs();
-    setfilteredCareers(appliedJobs);
-    setLoading(false);
+    setAppliedJobsObject({
+      jobs: appliedJobs,
+      filteredJobs: appliedJobs,
+      loading: false
+    });
   }, []);
 
-  function handleFilterChange() {
-    console.log('BARK'); // TODO: API: filter by correct properties
+  function handleFilterChange(_, filterValue) {
+    if (filterValue === 'Any' ) {
+      return setAppliedJobsObject({
+        ...appliedJobsObject,
+        filteredJobs: appliedJobsObject.jobs
+      });
+    }
+    
+    const filteredJobs = appliedJobsObject.jobs.filter(job => {
+      return job.status === filterValue;
+    });
+    setAppliedJobsObject({
+      ...appliedJobsObject,
+      filteredJobs
+    });
   }
 
   return (
@@ -33,8 +52,8 @@ export default function Applications() {
         handleFilterChange={handleFilterChange}
         filterObject={filterObject} />
       <ResultContainer
-        results={filteredCareers}
-        loading={loading}
+        results={appliedJobsObject.filteredJobs}
+        loading={appliedJobsObject.loading}
         type='job' />
     </section>
   )
