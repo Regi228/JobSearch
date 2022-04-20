@@ -18,6 +18,7 @@ import {
 } from './utils';
 import * as ROUTES from '../../routes';
 import { uploadFile, registerUser } from '../../services/API';
+import { experienceMap } from '../../utils/dbFieldMapping';
 
 const defaultState = {
   expertise: '',
@@ -122,6 +123,7 @@ export default function RegistrationForm() {
   }
 
   function handleChange(name, value) {
+    console.log(name, value);
     setFormObj({
       ...formObj,
       [name]: value,
@@ -213,12 +215,7 @@ export default function RegistrationForm() {
             placeholder='Years of Experience' 
             value={formObj.experienceYears}
             onChange={handleChange}
-            choices={[
-              '0-1',
-              '2-4',
-              '5-10',
-              '11+'
-            ]}
+            choiceObject={experienceMap}
             error={errors.includes('experienceYears')}
           />
           <FormInput

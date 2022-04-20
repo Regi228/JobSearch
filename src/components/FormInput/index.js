@@ -8,16 +8,28 @@ const inputStyles = 'placeholder-blue text-sm font-bold w-full py-2 pl-2 sm:pl-6
 const inputHeight = 'h-20 '; // Separated from other styles to easily read and manipulate for dropdowns
 const regularBorder = 'border-blue ';
 const errorBorder = 'border-rose-500 ';
-export default function FormInput({type, dropdownType, name, placeholder, value, onChange, choices, error}) {
+export default function FormInput(props) {
+  const {
+    type,
+    dropdownType,
+    name,
+    placeholder,
+    value,
+    onChange,
+    choices,
+    choiceObject,
+    error,
+  } = props;
+
   const componentStyles = inputStyles + (error ? errorBorder : regularBorder);
   switch (type) {
     case 'file':
-      return <FileInput 
-        type={type} 
-        name={name} 
-        placeholder={placeholder} 
-        value={value} 
-        onChange={onChange} 
+      return <FileInput
+        type={type}
+        name={name}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
         baseStyles={componentStyles + inputHeight}
       />
     case 'single-select': // fall through
@@ -29,29 +41,30 @@ export default function FormInput({type, dropdownType, name, placeholder, value,
         currentChosen={value}
         onChange={onChange}
         choices={choices}
+        choiceObject={choiceObject}
         baseStyles={componentStyles}
         inputHeight={inputHeight}
       />
     case 'typeahead':
-      return <TypeaheadDropdown 
-        type={type} 
+      return <TypeaheadDropdown
+        type={type}
         dropdownType={dropdownType}
-        name={name} 
-        placeholder={placeholder} 
+        name={name}
+        placeholder={placeholder}
         currentChosen={value}
-        onChange={onChange} 
+        onChange={onChange}
         choices={choices}
         baseStyles={componentStyles}
         inputHeight={inputHeight}
       />
     case 'password': // fall through to default
     default: // type == 'text' || 'password'
-      return <TextInput 
-        type={type} 
-        name={name} 
-        placeholder={placeholder} 
-        value={value} 
-        onChange={onChange} 
+      return <TextInput
+        type={type}
+        name={name}
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
         baseStyles={componentStyles + inputHeight}
       />
   }
@@ -69,5 +82,6 @@ FormInput.propTypes = {
   ]),
   onChange: PropTypes.func,
   choices: PropTypes.array,
+  choiceObject: PropTypes.object,
   error: PropTypes.bool
 }
