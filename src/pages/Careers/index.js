@@ -46,7 +46,7 @@ export default function Careers() {
   }
 
   return (
-    <section className='mr-20'>
+    <section className='ml-10 mr-10 sm:ml-20 sm:mr-20 xl:ml-0'>
       <DashboardHeader headerText='Careers' />
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
