@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import checkmarkIcon from '../../assets/images/checkmark.png';
 import { Wrapper, Button, Menu, MenuItem } from 'react-aria-menubutton';
+import { experienceMap } from '../../utils/dbFieldMapping';
 
 const MULTI_SELECT = 'multi-select';
 
@@ -11,6 +12,7 @@ export default function AccessibleDropdown(props) {
     placeholder,
     onChange,
     choices,
+    choiceObject,
     currentChosen, 
     baseStyles, 
     marginBottom,
@@ -50,7 +52,7 @@ export default function AccessibleDropdown(props) {
           name={name}
           className={rootClass}
         >
-          { renderMenuItems(choices, currentChosen) }
+          { renderMenuItems(choices, choiceObject, currentChosen) }
         </ul>
       </Menu>
     </Wrapper>
@@ -67,6 +69,7 @@ AccessibleDropdown.propTypes = {
   placeholder: PropTypes.string,
   onChange: PropTypes.func,
   choices: PropTypes.array,
+  choiceObject: PropTypes.object,
   currentChosen: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.arrayOf(PropTypes.string)
@@ -77,32 +80,48 @@ AccessibleDropdown.propTypes = {
 }
 
 function buttonText(name, placeholder, currentChosen) {
+  if ( name === 'experienceYears' ) { // Grab value from experienceMap
+    return experienceMap[currentChosen] || placeholder;
+  }
+
   let buttonString = placeholder;
+  
   if (currentChosen) {
     if (Array.isArray(currentChosen) && currentChosen.length > 0) {
       buttonString = currentChosen.join(', ');
-    } else {
+    } else if (typeof currentChosen === 'string') {
       buttonString = currentChosen;
     }
-  } else {
+  } else { // no current chosen
     if (name === 'experienceYears') {
       return 'Years of Experience';
     }
   }
-
+  
   return buttonString;
 }
 
-function renderMenuItems(choices, currentChosen) {
-  return choices.map( (choice, index) => {
+function renderMenuItems(choices, choiceObject, currentChosen) {
+  if ( choices && !choiceObject ) {
+    const objectifiedChoices = choices.reduce((acc, choice) => {
+      acc[choice] = choice;
+      return acc;
+    }, {});
+    choiceObject = objectifiedChoices;
+  }
+  
+  return Object.entries(choiceObject).map( ([key, value], index) => {
+    if ( !value ) {
+      return null;
+    }
     return (
-      <li key={choice}>
+      <li key={key}>
         <MenuItem 
           className='cursor-pointer flex items-center justify-between'
-          value={choice}
+          value={key}
         >
-          <span>{choice}</span>
-          {renderActiveIcon(choice, currentChosen)}
+          <span>{value}</span>
+          {renderActiveIcon(key, currentChosen)}
         </MenuItem>
         { renderHorizontalRule(index, choices.length) }
       </li>
