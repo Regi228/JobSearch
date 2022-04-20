@@ -22,6 +22,7 @@ export default function FormInput(props) {
   } = props;
 
   const componentStyles = inputStyles + (error ? errorBorder : regularBorder);
+  const dropdownStyles = inputStyles + ' overflow-y-auto '
   switch (type) {
     case 'file':
       return <FileInput
@@ -42,7 +43,7 @@ export default function FormInput(props) {
         onChange={onChange}
         choices={choices}
         choiceObject={choiceObject}
-        baseStyles={componentStyles}
+        baseStyles={dropdownStyles}
         inputHeight={inputHeight}
       />
     case 'typeahead':
