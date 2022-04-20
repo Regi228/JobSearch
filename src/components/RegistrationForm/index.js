@@ -13,8 +13,7 @@ import {
   formatFormObj,
   renderButtonOrLoading,
   renderErrorBlock,
-  renderHeader,
-  referralChoices
+  renderHeader
 } from './utils';
 import * as ROUTES from '../../routes';
 import { uploadFile, registerUser } from '../../services/API';
@@ -123,7 +122,6 @@ export default function RegistrationForm() {
   }
 
   function handleChange(name, value) {
-    console.log(name, value);
     setFormObj({
       ...formObj,
       [name]: value,
@@ -234,12 +232,11 @@ export default function RegistrationForm() {
             error={errors.includes('linkedin')}
           />
           <FormInput
-            type='single-select'
+            type='text'
             name='referredBy'
             placeholder={`How did ${pronoun} hear about us?`} 
             value={formObj.referredBy}
             onChange={handleChange}
-            choices={referralChoices}
             error={errors.includes('referredBy')}
           />
           {/* File input for resume */}

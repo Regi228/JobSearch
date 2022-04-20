@@ -79,11 +79,3 @@ export function formatFormObj(formObj) {
   }
   return newFormObj;
 }
-
-export const referralChoices = [
-  'LinkedIn',
-  'Indeed',
-  'Google',
-  'Friend',
-  'Other',
-];
