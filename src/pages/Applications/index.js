@@ -17,9 +17,7 @@ export default function Applications() {
   const [loading, setLoading] = useState(true);
 
   useEffect( async () => {
-    console.log('API call to get user\'s applied careers');  // TODO: API: get applied careers
     const appliedJobs = await getAppliedJobs();
-    console.log(appliedJobs);
     setfilteredCareers(appliedJobs);
     setLoading(false);
   }, []);
