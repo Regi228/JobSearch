@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import GetroCompany from './GetroCompany';
 import { getCompanyById } from '../../services/API';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
@@ -26,16 +25,9 @@ export default function Company() {
   if (loading) { return <LoadingSpinner /> }
 
   console.log(companyData);
-  const companySource = id.slice(0, 3) === 'bl-' ? 'bullhorn' : 'getro';
-  if ( companySource === 'bullhorn' ) {
-    return <BullhornCompany 
-      companyData={companyData} 
-      stylesObject={stylesObject} />
-  } else {
-    return <GetroCompany 
-      companyData={companyData} 
-      stylesObject={stylesObject} />
-  }
+  return <BullhornCompany 
+    companyData={companyData} 
+    stylesObject={stylesObject} />
 }
 
 import { Link } from 'react-router-dom';
@@ -104,10 +96,10 @@ BullhornCompany.propTypes = {
   companyData: PropTypes.shape({
     id: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
-    companyDescription: PropTypes.string.isRequired,
-    businessSectorList: PropTypes.string.isRequired,
-    funding: PropTypes.string.isRequired,
-    address_address1: PropTypes.string.isRequired,
+    companyDescription: PropTypes.string,
+    businessSectorList: PropTypes.string,
+    funding: PropTypes.string,
+    address_address1: PropTypes.string,
   }).isRequired,
   stylesObject: PropTypes.shape({
     headerRowStyles: PropTypes.string.isRequired,
