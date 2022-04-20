@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { getCompanyById } from '../../services/API';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import { buildAddress } from '../../utils/formatFunctions';
 
 export default function Company() {
   const { id } = useParams();
@@ -54,13 +55,15 @@ function BullhornCompany({ companyData, stylesObject }) {
   if ( companyData.businessSectorList ) {
     companyData.businessSectorList = companyData.businessSectorList.replace(',', ', '); // Add space after commas
   }
+  const address = buildAddress(companyData);
   const fundingString = companyData.funding === 'not applicable' ? 'Funding N/A' : companyData.funding;
+  const description = companyData.getro_description ? companyData.getro_description : companyData.bh_description;
   
   return (
-    <>
+    <div className='px-20'>
       {/* Header */}
       <div className='flex items-start'>
-        <BsBuilding className='w-90 h-50 mr-20' />
+        { renderCompanyLogo(companyData.logo, companyData.name) }
         <div className='grow'>
           <div className='flex items-center mb-8'>
             <h2 className='grow text-h2 font-bold'>{companyData.name}</h2>
@@ -70,14 +73,14 @@ function BullhornCompany({ companyData, stylesObject }) {
             <MdLocationOn
               className={stylesObject.headerIconStyles}
             />
-            <p className={stylesObject.headerRowTextStyles}>{companyData.address_address1}</p>
+            <p className={stylesObject.headerRowTextStyles}>{address}</p>
           </div>
         </div>
       </div>
       <hr className={stylesObject.hrStyles} />
       {/* Summary */}
       <h4 className={stylesObject.sectionHeaderStyles}>Summary</h4>
-      <p className='text-xl mb-10'>{companyData.companyDescription}</p>
+      <p className='text-xl mb-10'>{description}</p>
       <hr className={stylesObject.hrStyles} />
       {/* Business Sectors */}
       <h4 className={stylesObject.sectionHeaderStyles}>Business Sectors</h4>
@@ -88,7 +91,7 @@ function BullhornCompany({ companyData, stylesObject }) {
       <p className='text-xl mb-10'>{fundingString}</p>
       {/* Active Careers */}
       {/* TODO: Active Careers */}
-    </>
+    </div>
   )
 }
 
@@ -96,7 +99,9 @@ BullhornCompany.propTypes = {
   companyData: PropTypes.shape({
     id: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
-    companyDescription: PropTypes.string,
+    logo: PropTypes.string,
+    bh_description: PropTypes.string,
+    getro_description: PropTypes.string,
     businessSectorList: PropTypes.string,
     funding: PropTypes.string,
     address_address1: PropTypes.string,
@@ -108,4 +113,19 @@ BullhornCompany.propTypes = {
     sectionHeaderStyles: PropTypes.string.isRequired,
     hrStyles: PropTypes.string.isRequired,
   }).isRequired
+}
+
+function renderCompanyLogo(logoUrl, name) {
+  if (!logoUrl) {
+    return (
+      <BsBuilding className='h-20 w-20 stroke-blue' />
+    )
+  }
+  return (
+    <img 
+      className='w-90 h-50 mr-20'
+      src={logoUrl}
+      alt={`${name} logo`}
+    />
+  )
 }
