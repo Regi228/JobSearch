@@ -6,6 +6,7 @@ import { MdLocationOn } from 'react-icons/md';
 import { BsBuilding } from 'react-icons/bs';
 import { FaUsers } from 'react-icons/fa';
 import { getCompanyById } from '../../services/API';
+import AuthService from '../../services/auth';
 import { buildAddress } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
 
@@ -86,6 +87,10 @@ export default function Company() {
 }
 
 function renderEditIcon(id) {
+  const role = AuthService.getUserRole();
+  if (role !== 'coordinator') {
+    return null;
+  }
   return (
     <Link to={`/companies/edit/${id}`}>
       <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
