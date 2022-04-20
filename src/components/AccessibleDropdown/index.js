@@ -110,6 +110,7 @@ function renderMenuItems(choices, choiceObject, currentChosen) {
     choiceObject = objectifiedChoices;
   }
   
+  const objectLength = Object.keys(choiceObject).length;
   return Object.entries(choiceObject).map( ([key, value], index) => {
     if ( !value ) {
       return null;
@@ -123,7 +124,7 @@ function renderMenuItems(choices, choiceObject, currentChosen) {
           <span>{value}</span>
           {renderActiveIcon(key, currentChosen)}
         </MenuItem>
-        { renderHorizontalRule(index, choices.length) }
+        { renderHorizontalRule(index, objectLength) }
       </li>
     );
   });
