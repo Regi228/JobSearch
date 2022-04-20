@@ -1,8 +1,8 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
-import { CareerContext } from '../../services/CareerContext';
+import { getAppliedJobs } from '../../services/API';
 
 const filterObject = {
   'Job Status': [
@@ -15,11 +15,12 @@ const filterObject = {
 export default function Applications() {
   const [filteredCareers, setfilteredCareers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { careers } = useContext(CareerContext);
 
-  useEffect(() => {
+  useEffect( async () => {
     console.log('API call to get user\'s applied careers');  // TODO: API: get applied careers
-    setfilteredCareers([careers[0]]);
+    const appliedJobs = await getAppliedJobs();
+    console.log(appliedJobs);
+    setfilteredCareers(appliedJobs);
     setLoading(false);
   }, []);
 
@@ -27,9 +28,6 @@ export default function Applications() {
     console.log('BARK'); // TODO: API: filter by correct properties
   }
 
-  if (loading) {
-    return <div>Loading...</div>
-  }
   return (
     <section>
       <DashboardHeader headerText='Your Applications' />
@@ -38,6 +36,7 @@ export default function Applications() {
         filterObject={filterObject} />
       <ResultContainer
         results={filteredCareers}
+        loading={loading}
         type='job' />
     </section>
   )
