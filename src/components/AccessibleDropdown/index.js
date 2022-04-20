@@ -33,24 +33,24 @@ export default function AccessibleDropdown(props) {
 
   let containerStyles = 'relative h-20 w-full ';
   containerStyles += marginBottom ? marginBottom : 'mb-16 ';
-  const rootClass = 'absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue font-bold px-10 py-8 z-10 shadow-resultCardShadow';
+  let valueStyles = buildValueStyles(baseStyles, inputHeight, currentChosen, type);
   
   const closeMenuOnSelect = type === MULTI_SELECT ? false : true;
   return (
     <Wrapper
-      className={containerStyles}
-      onSelection={handleSelection}
+      className={ containerStyles }
+      onSelection={ handleSelection }
       closeOnSelection={ closeMenuOnSelect }
     >
-      <Button className={baseStyles + inputHeight + 'text-blue mb-0 flex items-center cursor-pointer'}>
+      <Button className={ valueStyles }>
         { buttonText(name, placeholder, currentChosen) }
       </Button>
       <Menu 
         className='MyMenuButton-menu'
       >
         <ul 
-          name={name}
-          className={rootClass}
+          name={ name }
+          className='absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue font-bold px-10 py-8 z-10 shadow-resultCardShadow'
         >
           { renderMenuItems(choices, choiceObject, currentChosen) }
         </ul>
@@ -77,6 +77,21 @@ AccessibleDropdown.propTypes = {
   baseStyles: PropTypes.string,
   marginBottom: PropTypes.string,
   inputHeight: PropTypes.string,
+}
+
+function buildValueStyles(baseStyles, inputHeight, currentChosen, type) {
+  let valueStyles = baseStyles + inputHeight + ' border-blue mb-0 flex items-center cursor-pointer';
+
+  // Set text to blue if placeholder, black if user-provided value
+  if ( type === MULTI_SELECT && currentChosen.length == 0 ) {
+    valueStyles += ' text-blue';
+  } else if ( currentChosen === '' ) {
+    valueStyles += ' text-blue';
+  } else {
+    valueStyles += ' text-black70%';
+  }
+
+  return valueStyles
 }
 
 function buttonText(name, placeholder, currentChosen) {
