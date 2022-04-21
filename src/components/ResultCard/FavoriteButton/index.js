@@ -4,14 +4,14 @@ import { IoMdHeartEmpty, IoMdHeart } from 'react-icons/io';
 import AuthService from '../../../services/auth';
 import { saveJob } from '../../../services/API';
 
-export default function FavoriteButton({ type, data, isMobile }) {
+export default function FavoriteButton({ type, data }) {
   if ( !AuthService.loggedIn() ) {
     return null;
   }
   // Return conditions
   const isJob = type === 'job';
   const isInactiveJob = isJob && data.status !== 'Active';
-  if ( !isJob || isInactiveJob || isMobile ) {
+  if ( !isJob || isInactiveJob ) {
     return null;
   }
   
@@ -47,6 +47,5 @@ FavoriteButton.propTypes = {
   data: PropTypes.shape({
     id: PropTypes.string.isRequired,
     status: PropTypes.string,
-  }).isRequired,
-  isMobile: PropTypes.bool.isRequired
+  }).isRequired
 }
