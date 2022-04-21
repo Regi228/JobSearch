@@ -67,7 +67,9 @@ export default function Candidate() {
     return <Navigate to='/' />
   }
 
-  const { id } = useParams();
+  const { paramsId } = useParams();
+  console.log(AuthService.getProfile());
+  const id = paramsId ? paramsId : AuthService.getProfile().user_id;
   const [candidateData, setCandidateData] = useState({});
   const [loading, setLoading] = useState(true);
 

@@ -4,6 +4,7 @@ export const landingPage = '/landing-page';
 export const blog = '/blog';
 export const about = '/about';
 export const login = '/login';
+export const profile = '/profile';
 export const signup = '/signup';
 export const settings = '/settings';
 export const recovery = '/account-recovery';
