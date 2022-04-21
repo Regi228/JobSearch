@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import CandidateCardContent from './CandidateContent';
 import JobCardContent from './JobContent';
 import CompanyCardContent from './CompanyContent';
 import FavoriteButton from './FavoriteButton';
+import HideButton from './HideButton';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import { BsBuilding as CompanyIcon } from 'react-icons/bs';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
@@ -17,6 +19,8 @@ export default function ResultCard( { type, data } ) {
   const id = data.id ? data.id : data.bh_id;
   const { width } = useWindowDimensions();
   const isMobile = width < 640;
+  const hidden = data.hidden ? data.hidden : false;
+  const [ isHidden, setIsHidden ] = useState(hidden);
 
   let linkStyles = 'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 sm:py-8 ';
   const isInactiveJob = type === 'job' && data.status !== 'Active';
@@ -29,6 +33,9 @@ export default function ResultCard( { type, data } ) {
   let route = ROUTES[pluralizedType]
   linkTo += `${route}/${id}`;
 
+  if ( isHidden ) {
+    return null;
+  }
   return (
     <div className='relative w-full'>
       <Link
@@ -45,6 +52,10 @@ export default function ResultCard( { type, data } ) {
       <FavoriteButton
         type={type}
         data={data} />
+      <HideButton
+        type={type}
+        data={data}
+        setIsHidden={setIsHidden} />
     </div>
   )
 }
@@ -55,6 +66,7 @@ ResultCard.propTypes = {
     id: PropTypes.string,
     bh_id: PropTypes.string,
     status: PropTypes.string,
+    hidden: PropTypes.bool,
   }).isRequired
 }
 
