@@ -13,6 +13,10 @@ const hoverTranslate = 'hover:-translate-y-1 ';
 const socialLinkMargin = 'mr-16 ';
 
 export default function Footer() {
+  function handleBackToTopClick() {
+    window.scrollTo(0, 0);
+  }
+
   return (
     <div
       id='footer'
@@ -166,11 +170,11 @@ export default function Footer() {
             </a>
           </div>
           {/* Back to Top */}
-          <a
-            href='#navbar'
-            className='w-72 h-19 border-white border-2 border-solid rounded-full py-3 bg-darkGray transition-transform duration-300 hover:-translate-y-1.5'>
+          <div
+            onClick={handleBackToTopClick}
+            className='w-72 h-19 border-white border-2 border-solid rounded-full py-3 bg-darkGray transition-transform duration-300 cursor-pointer hover:-translate-y-1.5'>
             <p className='text-white text-md text-center'>BACK TO TOP</p>
-          </a>
+          </div>
         </div>
       </div>
       {/* Copyright / Privacy Policy / TOS */}
