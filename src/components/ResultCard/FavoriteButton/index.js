@@ -7,6 +7,7 @@ import { saveJob, saveCompany } from '../../../services/API';
 const VALID_TYPES = ['job', 'company', 'candidate'];
 
 export default function FavoriteButton({ type, data }) {
+  const item_id = data.bh_id ? data.bh_id : data.id;
   if ( !AuthService.loggedIn() ) {
     return null;
   }
@@ -18,13 +19,12 @@ export default function FavoriteButton({ type, data }) {
   }
   
   const savedItems = getItemsByType(type);
-  const isSaved = savedItems.includes(data.id);
+  const isSaved = savedItems.includes(item_id);
   const { user_id } = AuthService.getProfile();
   const [isFavorite, setIsFavorite] = useState(isSaved);
 
   const handleFavoriteClick = async () => {
     setIsFavorite(isFavorite => !isFavorite);
-    const item_id = data.id ? data.id : data.bh_id;
     try {
       await saveItemByType(type, user_id, item_id);
     } catch (error) {
