@@ -44,8 +44,7 @@ export default function ResultCard( { type, data } ) {
       </Link>
       <FavoriteButton
         type={type}
-        data={data} 
-        isMobile={isMobile} />
+        data={data} />
     </div>
   )
 }

@@ -141,13 +141,26 @@ export async function getSavedJobs(id) {
   return normalizeData(data.jobs);
 }
 
-export async function getSavedCompanies(id) {
-  const { data } = await API.get(ROUTES.APIsavedJobs, { // TODO: change endpoint when Donnie has saved companies route done
-    params: {
-      candidate: id
-    }
+export async function saveCompany(candidateId, companyId) {
+  const { data } = await API.put(ROUTES.APItoggleSaveCompany, {
+    'company': companyId,
+    'candidate': candidateId,
   });
-  return normalizeData(data.jobs);
+
+  if ( data.messsage === 'saved company' ) {
+    AuthService.toggleSavedCompany(companyId, 'save');
+  } else {
+    AuthService.toggleSavedCompany(companyId, 'unsave');
+  }
+  return normalizeData(data);
+}
+
+export async function getSavedCompanies(id) {
+  const params = id ? { candidate: id } : {}; // If no id is passed, will default to logged in user
+  const { data } = await API.get(ROUTES.APIsavedCompanies, {
+    params
+  });
+  return normalizeData(data.companies);
 }
 
 export async function uploadFile(folderType, file) {
