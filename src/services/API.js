@@ -106,12 +106,14 @@ export async function applyToJob(jobId, candidateId) {
 }
 
 export async function saveJob(candidateId, jobId) {
-  const { data } = await API.put(ROUTES.APItoggleSaveJob, {
-    'candidate_id': candidateId,
-    'job_id': jobId
+  const { data } = await API.put(ROUTES.APItoggleSaveJob, null, {
+    params: {
+      'candidate': candidateId,
+      'job': jobId
+    }
   });
-  console.log(data);
-  if ( data.messsage === 'saved job' ) { // TODO: Fix typo on backend
+
+  if ( data.messsage === 'saved job' ) {
     AuthService.toggleSavedJob(jobId, 'save');
   } else {
     AuthService.toggleSavedJob(jobId, 'unsave');
