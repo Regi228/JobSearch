@@ -9,6 +9,15 @@ import useLocationChange, { clearPersistedState } from '../../hooks/useLocationC
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('landing-page-active-tab');
 
+const defaultFilterState = {
+  title: '',
+  status: 'Active'
+};
+// Create rest of default filter state based on filterObject
+Object.keys(jobFilterObject).forEach(key => {
+  defaultFilterState[key] = jobFilterObject[key][0];
+});
+
 export default function ExploreSearch() {
   useLocationChange(() => clearPersistedState('activeTab')); // Clear activeTab when route changes
   const [activeTab, setActiveTab] = useActiveTabState('jobs');
@@ -17,18 +26,21 @@ export default function ExploreSearch() {
     companies: [],
     loading: true,
   });
-  const [searchTerm, setSearchTerm] = useState('');
+  const [filterObject, setFilterObject] = useState(defaultFilterState); 
 
   // Request new results on initial load and when tab changes
   useEffect(async () => {
     if ( activeTab === 'jobs' ) {
-      const jobsFromAPI = await getJobs(searchTerm);
+      const searchFilters = buildSearchFilters(filterObject);
+      console.log('searchFilters', searchFilters);
+      const jobsFromAPI = await getJobs(searchFilters);
       setDataObj({
         jobs: jobsFromAPI,
         companies: []
       });
+
     } else {
-      const companiesFromAPI = await getCompanies(searchTerm);
+      const companiesFromAPI = await getCompanies(filterObject.title);
       setDataObj({
         jobs: [],
         companies: companiesFromAPI
@@ -38,7 +50,10 @@ export default function ExploreSearch() {
 
   /* EVENT HANDLERS */
   function handleSearchChange( searchTerm ) {
-    setSearchTerm( searchTerm );
+    setFilterObject({
+      ...filterObject,
+      title: searchTerm
+    })
     setDataObj({ ...dataObj, loading: true });
     debounceSearchTermFunction( searchTerm );
   }
@@ -50,9 +65,9 @@ export default function ExploreSearch() {
   );
 
   async function handleDebounce( searchTerm ) {
-    // TODO: API: Candidates if role === 'company' || 'coordinator'
     if ( activeTab === 'jobs' ) {
-      const jobsFromAPI = await getJobs( searchTerm );
+      const searchFilters = buildSearchFilters({...filterObject, title: searchTerm});
+      const jobsFromAPI = await getJobs( searchFilters );
       return setDataObj({
         jobs: jobsFromAPI,
         companies: [],
@@ -68,16 +83,13 @@ export default function ExploreSearch() {
     }
   }
 
-  // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
   function handleFilterChange(filterType, choice) {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
-    if ( choice === 'Any' ) {
-      setDataObj({...dataObj, jobs: dataObj.jobs});
-    } else {
-      const filteredJobs = dataObj.jobs.filter(job => job[filterType].includes(choice));
-      setDataObj({...dataObj, jobs: filteredJobs});
-    }
+    setFilterObject({
+      ...filterObject,
+      [filterType]: choice
+    });
   }
 
   function handleTabChange(tab) {
@@ -89,7 +101,7 @@ export default function ExploreSearch() {
   return (
     <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative '>
       <SearchBar 
-        searchTerm={searchTerm}
+        searchTerm={filterObject.title}
         setSearchTerm={handleSearchChange}
         marginBottom='30' />
       {/* Filters */}
@@ -113,4 +125,17 @@ function renderFilters(activeTab, handleFilterChange) {
       handleFilterChange={handleFilterChange}
       filterObject={jobFilterObject} />
   )
+}
+
+function buildSearchFilters(filterObject) {
+  const searchFilters = [];
+  Object.keys(filterObject).forEach(key => {
+    if ( filterObject[key] !== 'Any' ) {
+      searchFilters.push({
+        key,
+        value: filterObject[key],
+      });
+    }
+  });
+  return searchFilters
 }

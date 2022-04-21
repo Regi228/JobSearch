@@ -76,14 +76,19 @@ export async function getCompanyById(id) {
   return normalizeData(companies[0]);
 }
 
-export async function getJobs(filterValue, filterKey, count) {
+/**
+ * example filtersArr:
+ * [
+ *  {
+ *   key: 'title',
+ *   value: 'Software'
+ *  },
+ *  ...
+ * ] 
+ */
+export async function getJobs(filtersArr, count) {
   const { data } = await API.post(ROUTES.APIjobs, {
-    'filters': [
-      {
-        'key': filterKey || 'title',
-        'value': filterValue || ''
-      }
-    ],
+    'filters': filtersArr,
     'count': count || 5
   });
   return normalizeData(data.jobs);
