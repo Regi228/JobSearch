@@ -56,7 +56,7 @@ export const APIcandidateUpdate = '/user/update';
 const APIcompanyBase = '/api/company';
 export const APIcompanies = APIcompanyBase + '/search';
 export const APItoggleSaveCompany = APIcompanyBase + '/save';
-export const APIsavedCompanies = APIcompanyBase + '/savedCompanies';
+export const APIsavedCompanies = APIcompanyBase + '/saved';
 // Careers/Jobs
 const APIjobBase = '/api/job';
 export const APIjobs = APIjobBase + '/search';

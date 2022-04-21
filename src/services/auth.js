@@ -1,5 +1,5 @@
 import decode from 'jwt-decode';
-import { getSavedJobs } from './API';
+import { getSavedJobs, getSavedCompanies } from './API';
 
 class AuthService {
   getProfile() {
@@ -38,7 +38,7 @@ class AuthService {
   async login(idToken) {
     localStorage.setItem('id_token', idToken);
     if ( this.getUserRole() === 'candidate' ) {
-      await this.refreshSavedJobs();
+      await this.refreshSavedJobAndCompanies();
     }
     window.location.assign('/');
   }
@@ -47,14 +47,17 @@ class AuthService {
     // Clear user token and profile data from localStorage
     localStorage.removeItem('id_token');
     localStorage.removeItem('savedJobs');
+    localStorage.removeItem('savedCompanies');
     window.location.assign('/landing-page');
   }
 
-  async refreshSavedJobs() {
+  async refreshSavedJobAndCompanies() {
     const { user_id } = this.getProfile();
-    const jobs = await getSavedJobs(user_id);
+    const [jobs, companies] = await Promise.all([getSavedJobs(user_id), getSavedCompanies(user_id)]);
     const jobIDs = jobs.map(job => job.id);
+    const companyIDs = companies.map(company => company.id);
     localStorage.setItem('savedJobs', JSON.stringify(jobIDs));
+    localStorage.setItem('savedCompanies', JSON.stringify(companyIDs));
   }
 
   toggleSavedJob(jobID, action) {
@@ -69,6 +72,20 @@ class AuthService {
 
   getSavedJobIDs() {
     return JSON.parse(localStorage.getItem('savedJobs')) || [];
+  }
+
+  toggleSavedCompany(companyID, action) {
+    const savedCompanies = this.getSavedCompanyIDs();
+    if ( action === 'save' ) {
+      savedCompanies.push(companyID);
+    } else {
+      savedCompanies.splice(savedCompanies.indexOf(companyID), 1);
+    }
+    localStorage.setItem('savedCompanies', JSON.stringify(savedCompanies));
+  }
+
+  getSavedCompanyIDs() {
+    return JSON.parse(localStorage.getItem('savedCompanies')) || [];
   }
 }
 
