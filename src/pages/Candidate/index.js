@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, Navigate } from 'react-router-dom';
+import { useParams, useLocation, Navigate } from 'react-router-dom';
 import Header from './Header';
 import EditableSection from '../../components/EditableSection';
 import History from '../../components/History';
@@ -61,15 +61,15 @@ const mockExtendedCandidateData = {
 };
 
 export default function Candidate() {
-  // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
+  // Redirect if userRole is 'candidate' unless it's their profile, candidates should not be able to see other candidates
   const { role } = AuthService.getProfile();
-  if (role === 'candidate') {
+  const isProfilePage = useLocation().pathname === '/profile';
+  if (role === 'candidate' && !isProfilePage) {
     return <Navigate to='/' />
   }
 
   const { paramsId } = useParams();
-  console.log(AuthService.getProfile());
-  const id = paramsId ? paramsId : AuthService.getProfile().user_id;
+  const id = !isProfilePage ? paramsId : AuthService.getProfile().user_id;
   const [candidateData, setCandidateData] = useState({});
   const [loading, setLoading] = useState(true);
 
