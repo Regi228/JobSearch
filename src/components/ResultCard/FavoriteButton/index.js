@@ -8,7 +8,8 @@ const VALID_TYPES = ['job', 'company', 'candidate'];
 
 export default function FavoriteButton({ type, data }) {
   const item_id = data.bh_id ? data.bh_id : data.id;
-  if ( !AuthService.loggedIn() ) {
+  const role = AuthService.getUserRole();
+  if ( !AuthService.loggedIn() || role === 'coordinator' ) {
     return null;
   }
   // Return conditions
@@ -59,8 +60,6 @@ function getItemsByType(type) {
       return AuthService.getSavedJobIDs();
     case 'company':
       return AuthService.getSavedCompanyIDs();
-    case 'candidate':
-      return AuthService.getSavedCandidateIDs();
     default:
       return [];
   }
