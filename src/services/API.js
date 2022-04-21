@@ -141,6 +141,15 @@ export async function getSavedJobs(id) {
   return normalizeData(data.jobs);
 }
 
+export async function toggleHideJob(id, unhide) {
+  const hidden = unhide ? false : true;
+  const { data } = await API.patch(ROUTES.APIjobBase, {
+    id,
+    hidden
+  });
+  return normalizeData(data.result);
+}
+
 export async function saveCompany(candidateId, companyId) {
   const { data } = await API.put(ROUTES.APItoggleSaveCompany, {
     'company': companyId,
