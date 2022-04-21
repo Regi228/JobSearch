@@ -4,7 +4,11 @@ import SearchBar from '../SearchBar';
 import Filters from '../Filters';
 import { getCompanies, getJobs } from '../../services/API';
 import TabbedResultContainer from '../TabbedResultContainer';
-import { jobFilterObject, defaultFilterState } from '../../utils/filterObjects';
+import {
+  jobFilterObject,
+  defaultJobFilterState as defaultFilterState,
+  buildSearchFilters
+} from '../../utils/filterObjects';
 import useLocationChange, { clearPersistedState } from '../../hooks/useLocationChange';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('landing-page-active-tab');
@@ -116,21 +120,4 @@ function renderFilters(activeTab, handleFilterChange) {
       handleFilterChange={handleFilterChange}
       filterObject={jobFilterObject} />
   )
-}
-
-function buildSearchFilters(filterObject) {
-  const searchFilters = [];
-  Object.keys(filterObject).forEach(key => {
-    if ( filterObject[key] !== 'Any' ) {
-      let filterKey = key.toLowerCase();
-      if ( key === 'remote' ) {
-        filterKey = 'onSite';
-      }
-      searchFilters.push({
-        key: filterKey,
-        value: filterObject[key],
-      });
-    }
-  });
-  return searchFilters
 }

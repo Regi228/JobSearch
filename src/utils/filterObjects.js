@@ -2,6 +2,7 @@ import { expertises } from './skillHierarchyMap';
 import { experienceMap } from './dbFieldMapping';
 const experienceValues = Object.values(experienceMap).filter(val => val !== null);
 
+/* JOB FILTER UTILS */
 export const jobFilterObject = {
   'Remote': [
     'Any',
@@ -19,7 +20,8 @@ const convertedJobFilters = {};
 Object.keys(jobFilterObject).forEach(key => {
   convertedJobFilters[key] = jobFilterObject[key][0];
 });
-export const defaultFilterState = {
+
+export const defaultJobFilterState = {
   title: '',
   status: 'Active',
   ...convertedJobFilters
@@ -33,6 +35,24 @@ export const jobStatusFilter = {
   ]
 }
 
+export function buildSearchFilters(filterObject) {
+  const searchFilters = [];
+  Object.keys(filterObject).forEach(key => {
+    if ( filterObject[key] !== 'Any' ) {
+      let filterKey = key.toLowerCase();
+      if ( key === 'remote' ) {
+        filterKey = 'onSite';
+      }
+      searchFilters.push({
+        key: filterKey,
+        value: filterObject[key],
+      });
+    }
+  });
+  return searchFilters
+}
+
+/* CANDIDATE FILTER UTILS */
 export const candidateFilterObject = {
   'Category': [
     'Any',
