@@ -46,7 +46,7 @@ export default function ExploreSearch() {
         companies: companiesFromAPI
       });
     }
-  }, [activeTab]);
+  }, [activeTab, dataObj.loading]);
 
   /* EVENT HANDLERS */
   function handleSearchChange( searchTerm ) {
@@ -90,6 +90,7 @@ export default function ExploreSearch() {
       ...filterObject,
       [filterType]: choice
     });
+    setDataObj({ ...dataObj, loading: true });
   }
 
   function handleTabChange(tab) {
@@ -131,8 +132,12 @@ function buildSearchFilters(filterObject) {
   const searchFilters = [];
   Object.keys(filterObject).forEach(key => {
     if ( filterObject[key] !== 'Any' ) {
+      let filterKey = key.toLowerCase();
+      if ( key === 'remote' ) {
+        filterKey = 'onSite';
+      }
       searchFilters.push({
-        key,
+        key: filterKey,
         value: filterObject[key],
       });
     }

@@ -1,20 +1,14 @@
+import { expertises } from './skillHierarchyMap';
+
 export const jobFilterObject = {
-  'Location': [
+  'Remote': [
     'Any',
-    'Remote',
-    'Tulsa, OK'
+    'On-Site',
+    'Remote'
   ],
-  'Specialty': [
+  'Expertise': [
     'Any',
-    'Technology',
-    'Sales & Biz Dev'
-  ],
-  'Listing Age': [
-    'Any',
-    'Last 7 days',
-    'Last 14 days',
-    'Last 30 days',
-    'Last 90 days'
+    ...expertises
   ]
 };
 
