@@ -142,11 +142,9 @@ export async function getSavedJobs(id) {
 }
 
 export async function saveCompany(candidateId, companyId) {
-  const { data } = await API.put(ROUTES.APItoggleSaveCompany, null, {
-    params: {
-      'candidate': candidateId,
-      'company': companyId
-    }
+  const { data } = await API.put(ROUTES.APItoggleSaveCompany, {
+    'company': companyId,
+    'candidate': candidateId,
   });
 
   if ( data.messsage === 'saved company' ) {
@@ -158,10 +156,9 @@ export async function saveCompany(candidateId, companyId) {
 }
 
 export async function getSavedCompanies(id) {
+  const params = id ? { candidate: id } : {}; // If no id is passed, will default to logged in user
   const { data } = await API.get(ROUTES.APIsavedCompanies, {
-    params: {
-      candidate: id
-    }
+    params
   });
   return normalizeData(data.companies);
 }

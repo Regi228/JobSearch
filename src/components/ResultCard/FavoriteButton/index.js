@@ -2,29 +2,31 @@ import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { IoMdHeartEmpty, IoMdHeart } from 'react-icons/io';
 import AuthService from '../../../services/auth';
-import { saveJob } from '../../../services/API';
+import { saveJob, saveCompany } from '../../../services/API';
+
+const VALID_TYPES = ['job', 'company', 'candidate'];
 
 export default function FavoriteButton({ type, data }) {
   if ( !AuthService.loggedIn() ) {
     return null;
   }
   // Return conditions
-  const isJob = type === 'job';
-  const isInactiveJob = isJob && data.status !== 'Active';
-  if ( !isJob || isInactiveJob ) {
+  const invalidType = !VALID_TYPES.includes(type);
+  const isInactiveJob = (type === 'job' && data.status !== 'Active');
+  if ( invalidType || isInactiveJob ) {
     return null;
   }
   
-  const savedJobs = AuthService.getSavedJobIDs();
-  const isSaved = savedJobs.includes(data.id);
+  const savedItems = getItemsByType(type);
+  const isSaved = savedItems.includes(data.id);
   const { user_id } = AuthService.getProfile();
   const [isFavorite, setIsFavorite] = useState(isSaved);
 
   const handleFavoriteClick = async () => {
     setIsFavorite(isFavorite => !isFavorite);
-    const job_id = data.id;
+    const item_id = data.id ? data.id : data.bh_id;
     try {
-      await saveJob(user_id, job_id);
+      await saveItemByType(type, user_id, item_id);
     } catch (error) {
       console.log(error);
       setIsFavorite(isFavorite => isFavorite);
@@ -45,7 +47,32 @@ export default function FavoriteButton({ type, data }) {
 FavoriteButton.propTypes = {
   type: PropTypes.string.isRequired,
   data: PropTypes.shape({
-    id: PropTypes.string.isRequired,
+    id: PropTypes.string,
+    bh_id: PropTypes.string,
     status: PropTypes.string,
   }).isRequired
+}
+
+function getItemsByType(type) {
+  switch (type) {
+    case 'job':
+      return AuthService.getSavedJobIDs();
+    case 'company':
+      return AuthService.getSavedCompanyIDs();
+    case 'candidate':
+      return AuthService.getSavedCandidateIDs();
+    default:
+      return [];
+  }
+}
+
+async function saveItemByType(type, user_id, item_id) {
+  switch (type) {
+    case 'job':
+      return await saveJob(user_id, item_id);
+    case 'company':
+      return await saveCompany(user_id, item_id);
+    default:
+      return null;
+  }
 }
