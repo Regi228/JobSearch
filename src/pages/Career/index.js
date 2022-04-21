@@ -25,7 +25,7 @@ const sectionHeaderStyles = 'font-bold text-h4 text-black70% mb-12 ';
 const hrStyles = 'mb-24 ';
 
 export default function CareerPage() {
-  const { role } = AuthService.getProfile();
+  const role = AuthService.getUserRole();
   /* STATE */
   const { id } = useParams();
   const [careerData, setCareerData] = useState({});
@@ -48,11 +48,10 @@ export default function CareerPage() {
   
   const locationString = `${careerData.address_city}, ${careerData.address_state}`;
   const salaryString = careerData.salary ? careerData.salary : 'Not Listed';
-  const skillListString = careerData.skillList ? careerData.skillList : 'Not Listed';
 
   if ( !careerData.id ) { return <LoadingSpinner /> }
   return (
-    <section className='pr-20'>
+    <section className='ml-10 mr-10 sm:ml-20 sm:mr-20 xl:ml-0'>
       {renderApplyModal(modalOpen, setModalOpen, role, id)}
       {/* Header */}
       <div className='flex items-start'>
@@ -87,11 +86,6 @@ export default function CareerPage() {
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
       <p className='text-xl text-black70% mb-20'>{ careerData.description }</p>
-      {/* Keywords */}
-      <h4 className={sectionHeaderStyles}>Keywords</h4>
-      <p className='text-xl font-bold text-black70% mb-12'>Skills:
-        <span className='italic ml-2'>{ skillListString }</span>
-      </p>
       <hr className={hrStyles} />
       {/* Salary */}
       <h4 className={sectionHeaderStyles}>Salary Range</h4>
