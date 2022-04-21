@@ -10,10 +10,8 @@ export default function HideButton({ type, data, setIsHidden }) {
   }
   
   async function handleClick() {
-    console.log(`Hiding job ${data.id}...`);
     setIsHidden(true);
-    const result = await toggleHideJob(data.id);
-    console.log(result);
+    await toggleHideJob(data.id);
   }
 
   return (
