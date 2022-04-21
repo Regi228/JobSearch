@@ -1,4 +1,5 @@
 import axios from 'axios';
+import AuthService from './auth';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
@@ -116,10 +117,18 @@ export async function applyToJob(jobId, candidateId) {
 }
 
 export async function saveJob(candidateId, jobId) {
-  const { data } = await API.put(ROUTES.APItoggleSaveJob, {
-    'candidate_id': candidateId,
-    'job_id': jobId
+  const { data } = await API.put(ROUTES.APItoggleSaveJob, null, {
+    params: {
+      'candidate': candidateId,
+      'job': jobId
+    }
   });
+
+  if ( data.messsage === 'saved job' ) {
+    AuthService.toggleSavedJob(jobId, 'save');
+  } else {
+    AuthService.toggleSavedJob(jobId, 'unsave');
+  }
   return normalizeData(data);
 }
 

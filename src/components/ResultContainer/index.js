@@ -42,8 +42,12 @@ export default function ResultContainer({results, loading, type, limit, header})
   )
 }
 
+ResultContainer.defaultProps = {
+  results: []
+}
+
 ResultContainer.propTypes = {
-  results: PropTypes.arrayOf(PropTypes.object).isRequired,
+  results: PropTypes.arrayOf(PropTypes.object),
   loading: PropTypes.bool.isRequired,
   type: PropTypes.string.isRequired,
   limit: PropTypes.number,
@@ -57,7 +61,7 @@ function renderResults(results, loading, type) {
     </div>;
   }
 
-  if ( !results.length ) {
+  if ( !results || !results.length ) {
     return <p className='text-center text-lightGray'>No results found</p>;
   }
 

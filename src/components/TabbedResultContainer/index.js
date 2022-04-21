@@ -89,6 +89,7 @@ function renderResults(activeData, activeTab, loading, linkStyles) {
       </div>
     );
   }
+  const linkTo = activeTab === 'jobs' ? 'careers' : activeTab;
   return (<>
     <div className='px-10 '>
       {activeData.map(result => 
@@ -100,7 +101,7 @@ function renderResults(activeData, activeTab, loading, linkStyles) {
       )}
     </div>
     <Link 
-      to={`/${activeTab}`}
+      to={`/${linkTo}`}
       className={linkStyles}
     >
       {'View All >'}
