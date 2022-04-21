@@ -10,6 +10,7 @@ export {default as Company} from './Company';
 export {default as Dashboard} from './Dashboard';
 export {default as LandingPage} from './LandingPage';
 export {default as Login} from './Login';
+export {default as Profile} from './Profile';
 export {default as SavedCandidates} from './SavedCandidates';
 export {default as SavedCareers} from './SavedCareers';
 export {default as SavedCompanies} from './SavedCompanies';

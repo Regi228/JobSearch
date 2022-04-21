@@ -7,6 +7,7 @@ import {
   Candidate,
   Candidates,
   Dashboard,
+  Profile,
   SavedCareers,
   SavedCompanies,
   SavedCandidates
@@ -27,6 +28,9 @@ export default function Auth({ userRole }) {
           path='/'
           element={<Dashboard userType={userRole} />} 
         />
+        <Route
+          path={ROUTES.profile}
+          element={<Profile />} />
         <Route
           path={`${ROUTES.candidates}/:id`}
           element={<Candidate />} />

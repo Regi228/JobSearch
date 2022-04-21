@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import accountIcon from '../../assets/images/account-icon-blue.svg';
 import AuthService from '../../services/auth';
 import ChoicesContainer from './ChoicesContainer';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
+
+const WIDE_MENU_ROLES = ['candidate', 'company'];
+const WIDE_MENU_WIDTH = 'w-110';
 
 export default function NavMenu() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -20,22 +22,18 @@ export default function NavMenu() {
   }
   
   const borderStyles = menuOpen ? 'border-t-2 border-l-2 border-r-2 rounded-t-2xl' : 'border-2 rounded-2xl'
-  const buttonStyles = 'h-18 w-40 px-6 flex items-center justify-between border-lightGray border-solid ' + borderStyles;
+  const buttonStyles = 'h-18 w-26 px-6 flex items-center justify-center border-lightGray border-solid ' + borderStyles;
   return (
     <div className='relative'>
       <button 
         className={buttonStyles}
         onClick={handleMenuClick}  
       >
-        <div className='w-8 h-8 ml-2 flex flex-col justify-between'>
+        <div className='w-8 h-8 flex flex-col justify-between'>
           <div className='border-blue border-solid border-2'></div>
           <div className='border-blue border-solid border-2'></div>
           <div className='border-blue border-solid border-2'></div>
-        </div> 
-        <img
-          src={accountIcon}
-          alt='account icon'
-          className='h-12'/>
+        </div>
       </button>
       <Menu 
         key={menuOpen}
@@ -59,9 +57,12 @@ function Menu({ menuOpen, handleOptionClick, setMenuOpen }) {
   if ( !menuOpen ) {
     return null;
   }
+
+  const menuWidth = WIDE_MENU_ROLES.includes(userRole) ? WIDE_MENU_WIDTH : 'w-90';
+  const menuStyles = 'absolute right-0 border-blue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow bg-white z-20 ' + menuWidth;
   return (
     <div 
-      className='absolute right-0 w-90 border-blue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow bg-white z-20'
+      className={menuStyles}
       ref={menuRef}
     >
       <ChoicesContainer 
