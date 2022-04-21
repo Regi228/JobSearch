@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import Dropdown from '../Dropdown';
+import Dropdown from '../FilterDropdown';
 import { BiChevronDown } from 'react-icons/bi';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 

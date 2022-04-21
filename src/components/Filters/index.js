@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { BsChevronDown } from 'react-icons/bs';
 import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
-import Dropdown from '../Dropdown';
+import Dropdown from '../FilterDropdown';
 
 // TODO: Functionality for filter choices
 function Filter({ filterType, choices, handleFilterChange }) {

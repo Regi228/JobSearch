@@ -9,14 +9,16 @@ import { BsBuilding as CompanyIcon } from 'react-icons/bs';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import * as ROUTES from '../../routes';
 import { pluralizedTypes } from '../../utils/constants';
+import { formatAvatarUrl } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
+import { appendPathToBaseUrl } from '../../services/API';
 
 export default function ResultCard( { type, data } ) {
+  const id = data.id ? data.id : data.bh_id;
   const { width } = useWindowDimensions();
   const isMobile = width < 640;
 
-  const articlePadding = type === 'candidate' ? 'sm:py-8 ' : 'sm:py-12 ';
-  let linkStyles = 'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 ' + articlePadding;
+  let linkStyles = 'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 sm:py-8 ';
   const isInactiveJob = type === 'job' && data.status !== 'Active';
   if ( isInactiveJob ) {
     linkStyles += 'bg-lightGray ';
@@ -25,7 +27,7 @@ export default function ResultCard( { type, data } ) {
   let linkTo = '';
   let pluralizedType = pluralizedTypes[type];
   let route = ROUTES[pluralizedType]
-  linkTo += `${route}/${data.id}`;
+  linkTo += `${route}/${id}`;
 
   return (
     <div className='relative w-full'>
@@ -33,7 +35,7 @@ export default function ResultCard( { type, data } ) {
         to={ linkTo }
         className={ linkStyles }
       >
-        <div className='flex h-full justify-center mr-6 w-25%'>
+        <div className='flex h-full justify-center mr-6 w-25% py-4'>
           { renderCardImage(type, data) }
         </div>
         <div className='w-70% font-bold sm:font-normal sm:flex sm:flex-col sm:h-full sm:justify-between'>
@@ -51,12 +53,8 @@ export default function ResultCard( { type, data } ) {
 ResultCard.propTypes = {
   type: PropTypes.string.isRequired,
   data: PropTypes.shape({
-    id: PropTypes.string.isRequired,
-    logo: PropTypes.string,
-    avatar_url: PropTypes.string,
-    company: PropTypes.string,
-    location: PropTypes.string,
-    title: PropTypes.string,
+    id: PropTypes.string,
+    bh_id: PropTypes.string,
     status: PropTypes.string,
   }).isRequired
 }
@@ -85,9 +83,11 @@ function renderCardContent(type, data, isMobile) {
 
 function renderCardImage(type, data) {
   if ( type === 'candidate' ) {
-    const altText = `${data.avatar_url} icon`;
+    const avatarUrl = formatAvatarUrl(data.avatar, data.firstname, data.lastname);
+    const formattedAvatarUrl = appendPathToBaseUrl(avatarUrl);
+    const altText = `${data.id} icon`;
     return <img
-      src={ data.avatar_url }
+      src={ formattedAvatarUrl }
       alt={ altText }
       className='object-contain' 
     />
@@ -102,17 +102,15 @@ function renderCardImage(type, data) {
     }
     return <CareerIcon className='h-full w-full fill-blue' />
   } else if ( type === 'company' ) {
-    const companySource = data.id.slice(0, 3) === 'bl-' ? 'bullhorn' : 'getro';
-    if ( companySource === 'bullhorn' ) {
+    if ( !data.logo ) {
       return <CompanyIcon className='h-full w-full'/>;
-    } else {
-      const altText = `${data.logo_url} logo`;
-      const urlEncodeFix = urlDecode(data.logo_url);
-      return <img
-        src={ urlEncodeFix }
-        alt={ altText }
-        className='object-contain' 
-      />
     }
+    const altText = `${data.name} logo`;
+    const urlEncodeFix = urlDecode(data.logo);
+    return <img
+      src={ urlEncodeFix }
+      alt={ altText }
+      className='object-contain' 
+    />
   }
 }

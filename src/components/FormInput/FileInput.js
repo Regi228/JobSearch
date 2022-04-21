@@ -1,9 +1,21 @@
+import { useRef } from 'react';
 import PropTypes from 'prop-types';
 
 export default function FileInput({type, name, placeholder, value, onChange, baseStyles}) {
+  const inputRef = useRef(null);
+
+  function handleKeyDown(e) {
+    if ( e.key === ' ' || e.key === 'Enter' ) {
+      e.preventDefault();
+      inputRef.current.click();
+    }
+  }
+
   return (
     <label 
       htmlFor={name} 
+      tabIndex='0'
+      onKeyDown={handleKeyDown}
       className={'flex items-center cursor-pointer ' + baseStyles}>
       <span className='text-blue'>{value.name ? value.name : placeholder}</span>
       <input 
@@ -13,6 +25,7 @@ export default function FileInput({type, name, placeholder, value, onChange, bas
         name={name}
         placeholder={placeholder}
         onChange={(e) => onChange(name, e.target.files[0])}
+        ref={inputRef}
       />
     </label>
   )

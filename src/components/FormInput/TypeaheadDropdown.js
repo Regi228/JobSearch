@@ -110,6 +110,10 @@ export default function TypeaheadDropdown(props) {
     setDropdownOpen(dropdownOpen => !dropdownOpen);
   }
 
+  function handleKeyDown() {
+    setDropdownOpen(true);
+  }
+
   return (
     <div 
       className='relative w-full'
@@ -123,6 +127,7 @@ export default function TypeaheadDropdown(props) {
         className={baseStyles + inputHeight + 'mb-2'}
         onClick={handleListClick}
         onChange={handleInputChange}
+        onKeyDown={handleKeyDown}
       />
       { renderDropdown(dropdownType, dropdownOpen, filteredChoices, currentChosen, handleChoiceClick, inputHeight) }
     </div>

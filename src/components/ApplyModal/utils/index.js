@@ -1,4 +1,4 @@
-import { updateCandidate, uploadResume } from '../../../services/API';
+import { updateCandidate, uploadFile } from '../../../services/API';
 import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../../utils/dbFieldMapping';
 
 export function updateCandidateIfNeeded( applicationObject, originalObject ) {
@@ -68,8 +68,7 @@ export async function formatApplicationObject( applicationObject, useExistingRes
     }
   }
   if ( !useExistingResume ) {
-    console.log('Uploading resume...', formattedObject.newResume);
-    const newResumePath = await uploadResume(formattedObject.newResume);
+    const newResumePath = await uploadFile('resumes', formattedObject.newResume);
     formattedObject.resume = newResumePath;
   }
   delete formattedObject.newResume;

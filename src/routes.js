@@ -20,10 +20,10 @@ export const savedCompanies = '/saved-companies';
 export const candidates = '/candidates';
 export const savedCandidates = '/saved-candidates';
 export const activeCareers = '/active-careers';
-export const addCareer = '/add-career';
 // Coordinator Dashboard
 export const addCandidate = '/add-candidate';
 export const addCompany = '/add-company';
+export const addUser = '/add-user';
 export const alerts = '/alerts';
 
 export const careerSeekers = '/career-seeker';
@@ -61,6 +61,7 @@ export const APIsavedCompanies = APIcompanyBase + '/savedCompanies';
 const APIjobBase = '/api/job';
 export const APIjobs = APIjobBase + '/search';
 export const APIjobApply = APIjobBase + '/apply';
+export const APIappliedJobs = APIjobBase + '/applied';
 export const APItoggleSaveJob = APIjobBase + '/save';
 export const APIsavedJobs = APIjobBase + '/savedJobs';
 

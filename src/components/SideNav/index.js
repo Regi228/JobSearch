@@ -22,7 +22,7 @@ export default function SideNav({ userType }) {
     return null;
   }
   return (
-    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow ml-10 xl:ml-20 2xl:mr-24'>
+    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow ml-10 xl:ml-20 xl:mr-24'>
       { renderChoices(userType) }
     </aside>
   )
@@ -44,7 +44,6 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   }
 
   return (
-    // TODO: add onClick handler (or wrap in Link?)
     <Link 
       to={choiceLink}
       className={'w-125 h-32 flex items-center cursor-pointer ' + (selectedChoice ? selectedClass : '')}

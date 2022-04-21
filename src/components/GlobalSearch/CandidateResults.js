@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { FaRegUserCircle as CandidateIcon } from 'react-icons/fa';
+import AuthService from '../../services/auth';
 import * as ROUTES from '../../routes';
 
 export default function CandidateResults({ candidates }) {
-  if (candidates.length === 0) {
+  const role = AuthService.getUserRole();
+  if (candidates.length === 0 || role === 'candidate') {
     return null;
   }
 
@@ -37,7 +39,7 @@ function CandidateResult({ candidate }) {
     const companyName = candidate.companyName || 'N/A';
     occupationString = `${occupation} at ${companyName}`;
   }
-  const toLink = `${ROUTES.companies}/${candidate.id}`;
+  const toLink = `${ROUTES.candidates}/${candidate.id}`;
 
   return (
     <Link

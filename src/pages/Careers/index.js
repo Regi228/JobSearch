@@ -2,15 +2,12 @@ import { useState, useEffect, useCallback } from 'react';
 import debounce from 'lodash/debounce';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
-import AddEntityButton from '../../components/AddEntityButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { getJobs } from '../../services/API';
 import { jobFilterObject } from '../../utils/filterObjects';
-import * as ROUTES from '../../routes';
 
 const PLACE_HOLDER = 'Search Careers...';
-const ENTITY = 'Career';
 const RESULT_CONTAINER_TYPE = 'job';
 
 export default function Careers() {
@@ -49,7 +46,7 @@ export default function Careers() {
   }
 
   return (
-    <section className='mr-20'>
+    <section className='ml-10 mr-10 sm:ml-20 sm:mr-20 xl:ml-0'>
       <DashboardHeader headerText='Careers' />
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
@@ -57,9 +54,6 @@ export default function Careers() {
           setSearchTerm={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
-        <AddEntityButton 
-          entity={ ENTITY }
-          route={ROUTES.addCareer} />
       </div>
       <Filters
         handleFilterChange={handleFilterChange}

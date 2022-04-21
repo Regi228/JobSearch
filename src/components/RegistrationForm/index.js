@@ -13,15 +13,13 @@ import {
   formatFormObj,
   renderButtonOrLoading,
   renderErrorBlock,
-  referralChoices
+  renderHeader
 } from './utils';
 import * as ROUTES from '../../routes';
-import API, { uploadResume } from '../../services/API';
+import { uploadFile, registerUser } from '../../services/API';
+import { experienceMap } from '../../utils/dbFieldMapping';
 
 const defaultState = {
-  firstName: '',
-  lastName: '',
-  email: '',
   expertise: '',
   roles: [],
   skills: [],
@@ -61,7 +59,7 @@ export default function RegistrationForm() {
       }
       
       // Attempt to upload resume before submitting user data
-      const resumeURL = await uploadResume(formObj.resumeFile);
+      const resumeURL = await uploadFile('resumes', formObj.resumeFile);
       formObj.resume = resumeURL;
       delete formObj.resumeFile;
       
@@ -69,8 +67,8 @@ export default function RegistrationForm() {
       const formattedFormObj = formatFormObj(formObj);
 
       // Submit to backend
-      const response = await API.post('/register', formattedFormObj);
-      if ( response.data.result === true ) {
+      const result = await registerUser(formattedFormObj);
+      if ( result === true ) {
         // Set success to true if on add-candidate page, navigate user to login if not
         if ( location.pathname === '/add-candidate' ) {
           return setSubmissionObject({
@@ -81,8 +79,8 @@ export default function RegistrationForm() {
           return navigate(ROUTES.login);
         }
       } else {
-        console.log('Error: ', response.data.error);
-        setErrorBlock(response.data.error);
+        console.log('Error: ', result);
+        setErrorBlock(result);
         setSubmissionObject({
           loading: false,
           success: false,
@@ -105,8 +103,18 @@ export default function RegistrationForm() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    const { firstName, lastName, email, linkedin, password, verifyPassword } = event.target;
     setErrorBlock('');
     setErrors([]);
+    setFormObj({
+      ...formObj,
+      firstName: firstName.value,
+      lastName: lastName.value,
+      email: email.value,
+      linkedin: linkedin.value,
+      password: password.value,
+      verifyPassword: verifyPassword.value,
+    });
     setSubmissionObject({ // Setting loading to true triggers register API call in useEffect
       loading: true,
       success: false,
@@ -121,8 +129,7 @@ export default function RegistrationForm() {
   }
 
   // Alter header and pronoun based on who is registering the new user
-  const addType = location.pathname === '/add-candidate' ? 'coordinator' : 'candidate';
-  const headerString = addType === 'candidate' ? 'Let\'s create your account' : 'Add a new candidate';
+  const addType = location.pathname === '/add-user' ? 'coordinator' : 'candidate';
   const pronoun = addType === 'candidate' ? 'you' : 'they';
   const buttonString = addType === 'candidate' ? 'Join' : 'Add Candidate';
 
@@ -139,31 +146,25 @@ export default function RegistrationForm() {
     <form 
       className={containerStyles} 
       onSubmit={handleSubmit}>
-      <h2 className='text-h4 md:text-h2 text-blue font-bold mb-16 text-center'>{ headerString }</h2>
+      { renderHeader(addType) }
       <div className={midpointFlex}>
         <div className={flexWidth}>
           <FormInput
             type='text'
             name='firstName'
             placeholder='First name' 
-            value={formObj.firstName}
-            onChange={handleChange}
             error={errors.includes('firstName')}
           />
           <FormInput
             type='text'
             name='lastName'
             placeholder='Last name' 
-            value={formObj.lastName}
-            onChange={handleChange}
             error={errors.includes('lastName')}
           />
           <FormInput
             type='text'
             name='email'
             placeholder='Email' 
-            value={formObj.email}
-            onChange={handleChange}
             error={errors.includes('email')}
           />
           <FormInput
@@ -212,12 +213,7 @@ export default function RegistrationForm() {
             placeholder='Years of Experience' 
             value={formObj.experienceYears}
             onChange={handleChange}
-            choices={[
-              '0-1',
-              '2-4',
-              '5-10',
-              '11+'
-            ]}
+            choiceObject={experienceMap}
             error={errors.includes('experienceYears')}
           />
           <FormInput
@@ -233,17 +229,14 @@ export default function RegistrationForm() {
             type='text'
             name='linkedin'
             placeholder='LinkedIn URL' 
-            value={formObj.linkedin}
-            onChange={handleChange}
             error={errors.includes('linkedin')}
           />
           <FormInput
-            type='single-select'
+            type='text'
             name='referredBy'
             placeholder={`How did ${pronoun} hear about us?`} 
             value={formObj.referredBy}
             onChange={handleChange}
-            choices={referralChoices}
             error={errors.includes('referredBy')}
           />
           {/* File input for resume */}
@@ -282,3 +275,4 @@ export default function RegistrationForm() {
 RegistrationForm.propTypes = {
   header: PropTypes.string,
 }
+

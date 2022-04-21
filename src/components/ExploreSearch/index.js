@@ -81,14 +81,13 @@ export default function ExploreSearch() {
   }
 
   function handleTabChange(tab) {
-    console.log(tab);
     setActiveTab(tab);
     setDataObj({ ...dataObj, loading: true });
   }
   
   const dataProp = { jobs: dataObj.jobs, companies: dataObj.companies } // Object without 'loading' property to pass into TabbedResultContainer
   return (
-    <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative'>
+    <div className='flex flex-col items-center w-135 xs:w-160 sm:w-220 md:w-280 lg:w-340 mx-auto -mt-16 relative '>
       <SearchBar 
         searchTerm={searchTerm}
         setSearchTerm={handleSearchChange}

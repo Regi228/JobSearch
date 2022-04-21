@@ -4,7 +4,10 @@ import { experienceMap } from '../../../utils/dbFieldMapping';
 
 export function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
   if ( submissionObject.loading ) {
-    return <LoadingSpinner />
+    return <LoadingSpinner
+      height='50'
+      width='50'
+    />
   }
   if ( submissionObject.success ) {
     return <MdCheckCircle className='w-30 h-30 fill-emerald-500' />
@@ -19,11 +22,20 @@ export function renderButtonOrLoading(submissionObject, buttonString, buttonStyl
 }
 
 export function renderErrorBlock(errorBlock) {
+  
   if (errorBlock) {
     return (
       <div className='flex flex-col items-center justify-center w-full'>
-        <p className='text-rose-500 text-sm font-bold'>{errorBlock}</p>
+        <p className='text-rose-500 text-sm font-bold'>{ errorBlock.error || errorBlock }</p>
       </div>
+    )
+  }
+}
+
+export function renderHeader(addType) {
+  if ( addType === 'candidate' ) {
+    return (
+      <h2 className='text-h4 md:text-h2 text-blue font-bold mb-16 text-center'>{ 'Let\'s create your account' }</h2>
     )
   }
 }
@@ -67,11 +79,3 @@ export function formatFormObj(formObj) {
   }
   return newFormObj;
 }
-
-export const referralChoices = [
-  'LinkedIn',
-  'Indeed',
-  'Google',
-  'Friend',
-  'Other',
-];

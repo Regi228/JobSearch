@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
-import { useParams,Link } from 'react-router-dom';
-import bullhornIcon from '../../assets/images/bullhorn.webp'
-import inTulsaIcon from '../../assets/images/inTulsa-logo.webp'
-import { FiEdit } from 'react-icons/fi';
+import { useParams } from 'react-router-dom';
+import bullhornIcon from '../../assets/images/bullhorn.webp';
+import inTulsaIcon from '../../assets/images/inTulsa-logo.webp';
 import { BsBuilding, BsCheckLg } from 'react-icons/bs';
 import { RiShareBoxLine } from 'react-icons/ri';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
@@ -61,7 +60,7 @@ export default function CareerPage() {
         <div className='grow'>
           <div className='flex items-center mb-8'>
             <h2 className='grow text-h2 font-bold'>{careerData.title}</h2>
-            { renderEditOrApplyIcon(careerData, role, setModalOpen) }
+            { renderApplyIcon(role, setModalOpen) }
           </div>
           <div className={headerRowStyles}>
             <BsBuilding
@@ -132,20 +131,12 @@ function renderAboutCompanySection(careerData, role) {
   </>)
 }
 
-function renderEditOrApplyIcon(careerData, role, setModalOpen) {
-  const isOwner = AuthService.getProfile().id === careerData.owner;
-
+function renderApplyIcon(role, setModalOpen) {
   function openModal() {
     setModalOpen(true);
   }
   
-  if (role === 'coordinator' || isOwner) {
-    return (
-      <Link to={`/careers/edit/${careerData.id}`}>
-        <FiEdit className='h-20 w-20 ml-4 stroke-blue' />
-      </Link>
-    )
-  } else if (role === 'candidate') {
+  if (role === 'candidate') {
     return (
       <button 
         className='flex items-center justify-evenly h-20 w-45 px-3 bg-blue rounded-2xl'
@@ -157,7 +148,7 @@ function renderEditOrApplyIcon(careerData, role, setModalOpen) {
     )
   } else {
     return null;
-  }
+  } 
 }
 
 function renderApplyModal(modalOpen, setModalOpen, role, id) {

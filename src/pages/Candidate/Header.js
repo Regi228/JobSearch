@@ -8,52 +8,52 @@ import { FiEdit } from 'react-icons/fi';
 import bullhornIcon from '../../assets/images/bullhorn.webp';
 import EditHeaderForm from './EditHeaderForm';
 import AuthService from '../../services/auth';
-
+import { appendPathToBaseUrl } from '../../services/API';
 const iconStyles = 'w-12 h-12 mr-5 ';
 const subtextStyles = 'text-black70% text-xl ';
 
 function HeaderContent({ candidateData, setEditMode }) {
-  const formattedData = formatCandidateData(candidateData);
+  const avatarUrl = appendPathToBaseUrl(candidateData.avatar);
   return (
     <>
       <img
-        className='w-100 h-100 mr-12'
-        src={formattedData.avatar_url}
+        className='w-90 h-90 mr-12'
+        src={avatarUrl}
         alt='Candidate Avatar' />
       <div className='grow font-bold'>
         <div className='flex items-center justify-between'>
-          <h2 className='text-h2'>{formattedData.firstname} {formattedData.lastname}</h2>
+          <h2 className='text-h2'>{candidateData.firstname} {candidateData.lastname}</h2>
           <div className='flex'>
-            { renderBullHornIcon() }
-            { renderEditIcon(formattedData, setEditMode) }
+            { renderBullHornIcon(candidateData.role) }
+            { renderEditIcon(candidateData, setEditMode) }
           </div>
         </div>
-        <p className={subtextStyles + 'mb-10'}>{ formattedData.occupationString }</p>
+        <p className={subtextStyles + 'mb-10'}>{ candidateData.occupationString || 'N/A' }</p>
         <div className='flex items-center mb-10'>
           <MdLocationOn
             className={iconStyles}
             color='lightGray' />
-          <p className={subtextStyles}>{ formattedData.address }</p>
+          <p className={subtextStyles}>{ candidateData.address || 'N/A' }</p>
         </div>
         <div className='flex items-center mb-10'>
           <div className='flex items-center mr-20'>
             <FaPhoneAlt
               className={iconStyles}
               color='lightGray' />
-            <p className={subtextStyles}>{formattedData.phone}</p>
+            <p className={subtextStyles}>{ candidateData.phone || 'N/A' }</p>
           </div>
           <div className='flex items-center'>
             <FaUniversity
               className={iconStyles}
               color='lightGray' />
-            <p className={subtextStyles}>{formattedData.school}</p>
+            <p className={subtextStyles}>{ candidateData.school || 'None Listed' }</p>
           </div>
         </div>
         <div className='flex items-center mb-28'>
           <IoIosMail
             className={iconStyles}
             color='lightGray' />
-          <p className={subtextStyles}>{formattedData.email}</p>
+          <p className={subtextStyles}>{ candidateData.email || 'N/A' }</p>
         </div>
       </div>
     </>
@@ -62,19 +62,16 @@ function HeaderContent({ candidateData, setEditMode }) {
 
 HeaderContent.propTypes = {
   candidateData: PropTypes.shape({
-    avatar_url: PropTypes.string,
+    avatar: PropTypes.string,
     firstname: PropTypes.string,
     lastname: PropTypes.string,
-    occupation: PropTypes.string,
+    occupationString: PropTypes.string,
     companyName: PropTypes.string,
-    address_address1: PropTypes.string,
-    address_address2: PropTypes.string,
-    address_city: PropTypes.string,
-    address_state: PropTypes.string,
-    address_zip: PropTypes.string,
+    address: PropTypes.string,
     phone: PropTypes.string,
     school: PropTypes.string,
-    email: PropTypes.string
+    email: PropTypes.string,
+    role: PropTypes.string
   }),
   setEditMode: PropTypes.func.isRequired
 }
@@ -95,35 +92,6 @@ Header.propTypes = {
   handleCandidateUpdate: PropTypes.func.isRequired
 }
 
-function formatCandidateData(candidateData) {
-  const formattedData = {...candidateData};
-  formattedData.address = buildAddress(candidateData);
-  formattedData.avatar_url = candidateData.avatar_url || `https://ui-avatars.com/api/?name=${candidateData.firstname}+${candidateData.lastname}&background=0D8ABC&color=fff&size=256`
-  if ( !candidateData.occupation && !candidateData.companyName ) {
-    formattedData.occupationString = 'No Occupation Provided';
-  } else {
-    const occupation = candidateData.occupation || 'N/A';
-    const companyName = candidateData.companyName || 'N/A';
-    formattedData.occupationString = `${occupation} at ${companyName}`;
-  }
-  return formattedData;
-}
-
-function buildAddress(candidateData) {
-  const { address_address1, address_address2, address_city, address_state, address_zip } = candidateData;
-  const addressArr = [address_address1, address_address2, address_city, address_state, address_zip];
-  let address = '';
-  addressArr.forEach(line => {
-    if (line) {
-      address += `${line}, `;
-    }
-  });
-  if ( address === '' ) {
-    address = 'No Address Provided';
-  }
-  return address.slice(0, -2);
-}
-
 function renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) {
   if (editMode) {
     return <EditHeaderForm 
@@ -138,6 +106,10 @@ function renderHeaderContent(candidateData, handleCandidateUpdate, editMode, set
 }
 
 function renderBullHornIcon() {
+  const isCoordinator = AuthService.getProfile().role === 'coordinator';
+  if ( !isCoordinator ) {
+    return null;
+  }
   return (
     <img 
       src={ bullhornIcon }
