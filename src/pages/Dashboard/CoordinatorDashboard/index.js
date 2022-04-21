@@ -5,7 +5,12 @@ import Filters from '../../../components/Filters';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import Stats from '../../../components/Stats';
 import { getCompanies, getJobs, getCandidates } from '../../../services/API';
-import { jobFilterObject } from '../../../utils/filterObjects';
+import {
+  jobFilterObject,
+  defaultJobFilterState,
+  defaultCandidateFilterState,
+  buildSearchFilters
+} from '../../../utils/filterObjects';
 import { candidateFilterObject } from '../../../utils/filterObjects';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
@@ -32,61 +37,74 @@ export default function CoordinatorDashboard({ userType }) {
     loading: true
   });
   const [activeTab, setActiveTab] = useActiveTabState('jobs');
-  const [searchTerm, setSearchTerm] = useState('');
-
-  /* API CALL */
-  useEffect(async ()=> {
-    if ( dataObj.loading ) {
-      const jobs = await getJobs(searchTerm);
-      setDataObj({
-        ...dataObj,
-        jobs,
-        loading: false
-      });
-    }
-  }, [dataObj.loading]);
-
+  const initialFilterState = activeTab === 'jobs' ? defaultJobFilterState : {...defaultCandidateFilterState, title: ''};
+  const [filterObject, setFilterObject] = useState(initialFilterState);
 
   /* FILTER RESULTS BY SEARCH TERM ON TAB OR SEARCH TERM CHANGE */
   useEffect(async () => {
     // Set dataObj based on activeTab
     if ( activeTab === 'candidates' ) {
-      // TODO: API: Filter candidates by search term and filters
-      const candidatesFromAPI = await getCandidates(searchTerm);
-      setDataObj({...dataObj, candidates: candidatesFromAPI});
+      const modifiedFilterObject = {
+        ...filterObject,
+        firstname: filterObject.title
+      }
+      delete modifiedFilterObject.title;
+      const searchFilters = buildSearchFilters(modifiedFilterObject);
+      const candidatesFromAPI = await getCandidates(searchFilters);
+      console.log(searchFilters);
+      setDataObj({
+        ...dataObj,
+        candidates: candidatesFromAPI,
+        loading: false
+      });
 
     } else if ( activeTab === 'jobs' ) {
-      const jobsFromAPI = await getJobs(searchTerm);
-      setDataObj({...dataObj, jobs: jobsFromAPI});
+      const searchFilters = buildSearchFilters(filterObject);
+      const jobsFromAPI = await getJobs(searchFilters);
+      setDataObj({
+        ...dataObj,
+        jobs: jobsFromAPI,
+        loading: false
+      })
 
     } else {
-      const companiesFromAPI = await getCompanies(searchTerm);
-      setDataObj({...dataObj, companies: companiesFromAPI});
-
+      const companiesFromAPI = await getCompanies(filterObject.title);
+      setDataObj({
+        ...dataObj,
+        companies: companiesFromAPI,
+        loading: false
+      })
     }
-  }, [searchTerm, activeTab]);
+  }, [dataObj.loading, activeTab]);
   
   /* CLEAR SEARCH TERM ON TAB SWITCH */
   useEffect(() => {
-    setSearchTerm('');
+    setFilterObject({...filterObject, title: ''});
     setDataObj({...dataObj, loading: true});
   }, [activeTab]);
 
-  // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
   function handleFilterChange(filterType, choice) {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
-    if ( choice === 'Any' ) {
-      setDataObj({...dataObj, jobs: dataObj.jobs});
-    } else {
-      const filteredJobs = dataObj.jobs.filter(job => job[filterType].includes(choice));
-      setDataObj({...dataObj, jobs: filteredJobs});
-    }
+    setFilterObject({
+      ...filterObject,
+      [filterType]: choice
+    });
+    setDataObj({ ...dataObj, loading: true });
   }
 
   function handleSearchChange(searchTerm) {
+    setFilterObject({...filterObject, title: searchTerm});
     setDataObj({ ...dataObj, loading: true });
-    setSearchTerm(searchTerm);
+  }
+
+  function handleTabChange(tabChoice) {
+    if ( tabChoice === 'jobs' ) {
+      setFilterObject(defaultJobFilterState);
+    } else if ( tabChoice === 'candidates' ) {
+      setFilterObject(defaultCandidateFilterState);
+    }
+    setActiveTab(tabChoice);
   }
 
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
@@ -101,7 +119,7 @@ export default function CoordinatorDashboard({ userType }) {
       {/* Filters */}
       <div className='w-full mb-10'>
         <SearchBar 
-          searchTerm={searchTerm}
+          searchTerm={filterObject.title}
           setSearchTerm={handleSearchChange}
           placeholder={`Search for ${activeTab}...`}
           marginBottom='14' />
@@ -112,7 +130,7 @@ export default function CoordinatorDashboard({ userType }) {
           key={dataObj}
           dataObj={dataObj}
           activeTab={activeTab}
-          setActiveTab={setActiveTab}
+          setActiveTab={handleTabChange}
           loading={dataObj.loading} />
       </div>
     </>

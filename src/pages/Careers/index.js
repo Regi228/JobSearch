@@ -5,26 +5,39 @@ import SearchBar from '../../components/SearchBar';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { getJobs } from '../../services/API';
-import { jobFilterObject } from '../../utils/filterObjects';
+import { 
+  jobFilterObject,
+  defaultJobFilterState,
+  buildSearchFilters
+} from '../../utils/filterObjects';
 
 const PLACE_HOLDER = 'Search Careers...';
 const RESULT_CONTAINER_TYPE = 'job';
 
 export default function Careers() {
-  const [careers, setCareers] = useState([]);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [dataObj, setDataObj] = useState({
+    jobs: [],
+    loading: true,
+  });
+  const [filterObject, setFilterObject] = useState(defaultJobFilterState); 
+
 
   useEffect(async () => {
-    const careersFromAPI = await getJobs(null, null, 100);
-    setCareers(careersFromAPI);
-    setLoading(false);
-  }, []);
+    const searchFilters = buildSearchFilters(filterObject);
+    const jobsFromAPI = await getJobs(searchFilters);
+    setDataObj({
+      jobs: jobsFromAPI,
+      companies: []
+    });
+  }, [dataObj.loading]);
 
   /* EVENT HANDLERS */
   function handleSearchChange( searchTerm ) {
-    setSearchTerm( searchTerm );
-    setLoading(true);
+    setFilterObject({
+      ...filterObject,
+      title: searchTerm
+    })
+    setDataObj({ ...dataObj, loading: true });
     debounceSearchTermFunction( searchTerm );
   }
 
@@ -35,14 +48,23 @@ export default function Careers() {
   );
 
   async function handleDebounce( searchTerm ) {
-    const careersFromAPI = await getJobs(searchTerm, null, 100);
-    setCareers(careersFromAPI);
-    setLoading(false);
+    const searchFilters = buildSearchFilters({...filterObject, title: searchTerm});
+    const jobsFromAPI = await getJobs( searchFilters );
+    return setDataObj({
+      jobs: jobsFromAPI,
+      companies: [],
+      loading: false
+    });
   }
 
-  function handleFilterChange() {
-    console.log('BARK'); // TODO: API: filter by correct properties
-    setCareers(careers);
+  function handleFilterChange(filterType, choice) {
+    filterType = filterType.replace(' ', '');
+    filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
+    setFilterObject({
+      ...filterObject,
+      [filterType]: choice
+    });
+    setDataObj({ ...dataObj, loading: true });
   }
 
   return (
@@ -50,7 +72,7 @@ export default function Careers() {
       <DashboardHeader headerText='Careers' />
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
-          searchTerm={searchTerm}
+          searchTerm={filterObject.title}
           setSearchTerm={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
@@ -59,8 +81,8 @@ export default function Careers() {
         handleFilterChange={handleFilterChange}
         filterObject={jobFilterObject} />
       <ResultContainer
-        results={careers}
-        loading={loading}
+        results={dataObj.jobs}
+        loading={dataObj.loading}
         type={ RESULT_CONTAINER_TYPE }
       />
     </section>

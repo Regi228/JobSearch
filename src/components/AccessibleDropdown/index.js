@@ -95,7 +95,7 @@ function buildValueStyles(baseStyles, inputHeight, currentChosen, type) {
 }
 
 function buttonText(name, placeholder, currentChosen) {
-  if ( name === 'experienceYears' ) { // Grab value from experienceMap
+  if ( name === 'experience' ) { // Grab value from experienceMap
     return experienceMap[currentChosen] || placeholder;
   }
 
@@ -108,7 +108,7 @@ function buttonText(name, placeholder, currentChosen) {
       buttonString = currentChosen;
     }
   } else { // no current chosen
-    if (name === 'experienceYears') {
+    if (name === 'experience') {
       return 'Years of Experience';
     }
   }

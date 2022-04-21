@@ -95,6 +95,9 @@ function renderCompanyLogo(logoUrl, name) {
 }
 
 function renderEditIcon(companyData, setEditMode) {
+  if ( !AuthService.loggedIn() ) {
+    return null;
+  }
   const handleClick = () => {
     setEditMode(true);
   }

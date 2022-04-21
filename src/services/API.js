@@ -3,7 +3,7 @@ import AuthService from './auth';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
-  baseURL: 'http://intulsadev.com:5000'
+  baseURL: 'https://intulsadev.com:5000'
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -30,14 +30,9 @@ export function appendPathToBaseUrl(path) {
 }
 
 /* FETCH FUNCTIONS */
-export async function getCandidates(filterValue, filterKey, count) {
+export async function getCandidates(filtersArr, count) {
   const { data } = await API.post(ROUTES.APIcandidates, {
-    'filters': [
-      {
-        'key': filterKey || 'firstname',
-        'value': filterValue || ''
-      }
-    ],
+    'filters': filtersArr,
     'count': count || 5,
   });
   return normalizeData(data.candidates);
@@ -76,14 +71,19 @@ export async function getCompanyById(id) {
   return normalizeData(companies[0]);
 }
 
-export async function getJobs(filterValue, filterKey, count) {
+/**
+ * example filtersArr:
+ * [
+ *  {
+ *   key: 'title',
+ *   value: 'Software'
+ *  },
+ *  ...
+ * ] 
+ */
+export async function getJobs(filtersArr, count) {
   const { data } = await API.post(ROUTES.APIjobs, {
-    'filters': [
-      {
-        'key': filterKey || 'title',
-        'value': filterValue || ''
-      }
-    ],
+    'filters': filtersArr,
     'count': count || 5
   });
   return normalizeData(data.jobs);
