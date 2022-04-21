@@ -30,14 +30,16 @@ export default function ExploreSearch() {
       const jobsFromAPI = await getJobs(searchFilters);
       setDataObj({
         jobs: jobsFromAPI,
-        companies: []
+        companies: [],
+        loading: false,
       });
 
     } else {
       const companiesFromAPI = await getCompanies(filterObject.title);
       setDataObj({
         jobs: [],
-        companies: companiesFromAPI
+        companies: companiesFromAPI,
+        loading: false,
       });
     }
   }, [activeTab, dataObj.loading]);
