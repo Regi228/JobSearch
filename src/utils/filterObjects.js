@@ -1,4 +1,6 @@
 import { expertises } from './skillHierarchyMap';
+import { experienceMap } from './dbFieldMapping';
+const experienceValues = Object.values(experienceMap).filter(val => val !== null);
 
 export const jobFilterObject = {
   'Remote': [
@@ -12,6 +14,17 @@ export const jobFilterObject = {
   ]
 };
 
+// Create default filter state based on filterObject
+const convertedJobFilters = {};
+Object.keys(jobFilterObject).forEach(key => {
+  convertedJobFilters[key] = jobFilterObject[key][0];
+});
+export const defaultFilterState = {
+  title: '',
+  status: 'Active',
+  ...convertedJobFilters
+};
+
 export const jobStatusFilter = {
   'Job Status': [
     'Any',
@@ -21,26 +34,13 @@ export const jobStatusFilter = {
 }
 
 export const candidateFilterObject = {
-  'Location': [
-    'Any',
-    'Remote',
-    'Tulsa, OK'
-  ],
   'Category': [
     'Any',
-    'Finance',
-    'Marketing',
-    'Operations',
-    'Other',
-    'Sales & Biz Dev',
-    'Software & Engineering'
+    ...expertises
   ],
-  'Seniority': [
+  'Experience': [
     'Any',
-    'Early',
-    'Mid',
-    'Senior',
-    'Executive'
+    ...experienceValues
   ],
   'Relocation': [
     'Any',
@@ -50,25 +50,11 @@ export const candidateFilterObject = {
   'Remote Pref': [
     'Any',
     'Remote',
-    'Hybrid',
     'On Site'
-  ],
-  'Employ Type': [
-    'Any',
-    'Full Time',
-    'Part Time',
-    'Contract'
   ],
   'US Authorized': [
     'Any',
     'Yes',
     'No'
-  ],
-  'Education': [
-    'Any',
-    'High School',
-    'Associates',
-    'Bachelors',
-    'Masters'
   ]
 };

@@ -4,19 +4,10 @@ import SearchBar from '../SearchBar';
 import Filters from '../Filters';
 import { getCompanies, getJobs } from '../../services/API';
 import TabbedResultContainer from '../TabbedResultContainer';
-import { jobFilterObject } from '../../utils/filterObjects';
+import { jobFilterObject, defaultFilterState } from '../../utils/filterObjects';
 import useLocationChange, { clearPersistedState } from '../../hooks/useLocationChange';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('landing-page-active-tab');
-
-const defaultFilterState = {
-  title: '',
-  status: 'Active'
-};
-// Create rest of default filter state based on filterObject
-Object.keys(jobFilterObject).forEach(key => {
-  defaultFilterState[key] = jobFilterObject[key][0];
-});
 
 export default function ExploreSearch() {
   useLocationChange(() => clearPersistedState('activeTab')); // Clear activeTab when route changes
@@ -32,7 +23,6 @@ export default function ExploreSearch() {
   useEffect(async () => {
     if ( activeTab === 'jobs' ) {
       const searchFilters = buildSearchFilters(filterObject);
-      console.log('searchFilters', searchFilters);
       const jobsFromAPI = await getJobs(searchFilters);
       setDataObj({
         jobs: jobsFromAPI,
