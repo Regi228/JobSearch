@@ -1,60 +1,88 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import debounce from 'lodash/debounce';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
-import AddButton from '../../components/AddButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { getJobs } from '../../services/API';
-import { jobFilterObject } from '../../utils/filterObjects';
-import LoadingSpinner from '../../components/LoadingSpinner';
+import { 
+  jobFilterObject,
+  defaultJobFilterState,
+  buildSearchFilters
+} from '../../utils/filterObjects';
 
 const PLACE_HOLDER = 'Search Careers...';
-const ENTITY = 'Career';
 const RESULT_CONTAINER_TYPE = 'job';
 
 export default function Careers() {
-  const [careers, setCareers] = useState([]);
-  const [filteredCareers, setfilteredCareers] = useState([]);
-  const [searchTerm, setSearchTerm] = useState('');
-  const navigate = useNavigate();
+  const [dataObj, setDataObj] = useState({
+    jobs: [],
+    loading: true,
+  });
+  const [filterObject, setFilterObject] = useState(defaultJobFilterState); 
+
 
   useEffect(async () => {
-    const careersFromAPI = await getJobs(null, null, 100);
-    setfilteredCareers(careersFromAPI);
-    setCareers(careersFromAPI);
-  }, []);
+    const searchFilters = buildSearchFilters(filterObject);
+    const jobsFromAPI = await getJobs(searchFilters);
+    setDataObj({
+      jobs: jobsFromAPI,
+      companies: []
+    });
+  }, [dataObj.loading]);
 
-  function handleFilterChange() {
-    console.log('BARK'); // TODO: API: filter by correct properties
-    setCareers(careers);
+  /* EVENT HANDLERS */
+  function handleSearchChange( searchTerm ) {
+    setFilterObject({
+      ...filterObject,
+      title: searchTerm
+    })
+    setDataObj({ ...dataObj, loading: true });
+    debounceSearchTermFunction( searchTerm );
   }
 
-  function handleAddClick() {
-    navigate('/careers/new');
+  /* Debounce functions will wait until user stops typing to send API call */
+  const debounceSearchTermFunction = useCallback(
+    debounce( handleDebounce, 300 ),
+    []
+  );
+
+  async function handleDebounce( searchTerm ) {
+    const searchFilters = buildSearchFilters({...filterObject, title: searchTerm});
+    const jobsFromAPI = await getJobs( searchFilters );
+    return setDataObj({
+      jobs: jobsFromAPI,
+      companies: [],
+      loading: false
+    });
   }
 
-  if (careers.length === 0) {
-    return <LoadingSpinner />;
+  function handleFilterChange(filterType, choice) {
+    filterType = filterType.replace(' ', '');
+    filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
+    setFilterObject({
+      ...filterObject,
+      [filterType]: choice
+    });
+    setDataObj({ ...dataObj, loading: true });
   }
+
   return (
-    <section>
+    <section className='ml-10 mr-10 sm:ml-20 sm:mr-20 xl:ml-0'>
       <DashboardHeader headerText='Careers' />
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
+          searchTerm={filterObject.title}
+          setSearchTerm={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
-        <AddButton 
-          entity={ ENTITY }
-          handleClick={handleAddClick} />
       </div>
       <Filters
         handleFilterChange={handleFilterChange}
         filterObject={jobFilterObject} />
       <ResultContainer
-        results={filteredCareers}
+        results={dataObj.jobs}
+        loading={dataObj.loading}
         type={ RESULT_CONTAINER_TYPE }
       />
     </section>

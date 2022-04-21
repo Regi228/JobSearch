@@ -74,6 +74,7 @@ module.exports = {
         '125': '31.25rem',
         '135': '33.75rem',
         '140': '35rem',
+        '150': '37.5rem',
         '160': '40rem',
         '180': '45rem',
         '188': '47rem',
@@ -122,6 +123,7 @@ module.exports = {
     },  
     maxWidth: {
       '85%': '85%',
+      '350': '87.5rem',
       '400': '100rem',
     },
     minHeight: {
@@ -140,9 +142,11 @@ module.exports = {
       'lg': '1024px',
       'xl': '1280px',
       '2xl': '1350px',
+      '3xl': '1560px',
     }
   },
   plugins: [
+    require('@tailwindcss/line-clamp'),
     plugin(function ({ addUtilities }) {
       addUtilities({
         '.scrollbar-hide': {
@@ -156,6 +160,11 @@ module.exports = {
           '&::-webkit-scrollbar': {
             display: 'none'
           }
+        },
+        '.scrollbar-minimal': {
+          'scrollbar-track': 'border-radius: 10px',
+          'scrollbar-thumb': 'border-radius: 10px',
+          'scrollbar-width': 'thin',
         }
       }
       )

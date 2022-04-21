@@ -1,13 +1,14 @@
-import { useState, useEffect, useContext } from 'react';
-import { useNavigate, Navigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import {  Navigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
-import AddButton from '../../components/AddButton';
+import AddEntityButton from '../../components/AddEntityButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
-import { CandidateContext } from '../../services/CandidateContext';
 import { candidateFilterObject } from '../../utils/filterObjects';
+import { getCandidates } from '../../services/API';
 import AuthService from '../../services/auth';
+import * as ROUTES from '../../routes';
 
 const PLACE_HOLDER = 'Search Candidates...';
 const ENTITY = 'Candidate';
@@ -20,50 +21,52 @@ export default function Candidates() {
     return <Navigate to='/' />
   }
 
-  const [filteredCandidates, setfilteredCandidates] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const { candidates } = useContext(CandidateContext);
-  const navigate = useNavigate();
+  const [dataObj, setDataObj] = useState({
+    candidates: [],
+    loading: true,
+  });
+  const [searchTerm, setSearchTerm] = useState('');
 
-  useEffect(() => {
-    console.log('API call to get  candidates'); // TODO: API: get candidates
-    setfilteredCandidates(candidates);
-    setLoading(false);
-  }, []);
+  useEffect(async () => {
+    if ( dataObj.loading ) {
+      // Filter candidates where search term is found in first name or last name
+      const candidatesFromAPI = await getCandidates(searchTerm);
+      setDataObj({
+        candidates: candidatesFromAPI,
+        loading: false,
+      })
+    }
+  }, [dataObj.loading]);
 
   function handleSearchChange(searchTerm) {
-    console.log(searchTerm)
+    setDataObj({ ...dataObj, loading: true });
+    setSearchTerm(searchTerm);
   }
 
   function handleFilterChange() {
     console.log('BARK'); // TODO: API: filter by correct properties
   }
 
-  function handleAddClick() {
-    navigate('/candidates/new');
-  }
-
-  if (loading) {
-    return <div>Loading...</div>
-  }
   return (
-    <section>
+    <section className='mr-20'>
       <DashboardHeader headerText='Candidates' />
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
-          handleSearchChange={handleSearchChange}
+          searchTerm={searchTerm}
+          setSearchTerm={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
-        <AddButton 
+        <AddEntityButton 
           entity={ ENTITY }
-          handleClick={handleAddClick}
+          route={ROUTES.addCandidate}
         />
       </div>
       <Filters
         handleFilterChange={handleFilterChange}
         filterObject={candidateFilterObject} />
       <ResultContainer
-        results={filteredCandidates}
+        results={dataObj.candidates}
+        loading={dataObj.loading}
         type={ RESULT_CONTAINER_TYPE }
       />
     </section>

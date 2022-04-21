@@ -1,8 +1,10 @@
 import officeImg from './assets/tulsa-14.webp';
 import ExploreSearch from '../../components/ExploreSearch';
+import { Link } from 'react-router-dom';
+import * as ROUTES from '../../routes';
 
 // Styles
-const heroStyles = 'h-100 xs:h-110 md:h-120 lg:h-180 xl:h-230 relative bg-cover ';
+const heroStyles = 'h-100 xs:h-110 md:h-120 lg:h-180 xl:h-230 relative -z-10 bg-cover ';
 const heroMainBlockStyles = 'h-15 w-105 xs:h-22 xs:w-160 md:h-30 md:w-210 lg:h-45 lg:w-315 xl:h-60 xl:w-420 bg-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
 const heroMainTextStyles = 'font-spaceGrotesk text-white text-center font-bold text-xs xs:text-md md:text-xl lg:text-h4 xl:text-h1 w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
 const heroSubBlockStyles = 'bg-white h-10 w-80 xs:h-15 xs:w-100 md:h-20 md:w-120 lg:h-30 lg:w-180 xl:h-40 xl:w-240 absolute left-40% ';
@@ -11,13 +13,13 @@ const talentTextStyles = 'font-semibold text-sm 2xs:text-md md:text-xl ';
 const bigBlueBoxStyles = 'flex flex-col justify-between items-start w-80% md:w-46% h-110 md:h-90 ml:h-110 xl:h-116 mb-22 px-22 py-12 bg-blue ';
 const bbbHeaderStyles = 'text-xl ml:text-h4 font-bold ';
 const bbbSubtextStyles = 'text-md ml:text-xl font-bold ';
-const bbbButtonStyles = 'h-24 ml:h-28 w-80 bg-green text-md ml:text-xl font-bold ';
+const bbbButtonStyles = 'flex justify-center items-center h-24 ml:h-28 w-80 bg-green text-md ml:text-xl font-bold ';
 
 export default function LandingPage() {
   return (
     <main>
       {/* Hero image */}
-      <section className={heroStyles + 'bg-tulsa-3 mt-20'}>
+      <section className={heroStyles + 'bg-tulsa-3'}>
         <div className={heroMainBlockStyles}>
           <span className={heroMainTextStyles}>
             Connecting People To Opportunity.
@@ -40,9 +42,11 @@ export default function LandingPage() {
           <p className={talentTextStyles + 'mt-6 mb-24'}>
             It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
           </p>
-          <button className='font-spaceGrotesk h-28 text-md md:w-188 bg-cyan text-white sm:text-xl font-bold px-4'>
-            Join The Talent Network
-          </button>
+          <Link 
+            to={ROUTES.signup}
+            className='flex justify-center items-center font-spaceGrotesk h-28 text-md md:w-188 bg-cyan text-white sm:text-xl font-bold px-4'>
+            <span>Join The Talent Network</span>
+          </Link>
         </article>
         <img
           src={officeImg}
@@ -57,14 +61,24 @@ export default function LandingPage() {
             <h3 className={bbbHeaderStyles}>For Companies</h3>
             <p className={bbbSubtextStyles}>Find Candidates</p>
           </div>
-          <button className={bbbButtonStyles}>Search Now</button>
+          <Link 
+            to={ROUTES.login}
+            className={bbbButtonStyles}
+          >
+            <span>Search Now</span>
+          </Link>
         </div>
         <div className={bigBlueBoxStyles}>
           <div>
             <h3 className={bbbHeaderStyles}>For Candidates</h3>
             <p className={bbbSubtextStyles}>Find Jobs</p>
           </div>
-          <button className={bbbButtonStyles}>Search Now</button>
+          <Link 
+            to={ROUTES.careers}
+            className={bbbButtonStyles}
+          >
+            <span>Search Now</span>
+          </Link>
         </div>
       </section>
       {/* Explore Companies & Jobs Hero Image */}
@@ -72,11 +86,6 @@ export default function LandingPage() {
         <div className={heroMainBlockStyles}>
           <span className={heroMainTextStyles}>
             Explore companies & jobs in Tulsa
-          </span>
-        </div>
-        <div className={heroSubBlockStyles + 'xs:left-46% sm:left-55% lg:left-52% top-55% lg:top-57% xl:top-59%'}>
-          <span className={heroSubTextStyles}>
-            {'{{ total_jobs total_companies }}'}
           </span>
         </div>
       </section>

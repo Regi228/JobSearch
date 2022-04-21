@@ -36,7 +36,7 @@ function DesktopContent({ data }) {
         isMobile={false} />
       {/* Middle Row */}
       <div className='flex'>
-        <p className='w-1/3 hidden md:block'>{data.clientCorporation}</p>
+        <p className='w-1/3 hidden md:block'>{data.company_name}</p>
         <div className='w-1/3 flex'>
           <AiOutlineDollar className='w-10 h-10 mr-2' />
           <p>{data.salary}</p>

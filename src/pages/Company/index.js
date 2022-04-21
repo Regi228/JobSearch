@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import BullhornCompany from './BullhornCompany';
-import GetroCompany from './GetroCompany';
-import { getCompanyById } from '../../services/API';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import Header from './Header';
+import { getCompanyById } from '../../services/API';
+import { buildAddress } from '../../utils/formatFunctions';
+import urlDecode from '../../utils/urlDecode';
 
 export default function Company() {
   const { id } = useParams();
@@ -17,23 +18,49 @@ export default function Company() {
   }, []);
 
   const stylesObject = {
-    headerRowStyles: 'flex mb-10 ',
+    headerRowStyles: 'flex mb-4 ',
     headerIconStyles: 'h-12 w-12 mr-3',
     headerRowTextStyles: 'text-xl font-bold text-black70%',
     sectionHeaderStyles: 'font-bold text-h4 text-black70% mb-12 ',
     hrStyles: 'mb-16 '
   }
 
+  // Format data
+  companyData.name = urlDecode(companyData.name);
+  if ( companyData.name.includes('(mc)') ) { // Remove (mc) from companyData.name if exists
+    companyData.name = companyData.name.replace(' (mc)', '');
+  }
+  if ( companyData.businessSectorList ) {
+    companyData.businessSectorList = companyData.businessSectorList.replace(',', ', '); // Add space after commas
+  }
+  companyData.address = buildAddress(companyData);
+  companyData.employeeString = companyData.numEmployees ? `${companyData.numEmployees} Employees` : 'N/A';
+  companyData.fundingString = companyData.funding === 'not applicable' ? 'Funding N/A' : companyData.funding;
+  companyData.description = companyData.getro_description ? companyData.getro_description : companyData.bh_description;
+
   if (loading) { return <LoadingSpinner /> }
 
-  const companySource = id.slice(0, 3) === 'bl-' ? 'bullhorn' : 'getro';
-  if ( companySource === 'bullhorn' ) {
-    return <BullhornCompany 
-      companyData={companyData} 
-      stylesObject={stylesObject} />
-  } else {
-    return <GetroCompany 
-      companyData={companyData} 
-      stylesObject={stylesObject} />
-  }
+  return (
+    <div className='px-20'>
+      {/* Header */}
+      <Header
+        companyData={companyData}
+        handleCompanyUpdate={setCompanyData}
+      />
+      <hr className={stylesObject.hrStyles + 'mt-12'} />
+      {/* Summary */}
+      <h4 className={stylesObject.sectionHeaderStyles}>Summary</h4>
+      <p className='text-xl mb-10'>{companyData.description}</p>
+      <hr className={stylesObject.hrStyles} />
+      {/* Business Sectors */}
+      <h4 className={stylesObject.sectionHeaderStyles}>Business Sectors</h4>
+      <p className='text-xl mb-10'>{companyData.businessSectorList}</p>
+      <hr className={stylesObject.hrStyles} />
+      {/* Funding */}
+      <h4 className={stylesObject.sectionHeaderStyles}>Funding</h4>
+      <p className='text-xl mb-10'>{companyData.fundingString}</p>
+      {/* Active Careers */}
+      {/* TODO: Active Careers */}
+    </div>
+  )
 }

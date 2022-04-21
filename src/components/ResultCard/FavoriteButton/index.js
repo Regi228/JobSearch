@@ -2,26 +2,35 @@ import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { IoMdHeartEmpty, IoMdHeart } from 'react-icons/io';
 import AuthService from '../../../services/auth';
-import { saveJob } from '../../../services/API';
+import { saveJob, saveCompany } from '../../../services/API';
 
-export default function FavoriteButton({ type, data, isMobile }) {
-  // Return conditions
-  const isJob = type === 'job';
-  const isInactiveJob = isJob && data.status !== 'Active';
-  if ( !isJob || isInactiveJob || isMobile ) {
+const VALID_TYPES = ['job', 'company', 'candidate'];
+
+export default function FavoriteButton({ type, data }) {
+  const item_id = data.bh_id ? data.bh_id : data.id;
+  const role = AuthService.getUserRole();
+  if ( !AuthService.loggedIn() || role === 'coordinator' ) {
     return null;
   }
-
+  // Return conditions
+  const invalidType = !VALID_TYPES.includes(type);
+  const isInactiveJob = (type === 'job' && data.status !== 'Active');
+  if ( invalidType || isInactiveJob ) {
+    return null;
+  }
+  
+  const savedItems = getItemsByType(type);
+  const isSaved = savedItems.includes(item_id);
   const { user_id } = AuthService.getProfile();
-  const [isFavorite, setIsFavorite] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(isSaved);
 
   const handleFavoriteClick = async () => {
-    setIsFavorite(!isFavorite);
-    const job_id = data.id;
+    setIsFavorite(isFavorite => !isFavorite);
     try {
-      await saveJob(user_id, job_id);
+      await saveItemByType(type, user_id, item_id);
     } catch (error) {
       console.log(error);
+      setIsFavorite(isFavorite => isFavorite);
     }
   }
 
@@ -39,8 +48,30 @@ export default function FavoriteButton({ type, data, isMobile }) {
 FavoriteButton.propTypes = {
   type: PropTypes.string.isRequired,
   data: PropTypes.shape({
-    id: PropTypes.string.isRequired,
+    id: PropTypes.string,
+    bh_id: PropTypes.string,
     status: PropTypes.string,
-  }).isRequired,
-  isMobile: PropTypes.bool.isRequired
+  }).isRequired
+}
+
+function getItemsByType(type) {
+  switch (type) {
+    case 'job':
+      return AuthService.getSavedJobIDs();
+    case 'company':
+      return AuthService.getSavedCompanyIDs();
+    default:
+      return [];
+  }
+}
+
+async function saveItemByType(type, user_id, item_id) {
+  switch (type) {
+    case 'job':
+      return await saveJob(user_id, item_id);
+    case 'company':
+      return await saveCompany(user_id, item_id);
+    default:
+      return null;
+  }
 }

@@ -2,82 +2,93 @@ import { useState } from 'react';
 import { MdLocationOn, MdCancel, MdCheckCircle } from 'react-icons/md';
 import PropTypes from 'prop-types';
 import { FaPhoneAlt } from 'react-icons/fa';
-import { FaUniversity } from 'react-icons/fa';
 import { IoIosMail } from 'react-icons/io';
-import { FiEdit } from 'react-icons/fi';
+import { uploadFile, appendPathToBaseUrl } from '../../services/API';
 
-export default function EditHeaderForm({ candidateData, setEditMode, iconStyles }) {
+export default function EditHeaderForm({ candidateData, handleCandidateUpdate, setEditMode, iconStyles }) {
   const [formData, setFormData] = useState({
-    firstName: candidateData.firstName,
-    lastName: candidateData.lastName,
+    id: candidateData.id,
+    avatar: candidateData.avatar,
+    firstname: candidateData.firstname,
+    lastname: candidateData.lastname,
     occupation: candidateData.occupation,
     companyName: candidateData.companyName,
-    address_address1: candidateData.address_address1,
-    address_address2: candidateData.address_address2,
-    address_city: candidateData.address_city,
-    address_state: candidateData.address_state,
-    address_zip: candidateData.address_zip,
+    address1: candidateData.address1,
+    address2: candidateData.address2,
+    city: candidateData.city,
+    state: candidateData.state,
+    zip: candidateData.zip,
     phone: candidateData.phone,
-    school: candidateData.school,
     email: candidateData.email,
   });
 
-  const handleInputChange = (event) => {
+  const handleInputChange = async (event) => {
     const { name, value } = event.target;
+    if ( name === 'avatar' ) {
+      const imageToUpload = event.target.files[0];
+      const newPath = await uploadFile('avatars', imageToUpload);
+      console.log(newPath);
+      return setFormData({ ...formData, [name]: newPath });
+    }
     setFormData({ ...formData, [name]: value });
   }
 
   const handleCancel = () => {
-    console.log('cancel');
     setEditMode(false);
   }
   const handleSubmit = () => {
-    console.log('submit');
-    console.log(formData);
+    handleCandidateUpdate(formData);
     setEditMode(false);
   }
   
+  const avatarUrl = appendPathToBaseUrl(formData.avatar);
   const inputStyles = 'border-lightGray border-solid border-2 rounded-2xl pl-4 ';
-
   return (
     <>
-      <div className='relative mr-12'>
+      <div className='flex flex-col mr-12'>
         {/* Avatar */}
         <img
           className='w-100 h-100'
-          src={candidateData.avatar_url}
+          src={avatarUrl}
           alt='Candidate Avatar' />
-        <FiEdit className='absolute top-0 right-0 h-12 w-12 stroke-blue' />
+        <div className='mt-4'>
+          <input 
+            className={inputStyles + 'w-100 py-2'}
+            type='file'
+            name='avatar'
+            onChange={handleInputChange}
+          />
+        </div>
       </div>
       <div className='grow font-bold'>
         {/* First Name */}
         <div className='mb-6'>
           <label 
             className='text-h6 text-blue w-full'
-            htmlFor='firstName'>
+            htmlFor='firstname'>
           First Name
           </label>
           <input 
             type='text'
             onChange={handleInputChange}
-            id='firstName'
-            name='firstName'
-            placeholder={candidateData.firstName}
+            id='firstname'
+            name='firstname'
+            value={formData.firstname}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Last Name */}
         <div className='mb-6'>
           <label 
             className='text-h6 text-blue w-full'
-            htmlFor='lastName'>
+            htmlFor='lastname'>
           Last Name
           </label>
           <input 
             type='text'
             onChange={handleInputChange}
-            id='lastName'
-            name='lastName'
-            placeholder={candidateData.lastName}
+            id='lastname'
+            name='lastname'
+            value={formData.lastname}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Occupation */}
@@ -92,7 +103,7 @@ export default function EditHeaderForm({ candidateData, setEditMode, iconStyles 
             onChange={handleInputChange}
             id='occupation' 
             name='occupation' 
-            placeholder={candidateData.occupation}
+            value={formData.occupation}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Company */}
@@ -107,7 +118,7 @@ export default function EditHeaderForm({ candidateData, setEditMode, iconStyles 
             onChange={handleInputChange}
             id='companyName' 
             name='companyName' 
-            placeholder={candidateData.companyName}
+            value={formData.companyName}
             className={inputStyles + 'text-h6 w-full'} />
         </div>
         {/* Address */}
@@ -121,71 +132,71 @@ export default function EditHeaderForm({ candidateData, setEditMode, iconStyles 
             <div className='flex justify-between mb-4'>
               <label 
                 className='text-h6 text-blue w-full'
-                htmlFor='address_address1'>
+                htmlFor='address1'>
               Address 1:
               </label>
               <input 
                 type='text'
                 onChange={handleInputChange}
-                id='address_address1'
-                name='address_address1'
-                placeholder={candidateData.address_address1}
+                id='address1'
+                name='address1'
+                value={formData.address1}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
               <label 
                 className='text-h6 text-blue w-full'
-                htmlFor='address_address2'>
+                htmlFor='address2'>
               Address 2:
               </label>
               <input 
                 type='text'
                 onChange={handleInputChange}
-                id='address_address2'
-                name='address_address2'
-                placeholder={candidateData.address_address2}
+                id='address2'
+                name='address2'
+                value={formData.address2}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
               <label 
                 className='text-h6 text-blue w-full'
-                htmlFor='address_city'>
+                htmlFor='city'>
               City:
               </label>
               <input 
                 type='text'
                 onChange={handleInputChange}
-                id='address_city'
-                name='address_city'
-                placeholder={candidateData.address_city}
+                id='city'
+                name='city'
+                value={formData.city}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
               <label 
                 className='text-h6 text-blue w-full'
-                htmlFor='address_state'>
+                htmlFor='state'>
               State:
               </label>
               <input 
                 type='text'
                 onChange={handleInputChange}
-                id='address_state'
-                name='address_state'
-                placeholder={candidateData.address_state}
+                id='state'
+                name='state'
+                value={formData.state}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
             <div className='flex justify-between mb-4'>
               <label 
                 className='text-h6 text-blue w-full'
-                htmlFor='address_zip'>
+                htmlFor='zip'>
               Zip:
               </label>
               <input 
                 type='text'
                 onChange={handleInputChange}
-                id='address_zip'
-                name='address_zip'
-                placeholder={candidateData.address_zip}
+                id='zip'
+                name='zip'
+                value={formData.zip}
                 className={inputStyles + 'ml-10 text-h6'} />
             </div>
           </div>
@@ -204,24 +215,7 @@ export default function EditHeaderForm({ candidateData, setEditMode, iconStyles 
             type='text'
             onChange={handleInputChange}
             id='phone'
-            placeholder={candidateData.phone}
-            className={inputStyles + 'ml-10 text-h6'} />
-        </div>
-        {/* School */}
-        <div className='flex items-center justify-between mb-4'>
-          <label
-            className='text-h6 text-blue flex items-center'
-            htmlFor='school'
-          >
-            <FaUniversity
-              className={iconStyles + 'fill-blue'} />
-              School:
-          </label>
-          <input 
-            type='text'
-            onChange={handleInputChange}
-            id='school'
-            placeholder={candidateData.school}
+            value={formData.phone}
             className={inputStyles + 'ml-10 text-h6'} />
         </div>
         {/* Email */}
@@ -238,7 +232,7 @@ export default function EditHeaderForm({ candidateData, setEditMode, iconStyles 
             type='text'
             onChange={handleInputChange}
             id='email'
-            placeholder={candidateData.email}
+            value={formData.email}
             className={inputStyles + 'ml-10 text-h6'} />
         </div>
         {/* Cancel/Save Buttons */}
@@ -257,20 +251,21 @@ export default function EditHeaderForm({ candidateData, setEditMode, iconStyles 
 
 EditHeaderForm.propTypes = {
   candidateData: PropTypes.shape({
-    avatar_url: PropTypes.string.isRequired,
-    firstName: PropTypes.string.isRequired,
-    lastName: PropTypes.string.isRequired,
-    occupation: PropTypes.string.isRequired,
-    companyName: PropTypes.string.isRequired,
-    address_address1: PropTypes.string.isRequired,
-    address_address2: PropTypes.string,
-    address_city: PropTypes.string.isRequired,
-    address_state: PropTypes.string.isRequired,
-    address_zip: PropTypes.string.isRequired,
-    phone: PropTypes.string.isRequired,
-    school: PropTypes.string.isRequired,
-    email: PropTypes.string.isRequired
-  }),
+    id: PropTypes.string,
+    avatar: PropTypes.string,
+    firstname: PropTypes.string,
+    lastname: PropTypes.string,
+    occupation: PropTypes.string,
+    companyName: PropTypes.string,
+    address1: PropTypes.string,
+    address2: PropTypes.string,
+    city: PropTypes.string,
+    state: PropTypes.string,
+    zip: PropTypes.string,
+    phone: PropTypes.string,
+    email: PropTypes.string
+  }).isRequired,
+  handleCandidateUpdate: PropTypes.func.isRequired,
   setEditMode: PropTypes.func.isRequired,
   iconStyles: PropTypes.string.isRequired,
 }

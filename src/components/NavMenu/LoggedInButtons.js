@@ -1,100 +1,33 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import * as ROUTES from '../../routes';
-import {
-  candidateChoices,
-  companyChoices,
-  coordinatorChoices
-} from '../SideNav/utils';
-import { MdSettings, MdLogout } from 'react-icons/md';
-import useWindowDimensions from '../../hooks/windowDimensions';
+import { MdLogout } from 'react-icons/md';
+import { FiEdit as ProfileIcon } from 'react-icons/fi';
 
-const linkStyles = 'flex items-center w-full h-20 pl-6 bg-white hover:bg-blue text-blue hover:text-white cursor-pointer ';
-const topLinkStyles = linkStyles + 'rounded-tl-xl ';
-const bottomLinkStyles = linkStyles + 'rounded-b-xl ';
-const spanStyles = 'text-xl font-bold font-spaceGrotesk ';
-const hrStyles = 'border-blue ';
-const iconStyles = 'w-12 h-12 mr-4 ';
-
-export default function LoggedInButtons(props) {
-  const {
-    userRole,
-    handleOptionClick } = props;
-
-  let menuChoicesByRole = {};
-  if (userRole === 'candidate') {
-    menuChoicesByRole = candidateChoices;
-  } else if (userRole === 'company') {
-    menuChoicesByRole = companyChoices;
-  } else if (userRole === 'coordinator') {
-    menuChoicesByRole = coordinatorChoices;
-  } 
-  
+export default function LoggedInButtons({ handleOptionClick, stylesObject }) {
+  const linkStyles = stylesObject.baseLinkStyles + ' xl:rounded-tl-xl';
   return (<>
-    <RoleChoices
-      menuChoicesByRole={menuChoicesByRole}
-      handleOptionClick={handleOptionClick}
-    />
     <Link 
-      to={ROUTES.settings}
+      to={ROUTES.profile}
       onClick={handleOptionClick}
-      className={topLinkStyles}
+      className={linkStyles}
     >
-      <MdSettings className={iconStyles} />
-      <span className={spanStyles}>Settings</span>
+      <ProfileIcon className={stylesObject.iconStyles} />
+      <span className={stylesObject.spanStyles}>Profile</span>
     </Link>
-    <hr className={hrStyles} />
+    <hr className={stylesObject.hrStyles} />
     <div 
       id='logout'
       onClick={handleOptionClick}
-      className={bottomLinkStyles}
+      className={stylesObject.bottomLinkStyles}
     >
-      <MdLogout className={iconStyles} />
-      <span className={spanStyles}>Logout</span>
+      <MdLogout className={stylesObject.iconStyles} />
+      <span className={stylesObject.spanStyles}>Logout</span>
     </div>
   </>)
 }
 
 LoggedInButtons.propTypes = {
-  userRole: PropTypes.string.isRequired,
-  handleOptionClick: PropTypes.func.isRequired
-}
-
-function RoleChoices({ menuChoicesByRole, handleOptionClick }) {
-  const { width } = useWindowDimensions();
-
-  if ( width > 1280 ) {
-    return null;
-  }
-  return Object.entries(menuChoicesByRole).map( ([key, value], index) => {
-    const styles = index === 0 ? topLinkStyles : linkStyles;
-    return renderChoice(key, value, handleOptionClick, styles)
-  })
-}
-
-RoleChoices.propTypes = {
-  menuChoicesByRole: PropTypes.object.isRequired, // Object changes shape significantly depending on role, object seems a better use case than shape in this context
-  handleOptionClick: PropTypes.func.isRequired
-}
-
-function renderChoice(choice, Icon, handleOptionClick, styles) {
-
-  let choiceLink = '/';
-  if (choice !== 'Dashboard') {
-    choiceLink += choice.toLowerCase().replace(' ', '-');
-  }
-
-  return (
-    <div key={choice}>
-      <Link 
-        to={choiceLink}
-        className={styles}
-        onClick={handleOptionClick}
-      >
-        <Icon className={iconStyles} />
-        <span className={spanStyles}>{choice}</span>
-      </Link>
-      <hr className={hrStyles} />
-    </div>
-  )
+  handleOptionClick: PropTypes.func.isRequired,
+  stylesObject: PropTypes.object.isRequired
 }

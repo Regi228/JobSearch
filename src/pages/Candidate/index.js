@@ -1,14 +1,13 @@
-import { useState, useEffect, useContext } from 'react';
-import { useParams, Navigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useParams, useLocation, Navigate } from 'react-router-dom';
 import Header from './Header';
+import EditableSection from '../../components/EditableSection';
 import History from '../../components/History';
 import ReferralSearch from '../../components/ReferralSearch';
-import DocViewer, { DocViewerRenderers } from 'react-doc-viewer';
-// TODO: API: import API from '../../services/api';
-import dummyPDF from '../../temp/dummy.pdf';
-// import dummyDOCX from '../../temp/dummy.docx';
-import { CandidateContext } from '../../services/CandidateContext'; // TODO: API: Remove mock data
+import LoadingSpinner from '../../components/LoadingSpinner';
+import { getCandidateById, updateCandidate } from '../../services/API';
 import AuthService from '../../services/auth';
+import { formatCandidateData, formatPhoneNumber } from '../../utils/formatFunctions';
 
 // Mock date generator
 const dateArr = [];
@@ -21,14 +20,6 @@ for (let i = 0; i < 6; i++) {
 }
 
 const mockExtendedCandidateData = {
-  address_address1: '301 E Archer St',
-  address_address2: 'Unit A',
-  address_zip: '74120',
-  bio: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  phone: '918-867-5309', // maybe 'mobile' instead?
-  email: 'johndoe@email.com',
-  expertise: 'Software and Engineering',
-  resumeURL: dummyPDF,
   history: [
     {
       id: '1b5f24c6-4a99-409b-8f05-06353e5d9ce6',
@@ -69,77 +60,105 @@ const mockExtendedCandidateData = {
   ]
 };
 
-function renderResumePreview(resumeURL) {
-  return <DocViewer 
-    documents={ [{ uri: resumeURL}] } // Requires an array of objects with URIs 
-    pluginRenderers={ DocViewerRenderers }
-    config={{
-      header: {
-        disableFileName: true,
-      }
-    }}/>;
-}
-
 export default function Candidate() {
-  // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
+  // Redirect if userRole is 'candidate' unless it's their profile, candidates should not be able to see other candidates
   const { role } = AuthService.getProfile();
-  if (role === 'candidate') {
+  const isProfilePage = useLocation().pathname === '/profile';
+  if (role === 'candidate' && !isProfilePage) {
     return <Navigate to='/' />
   }
 
-  const { candidates } = useContext(CandidateContext); // TODO: API: Remove mock data
-  const { id } = useParams();
+  const { paramsId } = useParams();
+  const id = !isProfilePage ? paramsId : AuthService.getProfile().user_id;
   const [candidateData, setCandidateData] = useState({});
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const candidate = candidates.find(candidate => candidate.id === id); // TODO: API: Remove mock data
-    setCandidateData({ ...candidate, ...mockExtendedCandidateData });
+  useEffect(async () => {
+    const candidate = await getCandidateById(id);
+    const formattedCandidate = formatCandidateData({id, ...candidate, ...mockExtendedCandidateData})
+    setCandidateData(formattedCandidate);
     setLoading(false);
   }, []);
 
+  async function handleCandidateUpdate(updateObject) {
+    const formattedUpdateObject = { id: candidateData.id };
+    Object.keys(updateObject).forEach(key => {
+      if (updateObject[key] !== candidateData[key]) {
+        formattedUpdateObject[key] = updateObject[key];
+      }
+    });
+    console.log(formattedUpdateObject);
+    console.log('handleCandidateUpdate', { ...candidateData, ...updateObject });
+    setCandidateData({ ...candidateData, ...updateObject });
+    const result = await updateCandidate(updateObject, candidateData.id);
+    console.log('result', result);
+  }
+
   const hrStyles = 'mb-12 ';
-  const headerStyles = 'text-h4 font-bold text-black70% mb-12';
+  const baseHeaderStyles = 'text-h4 font-bold text-black70% ';
+  const headerStyles = baseHeaderStyles + 'mb-12';
+
+  const contactInfoObj = {
+    phone: formatPhoneNumber(candidateData.phone),
+    email: candidateData.email,
+  };
   
-  if (loading) { return <div>Loading...</div> } // TODO: Loading spinner
-  return (<>
-    <Header candidateData={candidateData} />
+  if (loading) { return <LoadingSpinner /> }
+  return (<div className='pr-20'>
+    <Header 
+      candidateData={candidateData}
+      handleCandidateUpdate={handleCandidateUpdate} />
     <hr className={hrStyles} />
     <History 
       historyArr={candidateData.history}
       id={id}
       headerStyles={headerStyles}
+      hrStyles={hrStyles}
     />
+    {/* Comments */}
+    <EditableSection
+      entityID={id}
+      header='Comments'
+      contentObjectProp={ { comments: candidateData.comments } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Summary</h4>
-      <p className='text-xl'>{candidateData.bio}</p>
-    </section>
+    {/* Contact Info */}
+    <EditableSection
+      entityID={id}
+      header='Contact Info'
+      contentObjectProp={contactInfoObj}
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Contact Info</h4>
-      <p className='text-xl'>{candidateData.phone}</p>
-      <p className='text-xl'>{candidateData.email}</p>
-    </section>
+    {/* Skills */}
+    <EditableSection
+      entityID={id}
+      header='Skills'
+      contentObjectProp={ { primarySkills: candidateData.primarySkills } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Keywords</h4>
-      <p className='text-xl font-bold text-black70%'>Skills: <span className='text-cyan'>{candidateData.primarySkills}</span></p>
-    </section>
-    <hr className={hrStyles} />
+    {/* Refer Jobs */}
     <section className='mb-14'>
       <h4 className={headerStyles}>{'Refer Job(s)'}</h4>{/* Needs to be a string in brackets, otherwise parentheses cause an error */}
       <ReferralSearch />
     </section>
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Expertise</h4>
-      <p className='text-xl'>{candidateData.expertise}</p>
-    </section>
+    {/* Expertise */}
+    <EditableSection
+      entityID={id}
+      header='Expertise'
+      contentObjectProp={ { expertise: candidateData.expertise } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} />
     <hr className={hrStyles} />
-    <section className='mb-14'>
-      <h4 className={headerStyles}>Resume</h4>
-      { renderResumePreview(candidateData.resumeURL) }
-    </section>
-  </>)
+    {/* Resume */}
+    {/* <EditableSection
+      entityID={id}
+      header='Resume'
+      contentObjectProp={ { resume: candidateData.resume } }
+      handleContentUpdate={handleCandidateUpdate}
+      headerStyles={headerStyles} /> */}
+  </div>)
 }

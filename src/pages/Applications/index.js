@@ -1,8 +1,8 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
-import { CareerContext } from '../../services/CareerContext';
+import { getAppliedJobs } from '../../services/API';
 
 const filterObject = {
   'Job Status': [
@@ -12,24 +12,46 @@ const filterObject = {
   ]
 }
 
-export default function Applications() {
-  const [filteredCareers, setfilteredCareers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const { careers } = useContext(CareerContext);
+const OPEN_STATUSES = ['Passive', 'Active'];
+const CLOSED_STATUSES = ['Closed', 'Hired'];
 
-  useEffect(() => {
-    console.log('API call to get user\'s applied careers');  // TODO: API: get applied careers
-    setfilteredCareers([careers[0]]);
-    setLoading(false);
+export default function Applications() {
+  const [appliedJobsObject, setAppliedJobsObject] = useState({
+    jobs: [],
+    filteredJobs: [],
+    loading: true
+  });
+
+  useEffect( async () => {
+    const appliedJobs = await getAppliedJobs();
+    setAppliedJobsObject({
+      jobs: appliedJobs,
+      filteredJobs: appliedJobs,
+      loading: false
+    });
   }, []);
 
-  function handleFilterChange() {
-    console.log('BARK'); // TODO: API: filter by correct properties
+  function handleFilterChange(_, filterValue) {
+    if (filterValue === 'Any' ) {
+      return setAppliedJobsObject({
+        ...appliedJobsObject,
+        filteredJobs: appliedJobsObject.jobs
+      });
+    }
+    
+    const filteredJobs = appliedJobsObject.jobs.filter(job => {
+      if ( filterValue === 'Open' ) {
+        return OPEN_STATUSES.includes(job.status);
+      } else if ( filterValue === 'Closed' ) {
+        return CLOSED_STATUSES.includes(job.status);
+      }
+    });
+    setAppliedJobsObject({
+      ...appliedJobsObject,
+      filteredJobs
+    });
   }
 
-  if (loading) {
-    return <div>Loading...</div>
-  }
   return (
     <section>
       <DashboardHeader headerText='Your Applications' />
@@ -37,7 +59,8 @@ export default function Applications() {
         handleFilterChange={handleFilterChange}
         filterObject={filterObject} />
       <ResultContainer
-        results={filteredCareers}
+        results={appliedJobsObject.filteredJobs}
+        loading={appliedJobsObject.loading}
         type='job' />
     </section>
   )

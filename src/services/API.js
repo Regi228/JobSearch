@@ -1,9 +1,9 @@
 import axios from 'axios';
+import AuthService from './auth';
 import * as ROUTES from '../routes';
 
-// TODO: Fill in API details
 const API = axios.create({
-  baseURL: 'http://54.159.73.211:5000'
+  baseURL: 'https://intulsadev.com:5000'
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -22,7 +22,37 @@ API.interceptors.request.use(
 
 export default API;
 
+export function appendPathToBaseUrl(path) {
+  if ( path.slice(0, 4) === 'http' ) {
+    return path; // It's already a full URL
+  }
+  return API.defaults.baseURL + path;
+}
+
 /* FETCH FUNCTIONS */
+export async function getCandidates(filtersArr, count) {
+  const { data } = await API.post(ROUTES.APIcandidates, {
+    'filters': filtersArr,
+    'count': count || 5,
+  });
+  return normalizeData(data.candidates);
+}
+
+export async function getCandidateById(id) {
+  const { data } = await API.get(ROUTES.APIcandidates, {
+    params: {
+      id
+    }
+  });
+  return normalizeData(data.candidate);
+}
+
+export async function updateCandidate(newData, id) { // id is optional, if no id is passed it will update the user attached to the auth token
+  const body = id ? { id, ...newData } : newData;
+  const { data } = await API.post(ROUTES.APIcandidateUpdate, body);
+  return normalizeData(data.result);
+}
+
 export async function getCompanies(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
@@ -33,29 +63,30 @@ export async function getCompanies(filterValue, filterKey, count) {
     ],
     'count': count || 5
   });
-  return data.companies;
+  return normalizeData(data.companies);
 }
 
 export async function getCompanyById(id) {
-  const { data } = await API.get(ROUTES.APIcompanies, {
-    params: {
-      id
-    }
-  });
-  return data.company;
+  const companies = await getCompanies(id, 'id', 1);
+  return normalizeData(companies[0]);
 }
 
-export async function getJobs(filterValue, filterKey, count) {
+/**
+ * example filtersArr:
+ * [
+ *  {
+ *   key: 'title',
+ *   value: 'Software'
+ *  },
+ *  ...
+ * ] 
+ */
+export async function getJobs(filtersArr, count) {
   const { data } = await API.post(ROUTES.APIjobs, {
-    'filters': [
-      {
-        'key': filterKey || 'title',
-        'value': filterValue || ''
-      }
-    ],
+    'filters': filtersArr,
     'count': count || 5
   });
-  return data.jobs;
+  return normalizeData(data.jobs);
 }
 
 export async function getJobById(id) {
@@ -64,15 +95,41 @@ export async function getJobById(id) {
       id
     }
   });
-  return data.job;
+  return normalizeData(data.job);
+}
+
+export async function getAppliedJobs(id) {
+  const params = id ? { candidate: id } : {}; // If no id is passed, will default to logged in user
+  const { data } = await API.get(ROUTES.APIappliedJobs, {
+    params
+  });
+  return normalizeData(data.jobs);
+}
+
+export async function applyToJob(jobId, candidateId) {
+  const { data } = await API.get(ROUTES.APIjobApply, {
+    params: {
+      job: jobId,
+      candidate: candidateId
+    }
+  });
+  return normalizeData(data.result);
 }
 
 export async function saveJob(candidateId, jobId) {
-  const { data } = await API.put(ROUTES.APItoggleSaveJob, {
-    'candidate_id': candidateId,
-    'job_id': jobId
+  const { data } = await API.put(ROUTES.APItoggleSaveJob, null, {
+    params: {
+      'candidate': candidateId,
+      'job': jobId
+    }
   });
-  return data;
+
+  if ( data.messsage === 'saved job' ) {
+    AuthService.toggleSavedJob(jobId, 'save');
+  } else {
+    AuthService.toggleSavedJob(jobId, 'unsave');
+  }
+  return normalizeData(data);
 }
 
 export async function getSavedJobs(id) {
@@ -81,5 +138,77 @@ export async function getSavedJobs(id) {
       candidate: id
     }
   });
-  return data.jobs;
+  return normalizeData(data.jobs);
+}
+
+export async function toggleHideJob(id, unhide) {
+  const hidden = unhide ? false : true;
+  const { data } = await API.patch(ROUTES.APIjobBase, {
+    id,
+    hidden
+  });
+  return normalizeData(data.result);
+}
+
+export async function saveCompany(candidateId, companyId) {
+  const { data } = await API.put(ROUTES.APItoggleSaveCompany, {
+    'company': companyId,
+    'candidate': candidateId,
+  });
+
+  if ( data.messsage === 'saved company' ) {
+    AuthService.toggleSavedCompany(companyId, 'save');
+  } else {
+    AuthService.toggleSavedCompany(companyId, 'unsave');
+  }
+  return normalizeData(data);
+}
+
+export async function getSavedCompanies(id) {
+  const params = id ? { candidate: id } : {}; // If no id is passed, will default to logged in user
+  const { data } = await API.get(ROUTES.APIsavedCompanies, {
+    params
+  });
+  return normalizeData(data.companies);
+}
+
+export async function uploadFile(folderType, file) {
+  console.log(`Uploading ${folderType}...`);
+  try {
+    const formData = new FormData();
+    formData.append('type', folderType);
+    formData.append('file', file);
+    const { data } = await API.post(ROUTES.APIupload, formData);
+    return normalizeData(data.file);
+  } catch(err) {
+    console.log(err);
+    return err;
+  }
+}
+
+export async function registerUser(userObject) {
+  try {
+    const { data } = await API.post(ROUTES.APIregister, userObject);
+    return normalizeData(data);
+  } catch(err) {
+    console.log(err);
+    return err;
+  }
+}
+
+function normalizeData(data) {
+  if (Array.isArray(data)) {
+    return data.map(fixStringNulls);
+  } else {
+    return fixStringNulls(data);
+  }
+}
+
+function fixStringNulls(data) {
+  for (let key in data) {
+    if (data[key] === 'null' || data[key] === 'undefined') {
+      data[key] == null;
+    }
+  }
+  return data;
 }

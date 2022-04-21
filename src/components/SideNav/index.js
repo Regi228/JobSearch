@@ -1,21 +1,28 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import {
   candidateChoices,
   companyChoices,
   coordinatorChoices,
+  guestChoices,
   findSelectedFromPath
 } from './utils';
 import useWindowDimensions from '../../hooks/windowDimensions';
+import * as ROUTES from '../../routes';
 
 export default function SideNav({ userType }) {
+  const { pathname } = useLocation();
+  const hiddenPages = [ ROUTES.login, ROUTES.signup, ROUTES.landingPage ];
+  if ( hiddenPages.includes(pathname) ) {
+    return null;
+  }
+  
   const { width } = useWindowDimensions();
-
   if ( width < 1280 ) {
     return null;
   }
   return (
-    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow'>
+    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow ml-10 xl:ml-20 xl:mr-24'>
       { renderChoices(userType) }
     </aside>
   )
@@ -37,7 +44,6 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   }
 
   return (
-    // TODO: add onClick handler (or wrap in Link?)
     <Link 
       to={choiceLink}
       className={'w-125 h-32 flex items-center cursor-pointer ' + (selectedChoice ? selectedClass : '')}
@@ -54,13 +60,16 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
 function renderChoices(userType) {
   let choicesToRender;
   if ( userType === 'coordinator' ) {
-    choicesToRender = coordinatorChoices 
+    choicesToRender = coordinatorChoices; 
   }
   else if ( userType === 'company' ) {
-    choicesToRender = companyChoices
+    choicesToRender = companyChoices;
   }
-  else { // fall back to candidate choices
-    choicesToRender = candidateChoices
+  else if ( userType === 'candidate' ) {
+    choicesToRender = candidateChoices;
+  }
+  else { // fall back to guest choices
+    choicesToRender = guestChoices
   }
   
   const choicesLength = Object.keys(choicesToRender).length;

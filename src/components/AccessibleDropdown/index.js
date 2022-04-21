@@ -1,0 +1,165 @@
+import PropTypes from 'prop-types';
+import checkmarkIcon from '../../assets/images/checkmark.png';
+import { Wrapper, Button, Menu, MenuItem } from 'react-aria-menubutton';
+import { experienceMap } from '../../utils/dbFieldMapping';
+
+const MULTI_SELECT = 'multi-select';
+
+export default function AccessibleDropdown(props) {
+  const {
+    type,
+    name,
+    placeholder,
+    onChange,
+    choices,
+    choiceObject,
+    currentChosen, 
+    baseStyles, 
+    marginBottom,
+    inputHeight,
+  } = props;
+
+  function handleSelection(choice) {
+    if ( type === MULTI_SELECT ) {
+      if (currentChosen.includes(choice)) {
+        onChange(name, currentChosen.filter(item => item !== choice));
+      } else {
+        onChange(name, [...currentChosen, choice]);
+      }
+    } else { // single select
+      onChange(name, choice);
+    }
+  }
+
+  let containerStyles = 'relative h-20 w-full ';
+  containerStyles += marginBottom ? marginBottom : 'mb-16 ';
+  let valueStyles = buildValueStyles(baseStyles, inputHeight, currentChosen, type);
+  
+  const closeMenuOnSelect = type === MULTI_SELECT ? false : true;
+  return (
+    <Wrapper
+      className={ containerStyles }
+      onSelection={ handleSelection }
+      closeOnSelection={ closeMenuOnSelect }
+    >
+      <Button className={ valueStyles }>
+        { buttonText(name, placeholder, currentChosen) }
+      </Button>
+      <Menu 
+        className='MyMenuButton-menu'
+      >
+        <ul 
+          name={ name }
+          className='absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue font-bold px-10 py-8 z-10 shadow-resultCardShadow'
+        >
+          { renderMenuItems(choices, choiceObject, currentChosen) }
+        </ul>
+      </Menu>
+    </Wrapper>
+  );
+}
+
+AccessibleDropdown.defaultProps = {
+  choices: [],
+};
+
+AccessibleDropdown.propTypes = {
+  type: PropTypes.string,
+  name: PropTypes.string,
+  placeholder: PropTypes.string,
+  onChange: PropTypes.func,
+  choices: PropTypes.array,
+  choiceObject: PropTypes.object,
+  currentChosen: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.arrayOf(PropTypes.string)
+  ]),
+  baseStyles: PropTypes.string,
+  marginBottom: PropTypes.string,
+  inputHeight: PropTypes.string,
+}
+
+function buildValueStyles(baseStyles, inputHeight, currentChosen, type) {
+  let valueStyles = baseStyles + inputHeight + ' border-blue mb-0 flex items-center cursor-pointer';
+
+  // Set text to blue if placeholder, black if user-provided value
+  if ( type === MULTI_SELECT && currentChosen.length == 0 ) {
+    valueStyles += ' text-blue';
+  } else if ( currentChosen === '' ) {
+    valueStyles += ' text-blue';
+  } else {
+    valueStyles += ' text-black70%';
+  }
+
+  return valueStyles
+}
+
+function buttonText(name, placeholder, currentChosen) {
+  if ( name === 'experience' ) { // Grab value from experienceMap
+    return experienceMap[currentChosen] || placeholder;
+  }
+
+  let buttonString = placeholder;
+  
+  if (currentChosen) {
+    if (Array.isArray(currentChosen) && currentChosen.length > 0) {
+      buttonString = currentChosen.join(', ');
+    } else if (typeof currentChosen === 'string') {
+      buttonString = currentChosen;
+    }
+  } else { // no current chosen
+    if (name === 'experience') {
+      return 'Years of Experience';
+    }
+  }
+  
+  return buttonString;
+}
+
+function renderMenuItems(choices, choiceObject, currentChosen) {
+  if ( choices && !choiceObject ) {
+    const objectifiedChoices = choices.reduce((acc, choice) => {
+      acc[choice] = choice;
+      return acc;
+    }, {});
+    choiceObject = objectifiedChoices;
+  }
+  
+  const objectLength = Object.keys(choiceObject).length;
+  return Object.entries(choiceObject).map( ([key, value], index) => {
+    if ( !value ) {
+      return null;
+    }
+    return (
+      <li key={key}>
+        <MenuItem 
+          className='cursor-pointer flex items-center justify-between'
+          value={key}
+        >
+          <span>{value}</span>
+          {renderActiveIcon(key, currentChosen)}
+        </MenuItem>
+        { renderHorizontalRule(index, objectLength) }
+      </li>
+    );
+  });
+}
+
+function renderActiveIcon(choice, currentChosen) {
+  if (choice === currentChosen || currentChosen.includes(choice)) {
+    return(
+      <img 
+        src={checkmarkIcon} 
+        alt="checkmark" 
+        className="w-8 h-8 mr-2" />
+    )
+  }
+}
+
+function renderHorizontalRule(index, arrayLength) {
+  if (index !== arrayLength - 1) {
+    return (
+      <hr className='border-blue border-1.5 border-solid my-2' />
+    )
+  }
+}

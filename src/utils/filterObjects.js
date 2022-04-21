@@ -1,21 +1,30 @@
+import { expertises } from './skillHierarchyMap';
+import { experienceMap } from './dbFieldMapping';
+const experienceValues = Object.values(experienceMap).filter(val => val !== null);
+
+/* JOB FILTER UTILS */
 export const jobFilterObject = {
-  'Location': [
+  'Remote': [
     'Any',
-    'Remote',
-    'Tulsa, OK'
+    'On-Site',
+    'Remote'
   ],
-  'Specialty': [
+  'Expertise': [
     'Any',
-    'Technology',
-    'Sales & Biz Dev'
-  ],
-  'Listing Age': [
-    'Any',
-    'Last 7 days',
-    'Last 14 days',
-    'Last 30 days',
-    'Last 90 days'
+    ...expertises
   ]
+};
+
+// Create default filter state based on filterObject
+const convertedJobFilters = {};
+Object.keys(jobFilterObject).forEach(key => {
+  convertedJobFilters[key] = jobFilterObject[key][0];
+});
+
+export const defaultJobFilterState = {
+  title: '',
+  status: 'Active',
+  ...convertedJobFilters
 };
 
 export const jobStatusFilter = {
@@ -26,27 +35,15 @@ export const jobStatusFilter = {
   ]
 }
 
+/* CANDIDATE FILTER UTILS */
 export const candidateFilterObject = {
-  'Location': [
-    'Any',
-    'Remote',
-    'Tulsa, OK'
-  ],
   'Category': [
     'Any',
-    'Finance',
-    'Marketing',
-    'Operations',
-    'Other',
-    'Sales & Biz Dev',
-    'Software & Engineering'
+    ...expertises
   ],
-  'Seniority': [
+  'Experience': [
     'Any',
-    'Early',
-    'Mid',
-    'Senior',
-    'Executive'
+    ...experienceValues
   ],
   'Relocation': [
     'Any',
@@ -56,25 +53,40 @@ export const candidateFilterObject = {
   'Remote Pref': [
     'Any',
     'Remote',
-    'Hybrid',
     'On Site'
-  ],
-  'Employ Type': [
-    'Any',
-    'Full Time',
-    'Part Time',
-    'Contract'
   ],
   'US Authorized': [
     'Any',
     'Yes',
     'No'
-  ],
-  'Education': [
-    'Any',
-    'High School',
-    'Associates',
-    'Bachelors',
-    'Masters'
   ]
 };
+
+// Create default filter state based on filterObject
+const convertedCandidateFilters = {};
+Object.keys(candidateFilterObject).forEach(key => {
+  convertedCandidateFilters[key] = candidateFilterObject[key][0];
+});
+
+export const defaultCandidateFilterState = {
+  firstname: '',
+  ...convertedCandidateFilters
+};
+
+/* UTIL FUNCTIONS */
+export function buildSearchFilters(filterObject) {
+  const searchFilters = [];
+  Object.keys(filterObject).forEach(key => {
+    if ( filterObject[key] !== 'Any' ) {
+      let filterKey = key.toLowerCase();
+      if ( key === 'remote' ) {
+        filterKey = 'onSite';
+      }
+      searchFilters.push({
+        key: filterKey,
+        value: filterObject[key],
+      });
+    }
+  });
+  return searchFilters
+}
