@@ -35,23 +35,6 @@ export const jobStatusFilter = {
   ]
 }
 
-export function buildSearchFilters(filterObject) {
-  const searchFilters = [];
-  Object.keys(filterObject).forEach(key => {
-    if ( filterObject[key] !== 'Any' ) {
-      let filterKey = key.toLowerCase();
-      if ( key === 'remote' ) {
-        filterKey = 'onSite';
-      }
-      searchFilters.push({
-        key: filterKey,
-        value: filterObject[key],
-      });
-    }
-  });
-  return searchFilters
-}
-
 /* CANDIDATE FILTER UTILS */
 export const candidateFilterObject = {
   'Category': [
@@ -78,3 +61,32 @@ export const candidateFilterObject = {
     'No'
   ]
 };
+
+// Create default filter state based on filterObject
+const convertedCandidateFilters = {};
+Object.keys(candidateFilterObject).forEach(key => {
+  convertedCandidateFilters[key] = candidateFilterObject[key][0];
+});
+
+export const defaultCandidateFilterState = {
+  firstname: '',
+  ...convertedCandidateFilters
+};
+
+/* UTIL FUNCTIONS */
+export function buildSearchFilters(filterObject) {
+  const searchFilters = [];
+  Object.keys(filterObject).forEach(key => {
+    if ( filterObject[key] !== 'Any' ) {
+      let filterKey = key.toLowerCase();
+      if ( key === 'remote' ) {
+        filterKey = 'onSite';
+      }
+      searchFilters.push({
+        key: filterKey,
+        value: filterObject[key],
+      });
+    }
+  });
+  return searchFilters
+}

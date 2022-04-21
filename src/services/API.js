@@ -30,14 +30,9 @@ export function appendPathToBaseUrl(path) {
 }
 
 /* FETCH FUNCTIONS */
-export async function getCandidates(filterValue, filterKey, count) {
+export async function getCandidates(filtersArr, count) {
   const { data } = await API.post(ROUTES.APIcandidates, {
-    'filters': [
-      {
-        'key': filterKey || 'firstname',
-        'value': filterValue || ''
-      }
-    ],
+    'filters': filtersArr,
     'count': count || 5,
   });
   return normalizeData(data.candidates);

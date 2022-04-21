@@ -8,6 +8,7 @@ import { getCompanies, getJobs, getCandidates } from '../../../services/API';
 import {
   jobFilterObject,
   defaultJobFilterState,
+  defaultCandidateFilterState,
   buildSearchFilters
 } from '../../../utils/filterObjects';
 import { candidateFilterObject } from '../../../utils/filterObjects';
@@ -36,15 +37,21 @@ export default function CoordinatorDashboard({ userType }) {
     loading: true
   });
   const [activeTab, setActiveTab] = useActiveTabState('jobs');
-  const [filterObject, setFilterObject] = useState(defaultJobFilterState); 
-
+  const initialFilterState = activeTab === 'jobs' ? defaultJobFilterState : {...defaultCandidateFilterState, title: ''};
+  const [filterObject, setFilterObject] = useState(initialFilterState);
 
   /* FILTER RESULTS BY SEARCH TERM ON TAB OR SEARCH TERM CHANGE */
   useEffect(async () => {
     // Set dataObj based on activeTab
     if ( activeTab === 'candidates' ) {
-      const searchFilters = buildSearchFilters(filterObject);
+      const modifiedFilterObject = {
+        ...filterObject,
+        firstname: filterObject.title
+      }
+      delete modifiedFilterObject.title;
+      const searchFilters = buildSearchFilters(modifiedFilterObject);
       const candidatesFromAPI = await getCandidates(searchFilters);
+      console.log(searchFilters);
       setDataObj({
         ...dataObj,
         candidates: candidatesFromAPI,
@@ -91,6 +98,15 @@ export default function CoordinatorDashboard({ userType }) {
     setDataObj({ ...dataObj, loading: true });
   }
 
+  function handleTabChange(tabChoice) {
+    if ( tabChoice === 'jobs' ) {
+      setFilterObject(defaultJobFilterState);
+    } else if ( tabChoice === 'candidates' ) {
+      setFilterObject(defaultCandidateFilterState);
+    }
+    setActiveTab(tabChoice);
+  }
+
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
 
@@ -114,7 +130,7 @@ export default function CoordinatorDashboard({ userType }) {
           key={dataObj}
           dataObj={dataObj}
           activeTab={activeTab}
-          setActiveTab={setActiveTab}
+          setActiveTab={handleTabChange}
           loading={dataObj.loading} />
       </div>
     </>
