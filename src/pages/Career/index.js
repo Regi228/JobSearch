@@ -85,7 +85,10 @@ export default function CareerPage() {
       <hr className={hrStyles} />
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
-      <p className='text-xl text-black70% mb-20'>{ careerData.description }</p>
+      <p 
+        className='text-xl text-black70% mb-20'
+        dangerouslySetInnerHTML={{ __html: careerData.description }}
+      />
       <hr className={hrStyles} />
       {/* Salary */}
       <h4 className={sectionHeaderStyles}>Salary Range</h4>
@@ -121,7 +124,10 @@ function renderAboutCompanySection(careerData, role) {
     <hr className={hrStyles} />
     {/* About Company */}
     <h4 className={sectionHeaderStyles}>{headerString}</h4>
-    <p>{careerData.description}</p>
+    <p 
+      className='text-xl text-black70% mb-20'
+      dangerouslySetInnerHTML={{ __html: careerData.description }}
+    />
   </>)
 }
 
