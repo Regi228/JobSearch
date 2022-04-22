@@ -23,7 +23,7 @@ const defaultState = {
   expertise: '',
   roles: [],
   skills: [],
-  experienceYears: '',
+  experience: '',
   workspace: '',
   linkedin: '',
   referredBy: '',
@@ -209,12 +209,12 @@ export default function RegistrationForm() {
         <div className={flexWidth}>
           <FormInput
             type='single-select'
-            name='experienceYears'
+            name='experience'
             placeholder='Years of Experience' 
-            value={formObj.experienceYears}
+            value={formObj.experience}
             onChange={handleChange}
             choiceObject={experienceMap}
-            error={errors.includes('experienceYears')}
+            error={errors.includes('experience')}
           />
           <FormInput
             type='single-select'
@@ -222,7 +222,7 @@ export default function RegistrationForm() {
             placeholder='Work Setting Preference (Remote, Office)' 
             value={formObj.workspace}
             onChange={handleChange}
-            choices={['Any', 'Remote', 'Hybrid', 'On Site']}
+            choices={['Any', 'Remote', 'On Site']}
             error={errors.includes('workspace')}
           />
           <FormInput

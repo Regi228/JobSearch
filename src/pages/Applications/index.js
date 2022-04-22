@@ -12,6 +12,9 @@ const filterObject = {
   ]
 }
 
+const OPEN_STATUSES = ['Passive', 'Active'];
+const CLOSED_STATUSES = ['Closed', 'Hired'];
+
 export default function Applications() {
   const [appliedJobsObject, setAppliedJobsObject] = useState({
     jobs: [],
@@ -37,7 +40,11 @@ export default function Applications() {
     }
     
     const filteredJobs = appliedJobsObject.jobs.filter(job => {
-      return job.status === filterValue;
+      if ( filterValue === 'Open' ) {
+        return OPEN_STATUSES.includes(job.status);
+      } else if ( filterValue === 'Closed' ) {
+        return CLOSED_STATUSES.includes(job.status);
+      }
     });
     setAppliedJobsObject({
       ...appliedJobsObject,
