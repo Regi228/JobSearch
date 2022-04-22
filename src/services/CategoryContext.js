@@ -9,11 +9,9 @@ const CategoryProvider = ({children}) => {
 
   useEffect( async () => {
     const categoriesFromAPI = await getCategories();
-    console.log(categoriesFromAPI);
     setCategories(categoriesFromAPI);
   }, [])
   
-  console.log(categories);
   return (
     <CategoryContext.Provider value={{ categories }}>
       {children}
