@@ -32,7 +32,6 @@ export default function CompanyDashboard() {
     }
   }, [dataObj.loading]);
 
-  // TODO: Only works with one filter at a time, refactor to filter by all active filters at once
   async function handleFilterChange(filterType, choice) {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);

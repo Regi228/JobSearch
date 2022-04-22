@@ -33,7 +33,6 @@ export default function ResultCard( { type, data } ) {
   let route = ROUTES[pluralizedType]
   linkTo += `${route}/${id}`;
 
-  console.log('ResultCard: ', data);
   if ( isHidden ) {
     return null;
   }
