@@ -5,7 +5,11 @@ import SearchBar from '../../components/SearchBar';
 import AddEntityButton from '../../components/AddEntityButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
-import { candidateFilterObject } from '../../utils/filterObjects';
+import {
+  candidateFilterObject,
+  defaultCandidateFilterState as defaultFilterState,
+  buildSearchFilters
+} from '../../utils/filterObjects';
 import { getCandidates } from '../../services/API';
 import AuthService from '../../services/auth';
 import * as ROUTES from '../../routes';
@@ -25,12 +29,12 @@ export default function Candidates() {
     candidates: [],
     loading: true,
   });
-  const [searchTerm, setSearchTerm] = useState('');
+  const [filterObject, setFilterObject] = useState(defaultFilterState); 
 
   useEffect(async () => {
     if ( dataObj.loading ) {
-      // Filter candidates where search term is found in first name or last name
-      const candidatesFromAPI = await getCandidates(searchTerm);
+      const searchFilters = buildSearchFilters(filterObject);
+      const candidatesFromAPI = await getCandidates(searchFilters);
       setDataObj({
         candidates: candidatesFromAPI,
         loading: false,
@@ -40,11 +44,20 @@ export default function Candidates() {
 
   function handleSearchChange(searchTerm) {
     setDataObj({ ...dataObj, loading: true });
-    setSearchTerm(searchTerm);
+    setFilterObject({
+      ...filterObject,
+      'firstname': searchTerm
+    });
   }
 
-  function handleFilterChange() {
-    console.log('BARK'); // TODO: API: filter by correct properties
+  async function handleFilterChange(filterType, choice) {
+    filterType = filterType.replace(' ', '');
+    filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
+    setFilterObject({
+      ...filterObject,
+      [filterType]: choice
+    });
+    setDataObj({ ...dataObj, loading: true });
   }
 
   return (
@@ -52,7 +65,7 @@ export default function Candidates() {
       <DashboardHeader headerText='Candidates' />
       <div className='flex justify-between items-center mt-16 mb-30'>
         <SearchBar 
-          searchTerm={searchTerm}
+          searchTerm={dataObj.firstname}
           setSearchTerm={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
