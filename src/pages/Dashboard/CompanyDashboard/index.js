@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
-import { candidateFilterObject } from '../../../utils/filterObjects';
+import {
+  candidateFilterObject,
+  defaultCandidateFilterState as defaultFilterState,
+  buildSearchFilters
+} from '../../../utils/filterObjects';
 import { getCandidates } from '../../../services/API';
 import useLocationChange, { clearPersistedState } from '../../../hooks/useLocationChange';
 import createPersistedState from 'use-persisted-state';
@@ -15,12 +19,12 @@ export default function CompanyDashboard() {
     candidates: [],
     loading: true,
   });
-  const [searchTerm, setSearchTerm] = useState('');
+  const [filterObject, setFilterObject] = useState(defaultFilterState); 
 
   useEffect(async () => {
     if ( dataObj.loading ) {
-      // Filter candidates where search term is found in first name or last name
-      const candidatesFromAPI = await getCandidates(searchTerm);
+      const searchFilters = buildSearchFilters(filterObject);
+      const candidatesFromAPI = await getCandidates(searchFilters);
       setDataObj({
         candidates: candidatesFromAPI,
         loading: false,
@@ -32,24 +36,19 @@ export default function CompanyDashboard() {
   async function handleFilterChange(filterType, choice) {
     filterType = filterType.replace(' ', '');
     filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
-    if ( choice === 'Any' ) {
-      const candidatesFromAPI = await getCandidates(searchTerm);
-      setDataObj({
-        candidates: candidatesFromAPI,
-        loading: false,
-      })
-    } else {
-      const candidatesFromAPI = await getCandidates(searchTerm, filterType, choice);
-      setDataObj({
-        candidates: candidatesFromAPI,
-        loading: false,
-      })
-    }
+    setFilterObject({
+      ...filterObject,
+      [filterType]: choice
+    });
+    setDataObj({ ...dataObj, loading: true });
   }
 
   function handleSearchChange(searchTerm) {
     setDataObj({ ...dataObj, loading: true });
-    setSearchTerm(searchTerm);
+    setFilterObject({
+      ...filterObject,
+      'firstname': searchTerm
+    });
   }
   
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
@@ -63,7 +62,7 @@ export default function CompanyDashboard() {
         {/* Filters */}
         <div className='w-full mb-10'>
           <SearchBar 
-            searchTerm={searchTerm}
+            searchTerm={filterObject.firstname}
             setSearchTerm={handleSearchChange}
             placeholder='Search by name...'
             marginBottom='14' />
