@@ -18,6 +18,7 @@ export const candidateChoices = {
 };
 export const companyChoices = {
   'Dashboard': DashboardIcon,
+  'Candidates': UserIcon,
   'Saved Candidates': ApplicationIcon,
   'Active Careers': CareerIcon,
   'Alerts': AlertIcon,
