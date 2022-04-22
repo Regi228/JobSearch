@@ -27,9 +27,7 @@ export default function CandidateDashboard() {
   // Request new results on initial load and when tab changes
   useEffect(async () => {
     if ( activeTab === 'jobs' ) {
-      console.log(filterObject);
       const searchFilters = buildSearchFilters(filterObject);
-      console.log(searchFilters);
       const jobsFromAPI = await getJobs(searchFilters);
       setDataObj({
         jobs: jobsFromAPI || [],

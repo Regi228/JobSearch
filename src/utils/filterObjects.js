@@ -1,36 +1,17 @@
+const expertiseObjectArr = JSON.parse(localStorage.getItem('categories'));
+const expertises = expertiseObjectArr.map(expertise => expertise.name).sort();
 import { experienceMap } from './dbFieldMapping';
-const experienceOptions = [];
-Object.entries(experienceMap).forEach(([key, value]) => {
-  if ( value ) {
-    experienceOptions.push({
-      id: key,
-      name: value,
-    });
-  }
-});
-const expertises = JSON.parse(localStorage.getItem('categories')) || [];
+const experienceValues = Object.values(experienceMap).filter(val => val !== null);
 
 /* JOB FILTER UTILS */
 export const jobFilterObject = {
   'Remote': [
-    {
-      id: 'Any',
-      name: 'Any'
-    },
-    {
-      id: 'On-Site',
-      name: 'On-Site'
-    },
-    {
-      id: 'Remote',
-      name: 'Remote'
-    }
+    'Any',
+    'On-Site',
+    'Remote'
   ],
   'Expertise': [
-    {
-      id: 'Any',
-      name: 'Any'
-    },
+    'Any',
     ...expertises
   ]
 };
@@ -49,78 +30,36 @@ export const defaultJobFilterState = {
 
 export const jobStatusFilter = {
   'Job Status': [
-    {
-      id: 'Any',
-      name: 'Any'
-    },
-    {
-      id: 'Open',
-      name: 'Open'
-    },
-    {
-      id: 'Closed',
-      name: 'Closed'
-    }
+    'Any',
+    'Open',
+    'Closed'
   ]
 }
 
 /* CANDIDATE FILTER UTILS */
 export const candidateFilterObject = {
   'Category': [
-    {
-      id: 'Any',
-      name: 'Any'
-    },
+    'Any',
     ...expertises
   ],
   'Experience': [
-    {
-      id: 'Any',
-      name: 'Any'
-    },
-    ...experienceOptions
+    'Any',
+    ...experienceValues
   ],
   'Relocation': [
-    {
-      id: 'Any',
-      name: 'Any'
-    },
-    {
-      id: 'Yes',
-      name: 'Yes'
-    },
-    {
-      id: 'No',
-      name: 'No'
-    },
+    'Any',
+    'Yes',
+    'No'
   ],
   'Remote Pref': [
-    {
-      id: 'Any',
-      name: 'Any'
-    },
-    {
-      id: 'Remote',
-      name: 'Remote'
-    },
-    {
-      id: 'On Site',
-      name: 'On Site'
-    },
+    'Any',
+    'Remote',
+    'On Site'
   ],
   'US Authorized': [
-    {
-      id: 'Any',
-      name: 'Any'
-    },
-    {
-      id: 'Yes',
-      name: 'Yes'
-    },
-    {
-      id: 'No',
-      name: 'No'
-    },
+    'Any',
+    'Yes',
+    'No'
   ]
 };
 
@@ -144,6 +83,9 @@ export function buildSearchFilters(filterObject) {
       if ( key === 'remote' ) {
         filterKey = 'onSite';
       }
+      if ( key === 'expertise' ) {
+        filterObject[key] = findCategoryIdByValue(filterObject[key]);
+      }
       searchFilters.push({
         key: filterKey,
         value: filterObject[key],
@@ -151,4 +93,12 @@ export function buildSearchFilters(filterObject) {
     }
   });
   return searchFilters
+}
+
+function findCategoryIdByValue(value) {
+  if ( typeof value === 'number' ) { // If value is a number, it's an ID already
+    return value;
+  }
+  const category = expertiseObjectArr.find(expertise => expertise.name === value);
+  return category.id;
 }
