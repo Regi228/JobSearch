@@ -9,9 +9,7 @@ export default function UnlabeledContent({ contentText, propertyName }) {
     <p 
       className='text-xl'
       dangerouslySetInnerHTML={ { __html: contentText } }
-    >
-      {contentText}
-    </p>
+    />
   )
 }
 
