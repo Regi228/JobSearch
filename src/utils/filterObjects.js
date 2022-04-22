@@ -1,16 +1,36 @@
-import { expertises } from './skillHierarchyMap';
 import { experienceMap } from './dbFieldMapping';
-const experienceValues = Object.values(experienceMap).filter(val => val !== null);
+const experienceOptions = [];
+Object.entries(experienceMap).forEach(([key, value]) => {
+  if ( value ) {
+    experienceOptions.push({
+      id: key,
+      name: value,
+    });
+  }
+});
+const expertises = JSON.parse(localStorage.getItem('categories')) || [];
 
 /* JOB FILTER UTILS */
 export const jobFilterObject = {
   'Remote': [
-    'Any',
-    'On-Site',
-    'Remote'
+    {
+      id: 'Any',
+      name: 'Any'
+    },
+    {
+      id: 'On-Site',
+      name: 'On-Site'
+    },
+    {
+      id: 'Remote',
+      name: 'Remote'
+    }
   ],
   'Expertise': [
-    'Any',
+    {
+      id: 'Any',
+      name: 'Any'
+    },
     ...expertises
   ]
 };
@@ -29,36 +49,78 @@ export const defaultJobFilterState = {
 
 export const jobStatusFilter = {
   'Job Status': [
-    'Any',
-    'Open',
-    'Closed'
+    {
+      id: 'Any',
+      name: 'Any'
+    },
+    {
+      id: 'Open',
+      name: 'Open'
+    },
+    {
+      id: 'Closed',
+      name: 'Closed'
+    }
   ]
 }
 
 /* CANDIDATE FILTER UTILS */
 export const candidateFilterObject = {
   'Category': [
-    'Any',
+    {
+      id: 'Any',
+      name: 'Any'
+    },
     ...expertises
   ],
   'Experience': [
-    'Any',
-    ...experienceValues
+    {
+      id: 'Any',
+      name: 'Any'
+    },
+    ...experienceOptions
   ],
   'Relocation': [
-    'Any',
-    'Yes',
-    'No'
+    {
+      id: 'Any',
+      name: 'Any'
+    },
+    {
+      id: 'Yes',
+      name: 'Yes'
+    },
+    {
+      id: 'No',
+      name: 'No'
+    },
   ],
   'Remote Pref': [
-    'Any',
-    'Remote',
-    'On Site'
+    {
+      id: 'Any',
+      name: 'Any'
+    },
+    {
+      id: 'Remote',
+      name: 'Remote'
+    },
+    {
+      id: 'On Site',
+      name: 'On Site'
+    },
   ],
   'US Authorized': [
-    'Any',
-    'Yes',
-    'No'
+    {
+      id: 'Any',
+      name: 'Any'
+    },
+    {
+      id: 'Yes',
+      name: 'Yes'
+    },
+    {
+      id: 'No',
+      name: 'No'
+    },
   ]
 };
 
