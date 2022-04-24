@@ -1,4 +1,4 @@
-const expertiseObjectArr = JSON.parse(localStorage.getItem('categories'));
+const expertiseObjectArr = JSON.parse(localStorage.getItem('categories')) || [];
 const expertises = expertiseObjectArr.map(expertise => expertise.name).sort();
 import { experienceMap } from './dbFieldMapping';
 const experienceValues = Object.values(experienceMap).filter(val => val !== null);
