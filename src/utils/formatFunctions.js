@@ -1,5 +1,7 @@
+import fixStringNulls from './fixStringNulls';
+
 export function formatCandidateData(candidateData) {
-  const formattedData = {...candidateData};
+  const formattedData = fixStringNulls(candidateData);
 
   formattedData.address = buildAddress(candidateData);
   formattedData.avatar = formatAvatarUrl(candidateData.avatar, candidateData.firstname, candidateData.lastname);

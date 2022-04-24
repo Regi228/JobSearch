@@ -1,5 +1,6 @@
 import axios from 'axios';
 import AuthService from './auth';
+import fixStringNulls from '../utils/fixStringNulls';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
@@ -220,13 +221,4 @@ function normalizeData(data) {
   } else {
     return fixStringNulls(data);
   }
-}
-
-function fixStringNulls(data) {
-  for (let key in data) {
-    if (data[key] === 'null' || data[key] === 'undefined') {
-      data[key] == null;
-    }
-  }
-  return data;
 }
