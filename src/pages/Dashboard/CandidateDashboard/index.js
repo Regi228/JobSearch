@@ -30,7 +30,7 @@ export default function CandidateDashboard() {
       const searchFilters = buildSearchFilters(filterObject);
       const jobsFromAPI = await getJobs(searchFilters);
       setDataObj({
-        jobs: jobsFromAPI,
+        jobs: jobsFromAPI || [],
         companies: [],
         loading: false,
       });
@@ -38,7 +38,7 @@ export default function CandidateDashboard() {
       const companiesFromAPI = await getCompanies(filterObject.title);
       setDataObj({
         jobs: [],
-        companies: companiesFromAPI,
+        companies: companiesFromAPI || [],
         loading: false,
       });
     }
@@ -65,7 +65,7 @@ export default function CandidateDashboard() {
       const searchFilters = buildSearchFilters({...filterObject, title: searchTerm});
       const jobsFromAPI = await getJobs( searchFilters );
       return setDataObj({
-        jobs: jobsFromAPI,
+        jobs: jobsFromAPI || [],
         companies: [],
         loading: false
       });
@@ -73,7 +73,7 @@ export default function CandidateDashboard() {
       const companiesFromAPI = await getCompanies( searchTerm );
       return setDataObj({
         jobs: [],
-        companies: companiesFromAPI,
+        companies: companiesFromAPI || [],
         loading: false
       });
     }

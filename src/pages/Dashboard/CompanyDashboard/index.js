@@ -22,7 +22,7 @@ export default function CompanyDashboard() {
       // Filter candidates where search term is found in first name or last name
       const candidatesFromAPI = await getCandidates(searchTerm);
       setDataObj({
-        candidates: candidatesFromAPI,
+        candidates: candidatesFromAPI || [],
         loading: false,
       })
     }
@@ -35,13 +35,13 @@ export default function CompanyDashboard() {
     if ( choice === 'Any' ) {
       const candidatesFromAPI = await getCandidates(searchTerm);
       setDataObj({
-        candidates: candidatesFromAPI,
+        candidates: candidatesFromAPI || [],
         loading: false,
       })
     } else {
       const candidatesFromAPI = await getCandidates(searchTerm, filterType, choice);
       setDataObj({
-        candidates: candidatesFromAPI,
+        candidates: candidatesFromAPI || [],
         loading: false,
       })
     }

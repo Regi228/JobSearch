@@ -32,7 +32,7 @@ export default function Candidates() {
       // Filter candidates where search term is found in first name or last name
       const candidatesFromAPI = await getCandidates(searchTerm);
       setDataObj({
-        candidates: candidatesFromAPI,
+        candidates: candidatesFromAPI || [],
         loading: false,
       })
     }
