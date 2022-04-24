@@ -53,7 +53,7 @@ class AuthService {
 
   async refreshSavedJobAndCompanies() {
     const { user_id } = this.getProfile();
-    const [jobs, companies] = await Promise.all([getSavedJobs(user_id), getSavedCompanies(user_id)]);
+    const [jobs = [], companies = []] = await Promise.all([getSavedJobs(user_id), getSavedCompanies(user_id)]);
     const jobIDs = jobs.map(job => job.id);
     const companyIDs = companies.map(company => company.bh_id);
     localStorage.setItem('savedJobs', JSON.stringify(jobIDs));
