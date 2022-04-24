@@ -36,7 +36,7 @@ export default function Candidates() {
       const searchFilters = buildSearchFilters(filterObject);
       const candidatesFromAPI = await getCandidates(searchFilters);
       setDataObj({
-        candidates: candidatesFromAPI,
+        candidates: candidatesFromAPI || [],
         loading: false,
       })
     }

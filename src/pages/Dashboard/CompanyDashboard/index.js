@@ -26,7 +26,7 @@ export default function CompanyDashboard() {
       const searchFilters = buildSearchFilters(filterObject);
       const candidatesFromAPI = await getCandidates(searchFilters);
       setDataObj({
-        candidates: candidatesFromAPI,
+        candidates: candidatesFromAPI || [],
         loading: false,
       })
     }

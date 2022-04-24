@@ -172,6 +172,24 @@ export async function getSavedCompanies(id) {
   return normalizeData(data.companies);
 }
 
+export async function getCategoryById(id) {
+  const { data } = await API.get(ROUTES.APIcategories, {
+    params: {
+      id
+    }
+  });
+  return normalizeData(data.category);
+}
+
+export async function getCategories(filterArr) {
+  const filters = filterArr ? filterArr : [];
+  const { data } = await API.post(ROUTES.APIcategories, {
+    'filters': filters,
+    'count': 100
+  });
+  return normalizeData(data.categories);
+}
+
 export async function uploadFile(folderType, file) {
   console.log(`Uploading ${folderType}...`);
   try {

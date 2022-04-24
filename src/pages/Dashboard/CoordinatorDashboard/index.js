@@ -54,7 +54,7 @@ export default function CoordinatorDashboard({ userType }) {
       console.log(searchFilters);
       setDataObj({
         ...dataObj,
-        candidates: candidatesFromAPI,
+        candidates: candidatesFromAPI || [],
         loading: false
       });
 
@@ -63,7 +63,7 @@ export default function CoordinatorDashboard({ userType }) {
       const jobsFromAPI = await getJobs(searchFilters);
       setDataObj({
         ...dataObj,
-        jobs: jobsFromAPI,
+        jobs: jobsFromAPI || [],
         loading: false
       })
 
@@ -71,7 +71,7 @@ export default function CoordinatorDashboard({ userType }) {
       const companiesFromAPI = await getCompanies(filterObject.title);
       setDataObj({
         ...dataObj,
-        companies: companiesFromAPI,
+        companies: companiesFromAPI || [],
         loading: false
       })
     }
