@@ -103,10 +103,10 @@ function renderCardImage(type, data) {
       className='object-contain' 
     />
   } else if ( type === 'job' ) {
-    if ( data.logo ) {
-      const altText = `${data.logo} logo`;
+    if ( data.company_logo ) {
+      const altText = `${data.company_name} logo`;
       return <img
-        src={ data.logo }
+        src={ data.company_logo }
         alt={ altText }
         className='object-contain' 
       />

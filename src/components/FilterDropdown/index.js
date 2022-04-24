@@ -1,18 +1,24 @@
 import PropTypes from 'prop-types';
+import { isObject } from 'lodash';
 
 export default function Dropdown({ choices, handleChoiceClick, additionalStyles }) {
+  const objectifiedChoices = isObject(choices[0]) ? choices : choices.map(choice => ({
+    name: choice,
+    id: choice,
+  }));
   const { color, textColor } = additionalStyles;
+
   return (
     <div
       id='dropdown-wrapper'
       className={'absolute z-10 top-20 w-full border-solid border-2 rounded-b-2xl cursor-pointer border-' + color}>
-      {choices.map((choice, index) => {
+      {objectifiedChoices.map((choice, index) => {
         return (
           <div
-            onClick={() => handleChoiceClick(choice)}
+            onClick={() => handleChoiceClick(choice.id)}
             className={`bg-white w-full px-2 py-1 text-${textColor} text-md hover:bg-blue hover:text-white ` + color + (index === choices.length - 1 ? ' rounded-b-xl' : '') }
-            key={choice}>
-            {choice}
+            key={choice.id}>
+            {choice.name}
           </div>
         )
       })}

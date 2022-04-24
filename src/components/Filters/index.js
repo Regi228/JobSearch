@@ -5,7 +5,6 @@ import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../FilterDropdown';
 
-// TODO: Functionality for filter choices
 function Filter({ filterType, choices, handleFilterChange }) {
   const [showDropdown, setShowDropdown] = useState(false);
   const [selected, setSelected] = useState(filterType);
@@ -16,7 +15,6 @@ function Filter({ filterType, choices, handleFilterChange }) {
   function handleContainerClick() {
     setShowDropdown(showDropdown => !showDropdown);
   }
-  // TODO: Get filter to work with listing age
   function handleChoiceClick(choice) {
     setShowDropdown(false);
     setSelected(choice);
@@ -56,7 +54,10 @@ function Filter({ filterType, choices, handleFilterChange }) {
 
 Filter.propTypes = {
   filterType: PropTypes.string.isRequired,
-  choices: PropTypes.arrayOf(PropTypes.string).isRequired,
+  choices: PropTypes.arrayOf(PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.object,
+  ])).isRequired,
   handleFilterChange: PropTypes.func.isRequired
 }
 

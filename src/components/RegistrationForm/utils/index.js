@@ -62,20 +62,30 @@ export function inputValidation(formObj) {
   return newErrors;
 }
 
-export function formatFormObj(formObj) {
+export function formatFormObj(formObj, categoriesArray) {
   const newFormObj = { ...formObj };
+
   delete newFormObj.verifyPassword;
+
   newFormObj.firstname = newFormObj.firstName;
   newFormObj.lastname = newFormObj.lastName;
   delete newFormObj.firstName;
   delete newFormObj.lastName;
+
   newFormObj.roles = newFormObj.roles.join(', ');
+
   newFormObj.skills = newFormObj.skills.join(', ');
+
   newFormObj.role = 'candidate';
+
+  const categoryObjectFromName = categoriesArray.find(category => category.name === newFormObj.expertise);
+  newFormObj.expertise = categoryObjectFromName.id;
+
   for(let [key, value] of Object.entries(experienceMap)) {
     if ( newFormObj.experience === value ) {
       newFormObj.experience = experienceMap[key];
     }
   }
+
   return newFormObj;
 }

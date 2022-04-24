@@ -3,9 +3,8 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import { BrowserRouter } from 'react-router-dom';
 import CandidateContext from './services/CandidateContext';
-import CompanyContext from './services/CompanyContext';
 import CareerContext from './services/CareerContext';
-import UserContext from './services/UserContext';
+import CategoryContext from './services/CategoryContext';
 import ScrollToTop from './hooks/scrollToTop';
 import App from './App';
 import './index.css';
@@ -13,14 +12,12 @@ import './index.css';
 ReactDOM.render(
   <BrowserRouter>
     <CandidateContext>
-      <CompanyContext>
-        <CareerContext>
-          <UserContext>
-            <ScrollToTop />
-            <App />
-          </UserContext>
-        </CareerContext>
-      </CompanyContext>
+      <CareerContext>
+        <CategoryContext>
+          <ScrollToTop />
+          <App />
+        </CategoryContext>
+      </CareerContext>
     </CandidateContext>
   </BrowserRouter>,
   document.getElementById('root')

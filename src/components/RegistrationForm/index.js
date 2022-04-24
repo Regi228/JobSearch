@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import FormInput from '../FormInput';
 import ChoiceTag from '../ChoiceTag';
 import { 
-  expertises as expertiseChoices, 
   roles as roleChoices,
   skills as skillChoices,
 } from '../../utils/skillHierarchyMap';
@@ -17,6 +16,7 @@ import {
 } from './utils';
 import * as ROUTES from '../../routes';
 import { uploadFile, registerUser } from '../../services/API';
+import { CategoryContext } from '../../services/CategoryContext';
 import { experienceMap } from '../../utils/dbFieldMapping';
 
 const defaultState = {
@@ -32,6 +32,7 @@ const defaultState = {
   verifyPassword: '',
 };
 export default function RegistrationForm() {
+  const {categories} = useContext(CategoryContext);
   const [formObj, setFormObj] = useState(defaultState);
   const [errors, setErrors] = useState([]);
   const [errorBlock, setErrorBlock] = useState('');
@@ -64,10 +65,10 @@ export default function RegistrationForm() {
       delete formObj.resumeFile;
       
       // Format formObj
-      const formattedFormObj = formatFormObj(formObj);
+      const formattedFormObj = formatFormObj(formObj, categories);
 
       // Submit to backend
-      const result = await registerUser(formattedFormObj);
+      const { result } = await registerUser(formattedFormObj);
       if ( result === true ) {
         // Set success to true if on add-candidate page, navigate user to login if not
         if ( location.pathname === '/add-candidate' ) {
@@ -173,7 +174,7 @@ export default function RegistrationForm() {
             placeholder='Expertise' 
             value={formObj.expertise}
             onChange={handleChange}
-            choices={expertiseChoices}
+            choices={categories}
             error={errors.includes('expertise')}
           />
           <FormInput

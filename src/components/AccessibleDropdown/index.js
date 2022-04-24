@@ -119,7 +119,11 @@ function buttonText(name, placeholder, currentChosen) {
 function renderMenuItems(choices, choiceObject, currentChosen) {
   if ( choices && !choiceObject ) {
     const objectifiedChoices = choices.reduce((acc, choice) => {
-      acc[choice] = choice;
+      if ( typeof choice === 'string' ) {
+        acc[choice] = choice;
+      } else {
+        acc[choice.name] = choice.name;
+      }
       return acc;
     }, {});
     choiceObject = objectifiedChoices;

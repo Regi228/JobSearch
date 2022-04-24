@@ -1,4 +1,5 @@
-import { expertises } from './skillHierarchyMap';
+const expertiseObjectArr = JSON.parse(localStorage.getItem('categories'));
+const expertises = expertiseObjectArr.map(expertise => expertise.name).sort();
 import { experienceMap } from './dbFieldMapping';
 const experienceValues = Object.values(experienceMap).filter(val => val !== null);
 
@@ -82,6 +83,9 @@ export function buildSearchFilters(filterObject) {
       if ( key === 'remote' ) {
         filterKey = 'onSite';
       }
+      if ( key === 'expertise' ) {
+        filterObject[key] = findCategoryIdByValue(filterObject[key]);
+      }
       searchFilters.push({
         key: filterKey,
         value: filterObject[key],
@@ -89,4 +93,12 @@ export function buildSearchFilters(filterObject) {
     }
   });
   return searchFilters
+}
+
+function findCategoryIdByValue(value) {
+  if ( typeof value === 'number' ) { // If value is a number, it's an ID already
+    return value;
+  }
+  const category = expertiseObjectArr.find(expertise => expertise.name === value);
+  return category.id;
 }

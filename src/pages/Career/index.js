@@ -7,16 +7,11 @@ import { RiShareBoxLine } from 'react-icons/ri';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdLocationOn } from 'react-icons/md';
 import { HiWifi } from 'react-icons/hi';
-import { getJobById, getCompanyById } from '../../services/API';
+import { getJobById } from '../../services/API';
 import ApplyModal from '../../components/ApplyModal';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
-
-const mockExtendedCareerData = {
-  source: 'bullhorn', // ! ASK: Not in schema
-  isFeatured: true, // ! ASK: Not in schema
-}
 
 const headerRowStyles = 'flex mb-10 ';
 const headerIconStyles = 'h-12 w-12 mr-3 ';
@@ -36,14 +31,8 @@ export default function CareerPage() {
     // Decode url encoded properties on career
     career.title = urlDecode(career.title);
     career.description = urlDecode(career.description);
-    career.clientCorporation = '{Company Name}';
 
-    // Get company data
-    const careerOwner = career.id.slice(0, 3) + careerData.owner; // sliced career id is the needed prefix for the owner id (i.e. 'bl-' || 'gt-')
-    const companyData = await getCompanyById(careerOwner);
-    console.log('companyData: ', companyData); // TODO: API: Need company id along with job
-
-    setCareerData({ ...career, ...mockExtendedCareerData });
+    setCareerData({ ...career });
   }, []);
   
   const locationString = `${careerData.address_city}, ${careerData.address_state}`;
@@ -55,7 +44,7 @@ export default function CareerPage() {
       {renderApplyModal(modalOpen, setModalOpen, role, id)}
       {/* Header */}
       <div className='flex items-start'>
-        <CareerIcon className='w-90 h-80 object-contain mr-20' />
+        { renderLogo(careerData.company_logo) }
         <div className='grow'>
           <div className='flex items-center mb-8'>
             <h2 className='grow text-h2 font-bold'>{careerData.title}</h2>
@@ -65,7 +54,7 @@ export default function CareerPage() {
             <BsBuilding
               className={headerIconStyles}
             />
-            <p className={headerRowTextStyles}>{careerData.clientCorporation}</p>
+            <p className={headerRowTextStyles}>{careerData.company_name}</p>
           </div>
           <div className={headerRowStyles}>
             <MdLocationOn
@@ -85,7 +74,10 @@ export default function CareerPage() {
       <hr className={hrStyles} />
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
-      <p className='text-xl text-black70% mb-20'>{ careerData.description }</p>
+      <p 
+        className='text-xl text-black70% mb-20'
+        dangerouslySetInnerHTML={{ __html: careerData.description }}
+      />
       <hr className={hrStyles} />
       {/* Salary */}
       <h4 className={sectionHeaderStyles}>Salary Range</h4>
@@ -95,8 +87,19 @@ export default function CareerPage() {
   )
 }
 
+function renderLogo( logo ) {
+  if ( !logo ) {
+    return <CareerIcon className='w-90 h-80 object-contain mr-20' />
+  }
+  return <img 
+    src={logo} 
+    className='w-90 h-80 object-contain mr-20'
+  />
+}
+
 function renderStatusSection(careerData, role) {
-  if (role !== 'coordinator') {
+  const allFalsey = !careerData.source && !careerData.isFeatured && (!careerData.status !== 'Active');
+  if (role !== 'coordinator' || allFalsey) {
     return null;
   }
   return (<>
@@ -121,7 +124,10 @@ function renderAboutCompanySection(careerData, role) {
     <hr className={hrStyles} />
     {/* About Company */}
     <h4 className={sectionHeaderStyles}>{headerString}</h4>
-    <p>{careerData.description}</p>
+    <p 
+      className='text-xl text-black70% mb-20'
+      dangerouslySetInnerHTML={{ __html: careerData.description }}
+    />
   </>)
 }
 
