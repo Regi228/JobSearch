@@ -26,7 +26,7 @@ export const roles = {
   ],
   'Operations': [
     'Business Operations & Strategy',
-    'Client success and Customer service',
+    'Client Success and Customer Service',
     'Operations Generalist',
     'Project and Program Management',
     'Administration',
@@ -78,7 +78,6 @@ export const skills = [
   'Adobe',
   'Adobe InDesign',
   'Adobe XD',
-  'AdobeXD',
   'Advanced Excel',
   'Advertising',
   'Aerospace',
