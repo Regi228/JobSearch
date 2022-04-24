@@ -8,18 +8,18 @@ import { uploadFile, appendPathToBaseUrl } from '../../services/API';
 export default function EditHeaderForm({ candidateData, handleCandidateUpdate, setEditMode, iconStyles }) {
   const [formData, setFormData] = useState({
     id: candidateData.id,
-    avatar: candidateData.avatar,
-    firstname: candidateData.firstname,
-    lastname: candidateData.lastname,
-    occupation: candidateData.occupation,
-    companyName: candidateData.companyName,
-    address1: candidateData.address1,
-    address2: candidateData.address2,
-    city: candidateData.city,
-    state: candidateData.state,
-    zip: candidateData.zip,
-    phone: candidateData.phone,
-    email: candidateData.email,
+    avatar: candidateData.avatar || '',
+    firstname: candidateData.firstname || '',
+    lastname: candidateData.lastname || '',
+    occupation: candidateData.occupation || '',
+    companyName: candidateData.companyName || '',
+    address1: candidateData.address1 || '',
+    address2: candidateData.address2 || '',
+    city: candidateData.city || '',
+    state: candidateData.state || '',
+    zip: candidateData.zip || '',
+    phone: candidateData.phone || '',
+    email: candidateData.email || '',
   });
 
   const handleInputChange = async (event) => {
