@@ -51,7 +51,7 @@ export async function getCandidateById(id) {
 export async function updateCandidate(newData, id) { // id is optional, if no id is passed it will update the user attached to the auth token
   const body = id ? { id, ...newData } : newData;
   const { data } = await API.post(ROUTES.APIcandidateUpdate, body);
-  return normalizeData(data.result);
+  return normalizeData(data);
 }
 
 export async function getCompanies(filterValue, filterKey, count) {
