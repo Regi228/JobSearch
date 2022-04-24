@@ -6,8 +6,9 @@ import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../FilterDropdown';
 
 function Filter({ filterType, choices, handleFilterChange }) {
+  const initialValue = filterType === 'Expertise' ? 'Category' : filterType
   const [showDropdown, setShowDropdown] = useState(false);
-  const [selected, setSelected] = useState(filterType);
+  const [selected, setSelected] = useState(initialValue);
   const [listening, setListening] = useState(false);
 
   const menuRef = useRef(null);
