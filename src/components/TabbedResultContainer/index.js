@@ -23,7 +23,7 @@ export default function TabbedResultContainer({ dataObj, activeTab, setActiveTab
   }
 
   const getActiveData = () => {
-    const newActiveData = dataObj[activeTab] ? dataObj[activeTab].slice(0, 5) : [];
+    const newActiveData = dataObj[activeTab].length ? dataObj[activeTab].slice(0, 5) : [];
     return newActiveData;
   }
 
