@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import remoteIcon from '../assets/wifi-icon.webp';
 import { MdLocationOn, MdAccessTime } from 'react-icons/md';
-import { AiOutlineDollar } from 'react-icons/ai';
 import Header from '../Header';
 
 function MobileContent({ data }) {
@@ -36,12 +35,8 @@ function DesktopContent({ data }) {
         isMobile={false} />
       {/* Middle Row */}
       <div className='flex'>
-        <p className='w-1/3 hidden md:block'>{data.company_name}</p>
-        <div className='w-1/3 flex'>
-          <AiOutlineDollar className='w-10 h-10 mr-2' />
-          <p>{data.salary}</p>
-        </div>
-        <div className='w-1/3 flex'>
+        <p className='w-1/2 hidden md:block'>{data.company_name}</p>
+        <div className='w-1/2 flex'>
           <MdLocationOn className='w-10 h-10 mr-2' />
           <p>{locationString}</p>
         </div>
