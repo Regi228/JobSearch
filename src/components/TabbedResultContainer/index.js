@@ -23,13 +23,16 @@ export default function TabbedResultContainer({ dataObj, activeTab, setActiveTab
   }
 
   const getActiveData = () => {
-    const newActiveData = dataObj[activeTab].length ? dataObj[activeTab].slice(0, 5) : [];
-    return newActiveData;
-  }
+    const newActiveData = dataObj[activeTab];
+    if ( !newActiveData || !newActiveData.length ) {
+      return [];
+    }
 
+    return newActiveData.slice(0, 5); // Only show 5 results
+  }
   
   const initialData = getActiveData();
-  const [activeData, setActiveData] = useState(initialData); // slice ensures we only show 5 results
+  const [activeData, setActiveData] = useState(initialData);
 
   useEffect(() => { // Ensures re-render if dataObj prop changes (i.e. search input changes)
     const newActiveData = getActiveData();
@@ -73,6 +76,14 @@ export default function TabbedResultContainer({ dataObj, activeTab, setActiveTab
       { renderResults(activeData, activeTab, loading, linkStyles) }
     </div>
   )
+}
+
+TabbedResultContainer.defaultProps = {
+  dataObj: {
+    jobs: [],
+    companies: [],
+    candidates: []
+  },
 }
 
 TabbedResultContainer.propTypes = {
