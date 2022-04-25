@@ -21,20 +21,26 @@ export default function TabbedResultContainer({ dataObj, activeTab, setActiveTab
   if ( availableTabs.includes('loading') ) {
     availableTabs.splice(availableTabs.indexOf('loading'), 1);
   }
-  const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5)); // slice ensures we only show 5 results
+
+  const getActiveData = () => {
+    const newActiveData = dataObj[activeTab] ? dataObj[activeTab].slice(0, 5) : [];
+    return newActiveData;
+  }
+
   
-  useEffect(() => {
-  }, [activeTab]);
+  const initialData = getActiveData();
+  const [activeData, setActiveData] = useState(initialData); // slice ensures we only show 5 results
 
   useEffect(() => { // Ensures re-render if dataObj prop changes (i.e. search input changes)
-    setActiveData(dataObj[activeTab].slice(0, 5));
+    const newActiveData = getActiveData();
+    setActiveData(newActiveData);
   }, [dataObj]);
 
   function handleTabClick(tab) {
     if ( tab === activeTab ) { return; }
+    const newActiveData = getActiveData();
     setActiveTab(tab);
-    setActiveData(dataObj[tab].slice(0, 5));
-    // set parent state if function to do so is passed in
+    setActiveData(newActiveData);
   }
 
   const resultsContainerStyles = 'w-full border-solid border-2 border-blue rounded-2xl';
