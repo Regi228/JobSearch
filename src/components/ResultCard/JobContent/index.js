@@ -81,7 +81,6 @@ JobCardContent.propTypes = {
   data: PropTypes.shape({
     title: PropTypes.string,
     salary: PropTypes.string,
-    jobs_count: PropTypes.number,
     clientCorporation: PropTypes.string,
     address_city: PropTypes.string,
     address_state: PropTypes.string
