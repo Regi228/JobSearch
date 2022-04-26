@@ -223,7 +223,7 @@ export default function RegistrationForm() {
             placeholder='Work Setting Preference (Remote, Office)' 
             value={formObj.workspace}
             onChange={handleChange}
-            choices={['Any', 'Remote', 'On Site']}
+            choices={['Any', 'Remote', 'On Site', 'Hybrid']}
             error={errors.includes('workspace')}
           />
           <FormInput
