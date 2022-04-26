@@ -42,6 +42,13 @@ export async function getCandidates(filtersArr, count) {
         value: experienceId
       }
     }
+    if ( filter.key === 'relocation' ) {
+      const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
+      return {
+        key: 'willRelocate',
+        value: choiceBoolean
+      }
+    }
     return filter;
   });
   console.log('formattedFilters', formattedFilters);
