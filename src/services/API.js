@@ -1,6 +1,7 @@
 import axios from 'axios';
 import AuthService from './auth';
 import fixStringNulls from '../utils/fixStringNulls';
+import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
@@ -32,8 +33,19 @@ export function appendPathToBaseUrl(path) {
 
 /* FETCH FUNCTIONS */
 export async function getCandidates(filtersArr, count) {
+  const formattedFilters = filtersArr.map(filter => {
+    if ( filter.key === 'experience' ) {
+      const experienceId = getKeyByValue(experienceMap, filter.value);
+      return {
+        key: filter.key,
+        value: experienceId
+      }
+    }
+    return filter;
+  });
+  console.log('formattedFilters', formattedFilters);
   const { data } = await API.post(ROUTES.APIcandidates, {
-    'filters': filtersArr,
+    'filters': formattedFilters,
     'count': count || 5,
   });
   return normalizeData(data.candidates);
@@ -221,4 +233,8 @@ function normalizeData(data) {
   } else {
     return fixStringNulls(data);
   }
+}
+
+function getKeyByValue(object, value) {
+  return Object.keys(object).find(key => object[key] === value);
 }
