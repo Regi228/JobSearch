@@ -4,7 +4,7 @@ import fixStringNulls from '../utils/fixStringNulls';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
-  baseURL: 'https://intulsadev.com:5000'
+  baseURL: 'https://intulsa-be.onrender.com'
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
