@@ -49,6 +49,13 @@ export async function getCandidates(filtersArr, count) {
         value: choiceBoolean
       }
     }
+    if ( filter.key === 'usauthorized' ) {
+      const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
+      return {
+        key: 'workAuthorized',
+        value: choiceBoolean
+      }
+    }
     return filter;
   });
   console.log('formattedFilters', formattedFilters);
