@@ -32,6 +32,7 @@ export function appendPathToBaseUrl(path) {
 }
 
 /* FETCH FUNCTIONS */
+//* CANDIDATES
 export async function getCandidates(filtersArr, count) {
   const formattedFilters = filtersArr.map(filter => {
     if ( filter.key === 'experience' ) {
@@ -66,6 +67,7 @@ export async function updateCandidate(newData, id) { // id is optional, if no id
   return normalizeData(data.result);
 }
 
+//* COMPANIES
 export async function getCompanies(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
@@ -84,6 +86,29 @@ export async function getCompanyById(id) {
   return normalizeData(companies[0]);
 }
 
+export async function saveCompany(candidateId, companyId) {
+  const { data } = await API.put(ROUTES.APItoggleSaveCompany, {
+    'company': companyId,
+    'candidate': candidateId,
+  });
+
+  if ( data.messsage === 'saved company' ) {
+    AuthService.toggleSavedCompany(companyId, 'save');
+  } else {
+    AuthService.toggleSavedCompany(companyId, 'unsave');
+  }
+  return normalizeData(data);
+}
+
+export async function getSavedCompanies(id) {
+  const params = id ? { candidate: id } : {}; // If no id is passed, will default to logged in user
+  const { data } = await API.get(ROUTES.APIsavedCompanies, {
+    params
+  });
+  return normalizeData(data.companies);
+}
+
+//* JOBS
 /**
  * example filtersArr:
  * [
@@ -163,28 +188,7 @@ export async function toggleHideJob(id, unhide) {
   return normalizeData(data.result);
 }
 
-export async function saveCompany(candidateId, companyId) {
-  const { data } = await API.put(ROUTES.APItoggleSaveCompany, {
-    'company': companyId,
-    'candidate': candidateId,
-  });
-
-  if ( data.messsage === 'saved company' ) {
-    AuthService.toggleSavedCompany(companyId, 'save');
-  } else {
-    AuthService.toggleSavedCompany(companyId, 'unsave');
-  }
-  return normalizeData(data);
-}
-
-export async function getSavedCompanies(id) {
-  const params = id ? { candidate: id } : {}; // If no id is passed, will default to logged in user
-  const { data } = await API.get(ROUTES.APIsavedCompanies, {
-    params
-  });
-  return normalizeData(data.companies);
-}
-
+//* CATEGORIES
 export async function getCategoryById(id) {
   const { data } = await API.get(ROUTES.APIcategories, {
     params: {
@@ -203,6 +207,18 @@ export async function getCategories(filterArr) {
   return normalizeData(data.categories);
 }
 
+//* USERS
+export async function registerUser(userObject) {
+  try {
+    const { data } = await API.post(ROUTES.APIregister, userObject);
+    return normalizeData(data);
+  } catch(err) {
+    console.log(err);
+    return err;
+  }
+}
+
+//* UPLOAD RESUME/AVATAR
 export async function uploadFile(folderType, file) {
   console.log(`Uploading ${folderType}...`);
   try {
@@ -211,16 +227,6 @@ export async function uploadFile(folderType, file) {
     formData.append('file', file);
     const { data } = await API.post(ROUTES.APIupload, formData);
     return normalizeData(data.file);
-  } catch(err) {
-    console.log(err);
-    return err;
-  }
-}
-
-export async function registerUser(userObject) {
-  try {
-    const { data } = await API.post(ROUTES.APIregister, userObject);
-    return normalizeData(data);
   } catch(err) {
     console.log(err);
     return err;
