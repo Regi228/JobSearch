@@ -106,6 +106,14 @@ function renderResults(activeData, activeTab, loading, linkStyles) {
       </div>
     );
   }
+  if ( !activeData.length ) {
+    return (
+      <div className='h-200'>
+        <p className='text-center text-blue text-md font-bold'>No results found</p>
+      </div>
+    );
+  }
+
   const linkTo = activeTab === 'jobs' ? 'careers' : activeTab;
   return (<>
     <div className='px-10 '>
