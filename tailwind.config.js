@@ -13,11 +13,11 @@ module.exports = {
       colors: {
         cyan: '#30BFD4',
         'blue70%': '#216bb2b3',
-        blue: '#216BB2',
+        blue: '#176AB9',
         darkBlue: '#001B3C',
         green: '#5CCC6E',
         darkGreen: '#008000',
-        smokeGray: '#EDEDED',
+        smokeGray: '#DDDDDD',
         lightGray: '#C4C4C4',
         gray: '#919191',
         medGray: '#7F7F7F',
