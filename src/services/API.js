@@ -56,9 +56,16 @@ export async function getCandidates(filtersArr, count) {
         value: choiceBoolean
       }
     }
+    if ( filter.key === 'category' ) {
+      const categories = JSON.parse(localStorage.getItem('categories'));
+      const categoryId = categories.find(category => category.name === filter.value).id;
+      return {
+        key: 'expertise',
+        value: categoryId
+      }
+    }
     return filter;
   });
-  console.log('formattedFilters', formattedFilters);
   const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': formattedFilters,
     'count': count || 5,
