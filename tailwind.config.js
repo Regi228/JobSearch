@@ -7,6 +7,28 @@ module.exports = {
   ],
   theme: {
     extend: {
+      animation: {
+        'spin': 'spin .175s linear forwards',
+        'spin-reverse': 'spin-reverse .175s linear forwards'
+      },
+      keyframes: {
+        'spin': {
+          from: {
+            transform: 'rotate(0deg)'
+          },
+          to: {
+            transform: 'rotate(180deg)'
+          },
+        },
+        'spin-reverse': {
+          from: {
+            transform: 'rotate(180deg)'
+          },
+          to: {
+            transform: 'rotate(0deg)'
+          },
+        },
+      },
       boxShadow: {
         'resultCardShadow': '0px .4rem .4rem rgba(0, 0, 0, 0.25)',
       },
