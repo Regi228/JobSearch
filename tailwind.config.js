@@ -34,6 +34,7 @@ module.exports = {
       },
       colors: {
         alertRed: '#EB4A87',
+        statRed: '#DE5454',
         'blue-bg': '#E7F0F8',
         cyan: '#30BFD4',
         lightBlue: '#0097CA',
@@ -41,6 +42,7 @@ module.exports = {
         blue: '#176AB9',
         darkBlue: '#001B3C',
         green: '#5CCC6E',
+        statGreen: '#2EA248',
         darkGreen: '#008000',
         smokeGray: '#DDDDDD',
         lightGray: '#C4C4C4',
