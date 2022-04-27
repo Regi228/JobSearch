@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import inTulsaLogoText from '../../assets/images/intulsa-talent-careers.svg';
 import chevronDownBlue from '../../assets/images/down-chevron-blue.svg';
@@ -66,13 +68,31 @@ function DesktopNavBarLayout() {
 }
 
 function DropdownMenu() {
+  const [ isOpen, setIsOpen ] = useState(false);
+  const [ firstRender, setFirstRender ] = useState(true);
   const profile = AuthService.getProfile();
   console.log(profile);
   const avatarUrl = formatAvatarUrl(profile.avatar, profile.firstname, profile.lastname);
-  
+
+  function handleClick() {
+    setIsOpen(isOpen => !isOpen);
+    if ( firstRender ) {
+      setFirstRender(false);
+    }
+  }
+
+  let chevronStyles = 'h-5 w-7 mx-8 ';
+  if ( isOpen ) {
+    chevronStyles += 'animate-spin';
+  } else if ( !firstRender && !isOpen ) {
+    chevronStyles += 'animate-spin-reverse';
+  }
   return (
     <div className='relative ml-6 mr-10'>
-      <div className='flex items-center h-24 bg-blue-bg rounded-md pl-6 cursor-pointer'>
+      <div 
+        className='flex items-center h-24 bg-blue-bg rounded-md pl-6 cursor-pointer'
+        onClick={handleClick}
+      >
         <img
           src={avatarUrl}
           alt='avatar'
@@ -82,14 +102,28 @@ function DropdownMenu() {
         <img
           src={chevronDownBlue}
           alt='chevron'
-          className='h-5 w-7 mx-8'
+          className={chevronStyles}
         />
       </div>
-      <div className='absolute top-full left-0'>
-        <span>Logout</span>
-      </div>
+      <DropdownContent isOpen={isOpen} />
     </div>
   )
+}
+
+function DropdownContent({ isOpen }) {
+  if ( !isOpen ) {
+    return null;
+  }
+
+  return (
+    <div className='absolute top-full left-0'>
+      <span>Logout</span>
+    </div>
+  )
+}
+
+DropdownContent.propTypes = {
+  isOpen: PropTypes.bool.isRequired
 }
 
 function renderActiveAlertsDot() {
