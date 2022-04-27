@@ -33,9 +33,14 @@ SideNav.propTypes = {
 }
 
 function renderChoice(choice, Icon, selected, index, choicesLength) {
+  console.log(selected);
   let choiceLink = '/';
   if (choice !== 'Dashboard') {
-    choiceLink += choice.toLowerCase().replace(' ', '-');
+    if ( choice === 'My Account' ) {
+      choiceLink = ROUTES.profile;
+    } else {
+      choiceLink += choice.toLowerCase().replace(' ', '-');
+    }
   }
 
   let baseChoiceStyles = 'w-full h-30 flex items-center cursor-pointer border-b border-solid border-smokeGray ';
