@@ -4,8 +4,8 @@ import RegistrationForm from '../../components/RegistrationForm';
 export default function SignUp() {
 
   return (
-    <main className='md:bg-tulsa-3-vert bg-cover bg-center flex justify-center md:pt-24 md:pb-76'>
-      <div className='w-full md:w-2/3 max-w-300 bg-white flex justify-center'>
+    <main className='vw-768:bg-tulsa-3-vert bg-cover bg-center flex justify-center vw-768:pt-24 vw-768:pb-76'>
+      <div className='w-full vw-768:w-2/3 max-w-300 bg-white flex justify-center'>
         <RegistrationForm />
       </div>
     </main>

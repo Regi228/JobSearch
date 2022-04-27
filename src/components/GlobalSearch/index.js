@@ -80,9 +80,9 @@ export default function GlobalSearch({ placeholder }) {
   
   /* STYLES & RENDER */
   const stylesObject = {
-    containerStyles: 'flex flex-row-reverse items-center justify-evenly p-3 pl-6 h-18 w-135 xs:w-160 bg-white border-solid border-2 border-lightGray rounded-2xl ',
+    containerStyles: 'flex flex-row-reverse items-center justify-evenly p-3 pl-6 h-18 w-135 vw-480:w-160 bg-white border-solid border-2 border-lightGray rounded-2xl ',
     searchIconStyles: 'h-12 w-12 ml-6 bg-blue rounded-full flex justify-center items-center',
-    inputStyles: 'flex-1 h-5/6 xs:placeholder:text-md lg:placeholder:text-xl'
+    inputStyles: 'flex-1 h-5/6 vw-480:placeholder:text-md vw-1024:placeholder:text-xl'
   }
 
   return (

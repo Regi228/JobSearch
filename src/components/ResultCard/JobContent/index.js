@@ -35,7 +35,7 @@ function DesktopContent({ data }) {
         isMobile={false} />
       {/* Middle Row */}
       <div className='flex'>
-        <p className='w-1/2 hidden md:block'>{data.company_name}</p>
+        <p className='w-1/2 hidden vw-768:block'>{data.company_name}</p>
         <div className='w-1/2 flex'>
           <MdLocationOn className='w-10 h-10 mr-2' />
           <p>{locationString}</p>
