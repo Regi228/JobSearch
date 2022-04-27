@@ -39,7 +39,7 @@ DashboardRoutes.propTypes = {
 
 export default function Dashboard({ userType }) {
   return (
-    <main className='px-10 sm:px-20'>
+    <main className='px-10 vw-640:px-20'>
       <DashboardRoutes userType={userType} />
     </main>
   )

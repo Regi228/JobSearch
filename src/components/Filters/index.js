@@ -63,16 +63,16 @@ Filter.propTypes = {
 }
 
 export default function Filters({ handleFilterChange, filterObject, marginBottom }) {
-  let containerStyles = 'flex flex-col md:flex-row justify-between w-full max-w-400 ';
+  let containerStyles = 'flex flex-col vw-768:flex-row justify-between w-full max-w-400 ';
   if ( marginBottom ) {
     containerStyles += `mb-${marginBottom} `;
   }
 
   return (
     <div className={ containerStyles }>
-      <div className='flex justify-between items-start pr-6 md:pr-0'>
+      <div className='flex justify-between items-start pr-6 vw-768:pr-0'>
         <h5 className='font-bold text-xl mb-8 mt-2'>Filters:</h5>
-        <BsChevronDown className='md:hidden' />
+        <BsChevronDown className='vw-768:hidden' />
       </div>
       <div className='flex flex-wrap'>
         { renderFilters(filterObject, handleFilterChange) }

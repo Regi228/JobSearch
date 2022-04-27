@@ -33,13 +33,13 @@ export default function Login() {
   }
 
   return (
-    <main className='sm:bg-tulsa-3-vert bg-cover bg-center flex flex-col items-center sm:pt-24 sm:pb-76'>
-      <div className='w-full sm:w-210 bg-white flex justify-center'>
+    <main className='vw-640:bg-tulsa-3-vert bg-cover bg-center flex flex-col items-center vw-640:pt-24 vw-640:pb-76'>
+      <div className='w-full vw-640:w-210 bg-white flex justify-center'>
         <form 
-          className='w-3/4 sm:w-64% font-spaceGrotesk' 
+          className='w-3/4 vw-640:w-64% font-spaceGrotesk' 
           onSubmit={(e) => handleSubmit(e)}
         >
-          <h2 className='w-full text-h4 sm:text-h2 text-blue font-bold my-16 text-center'>Hello, again!</h2>
+          <h2 className='w-full text-h4 vw-640:text-h2 text-blue font-bold my-16 text-center'>Hello, again!</h2>
           <FormInput 
             type='text'
             name='email'
@@ -64,7 +64,7 @@ export default function Login() {
           </Link>
         </form>
       </div>
-      <div className='bg-lightGray w-3/4 sm:w-210 h-24 flex justify-center items-center'>
+      <div className='bg-lightGray w-3/4 vw-640:w-210 h-24 flex justify-center items-center'>
         <a
           href='mailto:help@intulsa.com'
           className='text-blue font-bold text-sm text-center'

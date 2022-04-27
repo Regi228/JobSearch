@@ -18,10 +18,10 @@ export default function AddUser() {
   }
 
   return (<>
-    <h2 className='text-h4 md:text-h2 text-blue font-bold mb-16 text-center'>
+    <h2 className='text-h4 vw-768:text-h2 text-blue font-bold mb-16 text-center'>
       <span>Add a new</span>
       <Dropdown
-        inputStyles='text-h5 md:text-h3 font-bold mx-4 p-2 border-lightGray border-solid border-2 rounded-2xl'
+        inputStyles='text-h5 vw-768:text-h3 font-bold mx-4 p-2 border-lightGray border-solid border-2 rounded-2xl'
         name='formType'
         currentChosen={formType}
         choices={['Candidate', 'Company', 'Coordinator']}
@@ -30,7 +30,7 @@ export default function AddUser() {
       />
       <span>user</span>
     </h2>
-    <div className='flex w-full xl:max-w-400 px-15 xl:px-0 3xl:ml-10'>
+    <div className='flex w-full vw-1280:max-w-400 px-15 vw-1280:px-0 3vw-1280:ml-10'>
       { renderFormByType(formType) }
     </div>
   </>)
