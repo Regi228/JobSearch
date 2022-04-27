@@ -48,7 +48,13 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   }
 
   const choiceStyles = selectedChoice ? baseChoiceStyles + selectedClass : baseChoiceStyles;
-  const iconStyles = 'w-14 h-14 mx-9 ' + (selectedChoice ? ' fill-white' : 'fill-blue');
+  let iconStyles = 'w-14 h-14 mx-9 ';
+  const strokeIcons = ['Add User', 'My Account']; // These icons use stroke, rest use fill
+  if ( selectedChoice ) {
+    iconStyles += strokeIcons.includes(choice) ? 'stroke-white' : 'fill-white';
+  } else {
+    iconStyles += strokeIcons.includes(choice) ? 'stroke-blue' : 'fill-blue';
+  }
   const choiceTextStyles = 'text-xl mr-9 ' + (selectedChoice ? 'text-white' : 'text-blue');
   return (
     <Link 
