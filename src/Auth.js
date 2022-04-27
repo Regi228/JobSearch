@@ -7,6 +7,7 @@ import {
   Candidate,
   Candidates,
   Dashboard,
+  Logout,
   Profile,
   SavedCareers,
   SavedCompanies,
@@ -18,7 +19,7 @@ import * as ROUTES from './routes';
 
 export default function Auth({ userRole }) {
   if (!AuthService.loggedIn()) {
-    return <Navigate to="/landing-page" />
+    return <Navigate to={ROUTES.landingPage} />
   }
 
   return ( 
@@ -31,6 +32,9 @@ export default function Auth({ userRole }) {
         <Route
           path={ROUTES.profile}
           element={<Profile />} />
+        <Route
+          path={ROUTES.logout}
+          element={<Logout />} />
         <Route
           path={`${ROUTES.candidates}/:id`}
           element={<Candidate />} />
