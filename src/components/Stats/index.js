@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import TimeframeFilter from '../TimeframeFilter';
 import { GoArrowDown, GoArrowUp } from 'react-icons/go';
-// TODO: ASK: Filter through applications on front end or back end?
 import { mockCandidateStats, mockCoordinatorStats } from '../../temp/mockStats';
 
 const statFilterChoices = [
@@ -92,9 +91,9 @@ export default function Stats({ headerStyles, userType }) {
   }, [timeframe])
 
   return (
-    <div className='mb-20 vw-640:mb-30'>
-      <div className='flex items-center mb-8'>
-        <h2 className={headerStyles}>Stats</h2>
+    <div className='mb-20 vw-640:mb-30 w-full bg-lightBlue rounded-2xl pt-14 px-12'>
+      <div className='flex justify-between items-center mb-8'>
+        <h2 className={headerStyles + ' text-white text-h4'}> Quick Stats</h2>
         <div 
           id='dropdown-container'
           className='relative'

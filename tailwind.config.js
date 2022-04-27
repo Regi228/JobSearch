@@ -36,6 +36,7 @@ module.exports = {
         alertRed: '#EB4A87',
         'blue-bg': '#E7F0F8',
         cyan: '#30BFD4',
+        lightBlue: '#0097CA',
         'blue70%': '#216bb2b3',
         blue: '#176AB9',
         darkBlue: '#001B3C',
