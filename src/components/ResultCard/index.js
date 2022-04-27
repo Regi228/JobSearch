@@ -22,7 +22,7 @@ export default function ResultCard( { type, data } ) {
   const hidden = data.hidden ? data.hidden : false;
   const [ isHidden, setIsHidden ] = useState(hidden);
 
-  let linkStyles = 'flex items-center sm:font-roboto w-full h-44 sm:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 sm:py-8 ';
+  let linkStyles = 'flex items-center vw-640:font-roboto w-full h-44 vw-640:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 vw-640:py-8 ';
   const isInactiveJob = type === 'job' && data.status !== 'Active';
   if ( isInactiveJob ) {
     linkStyles += 'bg-lightGray ';
@@ -45,7 +45,7 @@ export default function ResultCard( { type, data } ) {
         <div className='flex h-full justify-center mr-6 w-25% py-4'>
           { renderCardImage(type, data) }
         </div>
-        <div className='w-70% font-bold sm:font-normal sm:flex sm:flex-col sm:h-full sm:justify-between'>
+        <div className='w-70% font-bold vw-640:font-normal vw-640:flex vw-640:flex-col vw-640:h-full vw-640:justify-between'>
           { renderCardContent( type, data, isMobile ) }
         </div>
       </Link>

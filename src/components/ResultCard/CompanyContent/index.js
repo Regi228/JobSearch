@@ -69,11 +69,11 @@ function DesktopContent({ data }) {
       >
         <div className='flex w-1/2 items-center pr-1'>
           <MdLocationOn className='h-10 w-10 mr-2' />
-          <p className='hidden sm:block text-md text-black70%  max-w-85% truncate'>{ data.location }</p>
+          <p className='hidden vw-640:block text-md text-black70%  max-w-85% truncate'>{ data.location }</p>
         </div>
         <div className='flex w-1/2 items-center pr-1'>
           <FaUsers className='h-10 w-10 mr-2' />
-          <p className='hidden sm:block text-md text-black70% truncate'>{ employeeString }</p>
+          <p className='hidden vw-640:block text-md text-black70% truncate'>{ employeeString }</p>
         </div>
       </div>
       <p className=' font-spaceGrotesk italic text-black70% font-bold text-md line-clamp-2'>{ data.description }</p>

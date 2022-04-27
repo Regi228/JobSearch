@@ -47,7 +47,7 @@ export default function CandidateCardContent({ data, isMobile }) {
   const name = formattedData.firstname + ' ' + formattedData.lastname;
   
   const headerWidthCalculation = 'max-w-[calc(100%_-_4rem)] ';
-  const headerStyles = headerWidthCalculation + 'flex items-center text-md sm:font-bold sm:text-xl truncate mr-4 ';
+  const headerStyles = headerWidthCalculation + 'flex items-center text-md vw-640:font-bold vw-640:text-xl truncate mr-4 ';
   if ( isMobile ) {
     return (
       <>
@@ -69,7 +69,7 @@ export default function CandidateCardContent({ data, isMobile }) {
   } else {
     return (
       <>
-        <div className='flex relative md:pt-4'>
+        <div className='flex relative vw-768:pt-4'>
           <h4 className={headerStyles}>
             { name }
           </h4>
@@ -85,7 +85,7 @@ export default function CandidateCardContent({ data, isMobile }) {
             />
             <p className='font-bold'>{formattedData.address}</p>
           </div>
-          <div className='w-1/2 flex md:pb-4'>
+          <div className='w-1/2 flex vw-768:pb-4'>
             <p className='text-sm font-bold'>Skills: 
               <span className='italic ml-2'>{formattedData.skills}</span>
             </p>

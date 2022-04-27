@@ -22,7 +22,7 @@ export default function Auth({ userRole }) {
   }
 
   return ( 
-    <div className='pl-10 pr-10 sm:pl-20 sm:pr-20 xl:pl-0'>
+    <div className='pl-10 pr-10 vw-640:pl-20 vw-640:pr-20 vw-1280:pl-0'>
       <Routes>
         <Route
           path='/'
