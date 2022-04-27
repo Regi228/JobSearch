@@ -115,9 +115,18 @@ function DropdownContent({ isOpen }) {
     return null;
   }
 
+  function handleLogoutClick() {
+    AuthService.logout();
+  }
+
   return (
     <div className='absolute top-full left-0'>
-      <span>Logout</span>
+      <span 
+        className='hover:bg-blue hover:text-white cursor-pointer'
+        onClick={handleLogoutClick}
+      >
+        Logout
+      </span>
     </div>
   )
 }
