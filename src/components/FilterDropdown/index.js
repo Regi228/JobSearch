@@ -26,6 +26,13 @@ export default function Dropdown({ choices, handleChoiceClick, additionalStyles 
   )
 }
 
+Dropdown.defaultProps = {
+  additionalStyles: {
+    color: 'gray',
+    textColor: 'slateGray',
+  },
+}
+
 Dropdown.propTypes = {
   choices: PropTypes.array.isRequired,
   handleChoiceClick: PropTypes.func.isRequired,
