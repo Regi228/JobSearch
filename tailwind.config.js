@@ -11,6 +11,8 @@ module.exports = {
         'resultCardShadow': '0px .4rem .4rem rgba(0, 0, 0, 0.25)',
       },
       colors: {
+        alertRed: '#EB4A87',
+        'blue-bg': '#E7F0F8',
         cyan: '#30BFD4',
         'blue70%': '#216bb2b3',
         blue: '#176AB9',
