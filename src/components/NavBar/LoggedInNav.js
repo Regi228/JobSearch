@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import inTulsaLogoText from '../../assets/images/intulsa-talent-careers.svg';
 import chevronDownBlue from '../../assets/images/down-chevron-blue.svg';
@@ -13,26 +12,15 @@ import { formatAvatarUrl } from '../../utils/formatFunctions';
 
 export default function NavBar() {
   const { width } = useWindowDimensions();
-  const profile = AuthService.getProfile();
-  console.log(profile);
-  const avatarUrl = formatAvatarUrl(profile.avatar, profile.firstname, profile.lastname);
   
   if ( width < 1280 ) {
-    return <MobileNavBarLayout 
-      avatarUrl={avatarUrl} 
-      profile={profile}
-    />
+    return <MobileNavBarLayout />
   } else {
-    return <DesktopNavBarLayout 
-      avatarUrl={avatarUrl} 
-      profile={profile}
-    />
+    return <DesktopNavBarLayout />
   }
 }
 
-function MobileNavBarLayout({ avatarUrl, profile }) {
-  profile;
-  avatarUrl;
+function MobileNavBarLayout() {
   return (
     <nav className='shadow-md bg-white fixed top-0 left-0 right-0 z-50 '>
       <div className='h-30 pl-16 pr-20 flex justify-between items-center'>
@@ -53,12 +41,7 @@ function MobileNavBarLayout({ avatarUrl, profile }) {
   )
 }
 
-MobileNavBarLayout.propTypes = {
-  avatarUrl: PropTypes.string.isRequired,
-  profile: PropTypes.object.isRequired
-}
-
-function DesktopNavBarLayout({ avatarUrl, profile }) {
+function DesktopNavBarLayout() {
   return (
     <nav className='h-44 pl-14 pr-10 flex justify-between items-center shadow-md bg-white fixed top-0 left-0 right-0 z-50 '>
       {/* Logo */}
@@ -76,27 +59,37 @@ function DesktopNavBarLayout({ avatarUrl, profile }) {
           { renderActiveAlertsDot() }
         </div>
         {/* Dropdown Menu */}
-        <div className='flex items-center h-24 bg-blue-bg rounded-md pl-6 ml-6 mr-10 cursor-pointer'>
-          <img
-            src={avatarUrl}
-            alt='avatar'
-            className='h-16 w-16 rounded-full'
-          />
-          <span className='text-lg text-blue ml-7'>{ profile.firstname || 'Firstname' /* Remove conditional when backend returns firstname in JWT */ }</span>
-          <img
-            src={chevronDownBlue}
-            alt='chevron'
-            className='h-5 w-7 mx-8'
-          />
-        </div>
+        <DropdownMenu />
       </div>
     </nav>
   )
 }
 
-DesktopNavBarLayout.propTypes = {
-  avatarUrl: PropTypes.string.isRequired,
-  profile: PropTypes.object.isRequired
+function DropdownMenu() {
+  const profile = AuthService.getProfile();
+  console.log(profile);
+  const avatarUrl = formatAvatarUrl(profile.avatar, profile.firstname, profile.lastname);
+  
+  return (
+    <div className='relative ml-6 mr-10'>
+      <div className='flex items-center h-24 bg-blue-bg rounded-md pl-6 cursor-pointer'>
+        <img
+          src={avatarUrl}
+          alt='avatar'
+          className='h-16 w-16 rounded-full'
+        />
+        <span className='text-lg text-blue ml-7'>{ profile.firstname || 'Firstname' /* Remove conditional when backend returns firstname in JWT */ }</span>
+        <img
+          src={chevronDownBlue}
+          alt='chevron'
+          className='h-5 w-7 mx-8'
+        />
+      </div>
+      <div className='absolute top-full left-0'>
+        <span>Logout</span>
+      </div>
+    </div>
+  )
 }
 
 function renderActiveAlertsDot() {
