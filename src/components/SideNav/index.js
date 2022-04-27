@@ -22,7 +22,7 @@ export default function SideNav({ userType }) {
     return null;
   }
   return (
-    <aside className='w-125 h-full bg-white rounded-2xl shadow-resultCardShadow ml-10 vw-1280:ml-20 vw-1280:mr-24'>
+    <aside className='w-125 h-full bg-white border-gray border border-solid rounded-2xl ml-10 vw-1280:ml-20 vw-1280:mr-24'>
       { renderChoices(userType) }
     </aside>
   )
@@ -33,26 +33,32 @@ SideNav.propTypes = {
 }
 
 function renderChoice(choice, Icon, selected, index, choicesLength) {
-  const selectedChoice = choice === selected;
-  let selectedClass = 'bg-blue text-white ';
-  if (index === 0) selectedClass += 'rounded-t-2xl'; // round top card if selected
-  if (index === choicesLength - 1) selectedClass += 'rounded-b-2xl'; // round bottom card if selected
-
   let choiceLink = '/';
   if (choice !== 'Dashboard') {
     choiceLink += choice.toLowerCase().replace(' ', '-');
   }
 
+  let baseChoiceStyles = 'w-full h-30 flex items-center cursor-pointer border-b border-solid border-smokeGray ';
+  const selectedChoice = choice === selected;
+  let selectedClass = ' bg-blue text-white ';
+  if (index === 0) selectedClass += ' rounded-t-2xl border-t border-solid border-gray'; // round top card if selected
+  if (index === choicesLength - 1) {
+    selectedClass += ' rounded-b-2xl border-t border-solid border-gray'; // round bottom card if selected
+    baseChoiceStyles += ' border-b-0'; // remove border if last card
+  }
+
+  const choiceStyles = selectedChoice ? baseChoiceStyles + selectedClass : baseChoiceStyles;
+  const iconStyles = 'w-14 h-14 mx-9 ' + (selectedChoice ? ' fill-white' : 'fill-blue');
+  const choiceTextStyles = 'text-xl mr-9 ' + (selectedChoice ? 'text-white' : 'text-blue');
   return (
     <Link 
       to={choiceLink}
-      className={'w-125 h-32 flex items-center cursor-pointer ' + (selectedChoice ? selectedClass : '')}
+      className={choiceStyles}
       key={choice}
     >
       <Icon 
-        color={selectedChoice ? 'white' : 'black'} 
-        className='w-14 h-14 mx-9' />
-      <p className='font-spaceGrotesk font-bold text-xl mr-9'>{choice}</p>
+        className={iconStyles} />
+      <p className={choiceTextStyles}>{choice}</p>
     </Link>
   )
 }

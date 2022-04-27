@@ -43,7 +43,7 @@ module.exports = {
         darkGreen: '#008000',
         smokeGray: '#DDDDDD',
         lightGray: '#C4C4C4',
-        gray: '#919191',
+        gray: '#96969F',
         medGray: '#7F7F7F',
         slateGray: '#3c3c4b',
         charcoalGray: '#333332',
