@@ -11,7 +11,7 @@ import useWindowDimensions from '../../hooks/windowDimensions';
 export default function NavBar() {
   const { width } = useWindowDimensions();
   
-  if ( width < 900 ) {
+  if ( width < 1280 ) {
     return <MobileNavBarLayout />
   } else {
     return <DesktopNavBarLayout />
@@ -20,7 +20,7 @@ export default function NavBar() {
 
 function MobileNavBarLayout() {
   return (
-    <nav className='shadow-md pb-4 bg-white fixed top-0 left-0 right-0 z-50 '>
+    <nav className='shadow-md bg-white fixed top-0 left-0 right-0 z-50 '>
       <div className='h-30 pl-16 pr-20 flex justify-between items-center'>
         <Link to={ROUTES.root}>
           <img
@@ -52,21 +52,21 @@ function DesktopNavBarLayout() {
       {/* Nav Menu */}
       <div className='flex items-center font-spaceGrotesk'>
         <Link to={ROUTES.careers}>
-          <span className='text-ml text-black70% mx-12'>Find Careers</span>
+          <span className='text-ml text-black70% mx-4 vw-1350:mx-8 vw-1440:mx-12'>Find Careers</span>
         </Link>
         <Link to={ROUTES.companies}>
-          <span className='text-ml text-black70% mx-12'>Browse Companies</span>
+          <span className='text-ml text-black70% mx-4 vw-1350:mx-8 vw-1440:mx-12'>Browse Companies</span>
         </Link>
         <Link 
           to={ROUTES.intulsa}
-          className='flex items-center mx-12'
+          className='flex items-center mx-4 vw-1350:mx-8 vw-1440:mx-12'
         >
           <span className='text-ml text-black70%'>Our Website</span>
           <HiOutlineExternalLink className='stroke-smokeGray h-7 w-7 ml-3' />
         </Link>
         <Link 
           to={ROUTES.login}
-          className='ml-8 mr-4'
+          className='ml-4 vw-1350:ml-8 mr-4'
         >
           <button className='border-blue border-1.5 border-solid rounded-md px-7 py-4'>
             <span className='text-blue'>Login</span>
