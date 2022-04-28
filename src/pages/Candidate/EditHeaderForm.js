@@ -2,24 +2,22 @@ import { useState } from 'react';
 import { MdLocationOn, MdCancel, MdCheckCircle } from 'react-icons/md';
 import PropTypes from 'prop-types';
 import { FaPhoneAlt } from 'react-icons/fa';
-import { IoIosMail } from 'react-icons/io';
 import { uploadFile, appendPathToBaseUrl } from '../../services/API';
 
 export default function EditHeaderForm({ candidateData, handleCandidateUpdate, setEditMode, iconStyles }) {
   const [formData, setFormData] = useState({
     id: candidateData.id,
-    avatar: candidateData.avatar,
-    firstname: candidateData.firstname,
-    lastname: candidateData.lastname,
-    occupation: candidateData.occupation,
-    companyName: candidateData.companyName,
-    address1: candidateData.address1,
-    address2: candidateData.address2,
-    city: candidateData.city,
-    state: candidateData.state,
-    zip: candidateData.zip,
-    phone: candidateData.phone,
-    email: candidateData.email,
+    avatar: candidateData.avatar || '',
+    firstname: candidateData.firstname || '',
+    lastname: candidateData.lastname || '',
+    occupation: candidateData.occupation || '',
+    companyName: candidateData.companyName || '',
+    address1: candidateData.address1 || '',
+    address2: candidateData.address2 || '',
+    city: candidateData.city || '',
+    state: candidateData.state || '',
+    zip: candidateData.zip || '',
+    phone: candidateData.phone || '',
   });
 
   const handleInputChange = async (event) => {
@@ -30,6 +28,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
       console.log(newPath);
       return setFormData({ ...formData, [name]: newPath });
     }
+    console.log(name, value);
     setFormData({ ...formData, [name]: value });
   }
 
@@ -215,24 +214,8 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             type='text'
             onChange={handleInputChange}
             id='phone'
+            name='phone'
             value={formData.phone}
-            className={inputStyles + 'ml-10 text-h6'} />
-        </div>
-        {/* Email */}
-        <div className='flex items-center justify-between mb-4'>
-          <label
-            className='text-h6 text-blue flex items-center'
-            htmlFor='email'
-          >
-            <IoIosMail
-              className={iconStyles + 'fill-blue'} />
-              Email:
-          </label>
-          <input 
-            type='text'
-            onChange={handleInputChange}
-            id='email'
-            value={formData.email}
             className={inputStyles + 'ml-10 text-h6'} />
         </div>
         {/* Cancel/Save Buttons */}
@@ -262,8 +245,7 @@ EditHeaderForm.propTypes = {
     city: PropTypes.string,
     state: PropTypes.string,
     zip: PropTypes.string,
-    phone: PropTypes.string,
-    email: PropTypes.string
+    phone: PropTypes.string
   }).isRequired,
   handleCandidateUpdate: PropTypes.func.isRequired,
   setEditMode: PropTypes.func.isRequired,
