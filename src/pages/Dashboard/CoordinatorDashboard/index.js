@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import SearchBar from '../../../components/SearchBar';
 import Filters from '../../../components/Filters';
+import TabContainer from '../../../components/TabContainer';
 import TabbedResultContainer from '../../../components/TabbedResultContainer';
 import Stats from '../../../components/Stats';
 import { getCompanies, getJobs, getCandidates } from '../../../services/API';
@@ -117,13 +118,18 @@ export default function CoordinatorDashboard({ userType }) {
         headerStyles={headerStyles} 
         userType={userType}
       />
-      {/* Filters */}
       <div className='w-full mb-10'>
+        <TabContainer
+          tabChoices={['jobs', 'companies', 'candidates']}
+          activeTab={activeTab}
+          setActiveTab={handleTabChange}
+        />
         <SearchBar 
           searchTerm={filterObject.title}
           setSearchTerm={handleSearchChange}
           placeholder={`Search for ${activeTab}...`}
           marginBottom='14' />
+        {/* Filters */}
         { renderFilters( activeTab, handleFilterChange ) }
       </div>
       <div className={containerStyles}>
