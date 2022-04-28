@@ -81,17 +81,21 @@ export default function Candidate() {
   }, []);
 
   async function handleCandidateUpdate(updateObject) {
-    const formattedUpdateObject = { id: candidateData.id };
+    const formattedUpdateObject = {};
     Object.keys(updateObject).forEach(key => {
+      if (updateObject[key] === '') {
+        updateObject[key] = null;
+      }
       if (updateObject[key] !== candidateData[key]) {
         formattedUpdateObject[key] = updateObject[key];
       }
     });
-    console.log(formattedUpdateObject);
-    console.log('handleCandidateUpdate', { ...candidateData, ...updateObject });
-    setCandidateData({ ...candidateData, ...updateObject });
-    const result = await updateCandidate(updateObject, candidateData.id);
-    console.log('result', result);
+    const formatUserObjectForRender = formatCandidateData({ ...candidateData, ...updateObject });
+    setCandidateData(formatUserObjectForRender);
+    const response = await updateCandidate(formattedUpdateObject, candidateData.id);
+    if ( response.result === false ) {
+      console.log('Error updating candidate: ', response.error);
+    }
   }
 
   const hrStyles = 'mb-12 ';
