@@ -33,7 +33,6 @@ SideNav.propTypes = {
 }
 
 function renderChoice(choice, Icon, selected, index, choicesLength) {
-  console.log(selected);
   let choiceLink = '/';
   if (choice !== 'Dashboard') {
     if ( choice === 'My Account' ) {
