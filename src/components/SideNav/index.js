@@ -22,7 +22,7 @@ export default function SideNav({ userType }) {
     return null;
   }
   return (
-    <aside className='w-125 h-full bg-white border-gray border border-solid rounded-2xl ml-10 vw-1280:ml-20 vw-1280:mr-24'>
+    <aside className='w-125 h-full bg-white border-gray border border-solid rounded-2xl ml-10 mt-18 vw-1280:ml-20 vw-1280:mr-24'>
       { renderChoices(userType) }
     </aside>
   )
@@ -45,7 +45,7 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   let baseChoiceStyles = 'w-full h-30 flex items-center cursor-pointer border-b border-solid border-smokeGray ';
   const selectedChoice = choice === selected;
   let selectedClass = ' bg-blue text-white ';
-  if (index === 0) selectedClass += ' rounded-t-2xl border-t border-solid border-gray'; // round top card if selected
+  if (index === 0) selectedClass += ' rounded-t-2xl '; // round top card if selected
   if (index === choicesLength - 1) {
     selectedClass += ' rounded-b-2xl border-t border-solid border-gray'; // round bottom card if selected
     baseChoiceStyles += ' border-b-0'; // remove border if last card
