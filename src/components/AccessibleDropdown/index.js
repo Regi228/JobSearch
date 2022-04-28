@@ -52,7 +52,7 @@ export default function AccessibleDropdown(props) {
           name={ name }
           className='absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue font-bold px-10 py-8 z-10 shadow-resultCardShadow'
         >
-          { renderMenuItems(choices, choiceObject, currentChosen) }
+          { renderMenuItems(choices, choiceObject, currentChosen, name) }
         </ul>
       </Menu>
     </Wrapper>
@@ -116,7 +116,13 @@ function buttonText(name, placeholder, currentChosen) {
   return buttonString;
 }
 
-function renderMenuItems(choices, choiceObject, currentChosen) {
+function renderMenuItems(choices, choiceObject, currentChosen, name) {
+  if ( choices.length === 0 && name === 'roles' ) {
+    return <li className='flex items-center justify-center'>
+      <p className='text-center text-blue'>Please select an expertise</p>
+    </li>
+  }
+
   if ( choices && !choiceObject ) {
     const objectifiedChoices = choices.reduce((acc, choice) => {
       if ( typeof choice === 'string' ) {
