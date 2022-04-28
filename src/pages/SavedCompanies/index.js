@@ -10,9 +10,7 @@ export default function SavedCompanies() {
   const [loading, setLoading] = useState(true);
 
   useEffect(async () => {
-    console.log('id: ', userId);
     const companiesFromAPI = await getSavedCompanies(userId);
-    console.log(companiesFromAPI);
     setCompanies(companiesFromAPI);
     setLoading(false);
   }, []);
