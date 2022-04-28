@@ -34,38 +34,8 @@ export function appendPathToBaseUrl(path) {
 /* FETCH FUNCTIONS */
 //* CANDIDATES
 export async function getCandidates(filtersArr, count) {
-  const formattedFilters = filtersArr.map(filter => {
-    if ( filter.key === 'experience' ) {
-      const experienceId = getKeyByValue(experienceMap, filter.value);
-      return {
-        key: filter.key,
-        value: experienceId
-      }
-    }
-    if ( filter.key === 'relocation' ) {
-      const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
-      return {
-        key: 'willRelocate',
-        value: choiceBoolean
-      }
-    }
-    if ( filter.key === 'usauthorized' ) {
-      const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
-      return {
-        key: 'workAuthorized',
-        value: choiceBoolean
-      }
-    }
-    if ( filter.key === 'category' ) {
-      const categories = JSON.parse(localStorage.getItem('categories'));
-      const categoryId = categories.find(category => category.name === filter.value).id;
-      return {
-        key: 'expertise',
-        value: categoryId
-      }
-    }
-    return filter;
-  });
+  const formattedFilters = formatCandidateFilters(filtersArr);
+  console.log('formattedFilters', formattedFilters);
   const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': formattedFilters,
     'count': count || 5,
@@ -252,6 +222,50 @@ export async function uploadFile(folderType, file) {
     console.log(err);
     return err;
   }
+}
+
+function formatCandidateFilters(filtersArr) {
+  return filtersArr.map(filter => {
+    switch ( filter.key ) {
+      case 'experience': {
+        const experienceId = getKeyByValue(experienceMap, filter.value);
+        return {
+          key: filter.key,
+          value: experienceId
+        }
+      }
+      case 'relocation': {
+        const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
+        return {
+          key: 'willRelocate',
+          value: choiceBoolean
+        }
+      }
+      case 'usauthorized': {
+        const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
+        return {
+          key: 'workAuthorized',
+          value: choiceBoolean
+        }
+      }
+      case 'category': {
+        const categories = JSON.parse(localStorage.getItem('categories'));
+        const categoryId = categories.find(category => category.name === filter.value).id;
+        return {
+          key: 'expertise',
+          value: categoryId
+        }
+      }
+      case 'degree': {
+        return {
+          key: 'educationDegree',
+          value: filter.value
+        }
+      }
+      default:
+        return filter;
+    }
+  });
 }
 
 function normalizeData(data) {
