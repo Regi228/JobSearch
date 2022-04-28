@@ -7,19 +7,46 @@ module.exports = {
   ],
   theme: {
     extend: {
+      animation: {
+        'spin': 'spin .175s linear forwards',
+        'spin-reverse': 'spin-reverse .175s linear forwards'
+      },
+      keyframes: {
+        'spin': {
+          from: {
+            transform: 'rotate(0deg)'
+          },
+          to: {
+            transform: 'rotate(180deg)'
+          },
+        },
+        'spin-reverse': {
+          from: {
+            transform: 'rotate(180deg)'
+          },
+          to: {
+            transform: 'rotate(0deg)'
+          },
+        },
+      },
       boxShadow: {
         'resultCardShadow': '0px .4rem .4rem rgba(0, 0, 0, 0.25)',
       },
       colors: {
+        alertRed: '#EB4A87',
+        statRed: '#DE5454',
+        'blue-bg': '#E7F0F8',
         cyan: '#30BFD4',
+        lightBlue: '#0097CA',
         'blue70%': '#216bb2b3',
-        blue: '#216BB2',
+        blue: '#176AB9',
         darkBlue: '#001B3C',
         green: '#5CCC6E',
+        statGreen: '#2EA248',
         darkGreen: '#008000',
-        smokeGray: '#EDEDED',
+        smokeGray: '#DDDDDD',
         lightGray: '#C4C4C4',
-        gray: '#919191',
+        gray: '#96969F',
         medGray: '#7F7F7F',
         slateGray: '#3c3c4b',
         charcoalGray: '#333332',
@@ -134,15 +161,15 @@ module.exports = {
       '85%': '85%',
     },
     screens: {
-      '2xs': '400px',
-      'xs': '480px',
-      'sm': '640px',
-      'md': '768px',
-      'ml': '900px',
-      'lg': '1024px',
-      'xl': '1280px',
-      '2xl': '1350px',
-      '3xl': '1560px',
+      'vw-400': '400px',
+      'vw-480': '480px',
+      'vw-640': '640px',
+      'vw-768': '768px',
+      'vw-900': '900px',
+      'vw-1024': '1024px',
+      'vw-1280': '1280px',
+      'vw-1350': '1350px',
+      'vw-1440': '1440px',
     }
   },
   plugins: [

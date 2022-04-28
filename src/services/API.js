@@ -1,10 +1,11 @@
 import axios from 'axios';
 import AuthService from './auth';
 import fixStringNulls from '../utils/fixStringNulls';
+import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
-  baseURL: 'https://intulsadev.com:5000'
+  baseURL: 'https://intulsa-be.onrender.com'
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -31,9 +32,11 @@ export function appendPathToBaseUrl(path) {
 }
 
 /* FETCH FUNCTIONS */
+//* CANDIDATES
 export async function getCandidates(filtersArr, count) {
+  const formattedFilters = formatCandidateFilters(filtersArr);
   const { data } = await API.post(ROUTES.APIcandidates, {
-    'filters': filtersArr,
+    'filters': formattedFilters,
     'count': count || 5,
   });
   return normalizeData(data.candidates);
@@ -54,6 +57,7 @@ export async function updateCandidate(newData, id) { // id is optional, if no id
   return normalizeData(data);
 }
 
+//* COMPANIES
 export async function getCompanies(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
@@ -72,6 +76,29 @@ export async function getCompanyById(id) {
   return normalizeData(companies[0]);
 }
 
+export async function saveCompany(candidateId, companyId) {
+  const { data } = await API.put(ROUTES.APItoggleSaveCompany, {
+    'company': companyId,
+    'candidate': candidateId,
+  });
+
+  if ( data.messsage === 'saved company' ) {
+    AuthService.toggleSavedCompany(companyId, 'save');
+  } else {
+    AuthService.toggleSavedCompany(companyId, 'unsave');
+  }
+  return normalizeData(data);
+}
+
+export async function getSavedCompanies(id) {
+  const params = id ? { candidate: id } : {}; // If no id is passed, will default to logged in user
+  const { data } = await API.get(ROUTES.APIsavedCompanies, {
+    params
+  });
+  return normalizeData(data.companies);
+}
+
+//* JOBS
 /**
  * example filtersArr:
  * [
@@ -151,28 +178,7 @@ export async function toggleHideJob(id, unhide) {
   return normalizeData(data.result);
 }
 
-export async function saveCompany(candidateId, companyId) {
-  const { data } = await API.put(ROUTES.APItoggleSaveCompany, {
-    'company': companyId,
-    'candidate': candidateId,
-  });
-
-  if ( data.messsage === 'saved company' ) {
-    AuthService.toggleSavedCompany(companyId, 'save');
-  } else {
-    AuthService.toggleSavedCompany(companyId, 'unsave');
-  }
-  return normalizeData(data);
-}
-
-export async function getSavedCompanies(id) {
-  const params = id ? { candidate: id } : {}; // If no id is passed, will default to logged in user
-  const { data } = await API.get(ROUTES.APIsavedCompanies, {
-    params
-  });
-  return normalizeData(data.companies);
-}
-
+//* CATEGORIES
 export async function getCategoryById(id) {
   const { data } = await API.get(ROUTES.APIcategories, {
     params: {
@@ -191,6 +197,18 @@ export async function getCategories(filterArr) {
   return normalizeData(data.categories);
 }
 
+//* USERS
+export async function registerUser(userObject) {
+  try {
+    const { data } = await API.post(ROUTES.APIregister, userObject);
+    return normalizeData(data);
+  } catch(err) {
+    console.log(err);
+    return err;
+  }
+}
+
+//* UPLOAD RESUME/AVATAR
 export async function uploadFile(folderType, file) {
   console.log(`Uploading ${folderType}...`);
   try {
@@ -205,14 +223,48 @@ export async function uploadFile(folderType, file) {
   }
 }
 
-export async function registerUser(userObject) {
-  try {
-    const { data } = await API.post(ROUTES.APIregister, userObject);
-    return normalizeData(data);
-  } catch(err) {
-    console.log(err);
-    return err;
-  }
+function formatCandidateFilters(filtersArr) {
+  return filtersArr.map(filter => {
+    switch ( filter.key ) {
+      case 'experience': {
+        const experienceId = getKeyByValue(experienceMap, filter.value);
+        return {
+          key: filter.key,
+          value: experienceId
+        }
+      }
+      case 'relocation': {
+        const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
+        return {
+          key: 'willRelocate',
+          value: choiceBoolean
+        }
+      }
+      case 'usauthorized': {
+        const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
+        return {
+          key: 'workAuthorized',
+          value: choiceBoolean
+        }
+      }
+      case 'category': {
+        const categories = JSON.parse(localStorage.getItem('categories'));
+        const categoryId = categories.find(category => category.name === filter.value).id;
+        return {
+          key: 'expertise',
+          value: categoryId
+        }
+      }
+      case 'degree': {
+        return {
+          key: 'educationDegree',
+          value: filter.value
+        }
+      }
+      default:
+        return filter;
+    }
+  });
 }
 
 function normalizeData(data) {
@@ -221,4 +273,8 @@ function normalizeData(data) {
   } else {
     return fixStringNulls(data);
   }
+}
+
+function getKeyByValue(object, value) {
+  return Object.keys(object).find(key => object[key] === value);
 }

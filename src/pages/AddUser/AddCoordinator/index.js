@@ -83,14 +83,14 @@ export default function AddCoordinator() {
     }
   }
 
-  const inputStyles = 'w-80 md:w-100 h-20 pl-4 mt-4 text-md md:text-lg font-bold font-spaceGrotesk border-solid border-2 rounded-2xl ';
+  const inputStyles = 'w-80 vw-768:w-100 h-20 pl-4 mt-4 text-md vw-768:text-lg font-bold font-spaceGrotesk border-solid border-2 rounded-2xl ';
   const validInputStyles = inputStyles + 'border-lightGray ';
   const invalidInputStyles = inputStyles + 'border-rose-500 ';
-  const buttonStyles = 'w-80 text-md md:text-lg bg-blue font-semibold text-white rounded-2xl px-4 py-4 font-spaceGrotesk';
+  const buttonStyles = 'w-80 text-md vw-768:text-lg bg-blue font-semibold text-white rounded-2xl px-4 py-4 font-spaceGrotesk';
   const buttonString = 'Add Coordinator';
   return (
     <form 
-      className='flex flex-col items-center w-full xl:max-w-400 px-15 xl:px-0 3xl:ml-10'
+      className='flex flex-col items-center w-full vw-1280:max-w-400 px-15 vw-1280:px-0 3vw-1280:ml-10'
       onSubmit={handleSubmit}  
     >
       {/* First Name */}
@@ -102,7 +102,7 @@ export default function AddCoordinator() {
         value={formObject.firstname}
         onChange={handleInputChange}
       />
-      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk'>{ submissionObject.errors.firstname }</p>
+      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.firstname }</p>
       {/* Last Name */}
       <input
         type='text'
@@ -112,7 +112,7 @@ export default function AddCoordinator() {
         value={formObject.lastname}
         onChange={handleInputChange}
       />
-      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk'>{ submissionObject.errors.lastname }</p>
+      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.lastname }</p>
       {/* Email */}
       <input
         type='text'
@@ -122,7 +122,7 @@ export default function AddCoordinator() {
         value={formObject.email}
         onChange={handleInputChange}
       />
-      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk'>{ submissionObject.errors.email }</p>
+      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.email }</p>
       {/* Password */}
       <input
         type='password'
@@ -132,7 +132,7 @@ export default function AddCoordinator() {
         value={formObject.password}
         onChange={handleInputChange}
       />
-      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk'>{ submissionObject.errors.password }</p>
+      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.password }</p>
       {/* Verify Password */}
       <input
         type='password'
@@ -142,9 +142,9 @@ export default function AddCoordinator() {
         value={formObject.verifyPassword}
         onChange={handleInputChange}
       />
-      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk'>{ submissionObject.errors.verifyPassword }</p>
+      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.verifyPassword }</p>
       {/* Add Button / Loading Spinner */}
-      <p className='text-red-500 text-xs md:text-sm font-spaceGrotesk mt-12'>{ submissionObject.errors.submit }</p>
+      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk mt-12'>{ submissionObject.errors.submit }</p>
       { renderButtonOrLoading( submissionObject, buttonString, buttonStyles ) }
     </form>
   )

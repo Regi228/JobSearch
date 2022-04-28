@@ -44,3 +44,15 @@ export const experienceMap = {
   '4': '5-10',
   '5': '11+'
 }
+
+export const educationChoices = [
+  'None',
+  'Associate',
+  'Bachelor',
+  'Masters',
+  'Doctoral',
+  'Post Doctoral',
+  'High School',
+  'Some College',
+  'Technical College'
+];

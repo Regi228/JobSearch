@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import Dropdown from '../FilterDropdown';
-import { BiChevronDown } from 'react-icons/bi';
+import chevronDownGray from '../../assets/images/chevron-down-gray.svg';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
 export default function TimeframeFilter({ choices, timeframe, handleFilterChange }) {
@@ -20,16 +20,10 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
       return null
     }
   
-    const additionalStyles = {
-      color: 'blue ',
-      textColor: 'blue ',
-    }
-  
     return (
       <Dropdown 
         choices={choices} 
         handleChoiceClick={handleChoiceClick} 
-        additionalStyles={additionalStyles}
       />
     )
   }
@@ -40,7 +34,7 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
   }, [showDropdown]);
 
   const dynamicStyles = showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl ' : ' border-2 rounded-2xl ';
-  const wrapperStyles = dynamicStyles + 'flex justify-between items-center pl-6 h-20 border-blue w-70 cursor-pointer';
+  const wrapperStyles = dynamicStyles + 'flex justify-between items-center pl-6 h-20 border-gray w-96 cursor-pointer bg-white ';
   
   return (
     <div
@@ -52,8 +46,12 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
         className={ wrapperStyles }>
         <p
           id='title'
-          className='font-spaceGrotesk font-bold text-md text-blue'>{ timeframe }</p>
-        <BiChevronDown className='w-10 h-10 mr-4 fill-blue' />
+          className='text-md text-slateGray'>{ timeframe }</p>
+        <img 
+          className='w-10 h-10 mr-4'
+          src={ chevronDownGray }
+          alt='chevron down'  
+        />
       </div>
       { renderDropdown( showDropdown ) }
     </div>

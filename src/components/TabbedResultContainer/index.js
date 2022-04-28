@@ -21,20 +21,29 @@ export default function TabbedResultContainer({ dataObj, activeTab, setActiveTab
   if ( availableTabs.includes('loading') ) {
     availableTabs.splice(availableTabs.indexOf('loading'), 1);
   }
-  const [activeData, setActiveData] = useState(dataObj[activeTab].slice(0, 5)); // slice ensures we only show 5 results
+
+  const getActiveData = () => {
+    const newActiveData = dataObj[activeTab];
+    if ( !newActiveData || !newActiveData.length ) {
+      return [];
+    }
+
+    return newActiveData.slice(0, 5); // Only show 5 results
+  }
   
-  useEffect(() => {
-  }, [activeTab]);
+  const initialData = getActiveData();
+  const [activeData, setActiveData] = useState(initialData);
 
   useEffect(() => { // Ensures re-render if dataObj prop changes (i.e. search input changes)
-    setActiveData(dataObj[activeTab].slice(0, 5));
+    const newActiveData = getActiveData();
+    setActiveData(newActiveData);
   }, [dataObj]);
 
   function handleTabClick(tab) {
     if ( tab === activeTab ) { return; }
+    const newActiveData = getActiveData();
     setActiveTab(tab);
-    setActiveData(dataObj[tab].slice(0, 5));
-    // set parent state if function to do so is passed in
+    setActiveData(newActiveData);
   }
 
   const resultsContainerStyles = 'w-full border-solid border-2 border-blue rounded-2xl';
@@ -69,6 +78,14 @@ export default function TabbedResultContainer({ dataObj, activeTab, setActiveTab
   )
 }
 
+TabbedResultContainer.defaultProps = {
+  dataObj: {
+    jobs: [],
+    companies: [],
+    candidates: []
+  },
+}
+
 TabbedResultContainer.propTypes = {
   dataObj: PropTypes.shape({
     candidates: PropTypes.arrayOf(PropTypes.object),
@@ -89,6 +106,14 @@ function renderResults(activeData, activeTab, loading, linkStyles) {
       </div>
     );
   }
+  if ( !activeData.length ) {
+    return (
+      <div className='h-200'>
+        <p className='text-center text-blue text-md font-bold'>No results found</p>
+      </div>
+    );
+  }
+
   const linkTo = activeTab === 'jobs' ? 'careers' : activeTab;
   return (<>
     <div className='px-10 '>

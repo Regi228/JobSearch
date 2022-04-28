@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import TimeframeFilter from '../TimeframeFilter';
-import { GoArrowDown, GoArrowUp } from 'react-icons/go';
-// TODO: ASK: Filter through applications on front end or back end?
+import { BsArrowUpSquare, BsArrowDownSquare } from 'react-icons/bs';
 import { mockCandidateStats, mockCoordinatorStats } from '../../temp/mockStats';
 
 const statFilterChoices = [
@@ -13,57 +12,6 @@ const statFilterChoices = [
   'Last 90 Days'
 ];
 
-function renderDeviation(count, prevCount) {
-  const deviationPercentage = Math.trunc((count - prevCount) / prevCount * 100);
-
-  function renderStyledDeviation(deviationPercentage) {
-    const textStyles = 'font-spaceGrotesk font-bold text-md mr-2 ';
-    if ( deviationPercentage > 0 ) {
-      return (<>
-        <GoArrowUp 
-          className='w-10 h-10'
-          color='green' />
-        <p className={textStyles + 'text-darkGreen'}>{Math.abs(deviationPercentage)}%</p>
-      </>)
-    } else {
-      return (<>
-        <GoArrowDown 
-          className='w-10 h-10'
-          color='red' />
-        <p className={textStyles + 'text-red-600'}>{Math.abs(deviationPercentage)}%</p>
-      </>)
-    }
-  }
-  
-  return (
-    <div className='flex justify-evenly items-center w-30 h-14 bg-lightGray rounded-2xl'>
-      { renderStyledDeviation(deviationPercentage) }
-    </div>
-  )
-}
-
-function StatCard({ stat, value }) {
-  return (
-    <div 
-      key={stat} 
-      className='flex flex-col justify-between h-56 w-56 2xs:h-64 2xs:w-64 mr-5 mb-5 shadow-resultCardShadow rounded-2xl pl-4 pb-4 pt-8'
-    >
-      <div className='font-spaceGrotesk font-bold 2xs:ml-4'>
-        <p className='text-sm'>{stat}</p>
-        <h4 className='text-h4'>{value.count}</h4>
-      </div>
-      { renderDeviation(value.count, value.prevCount) }
-    </div>
-  )
-}
-
-StatCard.propTypes = {
-  stat: PropTypes.string.isRequired,
-  value: PropTypes.shape({
-    count: PropTypes.number.isRequired,
-    prevCount: PropTypes.number.isRequired
-  }).isRequired
-}
 export default function Stats({ headerStyles, userType }) {
   const [timeframe, setTimeframe] = useState(statFilterChoices[3]);
   const [stats, setStats] = useState({});
@@ -92,9 +40,9 @@ export default function Stats({ headerStyles, userType }) {
   }, [timeframe])
 
   return (
-    <div className='mb-20 sm:mb-30'>
-      <div className='flex items-center mb-8'>
-        <h2 className={headerStyles}>Stats</h2>
+    <div className='mb-20 vw-640:mb-30 w-full bg-lightBlue rounded-2xl pt-14 px-12 pb-11'>
+      <div className='flex justify-between items-center mb-16'>
+        <h2 className={headerStyles + ' text-white text-h4'}> Quick Stats</h2>
         <div 
           id='dropdown-container'
           className='relative'
@@ -125,4 +73,64 @@ Stats.defaultProps = {
 Stats.propTypes = {
   headerStyles: PropTypes.string.isRequired,
   userType: PropTypes.string.isRequired,
+}
+
+function StatCard({ stat, value }) {
+  const deviationPercentage = Math.trunc((value.count - value.prevCount) / value.prevCount * 100);
+
+  let numberStyles = 'text-h2 font-bold font-spaceGrotesk leading-tight';
+  if (deviationPercentage > 0) {
+    numberStyles += ' text-statGreen';
+  } else if (deviationPercentage === 0) {
+    numberStyles += ' text-gray';
+  } else {
+    numberStyles += ' text-statRed';
+  }
+  return (
+    <div 
+      key={stat} 
+      className='flex flex-col justify-between h-56 w-56 vw-400:h-60 vw-400:w-72 mr-5 mb-5 bg-white border border-gray border-solid rounded-2xl pl-4 vw-400:pl-8 pb-4 pt-8'
+    >
+      <div className='font-spaceGrotesk'>
+        <h2 className={numberStyles}>{value.count}</h2>
+        <p className='text-md'>{stat}</p>
+      </div>
+      { renderDeviation(deviationPercentage) }
+    </div>
+  )
+}
+
+StatCard.propTypes = {
+  stat: PropTypes.string.isRequired,
+  value: PropTypes.shape({
+    count: PropTypes.number.isRequired,
+    prevCount: PropTypes.number.isRequired
+  }).isRequired
+}
+
+function renderDeviation(deviationPercentage) {
+  return (
+    <div className='flex items-center '>
+      { renderStyledDeviation(deviationPercentage) }
+    </div>
+  )
+}
+
+function renderStyledDeviation(deviationPercentage) {
+  const textStyles = 'font-spaceGrotesk text-md mr-2 ';
+  if ( deviationPercentage > 0 ) {
+    return (<>
+      <BsArrowUpSquare className='w-6 h-6 mr-2 fill-statGreen' />
+      <p className={textStyles + 'text-statGreen'}>{Math.abs(deviationPercentage)}%</p>
+    </>)
+  } else if ( deviationPercentage === 0 ) {
+    return (<>
+      <p className={textStyles + 'text-gray'}>N/A</p>
+    </>)
+  } else {
+    return (<>
+      <BsArrowDownSquare className='w-6 h-6 mr-2 fill-statRed' />
+      <p className={textStyles + 'text-statRed'}>{Math.abs(deviationPercentage)}%</p>
+    </>)
+  }
 }

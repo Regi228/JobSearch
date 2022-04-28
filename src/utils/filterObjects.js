@@ -1,6 +1,6 @@
 const expertiseObjectArr = JSON.parse(localStorage.getItem('categories')) || [];
 const expertises = expertiseObjectArr.map(expertise => expertise.name).sort();
-import { experienceMap } from './dbFieldMapping';
+import { experienceMap, educationChoices } from './dbFieldMapping';
 const experienceValues = Object.values(experienceMap).filter(val => val !== null);
 
 /* JOB FILTER UTILS */
@@ -54,12 +54,17 @@ export const candidateFilterObject = {
   'Remote Pref': [
     'Any',
     'Remote',
-    'On Site'
+    'On Site',
+    'Hybrid'
   ],
   'US Authorized': [
     'Any',
     'Yes',
     'No'
+  ],
+  'Degree': [
+    'Any',
+    ...educationChoices
   ]
 };
 
