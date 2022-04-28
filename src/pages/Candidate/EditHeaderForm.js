@@ -28,7 +28,6 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
       console.log(newPath);
       return setFormData({ ...formData, [name]: newPath });
     }
-    console.log(name, value);
     setFormData({ ...formData, [name]: value });
   }
 
