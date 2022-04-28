@@ -8,7 +8,6 @@ import {
 } from '../SideNav/utils';
 import Choice from './Choice';
 import LoggedOutButtons from './LoggedOutButtons';
-import LoggedInButtons from './LoggedInButtons';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import * as ROUTES from '../../routes';
 
@@ -32,7 +31,25 @@ export default function ChoicesContainer(props) {
   const {
     userRole,
     handleOptionClick } = props;
+  
+  return (<>
+    { renderRoleChoices({ userRole, handleOptionClick }) }
+    { userRole === 'guest' ? 
+      <LoggedOutButtons 
+        handleOptionClick={handleOptionClick}
+        stylesObject={stylesObject} /> 
+      :
+      null
+    }
+  </>)
+}
 
+ChoicesContainer.propTypes = {
+  userRole: PropTypes.string.isRequired,
+  handleOptionClick: PropTypes.func.isRequired
+}
+
+function renderRoleChoices({ userRole, handleOptionClick }) {
   let menuChoicesByRole = {};
   if (userRole === 'candidate') {
     menuChoicesByRole = candidateChoices;
@@ -43,27 +60,7 @@ export default function ChoicesContainer(props) {
   } else {
     menuChoicesByRole = guestChoices;
   }
-  
-  return (<>
-    { renderRoleChoices({ menuChoicesByRole, handleOptionClick }) }
-    { userRole === 'guest' ? 
-      <LoggedOutButtons 
-        handleOptionClick={handleOptionClick}
-        stylesObject={stylesObject} /> 
-      :
-      <LoggedInButtons 
-        handleOptionClick={handleOptionClick}
-        stylesObject={stylesObject} />
-    }
-  </>)
-}
 
-ChoicesContainer.propTypes = {
-  userRole: PropTypes.string.isRequired,
-  handleOptionClick: PropTypes.func.isRequired
-}
-
-function renderRoleChoices({ menuChoicesByRole, handleOptionClick }) {
   const { pathname } = useLocation();
   const { width } = useWindowDimensions();
 

@@ -1,18 +1,22 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
+import * as ROUTES from '../../routes';
 
 export default function Choice({ choice, Icon, handleOptionClick, stylesObject }) {
-
+  
   let choiceLink = '/';
-  if (choice !== 'Dashboard') {
+  if (choice === 'My Account') {
+    choiceLink = ROUTES.profile;
+  } else if (choice !== 'Dashboard') {
     choiceLink += choice.toLowerCase().replace(' ', '-');
   }
 
+  const linkStyles = choice === 'Logout' ? stylesObject.bottomLinkStyles : stylesObject.linkStyles;
   return (
     <div key={choice}>
       <Link 
         to={choiceLink}
-        className={stylesObject.linkStyles}
+        className={linkStyles}
         onClick={handleOptionClick}
       >
         <Icon className={stylesObject.iconStyles} />
