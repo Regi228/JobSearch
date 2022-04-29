@@ -5,26 +5,44 @@ import ResultContainer from '../../components/ResultContainer';
 import { getSavedJobs } from '../../services/API';
 import AuthService from '../../services/auth';
 import { jobStatusFilter } from '../../utils/filterObjects';
-import LoadingSpinner from '../../components/LoadingSpinner';
+import { openJobStatuses } from '../../utils/constants';
 
 export default function SavedCareers() {
   const { user_id } = AuthService.getProfile();
-  const [filteredCareers, setfilteredCareers] = useState([]);
-  const [loading, setLoading] = useState(true);
-
+  const [dataObject, setDataObject] = useState({
+    careers: [],
+    filteredCareers: [],
+    loading: true,
+  });
   useEffect(async () => {
     const savedCareersFromAPI = await getSavedJobs(user_id);
-    setfilteredCareers(savedCareersFromAPI);
-    setLoading(false);
+    setDataObject({
+      careers: savedCareersFromAPI,
+      filteredCareers: savedCareersFromAPI,
+      loading: false,
+    });
   }, []);
 
-  function handleFilterChange() {
-    console.log('BARK'); // TODO: API: filter by correct properties
+  function handleFilterChange(choice) {
+    if ( choice === 'Any' ) {
+      setDataObject({
+        ...dataObject, 
+        filteredCareers: dataObject.careers
+      });
+    } else if ( choice === 'Closed' ) {
+      setDataObject({
+        ...dataObject,
+        filteredCareers: dataObject.careers.filter(job => !openJobStatuses.includes(job.status))
+      });
+    } else {
+      setDataObject({
+        ...dataObject, 
+        filteredCareers: dataObject.careers.filter(job => openJobStatuses.includes(job.status))
+      });
+    }
   }
 
-  if (loading) {
-    return <LoadingSpinner />
-  }
+  console.log(dataObject.careers);
   return (
     <section className='mr-20'>
       <DashboardHeader headerText='Your Saved Careers' />
@@ -32,8 +50,9 @@ export default function SavedCareers() {
         handleFilterChange={handleFilterChange}
         filterObject={jobStatusFilter} />
       <ResultContainer
-        results={filteredCareers}
+        results={dataObject.filteredCareers}
         type='job'
+        loading={dataObject.loading}
       />
     </section>
   )
