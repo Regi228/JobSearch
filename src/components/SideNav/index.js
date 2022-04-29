@@ -22,7 +22,7 @@ export default function SideNav({ userType }) {
     return null;
   }
   return (
-    <aside className='w-125 h-full bg-white border-gray border border-solid rounded-2xl ml-10 vw-1280:ml-20 vw-1280:mr-24'>
+    <aside className='min-w-120 h-full bg-white border-gray border border-solid rounded-2xl ml-10 vw-1280:ml-20 vw-1280:mr-24'>
       { renderChoices(userType) }
     </aside>
   )

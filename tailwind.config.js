@@ -148,8 +148,12 @@ module.exports = {
       'roboto': ['Roboto', 'Helvetica', 'Arial', 'sans-serif'],
       'spaceGrotesk': ['Space Grotesk', 'Helvetica', 'Arial', 'sans-serif']
     },  
+    minWidth: {
+      '120': '30rem',
+    },
     maxWidth: {
       '85%': '85%',
+      '120': '30rem',
       '350': '87.5rem',
       '400': '100rem',
     },
