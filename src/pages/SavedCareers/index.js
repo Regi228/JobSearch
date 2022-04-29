@@ -23,7 +23,7 @@ export default function SavedCareers() {
     });
   }, []);
 
-  function handleFilterChange(choice) {
+  function handleFilterChange( _, choice ) {
     if ( choice === 'Any' ) {
       setDataObject({
         ...dataObject, 
@@ -42,7 +42,6 @@ export default function SavedCareers() {
     }
   }
 
-  console.log(dataObject.careers);
   return (
     <section className='mr-20'>
       <DashboardHeader headerText='Your Saved Careers' />
