@@ -3,17 +3,8 @@ import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { getAppliedJobs } from '../../services/API';
-
-const filterObject = {
-  'Job Status': [
-    'Any',
-    'Open',
-    'Closed'
-  ]
-}
-
-const OPEN_STATUSES = ['Passive', 'Active'];
-const CLOSED_STATUSES = ['Closed', 'Hired'];
+import { jobStatusFilter } from '../../utils/filterObjects';
+import { openJobStatuses } from '../../utils/constants';
 
 export default function Applications() {
   const [appliedJobsObject, setAppliedJobsObject] = useState({
@@ -31,25 +22,23 @@ export default function Applications() {
     });
   }, []);
 
-  function handleFilterChange(_, filterValue) {
-    if (filterValue === 'Any' ) {
-      return setAppliedJobsObject({
-        ...appliedJobsObject,
+  function handleFilterChange( _, choice ) {
+    if ( choice === 'Any' ) {
+      setAppliedJobsObject({
+        ...appliedJobsObject, 
         filteredJobs: appliedJobsObject.jobs
       });
+    } else if ( choice === 'Closed' ) {
+      setAppliedJobsObject({
+        ...appliedJobsObject,
+        filteredJobs: appliedJobsObject.jobs.filter(job => !openJobStatuses.includes(job.status))
+      });
+    } else {
+      setAppliedJobsObject({
+        ...appliedJobsObject, 
+        filteredJobs: appliedJobsObject.jobs.filter(job => openJobStatuses.includes(job.status))
+      });
     }
-    
-    const filteredJobs = appliedJobsObject.jobs.filter(job => {
-      if ( filterValue === 'Open' ) {
-        return OPEN_STATUSES.includes(job.status);
-      } else if ( filterValue === 'Closed' ) {
-        return CLOSED_STATUSES.includes(job.status);
-      }
-    });
-    setAppliedJobsObject({
-      ...appliedJobsObject,
-      filteredJobs
-    });
   }
 
   return (
@@ -57,7 +46,7 @@ export default function Applications() {
       <DashboardHeader headerText='Your Applications' />
       <Filters
         handleFilterChange={handleFilterChange}
-        filterObject={filterObject} />
+        filterObject={jobStatusFilter} />
       <ResultContainer
         results={appliedJobsObject.filteredJobs}
         loading={appliedJobsObject.loading}
