@@ -31,7 +31,7 @@ export default function ResultContainer({results, loading, type, limit, header})
   }
 
   return (
-    <div>
+    <div className='w-full'>
       { renderHeader() }
       <div
         className={resultsContainerStyles}>

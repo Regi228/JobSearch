@@ -53,7 +53,6 @@ export default function CoordinatorDashboard({ userType }) {
       
       const searchFilters = buildSearchFilters(modifiedFilterObject);
       const candidatesFromAPI = await getCandidates(searchFilters);
-      console.log(searchFilters);
 
       setDataObj({
         ...dataObj,
