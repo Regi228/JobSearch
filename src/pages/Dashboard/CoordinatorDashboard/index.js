@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import SearchBar from '../../../components/SearchBar';
 import Filters from '../../../components/Filters';
 import TabContainer from '../../../components/TabContainer';
-import TabbedResultContainer from '../../../components/TabbedResultContainer';
+import ResultContainer from '../../../components/ResultContainer';
 import Stats from '../../../components/Stats';
 import { getCompanies, getJobs, getCandidates } from '../../../services/API';
 import {
@@ -53,6 +53,7 @@ export default function CoordinatorDashboard({ userType }) {
       
       const searchFilters = buildSearchFilters(modifiedFilterObject);
       const candidatesFromAPI = await getCandidates(searchFilters);
+      console.log(searchFilters);
 
       setDataObj({
         ...dataObj,
@@ -109,9 +110,9 @@ export default function CoordinatorDashboard({ userType }) {
     setActiveTab(tabChoice);
   }
 
-  const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
 
+  console.log(activeTab, dataObj);
   return (
     <>
       <Stats 
@@ -132,14 +133,11 @@ export default function CoordinatorDashboard({ userType }) {
         {/* Filters */}
         { renderFilters( activeTab, handleFilterChange ) }
       </div>
-      <div className={containerStyles}>
-        <TabbedResultContainer 
-          key={dataObj}
-          dataObj={dataObj}
-          activeTab={activeTab}
-          setActiveTab={handleTabChange}
-          loading={dataObj.loading} />
-      </div>
+      <ResultContainer 
+        key={dataObj}
+        results={dataObj[activeTab]}
+        type={activeTab}
+        loading={dataObj.loading} />
     </>
   )
 }
