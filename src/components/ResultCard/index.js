@@ -22,7 +22,7 @@ export default function ResultCard( { type, data } ) {
   const hidden = data.hidden ? data.hidden : false;
   const [ isHidden, setIsHidden ] = useState(hidden);
 
-  let linkStyles = 'flex items-center vw-640:font-roboto w-full h-44 vw-640:h-62 shadow-resultCardShadow rounded-2xl cursor-pointer px-6 mb-16 vw-640:py-8 ';
+  let linkStyles = 'flex items-center vw-640:font-roboto w-full h-44 vw-640:h-62 shadow-resultCardShadow bg-white rounded-2xl cursor-pointer px-6 mb-16 vw-640:py-8 ';
   const isInactiveJob = type === 'job' && data.status !== 'Active';
   if ( isInactiveJob ) {
     linkStyles += 'bg-lightGray ';
@@ -93,7 +93,7 @@ function renderCardContent(type, data, isMobile) {
 }
 
 function renderCardImage(type, data) {
-  if ( type === 'candidate' ) {
+  if ( type === 'candidate' || type === 'candidates' ) {
     const avatarUrl = formatAvatarUrl(data.avatar, data.firstname, data.lastname);
     const formattedAvatarUrl = appendPathToBaseUrl(avatarUrl);
     const altText = `${data.id} icon`;
@@ -102,7 +102,7 @@ function renderCardImage(type, data) {
       alt={ altText }
       className='object-contain' 
     />
-  } else if ( type === 'job' ) {
+  } else if ( type === 'job' || type === 'jobs' ) {
     if ( data.company_logo ) {
       const altText = `${data.company_name} logo`;
       return <img
@@ -112,7 +112,7 @@ function renderCardImage(type, data) {
       />
     }
     return <CareerIcon className='h-full w-full fill-blue' />
-  } else if ( type === 'company' ) {
+  } else if ( type === 'company' || type === 'companies' ) {
     if ( !data.logo ) {
       return <CompanyIcon className='h-full w-full'/>;
     }

@@ -112,7 +112,6 @@ export default function CoordinatorDashboard({ userType }) {
 
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
 
-  console.log(activeTab, dataObj);
   return (
     <>
       <Stats 
