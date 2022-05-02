@@ -71,19 +71,19 @@ ResultCard.propTypes = {
 }
 
 function renderCardContent(type, data, isMobile) {
-  if ( type === 'candidate' ) {
+  if ( type === 'candidate' || type === 'candidates' ) {
     return <CandidateCardContent
       type={type}
       data={data}
       isMobile={isMobile}
     />
-  } else if ( type === 'job' ) {
+  } else if ( type === 'job' || type === 'jobs' ) {
     return <JobCardContent
       type={type}
       data={data} 
       isMobile={isMobile}
     />
-  } else if ( type === 'company' ) {
+  } else if ( type === 'company' || type === 'companies' ) {
     return <CompanyCardContent
       type={type}
       data={data} 
