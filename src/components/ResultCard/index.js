@@ -16,7 +16,12 @@ import urlDecode from '../../utils/urlDecode';
 import { appendPathToBaseUrl } from '../../services/API';
 
 export default function ResultCard( { type, data } ) {
-  const id = data.id ? data.id : data.bh_id;
+  let id = '';
+  if ( type === 'company' ) {
+    id = data.bh_id;
+  } else {
+    id = data.id ? data.id : data.bh_id
+  }
   const { width } = useWindowDimensions();
   const isMobile = width < 640;
   const hidden = data.hidden ? data.hidden : false;

@@ -79,7 +79,7 @@ function renderHeaderContent(companyData, handleCompanyUpdate, editMode, setEdit
 }
 
 function renderCompanyLogo(logoUrl, name) {
-  const logoStyles = 'w-90 h-50 mr-20 my-auto ';
+  const logoStyles = 'w-90 h-60 mr-20 my-auto object-contain ';
   if (!logoUrl) {
     return (
       <BsBuilding className={logoStyles} />

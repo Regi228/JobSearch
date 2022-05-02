@@ -72,7 +72,8 @@ export async function getCompanies(filterValue, filterKey, count) {
 }
 
 export async function getCompanyById(id) {
-  const companies = await getCompanies(id, 'id', 1);
+  const key = id.slice(0, 3) === 'bl-' ? 'bh_id' : 'id';
+  const companies = await getCompanies(id, key, 1);
   return normalizeData(companies[0]);
 }
 
