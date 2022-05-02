@@ -3,7 +3,8 @@ import { useEffect, useState, useCallback } from 'react';
 import debounce from 'lodash/debounce';
 import Filters from '../../../components/Filters';
 import SearchBar from '../../../components/SearchBar';
-import TabbedResultContainer from '../../../components/TabbedResultContainer';
+import TabContainer from '../../../components/TabContainer';
+import ResultContainer from '../../../components/ResultContainer';
 import { getCompanies, getJobs } from '../../../services/API';
 import {
   jobFilterObject,
@@ -98,28 +99,31 @@ export default function CandidateDashboard() {
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
   const h2Styles = headerStyles + 'mb-16';
 
-  const dataProp = { jobs: dataObj.jobs, companies: dataObj.companies } // Object without 'loading' property to pass into TabbedResultContainer
   return (
     <>
       <Stats headerStyles={headerStyles} />
       <h2 className={h2Styles}>Recommended for you</h2>
       <div className={containerStyles}>
-        {/* Filters */}
         <div className='w-full mb-10'>
+          <TabContainer
+            tabChoices={['jobs', 'companies']}
+            activeTab={activeTab}
+            setActiveTab={handleTabChange}
+          />
           <SearchBar 
             searchTerm={filterObject.title}
             setSearchTerm={handleSearchChange}
             placeholder={`Search for ${activeTab}...`}
             marginBottom='14' />
+          {/* Filters */}
           { renderFilters( activeTab, handleFilterChange ) }
         </div>
         {/* Search Results */}
-        <TabbedResultContainer 
-          key={dataObj.jobs} // Required to re-render child component, child won't re-render if only props change but will if key changes
-          dataObj={dataProp}
-          loading={dataObj.loading}
-          activeTab={activeTab}
-          setActiveTab={handleTabChange} />
+        <ResultContainer 
+          key={dataObj}
+          results={dataObj[activeTab]}
+          type={activeTab}
+          loading={dataObj.loading} />
       </div>
     </>
   )

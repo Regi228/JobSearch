@@ -17,7 +17,7 @@ const bbbButtonStyles = 'flex justify-center items-center h-24 vw-900:h-28 w-80 
 
 export default function LandingPage() {
   return (
-    <main>
+    <main className='bg-white'>
       {/* Hero image */}
       <section className={heroStyles + 'bg-tulsa-3'}>
         <div className={heroMainBlockStyles}>

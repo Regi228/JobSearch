@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import SearchBar from '../../../components/SearchBar';
 import Filters from '../../../components/Filters';
-import TabbedResultContainer from '../../../components/TabbedResultContainer';
+import TabContainer from '../../../components/TabContainer';
+import ResultContainer from '../../../components/ResultContainer';
 import Stats from '../../../components/Stats';
 import { getCompanies, getJobs, getCandidates } from '../../../services/API';
 import {
@@ -108,7 +109,6 @@ export default function CoordinatorDashboard({ userType }) {
     setActiveTab(tabChoice);
   }
 
-  const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
 
   return (
@@ -117,23 +117,25 @@ export default function CoordinatorDashboard({ userType }) {
         headerStyles={headerStyles} 
         userType={userType}
       />
-      {/* Filters */}
       <div className='w-full mb-10'>
+        <TabContainer
+          tabChoices={['jobs', 'companies', 'candidates']}
+          activeTab={activeTab}
+          setActiveTab={handleTabChange}
+        />
         <SearchBar 
           searchTerm={filterObject.title}
           setSearchTerm={handleSearchChange}
           placeholder={`Search for ${activeTab}...`}
           marginBottom='14' />
+        {/* Filters */}
         { renderFilters( activeTab, handleFilterChange ) }
       </div>
-      <div className={containerStyles}>
-        <TabbedResultContainer 
-          key={dataObj}
-          dataObj={dataObj}
-          activeTab={activeTab}
-          setActiveTab={handleTabChange}
-          loading={dataObj.loading} />
-      </div>
+      <ResultContainer 
+        key={dataObj}
+        results={dataObj[activeTab]}
+        type={activeTab}
+        loading={dataObj.loading} />
     </>
   )
 }

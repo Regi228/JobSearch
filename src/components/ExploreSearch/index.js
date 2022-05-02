@@ -3,7 +3,8 @@ import debounce from 'lodash/debounce';
 import SearchBar from '../SearchBar';
 import Filters from '../Filters';
 import { getCompanies, getJobs } from '../../services/API';
-import TabbedResultContainer from '../TabbedResultContainer';
+import TabContainer from '../TabContainer';
+import ResultContainer from '../ResultContainer';
 import {
   jobFilterObject,
   defaultJobFilterState as defaultFilterState,
@@ -94,9 +95,13 @@ export default function ExploreSearch() {
     setDataObj({ ...dataObj, loading: true });
   }
   
-  const dataProp = { jobs: dataObj.jobs, companies: dataObj.companies } // Object without 'loading' property to pass into TabbedResultContainer
   return (
     <div className='flex flex-col items-center w-135 vw-480:w-160 vw-640:w-220 vw-768:w-280 vw-1024:w-340 mx-auto -mt-16 relative '>
+      <TabContainer
+        tabChoices={['jobs', 'companies']}
+        activeTab={activeTab}
+        setActiveTab={handleTabChange}
+      />
       <SearchBar 
         searchTerm={filterObject.title}
         setSearchTerm={handleSearchChange}
@@ -104,11 +109,11 @@ export default function ExploreSearch() {
       {/* Filters */}
       { renderFilters(activeTab, handleFilterChange) }
       {/* Search Results */}
-      <TabbedResultContainer 
-        dataObj={dataProp}
+      <ResultContainer 
+        key={dataObj}
+        results={dataObj[activeTab]}
         loading={dataObj.loading}
-        activeTab={activeTab}
-        setActiveTab={handleTabChange} />
+        type={activeTab} />
     </div>
   )
 }

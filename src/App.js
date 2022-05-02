@@ -19,9 +19,9 @@ function App() {
   return (
     <div className="App">
       <NavBar />
-      <main className='mt-60 vw-900:mt-62 vw-1280:flex'>
+      <main className='bg-gray-bg pt-44 vw-1280:flex'>
         <SideNav userType={userRole} />
-        <div className='grow min-h-280'>
+        <div className='grow min-h-280 mt-18'>
           <Routes>
             <Route
               path={ROUTES.signup}
