@@ -6,8 +6,17 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
     setSearchTerm(e.target.value);
   }
 
+  function handleKeydown(e) {
+    if (e.keyCode === 13) {
+      handleSearchClick();
+    }
+  }
+  
   return (
-    <div className='flex items-center rounded-2xl h-26 mb-12 '>
+    <div 
+      className='flex items-center rounded-2xl h-26 mb-12 '
+      onKeyDown={handleKeydown}
+    >
       <input
         type='text'
         className='h-full border-gray border-solid border-y-2 border-l-2 rounded-l-2xl pl-10 text-gray text-md '
