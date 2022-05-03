@@ -71,7 +71,6 @@ function DropdownMenu() {
   const [ isOpen, setIsOpen ] = useState(false);
   const [ firstRender, setFirstRender ] = useState(true);
   const profile = AuthService.getProfile();
-  console.log(profile);
   const avatarUrl = formatAvatarUrl(profile.avatar, profile.firstname, profile.lastname);
 
   function handleClick() {
