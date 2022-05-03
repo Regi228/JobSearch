@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import Filters from '../../../components/Filters';
-import SearchBar from '../../../components/SearchBar';
 import ResultContainer from '../../../components/ResultContainer';
 import {
   candidateFilterObject,
@@ -40,12 +39,16 @@ export default function CompanyDashboard() {
   }
 
   function handleSearchChange(searchTerm) {
-    setDataObj({ ...dataObj, loading: true });
     setFilterObject({
       ...filterObject,
       'firstname': searchTerm
     });
   }
+
+  function handleSearchClick() {
+    setDataObj({ ...dataObj, loading: true });
+  }
+
   
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
@@ -56,15 +59,14 @@ export default function CompanyDashboard() {
       <div className={containerStyles}>
         {/* Filters */}
         <div className='w-full mb-10'>
-          <SearchBar 
-            searchTerm={filterObject.firstname}
-            setSearchTerm={handleSearchChange}
-            placeholder='Search by name...'
-            marginBottom='14' />
           <Filters 
             handleFilterChange={handleFilterChange}
+            marginBottom='16'
             filterObject={candidateFilterObject}
-            marginBottom='16' />
+            searchTerm={filterObject.title}
+            setSearchTerm={handleSearchChange}
+            handleSearchClick={handleSearchClick}
+          />
         </div>
         {/* Search Results */}
         <div className={containerStyles}>

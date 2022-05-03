@@ -1,35 +1,20 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import SearchBar from '../../../components/SearchBar';
 import Filters from '../../../components/Filters';
 import TabContainer from '../../../components/TabContainer';
 import ResultContainer from '../../../components/ResultContainer';
 import Stats from '../../../components/Stats';
 import { getCompanies, getJobs, getCandidates } from '../../../services/API';
 import {
+  candidateFilterObject,
   jobFilterObject,
   defaultJobFilterState,
   defaultCandidateFilterState,
   buildSearchFilters
 } from '../../../utils/filterObjects';
-import { candidateFilterObject } from '../../../utils/filterObjects';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
 
-function renderFilters( activeTab, handleFilterChange ) {
-  if ( activeTab === 'jobs' || activeTab === 'candidates' ) {
-    const filterObject = activeTab === 'jobs' ? jobFilterObject : candidateFilterObject;
-    return (
-      <Filters 
-        handleFilterChange={handleFilterChange}
-        marginBottom='10'
-        filterObject={filterObject}
-      />
-    )
-  } else {
-    return null;
-  }
-}
 export default function CoordinatorDashboard({ userType }) {
   const [dataObj, setDataObj] = useState({
     jobs: [],
@@ -97,6 +82,9 @@ export default function CoordinatorDashboard({ userType }) {
 
   function handleSearchChange(searchTerm) {
     setFilterObject({...filterObject, title: searchTerm});
+  }
+
+  function handleSearchClick() {
     setDataObj({ ...dataObj, loading: true });
   }
 
@@ -110,7 +98,12 @@ export default function CoordinatorDashboard({ userType }) {
   }
 
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
-
+  let filterTemplate = {};
+  if ( activeTab === 'jobs' ) {
+    filterTemplate = jobFilterObject;
+  } else if ( activeTab === 'candidates' ) {
+    filterTemplate = candidateFilterObject;
+  }
   return (
     <>
       <Stats 
@@ -123,13 +116,15 @@ export default function CoordinatorDashboard({ userType }) {
           activeTab={activeTab}
           setActiveTab={handleTabChange}
         />
-        <SearchBar 
+        {/* Filters */}
+        <Filters 
+          handleFilterChange={handleFilterChange}
+          marginBottom='10'
+          filterObject={filterTemplate}
           searchTerm={filterObject.title}
           setSearchTerm={handleSearchChange}
-          placeholder={`Search for ${activeTab}...`}
-          marginBottom='14' />
-        {/* Filters */}
-        { renderFilters( activeTab, handleFilterChange ) }
+          handleSearchClick={handleSearchClick}
+        />
       </div>
       <ResultContainer 
         key={dataObj}

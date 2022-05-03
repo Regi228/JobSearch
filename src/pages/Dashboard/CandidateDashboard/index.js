@@ -1,8 +1,6 @@
 import Stats from '../../../components/Stats';
-import { useEffect, useState, useCallback } from 'react';
-import debounce from 'lodash/debounce';
+import { useEffect, useState } from 'react';
 import Filters from '../../../components/Filters';
-import SearchBar from '../../../components/SearchBar';
 import TabContainer from '../../../components/TabContainer';
 import ResultContainer from '../../../components/ResultContainer';
 import { getCompanies, getJobs } from '../../../services/API';
@@ -51,33 +49,10 @@ export default function CandidateDashboard() {
       ...filterObject,
       title: searchTerm
     })
-    setDataObj({ ...dataObj, loading: true });
-    debounceSearchTermFunction( searchTerm );
   }
 
-  /* Debounce functions will wait until user stops typing to send API call */
-  const debounceSearchTermFunction = useCallback(
-    debounce( handleDebounce, 300 ),
-    [activeTab]
-  );
-
-  async function handleDebounce( searchTerm ) {
-    if ( activeTab === 'jobs' ) {
-      const searchFilters = buildSearchFilters({...filterObject, title: searchTerm});
-      const jobsFromAPI = await getJobs( searchFilters );
-      return setDataObj({
-        jobs: jobsFromAPI || [],
-        companies: [],
-        loading: false
-      });
-    } else {
-      const companiesFromAPI = await getCompanies( searchTerm );
-      return setDataObj({
-        jobs: [],
-        companies: companiesFromAPI || [],
-        loading: false
-      });
-    }
+  function handleSearchClick() {
+    setDataObj({ ...dataObj, loading: true });
   }
 
   function handleFilterChange(filterType, choice) {
@@ -98,7 +73,10 @@ export default function CandidateDashboard() {
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
   const h2Styles = headerStyles + 'mb-16';
-
+  let filterTemplate = {};
+  if ( activeTab === 'jobs' ) {
+    filterTemplate = jobFilterObject;
+  }
   return (
     <>
       <Stats headerStyles={headerStyles} />
@@ -110,13 +88,15 @@ export default function CandidateDashboard() {
             activeTab={activeTab}
             setActiveTab={handleTabChange}
           />
-          <SearchBar 
+          {/* Filters */}
+          <Filters 
+            handleFilterChange={handleFilterChange}
+            marginBottom='10'
+            filterObject={filterTemplate}
             searchTerm={filterObject.title}
             setSearchTerm={handleSearchChange}
-            placeholder={`Search for ${activeTab}...`}
-            marginBottom='14' />
-          {/* Filters */}
-          { renderFilters( activeTab, handleFilterChange ) }
+            handleSearchClick={handleSearchClick}
+          />
         </div>
         {/* Search Results */}
         <ResultContainer 
@@ -127,18 +107,4 @@ export default function CandidateDashboard() {
       </div>
     </>
   )
-}
-
-function renderFilters( activeTab, handleFilterChange ) {
-  if ( activeTab === 'jobs' ) {
-    return (
-      <Filters 
-        filterObject={jobFilterObject}
-        handleFilterChange={handleFilterChange}
-        marginBottom='10'
-      />
-    )
-  } else {
-    return null;
-  }
 }
