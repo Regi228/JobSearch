@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { BsChevronDown } from 'react-icons/bs';
+import downChevron from '../../assets/images/chevron-down-gray.svg';
 import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../FilterDropdown';
@@ -27,14 +27,13 @@ function Filter({ filterType, choices, handleFilterChange }) {
     listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown);
   }, [showDropdown]);
 
-  const dropdownBorder = showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl' : ' border-2 rounded-2xl';
-  const filterWidth = filterType === 'Location' ? ' w-72' : ' w-56';
-  const filterStyles = 'flex items-center pl-4 h-20 border-lightGray cursor-pointer' + dropdownBorder + filterWidth;
+  const dropdownBorder = showDropdown ? ' border-2 rounded-t-lg' : ' border-2 rounded-lg';
+  const filterStyles = 'flex justify-between items-center pl-10 pr-3 h-18 border-gray bg-white cursor-pointer w-88 ' + dropdownBorder;
 
   return (
     <div
       ref={menuRef}
-      className='relative mb-4 ml-10'>
+      className='relative mb-4 mr-18'>
       <div
         id='title-wrapper'
         onClick={handleContainerClick}
@@ -46,7 +45,13 @@ function Filter({ filterType, choices, handleFilterChange }) {
           />}
         <p
           id='title'
-          className='font-spaceGrotesk font-bold text-md text-medGray'>{ selected }</p>
+          className='font-bold text-md text-lightGray'>{ selected }</p>
+        <img
+          src={downChevron}
+          alt='open'
+          className='w-6 h-4'
+        />
+
       </div>
       { renderDropdown( showDropdown, choices, handleChoiceClick ) }
     </div>
@@ -63,18 +68,15 @@ Filter.propTypes = {
 }
 
 export default function Filters({ handleFilterChange, filterObject, marginBottom }) {
-  let containerStyles = 'flex flex-col vw-768:flex-row justify-between w-full max-w-400 ';
+  let containerStyles = 'w-full max-w-400 ';
   if ( marginBottom ) {
     containerStyles += `mb-${marginBottom} `;
   }
 
   return (
     <div className={ containerStyles }>
-      <div className='flex justify-between items-start pr-6 vw-768:pr-0'>
-        <h5 className='font-bold text-xl mb-8 mt-2'>Filters:</h5>
-        <BsChevronDown className='vw-768:hidden' />
-      </div>
-      <div className='flex flex-wrap'>
+      <h4 className='font-bold text-slateGray text-h4 mb-8 mt-2'>Filter</h4>
+      <div className='flex flex-wrap bg-smokeGray pt-10 pb-6 px-14'>
         { renderFilters(filterObject, handleFilterChange) }
       </div>
     </div>
@@ -109,7 +111,6 @@ function renderDropdown( showDropdown, choices, handleChoiceClick ) {
 
   const additionalStyles = {
     color: 'lightGray ',
-    textColor: 'medGray ',
   }
 
   return (
