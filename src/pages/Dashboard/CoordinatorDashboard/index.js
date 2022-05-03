@@ -16,7 +16,7 @@ import { candidateFilterObject } from '../../../utils/filterObjects';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
 
-function renderFilters( activeTab, handleFilterChange ) {
+function renderFilters( activeTab, handleFilterChange, searchTerm, setSearchTerm ) {
   if ( activeTab === 'jobs' || activeTab === 'candidates' ) {
     const filterObject = activeTab === 'jobs' ? jobFilterObject : candidateFilterObject;
     return (
@@ -24,6 +24,8 @@ function renderFilters( activeTab, handleFilterChange ) {
         handleFilterChange={handleFilterChange}
         marginBottom='10'
         filterObject={filterObject}
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
       />
     )
   } else {
@@ -129,7 +131,7 @@ export default function CoordinatorDashboard({ userType }) {
           placeholder={`Search for ${activeTab}...`}
           marginBottom='14' />
         {/* Filters */}
-        { renderFilters( activeTab, handleFilterChange ) }
+        { renderFilters( activeTab, handleFilterChange, filterObject.title, handleSearchChange ) }
       </div>
       <ResultContainer 
         key={dataObj}
