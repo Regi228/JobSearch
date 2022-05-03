@@ -45,7 +45,7 @@ export default function Filter({ filterType, choices, handleFilterChange }) {
           />}
         <p
           id='title'
-          className='font-bold text-md text-lightGray'>{ selected }</p>
+          className='text-md text-gray'>{ selected }</p>
         <img
           src={downChevron}
           alt='open'

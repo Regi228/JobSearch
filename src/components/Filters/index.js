@@ -11,9 +11,11 @@ export default function Filters({ handleFilterChange, filterObject, searchTerm, 
   return (
     <div className={ containerStyles }>
       <h4 className='font-bold text-slateGray text-h4 mb-8 mt-2'>Filter</h4>
-      <div className='flex flex-wrap bg-smokeGray pt-10 pb-6 px-14'>
-        { renderSearchBar(filterObject, handleFilterChange) }
-        { renderFilters(filterObject, handleFilterChange) }
+      <div className='bg-smokeGray pt-10 pb-6 px-14'>
+        { renderSearchBar(searchTerm, setSearchTerm) }
+        <div className='flex flex-wrap'>
+          { renderFilters(filterObject, handleFilterChange) }
+        </div>
       </div>
     </div>
   )
@@ -22,10 +24,20 @@ export default function Filters({ handleFilterChange, filterObject, searchTerm, 
 Filters.propTypes = {
   handleFilterChange: PropTypes.func.isRequired,
   marginBottom: PropTypes.string,
-  filterObject: PropTypes.object.isRequired // Shape changes significantly
+  filterObject: PropTypes.object.isRequired, // Shape changes significantly
+  searchTerm: PropTypes.string,
+  setSearchTerm: PropTypes.func,
 }
 
-function renderSearchBar(filterObject, handleFilterChange) {
+function renderSearchBar(searchTerm, setSearchTerm) {
+  if ( setSearchTerm ) { // if provided a function, render search bar
+    return (
+      <FilterSearch
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+      />
+    )
+  }
 }
 
 function renderFilters(filterObject, handleFilterChange) {
