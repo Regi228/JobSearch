@@ -8,10 +8,14 @@ export default function Filters({ handleFilterChange, filterObject, searchTerm, 
     containerStyles += `mb-${marginBottom} `;
   }
 
+  let filterContainerStyles = 'bg-smokeGray pt-10 px-14 ';
+  if ( Object.keys(filterObject).length > 0 ) {
+    filterContainerStyles += 'pb-6 ';
+  }
   return (
     <div className={ containerStyles }>
       <h4 className='font-bold text-slateGray text-h4 mb-8 mt-2'>Filter</h4>
-      <div className='bg-smokeGray pt-10 pb-6 px-14'>
+      <div className={ filterContainerStyles }>
         { renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) }
         <div className='flex flex-wrap'>
           { renderFilters(filterObject, handleFilterChange) }
