@@ -111,6 +111,7 @@ function renderDropdown( showDropdown, choices, handleChoiceClick ) {
 
   const additionalStyles = {
     color: 'lightGray ',
+    textColor: 'slateGray',
   }
 
   return (
