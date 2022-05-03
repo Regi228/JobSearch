@@ -9,7 +9,7 @@ export default function Filters({ handleFilterChange, filterObject, searchTerm, 
   }
 
   let filterContainerStyles = 'bg-smokeGray pt-10 px-14 ';
-  if ( Object.keys(filterObject).length > 0 ) {
+  if ( filterObject && Object.keys(filterObject).length > 0 ) {
     filterContainerStyles += 'pb-6 ';
   }
   return (
@@ -26,9 +26,9 @@ export default function Filters({ handleFilterChange, filterObject, searchTerm, 
 }
 
 Filters.propTypes = {
-  handleFilterChange: PropTypes.func.isRequired,
+  handleFilterChange: PropTypes.func,
   marginBottom: PropTypes.string,
-  filterObject: PropTypes.object.isRequired, // Shape changes significantly
+  filterObject: PropTypes.object, // Shape changes significantly
   searchTerm: PropTypes.string,
   setSearchTerm: PropTypes.func,
   handleSearchClick: PropTypes.func,
@@ -47,6 +47,10 @@ function renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) {
 }
 
 function renderFilters(filterObject, handleFilterChange) {
+  if ( !filterObject ) {
+    return null;
+  }
+  
   return Object.entries(filterObject).map(([key, value]) => {
     const filterType = key;
     const choices = value;

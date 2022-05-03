@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import {  Navigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
-import SearchBar from '../../components/SearchBar';
 import AddEntityButton from '../../components/AddEntityButton';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
@@ -14,7 +13,6 @@ import { getCandidates } from '../../services/API';
 import AuthService from '../../services/auth';
 import * as ROUTES from '../../routes';
 
-const PLACE_HOLDER = 'Search Candidates...';
 const ENTITY = 'Candidate';
 const RESULT_CONTAINER_TYPE = 'candidate';
 
@@ -43,11 +41,14 @@ export default function Candidates() {
   }, [dataObj.loading]);
 
   function handleSearchChange(searchTerm) {
-    setDataObj({ ...dataObj, loading: true });
     setFilterObject({
       ...filterObject,
       'firstname': searchTerm
     });
+  }
+
+  function handleSearchClick() {
+    setDataObj({ ...dataObj, loading: true });
   }
 
   async function handleFilterChange(filterType, choice) {
@@ -62,21 +63,21 @@ export default function Candidates() {
 
   return (
     <section className='mr-20'>
-      <DashboardHeader headerText='Candidates' />
-      <div className='flex justify-between items-center mt-16 mb-30'>
-        <SearchBar 
-          searchTerm={dataObj.firstname}
-          setSearchTerm={handleSearchChange}
-          placeholder={ PLACE_HOLDER }
-          additionalStyles='mr-14 mt-2' />
+      <div className='flex justify-between items-center my-16'>
+        <DashboardHeader headerText='Candidates' />
         <AddEntityButton 
           entity={ ENTITY }
-          route={ROUTES.addCandidate}
+          route={ROUTES.addUser}
         />
       </div>
-      <Filters
+      <Filters 
         handleFilterChange={handleFilterChange}
-        filterObject={candidateFilterObject} />
+        filterObject={candidateFilterObject}
+        searchTerm={filterObject.firstname}
+        setSearchTerm={handleSearchChange}
+        handleSearchClick={handleSearchClick}
+        marginBottom='10'
+      />
       <ResultContainer
         results={dataObj.candidates}
         loading={dataObj.loading}
