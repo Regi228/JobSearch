@@ -42,6 +42,7 @@ module.exports = {
         blue: '#176AB9',
         darkBlue: '#001B3C',
         green: '#5CCC6E',
+        buttonGreen: '#62CA71',
         statGreen: '#2EA248',
         darkGreen: '#008000',
         smokeGray: '#DDDDDD',
