@@ -2,13 +2,12 @@ import officeImg from './assets/tulsa-14.webp';
 import ExploreSearch from '../../components/ExploreSearch';
 import { Link } from 'react-router-dom';
 import * as ROUTES from '../../routes';
+import { MdLocationOn } from 'react-icons/md';
 
 // Styles
-const heroStyles = 'h-100 vw-480:h-110 vw-768:h-120 vw-1024:h-180 vw-1280:h-230 relative -z-10 bg-cover ';
+const heroStyles = 'flex flex-col items-center h-100 vw-480:h-110 vw-768:h-120 vw-1024:h-180 vw-1280:h-230 relative -mt-18 z-10 bg-cover bg-center bg-explore-tulsa ';
 const heroMainBlockStyles = 'h-15 w-105 vw-480:h-22 vw-480:w-160 vw-768:h-30 vw-768:w-210 vw-1024:h-45 vw-1024:w-315 vw-1280:h-60 vw-1280:w-420 bg-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
 const heroMainTextStyles = 'font-spaceGrotesk text-white text-center font-bold text-xs vw-480:text-md vw-768:text-xl vw-1024:text-h4 vw-1280:text-h1 w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
-const heroSubBlockStyles = 'bg-white h-10 w-80 vw-480:h-15 vw-480:w-100 vw-768:h-20 vw-768:w-120 vw-1024:h-30 vw-1024:w-180 vw-1280:h-40 vw-1280:w-240 absolute left-40% ';
-const heroSubTextStyles = 'font-spaceGrotesk text-blue text-center font-bold text-xs vw-480:text-sm vw-1024:text-xl vw-1280:text-h4 w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
 const talentTextStyles = 'font-semibold text-sm vw-400:text-md vw-768:text-xl ';
 const bigBlueBoxStyles = 'flex flex-col justify-between items-start w-80% vw-768:w-46% h-110 vw-768:h-90 vw-900:h-110 vw-1280:h-116 mb-22 px-22 py-12 bg-blue ';
 const bbbHeaderStyles = 'text-xl vw-900:text-h4 font-bold ';
@@ -19,17 +18,18 @@ export default function LandingPage() {
   return (
     <main className='bg-white'>
       {/* Hero image */}
-      <section className={heroStyles + 'bg-tulsa-3'}>
-        <div className={heroMainBlockStyles}>
-          <span className={heroMainTextStyles}>
-            Connecting People To Opportunity.
-          </span>
+      <section className={heroStyles}>
+        <div className='flex items-center mt-60'>
+          <MdLocationOn className='fill-white h-10 w-9 mr-1' />
+          <span className='text-white text-ml'>Tulsa, OK</span>
         </div>
-        <div className={heroSubBlockStyles + 'vw-480:left-52% top-55% vw-1024:top-57% vw-1280:top-59%'}>
-          <span className={heroSubTextStyles}>
-            Find Your Next Adventure
-          </span>
-        </div>
+        <p className='text-white font-spaceGrotesk font-semibold text-[72px]'>{'Find a Career You\'ll Love'}</p>
+        <Link
+          to={ROUTES.signup}
+          className='flex items-center justify-center h-24 bg-buttonLightBlue mt-8 px-16 rounded-lg'
+        >
+          <span className='text-white text-ml'>Join the InTulsa Talent Network</span>
+        </Link>
       </section>
       {/* About Our Talent Network */}
       <section className='flex flex-col vw-1280:flex-row justify-evenly items-center mx-auto mt-44 vw-1280:px-0'>

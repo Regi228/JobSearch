@@ -37,6 +37,7 @@ module.exports = {
         statRed: '#DE5454',
         'blue-bg': '#E7F0F8',
         cyan: '#30BFD4',
+        buttonLightBlue: '#00CADB',
         lightBlue: '#0097CA',
         'blue70%': '#216bb2b3',
         blue: '#176AB9',
@@ -59,7 +60,7 @@ module.exports = {
       backgroundImage: {
         'tulsa-3': 'url(\'./assets/images/tulsa-3.webp\')',
         'tulsa-3-vert': 'url(\'./assets/images/tulsa-3-vert.webp\')',
-        'explore-tulsa': 'url(\'./assets/images/explore-tulsa.webp\')',
+        'explore-tulsa': 'url(\'./assets/images/Tulsa-skyline.jpg\')',
       },
       spacing: {
         '3.5%': '3.5%',
