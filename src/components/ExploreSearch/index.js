@@ -47,20 +47,42 @@ export default function ExploreSearch() {
         placeholder='Job title or keywords'
         width='w-140'
       />
-      <AccessibleDropdown
-        type='single-select'
-        name='onSite'
-        choices={filterObject.onSite}
-        currentChosen={filterState.onSite}
-        onChange={handleFilterChange}
-        stylesObject={{
-          baseStyles: 'bg-white text-gray tracking-wide border-gray border-2 border-solid rounded-l-2xl pl-10 pr-6 ',
-          inputHeight: 'h-18 ',
-          inputWidth: 'w-80 ',
-          marginBottom: 'mb-0 ',
-        }}
-        dropdownArrow={true}
-      />
+      <div className='flex items-center mt-10'>
+        <AccessibleDropdown
+          type='single-select'
+          name='onSite'
+          choices={filterObject.onSite}
+          currentChosen={filterState.onSite}
+          onChange={handleFilterChange}
+          stylesObject={{
+            baseStyles: 'bg-white text-gray tracking-wide border-gray border-2 border-solid rounded-l-2xl pl-10 pr-6 ',
+            inputHeight: 'h-18 ',
+            inputWidth: 'w-80 ',
+            marginBottom: 'mb-0 ',
+          }}
+          dropdownArrow={true}
+        />
+        <AccessibleDropdown
+          type='single-select'
+          name='onSite'
+          choices={filterObject.onSite}
+          currentChosen={filterState.onSite}
+          onChange={handleFilterChange}
+          stylesObject={{
+            baseStyles: 'bg-white text-gray tracking-wide border-gray border-y-2 border-solid pl-10 pr-6 ',
+            inputHeight: 'h-18 ',
+            inputWidth: 'w-92 ',
+            marginBottom: 'mb-0 ',
+          }}
+          dropdownArrow={true}
+        />
+        <button 
+          className='h-17 bg-buttonGreen text-white text-md px-7 rounded-r-xl'
+          onClick={handleSearchClick}
+        >
+          Show me
+        </button>
+      </div>
     </div>
   )
 }

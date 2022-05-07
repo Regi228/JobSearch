@@ -31,7 +31,7 @@ export default function AccessibleDropdown(props) {
     }
   }
 
-  let containerStyles = 'relative ' + stylesObject.height + stylesObject.width;
+  let containerStyles = 'relative ';
   containerStyles += stylesObject.marginBottom ? stylesObject.marginBottom : 'mb-16 ';
   let buttonStyles = buildButtonStyles(stylesObject, currentChosen, type);
   
@@ -46,9 +46,7 @@ export default function AccessibleDropdown(props) {
         <span>{ buttonText(name, placeholder, currentChosen) }</span>
         { renderDropdownArrow(dropdownArrow) }
       </Button>
-      <Menu 
-        className='MyMenuButton-menu'
-      >
+      <Menu>
         <ul 
           name={ name }
           className='absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue font-bold px-10 py-8 z-10 shadow-resultCardShadow'
@@ -75,7 +73,12 @@ AccessibleDropdown.propTypes = {
     PropTypes.string,
     PropTypes.arrayOf(PropTypes.string)
   ]),
-  stylesObject: PropTypes.object.isRequired,
+  stylesObject: PropTypes.shape({
+    baseStyles: PropTypes.string,
+    inputHeight: PropTypes.string,
+    inputWidth: PropTypes.string,
+    marginBottom: PropTypes.string,
+  }).isRequired,
   dropdownArrow: PropTypes.bool,
 }
 
