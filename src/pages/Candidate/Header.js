@@ -129,6 +129,6 @@ function renderEditIcon(candidateData, setEditMode) {
     return null;
   }
   return <FiEdit 
-    className='h-20 w-20 ml-4 stroke-blue cursor-pointer'
+    className='h-20 w-20 ml-4 stroke-royalBlue cursor-pointer'
     onClick={handleClick} />
 }

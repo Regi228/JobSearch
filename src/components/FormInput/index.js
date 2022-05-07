@@ -4,9 +4,9 @@ import FileInput from './FileInput';
 import AccessibleDropdown from '../AccessibleDropdown';
 import TypeaheadDropdown from './TypeaheadDropdown';
 
-const inputStyles = 'placeholder-blue text-sm font-bold w-full py-2 pl-2 vw-640:pl-6 mb-16 border-3 border-solid ';
+const inputStyles = 'placeholder-royalBlue text-sm font-bold w-full py-2 pl-2 vw-640:pl-6 mb-16 border-3 border-solid ';
 const inputHeight = 'h-20 '; // Separated from other styles to easily read and manipulate for dropdowns
-const regularBorder = 'border-blue ';
+const regularBorder = 'border-royalBlue ';
 const errorBorder = 'border-rose-500 ';
 export default function FormInput(props) {
   const {

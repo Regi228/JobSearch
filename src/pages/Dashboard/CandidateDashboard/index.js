@@ -71,7 +71,7 @@ export default function CandidateDashboard() {
   }
   
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
-  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
+  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-royalBlue ';
   const h2Styles = headerStyles + 'mb-16';
   let filterTemplate = {};
   if ( activeTab === 'jobs' ) {

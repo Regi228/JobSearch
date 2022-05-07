@@ -55,9 +55,9 @@ function DesktopNavBarLayout() {
       </Link>
       {/* Nav Menu */}
       <div className='flex items-center font-spaceGrotesk'>
-        <ImSearch className='fill-blue h-9 w-9 mx-6 cursor-pointer' />
+        <ImSearch className='fill-royalBlue h-9 w-9 mx-6 cursor-pointer' />
         <div className='relative mx-6 cursor-pointer'>
-          <FaRegBell className='fill-blue h-10 w-10' />
+          <FaRegBell className='fill-royalBlue h-10 w-10' />
           { renderActiveAlertsDot() }
         </div>
         {/* Dropdown Menu */}
@@ -89,7 +89,7 @@ function DropdownMenu() {
   return (
     <div className='relative ml-6 mr-10'>
       <div 
-        className='flex items-center h-24 bg-blue-bg rounded-md pl-6 cursor-pointer'
+        className='flex items-center h-24 bg-royalBlue-bg rounded-md pl-6 cursor-pointer'
         onClick={handleClick}
       >
         <img
@@ -97,7 +97,7 @@ function DropdownMenu() {
           alt='avatar'
           className='h-16 w-16 rounded-full'
         />
-        <span className='text-lg text-blue ml-7'>{ profile.firstname || 'Firstname' /* Remove conditional when backend returns firstname in JWT */ }</span>
+        <span className='text-lg text-royalBlue ml-7'>{ profile.firstname || 'Firstname' /* Remove conditional when backend returns firstname in JWT */ }</span>
         <img
           src={chevronDownBlue}
           alt='chevron'
@@ -117,7 +117,7 @@ function DropdownContent({ isOpen }) {
   return (
     <div className='absolute top-full left-0'>
       <Link 
-        className='hover:bg-blue hover:text-white cursor-pointer'
+        className='hover:bg-royalBlue hover:text-white cursor-pointer'
         to={ROUTES.logout}
       >
         Logout

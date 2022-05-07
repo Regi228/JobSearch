@@ -42,7 +42,7 @@ function JobResult({ job }) {
     >
       <CareerIcon className='h-20 w-20 ml-2 mr-6 fill-black70%' />
       <div className='flex flex-col font-bold'>
-        <p className='font-spaceGrotesk text-blue text-md'>{ job.title }</p>
+        <p className='font-spaceGrotesk text-royalBlue text-md'>{ job.title }</p>
         <p className='font-spaceGrotesk text-blue70% text-sm'>{ '{Company Name}' }</p>
       </div>
     </Link>

@@ -7,7 +7,7 @@ import facebookIcon from './assets/facebook-circle.svg';
 import instagramIcon from './assets/instagram-circle.svg';
 import youtubeIcon from './assets/youtube-circle.svg';
 
-const linkStyles = 'hover:text-blue mt-3 ';
+const linkStyles = 'hover:text-royalBlue mt-3 ';
 const linkColor = 'text-slateGray ';
 const hoverTranslate = 'hover:-translate-y-1 ';
 const socialLinkMargin = 'mr-16 ';
@@ -39,7 +39,7 @@ export default function Footer() {
           <a
             href={ROUTES.mailToIntulsa}
             target='_blank'
-            className='text-cyan hover:underline hover:text-blue hover:decoration-blue'
+            className='text-cyan hover:underline hover:text-royalBlue hover:decoration-royalBlue'
             rel="noreferrer">
             info@intulsa.com
           </a>
@@ -52,7 +52,7 @@ export default function Footer() {
               <Link
                 to={ROUTES.root}
                 aria-current='page'
-                className={linkStyles + 'font-bold text-blue'}>HOME</Link>
+                className={linkStyles + 'font-bold text-royalBlue'}>HOME</Link>
               <Link
                 to={ROUTES.careerSeekers}
                 className={linkStyles + linkColor}>Career Seekers</Link>
@@ -184,13 +184,13 @@ export default function Footer() {
           <span>© 2022 Talent inTulsa initiatives, LLC. All rights reserved | </span>
           <a
             href={ROUTES.privacyPolicy}
-            className='text-blue hover:underline'>
+            className='text-royalBlue hover:underline'>
               Privacy Policy
           </a>
           <span> | </span>
           <a
             href={ROUTES.termsOfService}
-            className='text-blue hover:underline'>
+            className='text-royalBlue hover:underline'>
               Terms of Service
           </a>
         </div>

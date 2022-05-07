@@ -44,7 +44,7 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
 
   let baseChoiceStyles = 'w-full h-30 flex items-center cursor-pointer border-b border-solid border-smokeGray ';
   const selectedChoice = choice === selected;
-  let selectedClass = ' bg-blue text-white ';
+  let selectedClass = ' bg-royalBlue text-white ';
   if (index === 0) selectedClass += ' rounded-t-2xl '; // round top card if selected
   if (index === choicesLength - 1) {
     selectedClass += ' rounded-b-2xl border-t border-solid border-gray'; // round bottom card if selected
@@ -57,9 +57,9 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   if ( selectedChoice ) {
     iconStyles += strokeIcons.includes(choice) ? 'stroke-white' : 'fill-white';
   } else {
-    iconStyles += strokeIcons.includes(choice) ? 'stroke-blue' : 'fill-blue';
+    iconStyles += strokeIcons.includes(choice) ? 'stroke-royalBlue' : 'fill-royalBlue';
   }
-  const choiceTextStyles = 'text-xl mr-9 ' + (selectedChoice ? 'text-white' : 'text-blue');
+  const choiceTextStyles = 'text-xl mr-9 ' + (selectedChoice ? 'text-white' : 'text-royalBlue');
   return (
     <Link 
       to={choiceLink}

@@ -21,14 +21,14 @@ function renderActiveIcon(choice, currentChosen) {
 function renderHorizontalRule(index, arrayLength) {
   if (index !== arrayLength - 1) {
     return (
-      <hr className='border-blue border-1.5 border-solid my-4' />
+      <hr className='border-royalBlue border-1.5 border-solid my-4' />
     )
   }
 }
 
 function renderChoices(choices, currentChosen, isOpen, handleClick) {
 
-  const rootClass = 'absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue px-12 py-12 z-10 shadow-resultCardShadow';
+  const rootClass = 'absolute top-full w-full max-h-140 overflow-y-auto bg-white text-royalBlue px-12 py-12 z-10 shadow-resultCardShadow';
 
   if (!isOpen) {
     return null
@@ -113,7 +113,7 @@ export default function Dropdown(props) {
       className={containerStyles}
     >
       <div
-        className={baseStyles + inputHeight + 'text-blue mb-0 flex items-center cursor-pointer'}
+        className={baseStyles + inputHeight + 'text-royalBlue mb-0 flex items-center cursor-pointer'}
         onClick={() => setIsOpen(isOpen => !isOpen)}
       >
         { renderValue(type, name, currentChosen, placeholder) }

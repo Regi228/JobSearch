@@ -139,7 +139,7 @@ function renderApplyIcon(role, setModalOpen) {
   if (role === 'candidate') {
     return (
       <button 
-        className='flex items-center justify-evenly h-20 w-45 px-3 bg-blue rounded-2xl'
+        className='flex items-center justify-evenly h-20 w-45 px-3 bg-royalBlue rounded-2xl'
         onClick={openModal}
       >
         <span className='text-white text-lg font-bold'>Apply</span>

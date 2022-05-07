@@ -59,7 +59,7 @@ function renderChosen(skills, onChange) {
             handleClick={handleClick}
           />
         )
-      }) : <p className='text-blue text-md'>No skills selected</p>}
+      }) : <p className='text-royalBlue text-md'>No skills selected</p>}
     </div>
   )
 }
