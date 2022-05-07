@@ -141,7 +141,7 @@ export default function RegistrationForm() {
   const containerStyles = addType === 'candidate' ? userRegisterStyles : addCandidateStyles;
   const midpointFlex = addType === 'candidate' ? '' : 'vw-900:flex justify-evenly';
   const flexWidth = addType === 'candidate' ? 'w-full' : 'vw-900:w-1/3';
-  const buttonBaseStyles = 'h-20 bg-blue text-center text-white my-4 ';
+  const buttonBaseStyles = 'h-20 bg-royalBlue text-center text-white my-4 ';
   const buttonStyles = buttonBaseStyles + (addType === 'candidate' ? 'w-full ' : 'w-100 ');
 
   return (
@@ -205,7 +205,7 @@ export default function RegistrationForm() {
                 isActive={true}
                 handleClick={() => handleChange('skills', formObj.skills.filter(s => s !== skill))}
               />
-            ) : <p className='text-blue text-md'>No skills selected</p>}
+            ) : <p className='text-royalBlue text-md'>No skills selected</p>}
           </div>
         </div>
         <div className={flexWidth}>

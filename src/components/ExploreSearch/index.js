@@ -36,7 +36,7 @@ export default function ExploreSearch() {
   }
 
   return (
-    <div className=' absolute -bottom-76 h-144 flex flex-col items-center w-380 bg-gradient-to-b from-blue to-lightBlue rounded-2xl'>
+    <div className=' absolute -bottom-76 h-144 flex flex-col items-center w-380 bg-gradient-to-b from-royalBlue to-blue rounded-2xl'>
       <h5 className='text-[3rem] text-white font-spaceGrotesk font-semibold text-center mt-18 mb-16'>
         {'Search from {2500} Opportunities from {350} Companies'}
       </h5>
@@ -77,7 +77,7 @@ export default function ExploreSearch() {
           dropdownArrow={true}
         />
         <button 
-          className='h-17 bg-buttonGreen text-white text-md px-7 rounded-r-xl'
+          className='h-17 bg-searchGreen text-white text-md px-7 rounded-r-xl'
           onClick={handleSearchClick}
         >
           Show me

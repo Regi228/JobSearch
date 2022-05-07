@@ -40,7 +40,7 @@ export default function Stats({ headerStyles, userType }) {
   }, [timeframe])
 
   return (
-    <div className='mb-20 vw-640:mb-30 w-full bg-lightBlue rounded-2xl pt-14 px-12 pb-11'>
+    <div className='mb-20 vw-640:mb-30 w-full bg-blue rounded-2xl pt-14 px-12 pb-11'>
       <div className='flex justify-between items-center mb-16'>
         <h2 className={headerStyles + ' text-white text-h4'}> Quick Stats</h2>
         <div 
@@ -80,11 +80,11 @@ function StatCard({ stat, value }) {
 
   let numberStyles = 'text-h2 font-bold font-spaceGrotesk leading-tight';
   if (deviationPercentage > 0) {
-    numberStyles += ' text-statGreen';
+    numberStyles += ' text-successGreen';
   } else if (deviationPercentage === 0) {
     numberStyles += ' text-gray';
   } else {
-    numberStyles += ' text-statRed';
+    numberStyles += ' text-errorRed';
   }
   return (
     <div 
@@ -120,8 +120,8 @@ function renderStyledDeviation(deviationPercentage) {
   const textStyles = 'font-spaceGrotesk text-md mr-2 ';
   if ( deviationPercentage > 0 ) {
     return (<>
-      <BsArrowUpSquare className='w-6 h-6 mr-2 fill-statGreen' />
-      <p className={textStyles + 'text-statGreen'}>{Math.abs(deviationPercentage)}%</p>
+      <BsArrowUpSquare className='w-6 h-6 mr-2 fill-successGreen' />
+      <p className={textStyles + 'text-successGreen'}>{Math.abs(deviationPercentage)}%</p>
     </>)
   } else if ( deviationPercentage === 0 ) {
     return (<>
@@ -129,8 +129,8 @@ function renderStyledDeviation(deviationPercentage) {
     </>)
   } else {
     return (<>
-      <BsArrowDownSquare className='w-6 h-6 mr-2 fill-statRed' />
-      <p className={textStyles + 'text-statRed'}>{Math.abs(deviationPercentage)}%</p>
+      <BsArrowDownSquare className='w-6 h-6 mr-2 fill-errorRed' />
+      <p className={textStyles + 'text-errorRed'}>{Math.abs(deviationPercentage)}%</p>
     </>)
   }
 }

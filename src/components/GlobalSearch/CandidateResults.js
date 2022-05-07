@@ -48,7 +48,7 @@ function CandidateResult({ candidate }) {
     >
       <CandidateIcon className='h-20 w-20 ml-2 mr-6 fill-black70%' />
       <div className='flex flex-col font-bold'>
-        <p className='font-spaceGrotesk text-blue text-md'>{ candidateName }</p>
+        <p className='font-spaceGrotesk text-royalBlue text-md'>{ candidateName }</p>
         <p className='font-spaceGrotesk text-blue70% text-sm'>{ occupationString }</p>
       </div>
     </Link>

@@ -68,7 +68,7 @@ function renderMessage(historyObj) {
         {messageSplit[0]}
         <Link 
           to={`/careers/${historyObj.careerId}`}
-          className='text-blue font-bold underline'
+          className='text-royalBlue font-bold underline'
         >
           {historyObj.careerName}
         </Link>
@@ -83,7 +83,7 @@ function renderMessage(historyObj) {
 export default function HistoryItem({ historyObj }) {
   return (
     <article className='mb-10'>
-      <p className='text-md text-blue font-bold'>{ formatDateString(historyObj.createdAt) }</p>
+      <p className='text-md text-royalBlue font-bold'>{ formatDateString(historyObj.createdAt) }</p>
       { renderMessage(historyObj) }
     </article>
   )

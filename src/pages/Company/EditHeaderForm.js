@@ -57,7 +57,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
         {/* First Name */}
         <div className='mb-6'>
           <label 
-            className='text-h6 text-blue w-full'
+            className='text-h6 text-royalBlue w-full'
             htmlFor='name'>
           Name
           </label>
@@ -72,7 +72,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
         {/* Last Name */}
         <div className='mb-6'>
           <label 
-            className='text-h6 text-blue w-full'
+            className='text-h6 text-royalBlue w-full'
             htmlFor='lastname'>
           Last Name
           </label>
@@ -87,7 +87,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
         {/* Occupation */}
         <div className='mb-6'>
           <label 
-            className='text-h6 text-blue w-full'
+            className='text-h6 text-royalBlue w-full'
             htmlFor='occupation'>
           Occupation
           </label>
@@ -102,7 +102,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
         {/* Company */}
         <div className='mb-6'>
           <label 
-            className='text-h6 text-blue w-full'
+            className='text-h6 text-royalBlue w-full'
             htmlFor='companyName'>
           Company
           </label>
@@ -118,13 +118,13 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
         <div className='mb-10'>
           <div className='flex items-center'>
             <MdLocationOn
-              className={iconStyles + 'fill-blue'} />
-            <h2 className='text-h6 text-blue'>Location</h2>
+              className={iconStyles + 'fill-royalBlue'} />
+            <h2 className='text-h6 text-royalBlue'>Location</h2>
           </div>
           <div className='flex flex-col'>
             <div className='flex justify-between mb-4'>
               <label 
-                className='text-h6 text-blue w-full'
+                className='text-h6 text-royalBlue w-full'
                 htmlFor='address1'>
               Address 1:
               </label>
@@ -138,7 +138,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             </div>
             <div className='flex justify-between mb-4'>
               <label 
-                className='text-h6 text-blue w-full'
+                className='text-h6 text-royalBlue w-full'
                 htmlFor='address2'>
               Address 2:
               </label>
@@ -152,7 +152,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             </div>
             <div className='flex justify-between mb-4'>
               <label 
-                className='text-h6 text-blue w-full'
+                className='text-h6 text-royalBlue w-full'
                 htmlFor='city'>
               City:
               </label>
@@ -166,7 +166,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             </div>
             <div className='flex justify-between mb-4'>
               <label 
-                className='text-h6 text-blue w-full'
+                className='text-h6 text-royalBlue w-full'
                 htmlFor='state'>
               State:
               </label>
@@ -180,7 +180,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
             </div>
             <div className='flex justify-between mb-4'>
               <label 
-                className='text-h6 text-blue w-full'
+                className='text-h6 text-royalBlue w-full'
                 htmlFor='zip'>
               Zip:
               </label>
@@ -197,11 +197,11 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
         {/* Phone */}
         <div className='flex items-center justify-between mb-4'>
           <label
-            className='text-h6 text-blue flex items-center'
+            className='text-h6 text-royalBlue flex items-center'
             htmlFor='phone'
           >
             <FaPhoneAlt
-              className={iconStyles + 'fill-blue'} />
+              className={iconStyles + 'fill-royalBlue'} />
               Phone:
           </label>
           <input 
@@ -214,11 +214,11 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
         {/* Email */}
         <div className='flex items-center justify-between mb-4'>
           <label
-            className='text-h6 text-blue flex items-center'
+            className='text-h6 text-royalBlue flex items-center'
             htmlFor='email'
           >
             <IoIosMail
-              className={iconStyles + 'fill-blue'} />
+              className={iconStyles + 'fill-royalBlue'} />
               Email:
           </label>
           <input 

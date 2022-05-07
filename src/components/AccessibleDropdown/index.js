@@ -49,7 +49,7 @@ export default function AccessibleDropdown(props) {
       <Menu>
         <ul 
           name={ name }
-          className='absolute top-full w-full max-h-140 overflow-y-auto bg-white text-blue font-bold px-10 py-8 z-10 shadow-resultCardShadow'
+          className='absolute top-full w-full max-h-140 overflow-y-auto bg-white text-royalBlue font-bold px-10 py-8 z-10 shadow-resultCardShadow'
         >
           { renderMenuItems(choices, choiceObject, currentChosen, name) }
         </ul>
@@ -88,9 +88,9 @@ function buildButtonStyles(stylesObject, currentChosen, type) {
 
   // Set text to blue if placeholder, black if user-provided value
   if ( type === MULTI_SELECT && currentChosen.length == 0 ) {
-    buttonStyles += ' text-blue';
+    buttonStyles += ' text-royalBlue';
   } else if ( currentChosen === '' ) {
-    buttonStyles += ' text-blue';
+    buttonStyles += ' text-royalBlue';
   } else {
     buttonStyles += ' text-black70%';
   }
@@ -140,7 +140,7 @@ function renderDropdownArrow(dropdownArrow) {
 function renderMenuItems(choices, choiceObject, currentChosen, name) {
   if ( choices.length === 0 && name === 'roles' ) {
     return <li className='flex items-center justify-center'>
-      <p className='text-center text-blue'>Please select an expertise</p>
+      <p className='text-center text-royalBlue'>Please select an expertise</p>
     </li>
   }
 
@@ -190,7 +190,7 @@ function renderActiveIcon(choice, currentChosen) {
 function renderHorizontalRule(index, arrayLength) {
   if (index !== arrayLength - 1) {
     return (
-      <hr className='border-blue border-1.5 border-solid my-2' />
+      <hr className='border-royalBlue border-1.5 border-solid my-2' />
     )
   }
 }

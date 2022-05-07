@@ -145,7 +145,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
               </button>
               <h2 
                 id='heading'
-                className='text-h2 text-blue font-bold font-spaceGrotesk text-center'  
+                className='text-h2 text-royalBlue font-bold font-spaceGrotesk text-center'  
               >
                 Apply
               </h2>
@@ -160,8 +160,8 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                 >
                   <div className='flex justify-around w-full pb-20'>
                     <div>
-                      <p className='text-h6 text-blue font-semibold mt-6'>Personal</p>
-                      <p className='text-h6 text-blue font-semibold mb-2'>Info</p>
+                      <p className='text-h6 text-royalBlue font-semibold mt-6'>Personal</p>
+                      <p className='text-h6 text-royalBlue font-semibold mb-2'>Info</p>
                       <label htmlFor='firstname'>
                         <p className={labelStyles}>First Name</p>
                         <input
@@ -234,8 +234,8 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       </label>
                     </div>
                     <div>
-                      <p className='text-h6 text-blue font-semibold mt-6'>Voluntary</p>
-                      <p className='text-h6 text-blue font-semibold mb-3'>Self-Identification</p>
+                      <p className='text-h6 text-royalBlue font-semibold mt-6'>Voluntary</p>
+                      <p className='text-h6 text-royalBlue font-semibold mb-3'>Self-Identification</p>
                       <label htmlFor='ethnicity'>
                         <p className={labelStyles}>Race / Ethnicity</p>
                         <Dropdown
@@ -298,7 +298,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                       </label>
                     </div>
                   </div>
-                  { renderButtonOrLoading(submissionObject, 'Send', 'w-80 text-lg bg-blue font-semibold text-white rounded-2xl px-4 py-4 mt-2 font-spaceGrotesk') }
+                  { renderButtonOrLoading(submissionObject, 'Send', 'w-80 text-lg bg-royalBlue font-semibold text-white rounded-2xl px-4 py-4 mt-2 font-spaceGrotesk') }
                 </form>
               </div>
             </div>
