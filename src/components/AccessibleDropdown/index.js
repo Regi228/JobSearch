@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import checkmarkIcon from '../../assets/images/checkmark.png';
+import downChevron from '../../assets/images/chevron-down-gray.svg';
 import { Wrapper, Button, Menu, MenuItem } from 'react-aria-menubutton';
 import { experienceMap } from '../../utils/dbFieldMapping';
 
@@ -15,6 +16,7 @@ export default function AccessibleDropdown(props) {
     choiceObject,
     currentChosen, 
     stylesObject,
+    dropdownArrow,
   } = props;
 
   function handleSelection(choice) {
@@ -29,9 +31,9 @@ export default function AccessibleDropdown(props) {
     }
   }
 
-  let containerStyles = 'relative h-20 w-full ';
+  let containerStyles = 'relative ' + stylesObject.height + stylesObject.width;
   containerStyles += stylesObject.marginBottom ? stylesObject.marginBottom : 'mb-16 ';
-  let valueStyles = buildValueStyles(stylesObject.baseStyles, stylesObject.inputHeight, currentChosen, type);
+  let buttonStyles = buildButtonStyles(stylesObject, currentChosen, type);
   
   const closeMenuOnSelect = type === MULTI_SELECT ? false : true;
   return (
@@ -40,8 +42,9 @@ export default function AccessibleDropdown(props) {
       onSelection={ handleSelection }
       closeOnSelection={ closeMenuOnSelect }
     >
-      <Button className={ valueStyles }>
-        { buttonText(name, placeholder, currentChosen) }
+      <Button className={ buttonStyles }>
+        <span>{ buttonText(name, placeholder, currentChosen) }</span>
+        { renderDropdownArrow(dropdownArrow) }
       </Button>
       <Menu 
         className='MyMenuButton-menu'
@@ -73,21 +76,23 @@ AccessibleDropdown.propTypes = {
     PropTypes.arrayOf(PropTypes.string)
   ]),
   stylesObject: PropTypes.object.isRequired,
+  dropdownArrow: PropTypes.bool,
 }
 
-function buildValueStyles(baseStyles, inputHeight, currentChosen, type) {
-  let valueStyles = baseStyles + inputHeight + ' border-blue mb-0 flex items-center cursor-pointer';
+function buildButtonStyles(stylesObject, currentChosen, type) {
+  let buttonStyles = 'mb-0 flex justify-between items-center cursor-pointer ';
+  buttonStyles += stylesObject.baseStyles + stylesObject.inputHeight + stylesObject.inputWidth;
 
   // Set text to blue if placeholder, black if user-provided value
   if ( type === MULTI_SELECT && currentChosen.length == 0 ) {
-    valueStyles += ' text-blue';
+    buttonStyles += ' text-blue';
   } else if ( currentChosen === '' ) {
-    valueStyles += ' text-blue';
+    buttonStyles += ' text-blue';
   } else {
-    valueStyles += ' text-black70%';
+    buttonStyles += ' text-black70%';
   }
 
-  return valueStyles
+  return buttonStyles
 }
 
 function buttonText(name, placeholder, currentChosen) {
@@ -113,6 +118,20 @@ function buttonText(name, placeholder, currentChosen) {
   }
   
   return buttonString;
+}
+
+function renderDropdownArrow(dropdownArrow) {
+  if ( !dropdownArrow ) {
+    return null;
+  }
+
+  return (
+    <img 
+      src={ downChevron } 
+      alt='down arrow' 
+      className='h-4 w-6 ml-4' 
+    />
+  );
 }
 
 function renderMenuItems(choices, choiceObject, currentChosen, name) {

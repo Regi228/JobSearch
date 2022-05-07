@@ -12,7 +12,7 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
     }
   }
   
-  let inputStyles = 'h-full border-gray border-solid border-y-2 border-l-2 rounded-l-2xl pl-10 text-gray text-md ';
+  let inputStyles = 'h-full border-gray border-solid border-y-2 border-l-2 rounded-l-2xl pl-10 text-gray text-md tracking-wide ';
   if (width) {
     inputStyles += width;
   }
