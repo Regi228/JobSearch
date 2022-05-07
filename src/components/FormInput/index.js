@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import TextInput from './TextInput';
 import FileInput from './FileInput';
-import AccessibleDropdown from '../AccessibleDropdown';
+import SignupAccessibleDropdown from '../SignupAccessibleDropdown';
 import TypeaheadDropdown from './TypeaheadDropdown';
 
 const inputStyles = 'placeholder-blue text-sm font-bold w-full py-2 pl-2 vw-640:pl-6 mb-16 border-3 border-solid ';
@@ -35,7 +35,7 @@ export default function FormInput(props) {
       />
     case 'single-select': // fall through
     case 'multi-select':
-      return <AccessibleDropdown
+      return <SignupAccessibleDropdown
         type={type}
         name={name}
         placeholder={placeholder}
