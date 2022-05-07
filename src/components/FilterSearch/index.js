@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import searchIcon from '../../assets/images/search-icon.svg';
 
-export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchClick }) {
+export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchClick, placeholder, width }) {
   function handleChange(e) {
     setSearchTerm(e.target.value);
   }
@@ -12,6 +12,11 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
     }
   }
   
+  let inputStyles = 'h-full border-gray border-solid border-y-2 border-l-2 rounded-l-2xl pl-10 text-gray text-md ';
+  if (width) {
+    inputStyles += width;
+  }
+  const placeholderString = placeholder || 'Keywords';
   return (
     <div 
       className='flex items-center rounded-2xl h-26 mb-12 '
@@ -19,8 +24,8 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
     >
       <input
         type='text'
-        className='h-full border-gray border-solid border-y-2 border-l-2 rounded-l-2xl pl-10 text-gray text-md '
-        placeholder='Keywords'
+        className={ inputStyles }
+        placeholder={ placeholderString }
         value={ searchTerm }
         onChange={ handleChange }
       />
@@ -42,6 +47,7 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
 FilterSearch.propTypes = {
   searchTerm: PropTypes.string,
   setSearchTerm: PropTypes.func.isRequired,
-  placeholder: PropTypes.string,
   handleSearchClick: PropTypes.func,
+  placeholder: PropTypes.string,
+  width: PropTypes.string,
 }
