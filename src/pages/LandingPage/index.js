@@ -5,7 +5,7 @@ import * as ROUTES from '../../routes';
 import { MdLocationOn } from 'react-icons/md';
 
 // Styles
-const heroStyles = 'relative flex flex-col items-center h-100 vw-480:h-110 vw-768:h-120 vw-1024:h-180 vw-1280:h-230 relative -mt-18 z-10 bg-cover bg-center bg-explore-tulsa ';
+const heroStyles = 'relative flex flex-col items-center h-100 vw-480:h-110 vw-768:h-120 vw-1024:h-180 vw-1280:h-280 relative -mt-18 z-10 bg-cover bg-center bg-explore-tulsa ';
 const heroMainBlockStyles = 'h-15 w-105 vw-480:h-22 vw-480:w-160 vw-768:h-30 vw-768:w-210 vw-1024:h-45 vw-1024:w-315 vw-1280:h-60 vw-1280:w-420 bg-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
 const heroMainTextStyles = 'font-spaceGrotesk text-white text-center font-bold text-xs vw-480:text-md vw-768:text-xl vw-1024:text-h4 vw-1280:text-h1 w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
 const talentTextStyles = 'font-semibold text-sm vw-400:text-md vw-768:text-xl ';
@@ -17,7 +17,7 @@ const bbbButtonStyles = 'flex justify-center items-center h-24 vw-900:h-28 w-80 
 export default function LandingPage() {
   return (
     <main className='bg-white'>
-      {/* Hero image */}
+      {/* Hero */}
       <section className={heroStyles}>
         {/* Fancy Schmancy Colorful Shapes */}
         {/* <div className='absolute top-0 left-5% h-44 w-80'>
@@ -29,17 +29,21 @@ export default function LandingPage() {
           <div className='bg-blueSquare absolute bottom-0 right-0 w-16 h-16' />
         </div> */}
         {/* Header */}
-        <div className='flex items-center mt-60'>
-          <MdLocationOn className='fill-white h-10 w-9 mr-1' />
-          <span className='text-white text-ml'>Tulsa, OK</span>
+        <div className=' mt-60 flex flex-col items-center'>
+          <div className='flex items-center'>
+            <MdLocationOn className='fill-white h-11 w-10 mr-1' />
+            <span className='text-white text-lg tracking-wide'>Tulsa, OK</span>
+          </div>
+          <p className='text-white font-spaceGrotesk font-semibold text-[72px]'>{'Find a Career You\'ll Love'}</p>
+          <Link
+            to={ROUTES.signup}
+            className='flex items-center justify-center h-24 bg-buttonLightBlue mt-8 px-16 rounded-lg'
+          >
+            <span className='text-white text-ml'>Join the InTulsa Talent Network</span>
+          </Link>
         </div>
-        <p className='text-white font-spaceGrotesk font-semibold text-[72px]'>{'Find a Career You\'ll Love'}</p>
-        <Link
-          to={ROUTES.signup}
-          className='flex items-center justify-center h-24 bg-buttonLightBlue mt-8 px-16 rounded-lg'
-        >
-          <span className='text-white text-ml'>Join the InTulsa Talent Network</span>
-        </Link>
+        {/* Explore Search Form */}
+        <ExploreSearch />
       </section>
       {/* About Our Talent Network */}
       <section className='flex flex-col vw-1280:flex-row justify-evenly items-center mx-auto mt-44 vw-1280:px-0'>
@@ -99,8 +103,6 @@ export default function LandingPage() {
           </span>
         </div>
       </section>
-      {/* Explore Search Form */}
-      <ExploreSearch />
     </main>
   )
 }
