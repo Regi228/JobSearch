@@ -14,9 +14,7 @@ export default function AccessibleDropdown(props) {
     choices,
     choiceObject,
     currentChosen, 
-    baseStyles, 
-    marginBottom,
-    inputHeight,
+    stylesObject,
   } = props;
 
   function handleSelection(choice) {
@@ -32,8 +30,8 @@ export default function AccessibleDropdown(props) {
   }
 
   let containerStyles = 'relative h-20 w-full ';
-  containerStyles += marginBottom ? marginBottom : 'mb-16 ';
-  let valueStyles = buildValueStyles(baseStyles, inputHeight, currentChosen, type);
+  containerStyles += stylesObject.marginBottom ? stylesObject.marginBottom : 'mb-16 ';
+  let valueStyles = buildValueStyles(stylesObject.baseStyles, stylesObject.inputHeight, currentChosen, type);
   
   const closeMenuOnSelect = type === MULTI_SELECT ? false : true;
   return (
@@ -74,9 +72,7 @@ AccessibleDropdown.propTypes = {
     PropTypes.string,
     PropTypes.arrayOf(PropTypes.string)
   ]),
-  baseStyles: PropTypes.string,
-  marginBottom: PropTypes.string,
-  inputHeight: PropTypes.string,
+  stylesObject: PropTypes.object.isRequired,
 }
 
 function buildValueStyles(baseStyles, inputHeight, currentChosen, type) {
@@ -95,6 +91,9 @@ function buildValueStyles(baseStyles, inputHeight, currentChosen, type) {
 }
 
 function buttonText(name, placeholder, currentChosen) {
+  if ( !placeholder ) {
+    return currentChosen;
+  }
   if ( name === 'experience' ) { // Grab value from experienceMap
     return experienceMap[currentChosen] || placeholder;
   }
