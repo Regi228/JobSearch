@@ -51,7 +51,7 @@ export default function CompanyDashboard() {
 
   
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
-  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
+  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-royalBlue ';
 
   return (
     <>

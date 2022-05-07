@@ -97,7 +97,7 @@ export default function CoordinatorDashboard({ userType }) {
     setActiveTab(tabChoice);
   }
 
-  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-blue ';
+  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-royalBlue ';
   let filterTemplate = {};
   if ( activeTab === 'jobs' ) {
     filterTemplate = jobFilterObject;

@@ -17,7 +17,7 @@ export default function FileInput({type, name, placeholder, value, onChange, bas
       tabIndex='0'
       onKeyDown={handleKeyDown}
       className={'flex items-center cursor-pointer ' + baseStyles}>
-      <span className='text-blue'>{value.name ? value.name : placeholder}</span>
+      <span className='text-royalBlue'>{value.name ? value.name : placeholder}</span>
       <input 
         className='hidden'
         type={type}

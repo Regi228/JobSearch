@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 export default function ChoiceTag({ label, isActive, handleClick }) {
   let choiceStyles = 'inline-block px-4 py-2 m-1 rounded-2xl cursor-pointer ';
   // Add active styles if active, otherwise add inactive styles
-  isActive ? choiceStyles += 'bg-blue text-white hover:bg-rose-500 ' : choiceStyles += 'bg-gray text-white';
+  isActive ? choiceStyles += 'bg-royalBlue text-white hover:bg-rose-500 ' : choiceStyles += 'bg-gray text-white';
 
   return (
     <div 

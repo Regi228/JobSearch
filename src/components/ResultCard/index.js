@@ -116,7 +116,7 @@ function renderCardImage(type, data) {
         className='object-contain' 
       />
     }
-    return <CareerIcon className='h-full w-full fill-blue' />
+    return <CareerIcon className='h-full w-full fill-royalBlue' />
   } else if ( type === 'company' || type === 'companies' ) {
     if ( !data.logo ) {
       return <CompanyIcon className='h-full w-full'/>;

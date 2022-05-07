@@ -30,9 +30,9 @@ export default function NavMenu() {
         onClick={handleMenuClick}  
       >
         <div className='w-8 h-8 flex flex-col justify-between'>
-          <div className='border-blue border-solid border-2'></div>
-          <div className='border-blue border-solid border-2'></div>
-          <div className='border-blue border-solid border-2'></div>
+          <div className='border-royalBlue border-solid border-2'></div>
+          <div className='border-royalBlue border-solid border-2'></div>
+          <div className='border-royalBlue border-solid border-2'></div>
         </div>
       </button>
       <Menu 
@@ -59,7 +59,7 @@ function Menu({ menuOpen, handleOptionClick, setMenuOpen }) {
   }
 
   const menuWidth = WIDE_MENU_ROLES.includes(userRole) ? WIDE_MENU_WIDTH : 'w-90';
-  const menuStyles = 'absolute right-0 border-blue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow bg-white z-20 ' + menuWidth;
+  const menuStyles = 'absolute right-0 border-royalBlue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow bg-white z-20 ' + menuWidth;
   return (
     <div 
       className={menuStyles}

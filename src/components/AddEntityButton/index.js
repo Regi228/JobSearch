@@ -10,7 +10,7 @@ export default function AddEntityButton({ entity, route }) {
     return null;
   }
 
-  const addButtonClass = 'w-110 h-40 bg-blue rounded-2xl flex items-center px-6';
+  const addButtonClass = 'w-110 h-40 bg-royalBlue rounded-2xl flex items-center px-6';
   const addButtonTextClass = 'text-white text-xl font-bold font-spaceGrotesk';
 
   return (

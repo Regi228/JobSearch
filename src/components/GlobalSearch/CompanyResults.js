@@ -47,7 +47,7 @@ function CompanyResult({ company }) {
       className='flex items-center w-full my-1'
     >
       <CompanyIcon className='h-20 w-20 ml-2 mr-6 fill-black70%' />
-      <p className='w-90% font-spaceGrotesk font-bold text-blue text-md'>{ company.name }</p>
+      <p className='w-90% font-spaceGrotesk font-bold text-royalBlue text-md'>{ company.name }</p>
     </Link>
   )
 }

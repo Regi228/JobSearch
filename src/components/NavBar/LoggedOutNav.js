@@ -68,22 +68,22 @@ function DesktopNavBarLayout() {
           to={ROUTES.login}
           className='ml-4 vw-1350:ml-8 mr-4'
         >
-          <button className='border-blue border-1.5 border-solid rounded-md px-7 py-4'>
-            <span className='text-blue'>Login</span>
+          <button className='border-royalBlue border-1.5 border-solid rounded-md px-7 py-4'>
+            <span className='text-royalBlue'>Login</span>
           </button>
         </Link>
         <Link 
           to={ROUTES.signup}
           className='ml-4 mr-6'
         >
-          <button className='bg-blue rounded-md px-9 py-4'>
+          <button className='bg-royalBlue rounded-md px-9 py-4'>
             <span className='text-white'>Create Account</span>
           </button>
         </Link>
         <Link to={ROUTES.linkedin}>
           <img
             src={linkedin_grey}
-            className='text-blue h-14'
+            className='text-royalBlue h-14'
             alt='linkedin'
           />
         </Link>
