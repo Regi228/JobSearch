@@ -17,7 +17,6 @@ function adjustJobFilterObject() {
 
 export default function ExploreSearch() {
   const filterObject = adjustJobFilterObject();
-  const [searchTerm, setSearchTerm] = useState('');
   const [filterState, setFilterState] = useState({
     title: '',
     onSite: 'Any Work Setting',
@@ -25,7 +24,17 @@ export default function ExploreSearch() {
   });
 
   function handleSearchClick() {
-    console.log('searchTerm', searchTerm);
+    const params = {};
+    if (filterState.title) {
+      params.title = filterState.title;
+    }
+    if (filterState.onSite !== 'Any Work Setting') {
+      params.onSite = filterState.onSite;
+    }
+    if (filterState.expertise !== 'Any Expertise') {
+      params.expertise = filterState.expertise;
+    }
+    console.log(params);
   }
 
   function handleFilterChange(name, value) {
@@ -35,14 +44,18 @@ export default function ExploreSearch() {
     });
   }
 
+  function handleSearchChange(searchTerm) {
+    handleFilterChange('title', searchTerm);
+  }
+
   return (
     <div className=' absolute -bottom-76 h-144 flex flex-col items-center w-380 bg-gradient-to-b from-royalBlue to-blue rounded-2xl'>
       <h5 className='text-[3rem] text-white font-spaceGrotesk font-semibold text-center mt-18 mb-16'>
         {'Search from {2500} Opportunities from {350} Companies'}
       </h5>
       <FilterSearch
-        searchTerm={ searchTerm }
-        setSearchTerm={ setSearchTerm }
+        searchTerm={ filterState.title }
+        setSearchTerm={ handleSearchChange }
         handleSearchClick={ handleSearchClick }
         placeholder='Job title or keywords'
         width='w-140'
@@ -59,20 +72,24 @@ export default function ExploreSearch() {
             inputHeight: 'h-18 ',
             inputWidth: 'w-80 ',
             marginBottom: 'mb-0 ',
+            listStyles: 'bg-white text-black70% border-gray border-2 border-solid ',
+            listItemStyles: 'pl-6 pr-2 py-2 tracking-wide '
           }}
-          dropdownArrow={true}
+          showDropdownArrow={true}
         />
         <AccessibleDropdown
           type='single-select'
-          name='onSite'
-          choices={filterObject.onSite}
-          currentChosen={filterState.onSite}
+          name='expertise'
+          choices={filterObject.expertise}
+          currentChosen={filterState.expertise}
           onChange={handleFilterChange}
           stylesObject={{
             baseStyles: 'bg-white text-gray tracking-wide border-gray border-y-2 border-solid pl-10 pr-6 ',
             inputHeight: 'h-18 ',
             inputWidth: 'w-92 ',
             marginBottom: 'mb-0 ',
+            listStyles: 'bg-white text-black70% border-gray border-2 border-solid ',
+            listItemStyles: 'pl-6 pr-2 py-2 tracking-wide '
           }}
           dropdownArrow={true}
         />

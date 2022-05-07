@@ -16,7 +16,7 @@ export default function AccessibleDropdown(props) {
     choiceObject,
     currentChosen, 
     stylesObject,
-    dropdownArrow,
+    showDropdownArrow,
   } = props;
 
   function handleSelection(choice) {
@@ -34,6 +34,8 @@ export default function AccessibleDropdown(props) {
   let containerStyles = 'relative ';
   containerStyles += stylesObject.marginBottom ? stylesObject.marginBottom : 'mb-16 ';
   let buttonStyles = buildButtonStyles(stylesObject, currentChosen, type);
+  let listStyles = 'absolute top-full w-full max-h-140 overflow-y-auto ';
+  listStyles += stylesObject.listStyles ? stylesObject.listStyles : 'bg-white text-royalBlue font-bold px-10 py-8 z-10 shadow-resultCardShadow ';
   
   const closeMenuOnSelect = type === MULTI_SELECT ? false : true;
   return (
@@ -44,14 +46,14 @@ export default function AccessibleDropdown(props) {
     >
       <Button className={ buttonStyles }>
         <span>{ buttonText(name, placeholder, currentChosen) }</span>
-        { renderDropdownArrow(dropdownArrow) }
+        { renderDropdownArrow(showDropdownArrow) }
       </Button>
       <Menu>
         <ul 
           name={ name }
-          className='absolute top-full w-full max-h-140 overflow-y-auto bg-white text-royalBlue font-bold px-10 py-8 z-10 shadow-resultCardShadow'
+          className={ listStyles }
         >
-          { renderMenuItems(choices, choiceObject, currentChosen, name) }
+          { renderMenuItems(choices, choiceObject, currentChosen, name, stylesObject) }
         </ul>
       </Menu>
     </Wrapper>
@@ -78,8 +80,10 @@ AccessibleDropdown.propTypes = {
     inputHeight: PropTypes.string,
     inputWidth: PropTypes.string,
     marginBottom: PropTypes.string,
+    listStyles: PropTypes.string,
+    listTextStyles: PropTypes.string,
   }).isRequired,
-  dropdownArrow: PropTypes.bool,
+  showDropdownArrow: PropTypes.bool,
 }
 
 function buildButtonStyles(stylesObject, currentChosen, type) {
@@ -137,7 +141,7 @@ function renderDropdownArrow(dropdownArrow) {
   );
 }
 
-function renderMenuItems(choices, choiceObject, currentChosen, name) {
+function renderMenuItems(choices, choiceObject, currentChosen, name, stylesObject) {
   if ( choices.length === 0 && name === 'roles' ) {
     return <li className='flex items-center justify-center'>
       <p className='text-center text-royalBlue'>Please select an expertise</p>
@@ -157,6 +161,10 @@ function renderMenuItems(choices, choiceObject, currentChosen, name) {
   }
   
   const objectLength = Object.keys(choiceObject).length;
+  let listItemStyles = 'cursor-pointer flex items-center justify-between ';
+  if ( stylesObject.listItemStyles ) {
+    listItemStyles += stylesObject.listItemStyles;
+  }
   return Object.entries(choiceObject).map( ([key, value], index) => {
     if ( !value ) {
       return null;
@@ -164,7 +172,7 @@ function renderMenuItems(choices, choiceObject, currentChosen, name) {
     return (
       <li key={key}>
         <MenuItem 
-          className='cursor-pointer flex items-center justify-between'
+          className={ listItemStyles }
           value={key}
         >
           <span>{value}</span>
@@ -190,7 +198,7 @@ function renderActiveIcon(choice, currentChosen) {
 function renderHorizontalRule(index, arrayLength) {
   if (index !== arrayLength - 1) {
     return (
-      <hr className='border-royalBlue border-1.5 border-solid my-2' />
+      <hr className='border-gray border-1.5 border-solid my-2' />
     )
   }
 }
