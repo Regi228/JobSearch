@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
@@ -12,11 +13,16 @@ import {
 const RESULT_CONTAINER_TYPE = 'job';
 
 export default function Careers() {
+  // Get location state and add any existing filters to the initial filter state
+  const { state } = useLocation();
+  const initialState = Object.keys(state).length > 0 ? { ...defaultJobFilterState, ...state} : defaultJobFilterState;
+  // State
   const [dataObj, setDataObj] = useState({
     jobs: [],
     loading: true,
   });
-  const [filterObject, setFilterObject] = useState(defaultJobFilterState); 
+  const [filterObject, setFilterObject] = useState(initialState); 
+  console.log('filterObject', filterObject);
 
 
   useEffect(async () => {
@@ -55,7 +61,8 @@ export default function Careers() {
       <DashboardHeader headerText='Careers' />
       <Filters 
         handleFilterChange={handleFilterChange}
-        filterObject={jobFilterObject}
+        defaultFilterObject={jobFilterObject}
+        filterObject={filterObject}
         searchTerm={filterObject.title}
         setSearchTerm={handleSearchChange}
         handleSearchClick={handleSearchClick}

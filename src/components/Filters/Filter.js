@@ -5,8 +5,8 @@ import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../FilterDropdown';
 
-export default function Filter({ filterType, choices, handleFilterChange }) {
-  const initialValue = filterType === 'Expertise' ? 'Category' : filterType
+export default function Filter({ filterType, choices, chosen, handleFilterChange }) {
+  const initialValue = chosen && chosen !== 'Any' ? chosen : filterType;
   const [showDropdown, setShowDropdown] = useState(false);
   const [selected, setSelected] = useState(initialValue);
   const [listening, setListening] = useState(false);
@@ -64,6 +64,7 @@ Filter.propTypes = {
     PropTypes.string,
     PropTypes.object,
   ])).isRequired,
+  chosen: PropTypes.string,
   handleFilterChange: PropTypes.func.isRequired
 }
 

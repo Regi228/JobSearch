@@ -1,26 +1,26 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import FilterSearch from '../FilterSearch';
 import AccessibleDropdown from '../AccessibleDropdown';
 import { jobFilterObject } from '../../utils/filterObjects';
+import * as ROUTES from '../../routes';
 
 function adjustJobFilterObject() {
-  const adjustedJobFilterObject = {
-    onSite: jobFilterObject.Remote,
-    expertise: jobFilterObject.Expertise,
-  }
+  const adjustedJobFilterObject = { ...jobFilterObject }
 
-  adjustedJobFilterObject.onSite[0] = 'Any Work Setting';
-  adjustedJobFilterObject.expertise[0] = 'Any Expertise';
+  adjustedJobFilterObject.Remote[0] = 'Any Work Setting';
+  adjustedJobFilterObject.Expertise[0] = 'Any Expertise';
   
   return adjustedJobFilterObject;
 }
 
 export default function ExploreSearch() {
+  const navigate = useNavigate();
   const filterObject = adjustJobFilterObject();
   const [filterState, setFilterState] = useState({
     title: '',
-    onSite: 'Any Work Setting',
-    expertise: 'Any Expertise',
+    Remote: 'Any Work Setting',
+    Expertise: 'Any Expertise',
   });
 
   function handleSearchClick() {
@@ -28,13 +28,13 @@ export default function ExploreSearch() {
     if (filterState.title) {
       params.title = filterState.title;
     }
-    if (filterState.onSite !== 'Any Work Setting') {
-      params.onSite = filterState.onSite;
+    if (filterState.Remote !== 'Any Work Setting') {
+      params.Remote = filterState.Remote;
     }
-    if (filterState.expertise !== 'Any Expertise') {
-      params.expertise = filterState.expertise;
+    if (filterState.Expertise !== 'Any Expertise') {
+      params.Expertise = filterState.Expertise;
     }
-    console.log(params);
+    navigate(ROUTES.careers, { state: { ...params } });
   }
 
   function handleFilterChange(name, value) {
@@ -63,9 +63,9 @@ export default function ExploreSearch() {
       <div className='flex items-center mt-10'>
         <AccessibleDropdown
           type='single-select'
-          name='onSite'
-          choices={filterObject.onSite}
-          currentChosen={filterState.onSite}
+          name='Remote'
+          choices={filterObject.Remote}
+          currentChosen={filterState.Remote}
           onChange={handleFilterChange}
           stylesObject={{
             baseStyles: 'bg-white text-gray tracking-wide border-gray border-2 border-solid rounded-l-2xl pl-10 pr-6 ',
@@ -79,9 +79,9 @@ export default function ExploreSearch() {
         />
         <AccessibleDropdown
           type='single-select'
-          name='expertise'
-          choices={filterObject.expertise}
-          currentChosen={filterState.expertise}
+          name='Expertise'
+          choices={filterObject.Expertise}
+          currentChosen={filterState.Expertise}
           onChange={handleFilterChange}
           stylesObject={{
             baseStyles: 'bg-white text-gray tracking-wide border-gray border-y-2 border-solid pl-10 pr-6 ',
@@ -91,7 +91,7 @@ export default function ExploreSearch() {
             listStyles: 'bg-white text-black70% border-gray border-2 border-solid ',
             listItemStyles: 'pl-6 pr-2 py-2 tracking-wide '
           }}
-          dropdownArrow={true}
+          showDropdownArrow={true}
         />
         <button 
           className='h-17 bg-searchGreen text-white text-md px-7 rounded-r-xl'
