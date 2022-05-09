@@ -1,6 +1,6 @@
-import officeImg from './assets/tulsa-14.webp';
-import ExploreSearch from '../../components/ExploreSearch';
 import { Link } from 'react-router-dom';
+import ExploreSearch from '../../components/ExploreSearch';
+import ExpertiseLinks from '../../components/ExpertiseLinks';
 import * as ROUTES from '../../routes';
 import { MdLocationOn } from 'react-icons/md';
 
@@ -8,7 +8,6 @@ import { MdLocationOn } from 'react-icons/md';
 const heroStyles = 'relative flex flex-col items-center h-100 vw-480:h-110 vw-768:h-120 vw-1024:h-180 vw-1280:h-280 relative -mt-18 z-10 bg-cover bg-center bg-explore-tulsa ';
 const heroMainBlockStyles = 'h-15 w-105 vw-480:h-22 vw-480:w-160 vw-768:h-30 vw-768:w-210 vw-1024:h-45 vw-1024:w-315 vw-1280:h-60 vw-1280:w-420 bg-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
 const heroMainTextStyles = 'font-spaceGrotesk text-white text-center font-bold text-xs vw-480:text-md vw-768:text-xl vw-1024:text-h4 vw-1280:text-h1 w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
-const talentTextStyles = 'font-semibold text-sm vw-400:text-md vw-768:text-xl ';
 const bigBlueBoxStyles = 'flex flex-col justify-between items-start w-80% vw-768:w-46% h-110 vw-768:h-90 vw-900:h-110 vw-1280:h-116 mb-22 px-22 py-12 bg-royalBlue ';
 const bbbHeaderStyles = 'text-xl vw-900:text-h4 font-bold ';
 const bbbSubtextStyles = 'text-md vw-900:text-xl font-bold ';
@@ -45,29 +44,8 @@ export default function LandingPage() {
         {/* Explore Search Form */}
         <ExploreSearch />
       </section>
-      {/* About Our Talent Network */}
-      <section className='flex flex-col vw-1280:flex-row justify-evenly items-center mx-auto mt-44 vw-1280:px-0'>
-        <article className='flex flex-col items-center vw-1280:items-start px-10% mb-40 vw-1280:mb-0 vw-1280:px-0 vw-1280:w-40%'>
-          <h3 className='font-bold text-ml vw-400:text-xl vw-480:text-h4 w-full'>About Our Talent Network</h3>
-          <p className={talentTextStyles + 'mt-10'}>
-            {/* eslint-disable-next-line react/no-unescaped-entities*/}
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
-          </p>
-          <p className={talentTextStyles + 'mt-6 mb-24'}>
-            It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-          </p>
-          <Link 
-            to={ROUTES.signup}
-            className='flex justify-center items-center font-spaceGrotesk h-28 text-md vw-768:w-188 bg-cyan text-white vw-640:text-xl font-bold px-4'>
-            <span>Join The Talent Network</span>
-          </Link>
-        </article>
-        <img
-          src={officeImg}
-          alt="Workers in an office"
-          className='vw-1280:w-40%' 
-        />
-      </section>
+      {/* Browse Opportunities by Expertise */}
+      <ExpertiseLinks />
       {/* For Companies/Jobseekers */}
       <section className='flex flex-col vw-768:flex-row items-center justify-evenly font-spaceGrotesk text-white mt-32'>
         <div className={bigBlueBoxStyles}>
