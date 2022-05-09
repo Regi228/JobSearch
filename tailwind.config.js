@@ -49,9 +49,10 @@ module.exports = {
         errorRed: '#DE5454',
         warning: '#F4D12E',
         disabled: '#C9C9CE',
-        // Colors Not Provided by Design
+        // Colors included in design but not in Web Style Guide
         alertRed: '#EB4A87',
         orangeCircle: '#ED8623',
+        orangeHeroOverlay: '#F2871F',
         'blue-bg': '#E7F0F8',
         buttonLightBlue: '#00CADB',
         'blue70%': '#216bb2b3',
@@ -59,6 +60,7 @@ module.exports = {
         darkBlue: '#001B3C',
         green: '#5CCC6E',
         darkGreen: '#008000',
+        softWhite: '#F6F5F6',
         smokeGray: '#DDDDDD',
         lightGray: '#C4C4C4',
         gray: '#94949D',
@@ -73,6 +75,8 @@ module.exports = {
         'tulsa-3': 'url(\'./assets/images/tulsa-3.webp\')',
         'tulsa-3-vert': 'url(\'./assets/images/tulsa-3-vert.webp\')',
         'explore-tulsa': 'url(\'./assets/images/Tulsa-skyline.jpg\')',
+        'join-hero': 'url(\'./assets/images/join-hero.jpg\')',
+        'tulsa-hero': 'url(\'./assets/images/Tulsa has a lot to offer 02.jpg\')',
       },
       spacing: {
         '3.5%': '3.5%',
@@ -118,6 +122,7 @@ module.exports = {
         '100': '25rem',
         '105': '26.25rem',
         '110': '27.5rem',
+        '112': '28rem',
         '116': '29rem',
         '120': '30rem',
         '125': '31.25rem',
@@ -140,6 +145,7 @@ module.exports = {
         '320': '80rem',
         '340': '85rem',
         '346': '86.5rem',
+        '360': '90rem',
         '380': '95rem',
         '400': '100rem',
         '420': '105rem',
@@ -151,6 +157,7 @@ module.exports = {
       },
       maxWidth: {
         '140': '35rem',
+        '240': '60rem',
         '300': '75rem'
       }
     },
