@@ -72,7 +72,7 @@ export default function Candidates() {
       </div>
       <Filters 
         handleFilterChange={handleFilterChange}
-        filterObject={candidateFilterObject}
+        defaultFilterObject={candidateFilterObject}
         searchTerm={filterObject.firstname}
         setSearchTerm={handleSearchChange}
         handleSearchClick={handleSearchClick}

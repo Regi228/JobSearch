@@ -1,130 +1,105 @@
-import { useEffect, useState, useCallback } from 'react';
-import debounce from 'lodash/debounce';
-import SearchBar from '../SearchBar';
-import Filters from '../Filters';
-import { getCompanies, getJobs } from '../../services/API';
-import TabContainer from '../TabContainer';
-import ResultContainer from '../ResultContainer';
-import {
-  jobFilterObject,
-  defaultJobFilterState as defaultFilterState,
-  buildSearchFilters
-} from '../../utils/filterObjects';
-import useLocationChange, { clearPersistedState } from '../../hooks/useLocationChange';
-import createPersistedState from 'use-persisted-state';
-const useActiveTabState = createPersistedState('landing-page-active-tab');
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import FilterSearch from '../FilterSearch';
+import AccessibleDropdown from '../AccessibleDropdown';
+import { jobFilterObject } from '../../utils/filterObjects';
+import * as ROUTES from '../../routes';
 
-export default function ExploreSearch() {
-  useLocationChange(() => clearPersistedState('activeTab')); // Clear activeTab when route changes
-  const [activeTab, setActiveTab] = useActiveTabState('jobs');
-  const [dataObj, setDataObj] = useState({
-    jobs: [],
-    companies: [],
-    loading: true,
-  });
-  const [filterObject, setFilterObject] = useState(defaultFilterState); 
+function adjustJobFilterObject() {
+  const adjustedJobFilterObject = { ...jobFilterObject }
 
-  // Request new results on initial load and when tab changes
-  useEffect(async () => {
-    if ( activeTab === 'jobs' ) {
-      const searchFilters = buildSearchFilters(filterObject);
-      const jobsFromAPI = await getJobs(searchFilters);
-      setDataObj({
-        jobs: jobsFromAPI || [],
-        companies: [],
-        loading: false,
-      });
-
-    } else {
-      const companiesFromAPI = await getCompanies(filterObject.title);
-      setDataObj({
-        jobs: [],
-        companies: companiesFromAPI || [],
-        loading: false,
-      });
-    }
-  }, [activeTab, dataObj.loading]);
-
-  /* EVENT HANDLERS */
-  function handleSearchChange( searchTerm ) {
-    setFilterObject({
-      ...filterObject,
-      title: searchTerm
-    })
-    setDataObj({ ...dataObj, loading: true });
-    debounceSearchTermFunction( searchTerm );
-  }
-
-  /* Debounce functions will wait until user stops typing to send API call */
-  const debounceSearchTermFunction = useCallback(
-    debounce( handleDebounce, 300 ),
-    [activeTab]
-  );
-
-  async function handleDebounce( searchTerm ) {
-    if ( activeTab === 'jobs' ) {
-      const searchFilters = buildSearchFilters({...filterObject, title: searchTerm});
-      const jobsFromAPI = await getJobs( searchFilters );
-      return setDataObj({
-        jobs: jobsFromAPI || [],
-        companies: [],
-        loading: false
-      });
-    } else {
-      const companiesFromAPI = await getCompanies( searchTerm );
-      return setDataObj({
-        jobs: [],
-        companies: companiesFromAPI || [],
-        loading: false
-      });
-    }
-  }
-
-  function handleFilterChange(filterType, choice) {
-    filterType = filterType.replace(' ', '');
-    filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
-    setFilterObject({
-      ...filterObject,
-      [filterType]: choice
-    });
-    setDataObj({ ...dataObj, loading: true });
-  }
-
-  function handleTabChange(tab) {
-    setActiveTab(tab);
-    setDataObj({ ...dataObj, loading: true });
-  }
+  adjustedJobFilterObject.remote[0] = 'Any Work Setting';
+  adjustedJobFilterObject.expertise[0] = 'Any Expertise';
   
-  return (
-    <div className='flex flex-col items-center w-135 vw-480:w-160 vw-640:w-220 vw-768:w-280 vw-1024:w-340 mx-auto -mt-16 relative '>
-      <TabContainer
-        tabChoices={['jobs', 'companies']}
-        activeTab={activeTab}
-        setActiveTab={handleTabChange}
-      />
-      <SearchBar 
-        searchTerm={filterObject.title}
-        setSearchTerm={handleSearchChange}
-        marginBottom='30' />
-      {/* Filters */}
-      { renderFilters(activeTab, handleFilterChange) }
-      {/* Search Results */}
-      <ResultContainer 
-        key={dataObj}
-        results={dataObj[activeTab]}
-        loading={dataObj.loading}
-        type={activeTab} />
-    </div>
-  )
+  return adjustedJobFilterObject;
 }
 
-function renderFilters(activeTab, handleFilterChange) {
-  if ( activeTab !== 'jobs' ) {
-    return null;
+export default function ExploreSearch() {
+  const navigate = useNavigate();
+  const filterObject = adjustJobFilterObject();
+  const [filterState, setFilterState] = useState({
+    title: '',
+    remote: 'Any Work Setting',
+    expertise: 'Any Expertise',
+  });
+
+  function handleSearchClick() {
+    const params = {};
+    if (filterState.title) {
+      params.title = filterState.title;
+    }
+    if (filterState.remote !== 'Any Work Setting') {
+      params.remote = filterState.remote;
+    }
+    if (filterState.expertise !== 'Any Expertise') {
+      params.expertise = filterState.expertise;
+    }
+    navigate(ROUTES.careers, { state: { ...params } });
   }
+
+  function handleFilterChange(name, value) {
+    setFilterState({
+      ...filterState,
+      [name]: value,
+    });
+  }
+
+  function handleSearchChange(searchTerm) {
+    handleFilterChange('title', searchTerm);
+  }
+
   return (
-    <Filters 
-      handleFilterChange={handleFilterChange}
-      filterObject={jobFilterObject} />
+    <div className=' absolute -bottom-76 h-144 flex flex-col items-center w-380 bg-gradient-to-b from-royalBlue to-blue rounded-2xl'>
+      <h5 className='text-[3rem] text-white font-spaceGrotesk font-semibold text-center mt-18 mb-16'>
+        {'Search from {2500} Opportunities from {350} Companies'}
+      </h5>
+      <FilterSearch
+        searchTerm={ filterState.title }
+        setSearchTerm={ handleSearchChange }
+        handleSearchClick={ handleSearchClick }
+        placeholder='Job title or keywords'
+        width='w-140'
+      />
+      <div className='flex items-center mt-10'>
+        <AccessibleDropdown
+          type='single-select'
+          name='remote'
+          choices={filterObject.remote}
+          currentChosen={filterState.remote}
+          onChange={handleFilterChange}
+          stylesObject={{
+            baseStyles: 'bg-white text-gray tracking-wide border-gray border-2 border-solid rounded-l-2xl pl-10 pr-6 ',
+            inputHeight: 'h-18 ',
+            inputWidth: 'w-80 ',
+            marginBottom: 'mb-0 ',
+            listStyles: 'bg-white text-black70% border-gray border-2 border-solid ',
+            listItemStyles: 'pl-6 pr-2 py-2 tracking-wide '
+          }}
+          showDropdownArrow={true}
+        />
+        <AccessibleDropdown
+          type='single-select'
+          name='expertise'
+          choices={filterObject.expertise}
+          currentChosen={filterState.expertise}
+          onChange={handleFilterChange}
+          stylesObject={{
+            baseStyles: 'bg-white text-gray tracking-wide border-gray border-y-2 border-solid pl-10 pr-6 ',
+            inputHeight: 'h-18 ',
+            inputWidth: 'w-92 ',
+            marginBottom: 'mb-0 ',
+            listStyles: 'bg-white text-black70% border-gray border-2 border-solid ',
+            listItemStyles: 'pl-6 pr-2 py-2 tracking-wide '
+          }}
+          showDropdownArrow={true}
+        />
+        <button 
+          className='h-17 bg-searchGreen text-white text-md px-7 rounded-r-xl'
+          onClick={handleSearchClick}
+        >
+          Show me
+        </button>
+      </div>
+    </div>
   )
 }

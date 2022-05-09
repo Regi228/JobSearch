@@ -5,12 +5,12 @@ const experienceValues = Object.values(experienceMap).filter(val => val !== null
 
 /* JOB FILTER UTILS */
 export const jobFilterObject = {
-  'Remote': [
+  remote: [
     'Any',
     'On-Site',
     'Remote'
   ],
-  'Expertise': [
+  expertise: [
     'Any',
     ...expertises
   ]
@@ -81,9 +81,10 @@ export const defaultCandidateFilterState = {
 
 /* UTIL FUNCTIONS */
 export function buildSearchFilters(filterObject) {
+  const anyValues = ['Any', 'Any Expertise', 'Any Work Setting'];
   const searchFilters = [];
   Object.keys(filterObject).forEach(key => {
-    if ( filterObject[key] !== 'Any' ) {
+    if ( !anyValues.includes(filterObject[key]) ) {
       let filterKey = key.toLowerCase();
       if ( key === 'remote' ) {
         filterKey = 'onSite';

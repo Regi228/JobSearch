@@ -43,7 +43,7 @@ export default function SavedCandidates() {
       <DashboardHeader headerText='Your Saved Candidates' />
       <Filters
         handleFilterChange={handleFilterChange}
-        filterObject={filterObject} />
+        defaultFilterObject={filterObject} />
       <ResultContainer
         results={filteredCandidates}
         type='candidate'

@@ -47,7 +47,7 @@ export default function SavedCareers() {
       <DashboardHeader headerText='Your Saved Careers' />
       <Filters
         handleFilterChange={handleFilterChange}
-        filterObject={jobStatusFilter} />
+        defaultFilterObject={jobStatusFilter} />
       <ResultContainer
         results={dataObject.filteredCareers}
         type='job'

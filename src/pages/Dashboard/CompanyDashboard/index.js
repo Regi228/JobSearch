@@ -62,7 +62,7 @@ export default function CompanyDashboard() {
           <Filters 
             handleFilterChange={handleFilterChange}
             marginBottom='16'
-            filterObject={candidateFilterObject}
+            defaultFilterObject={candidateFilterObject}
             searchTerm={filterObject.title}
             setSearchTerm={handleSearchChange}
             handleSearchClick={handleSearchClick}

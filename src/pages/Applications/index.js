@@ -46,7 +46,7 @@ export default function Applications() {
       <DashboardHeader headerText='Your Applications' />
       <Filters
         handleFilterChange={handleFilterChange}
-        filterObject={jobStatusFilter} />
+        defaultFilterObject={jobStatusFilter} />
       <ResultContainer
         results={appliedJobsObject.filteredJobs}
         loading={appliedJobsObject.loading}

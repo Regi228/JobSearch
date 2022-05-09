@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import Filter from './Filter';
 import FilterSearch from '../FilterSearch';
 
-export default function Filters({ handleFilterChange, filterObject, searchTerm, setSearchTerm, handleSearchClick, marginBottom }) {
+export default function Filters({ handleFilterChange, defaultFilterObject, filterObject, searchTerm, setSearchTerm, handleSearchClick, marginBottom }) {
   let containerStyles = 'w-full max-w-400 ';
   if ( marginBottom ) {
     containerStyles += `mb-${marginBottom} `;
@@ -18,7 +18,7 @@ export default function Filters({ handleFilterChange, filterObject, searchTerm, 
       <div className={ filterContainerStyles }>
         { renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) }
         <div className='flex flex-wrap'>
-          { renderFilters(filterObject, handleFilterChange) }
+          { renderFilters(defaultFilterObject, filterObject, handleFilterChange) }
         </div>
       </div>
     </div>
@@ -28,6 +28,7 @@ export default function Filters({ handleFilterChange, filterObject, searchTerm, 
 Filters.propTypes = {
   handleFilterChange: PropTypes.func,
   marginBottom: PropTypes.string,
+  defaultFilterObject: PropTypes.object, // Shape changes significantly
   filterObject: PropTypes.object, // Shape changes significantly
   searchTerm: PropTypes.string,
   setSearchTerm: PropTypes.func,
@@ -46,12 +47,12 @@ function renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) {
   }
 }
 
-function renderFilters(filterObject, handleFilterChange) {
+function renderFilters(defaultFilterObject, filterObject, handleFilterChange) {
   if ( !filterObject ) {
     return null;
   }
   
-  return Object.entries(filterObject).map(([key, value]) => {
+  return Object.entries(defaultFilterObject).map(([key, value]) => {
     const filterType = key;
     const choices = value;
     return (
@@ -59,6 +60,7 @@ function renderFilters(filterObject, handleFilterChange) {
         key={filterType}
         filterType={filterType}
         choices={choices}
+        chosen={filterObject[filterType]}
         handleFilterChange={handleFilterChange}
       />
     )
