@@ -65,7 +65,10 @@ Filter.propTypes = {
     PropTypes.string,
     PropTypes.object,
   ])).isRequired,
-  chosen: PropTypes.string,
+  chosen: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.number
+  ]),
   handleFilterChange: PropTypes.func.isRequired
 }
 
