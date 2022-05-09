@@ -8,8 +8,8 @@ import * as ROUTES from '../../routes';
 function adjustJobFilterObject() {
   const adjustedJobFilterObject = { ...jobFilterObject }
 
-  adjustedJobFilterObject.Remote[0] = 'Any Work Setting';
-  adjustedJobFilterObject.Expertise[0] = 'Any Expertise';
+  adjustedJobFilterObject.remote[0] = 'Any Work Setting';
+  adjustedJobFilterObject.expertise[0] = 'Any Expertise';
   
   return adjustedJobFilterObject;
 }
@@ -19,8 +19,8 @@ export default function ExploreSearch() {
   const filterObject = adjustJobFilterObject();
   const [filterState, setFilterState] = useState({
     title: '',
-    Remote: 'Any Work Setting',
-    Expertise: 'Any Expertise',
+    remote: 'Any Work Setting',
+    expertise: 'Any Expertise',
   });
 
   function handleSearchClick() {
@@ -28,11 +28,11 @@ export default function ExploreSearch() {
     if (filterState.title) {
       params.title = filterState.title;
     }
-    if (filterState.Remote !== 'Any Work Setting') {
-      params.remote = filterState.Remote;
+    if (filterState.remote !== 'Any Work Setting') {
+      params.remote = filterState.remote;
     }
-    if (filterState.Expertise !== 'Any Expertise') {
-      params.expertise = filterState.Expertise;
+    if (filterState.expertise !== 'Any Expertise') {
+      params.expertise = filterState.expertise;
     }
     navigate(ROUTES.careers, { state: { ...params } });
   }
@@ -63,9 +63,9 @@ export default function ExploreSearch() {
       <div className='flex items-center mt-10'>
         <AccessibleDropdown
           type='single-select'
-          name='Remote'
-          choices={filterObject.Remote}
-          currentChosen={filterState.Remote}
+          name='remote'
+          choices={filterObject.remote}
+          currentChosen={filterState.remote}
           onChange={handleFilterChange}
           stylesObject={{
             baseStyles: 'bg-white text-gray tracking-wide border-gray border-2 border-solid rounded-l-2xl pl-10 pr-6 ',
@@ -79,9 +79,9 @@ export default function ExploreSearch() {
         />
         <AccessibleDropdown
           type='single-select'
-          name='Expertise'
-          choices={filterObject.Expertise}
-          currentChosen={filterState.Expertise}
+          name='expertise'
+          choices={filterObject.expertise}
+          currentChosen={filterState.expertise}
           onChange={handleFilterChange}
           stylesObject={{
             baseStyles: 'bg-white text-gray tracking-wide border-gray border-y-2 border-solid pl-10 pr-6 ',
