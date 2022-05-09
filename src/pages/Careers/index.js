@@ -24,9 +24,7 @@ export default function Careers() {
   const [filterObject, setFilterObject] = useState(initialState);
 
   useEffect(async () => {
-    console.log('filterObject', filterObject);
     const searchFilters = buildSearchFilters(filterObject);
-    console.log('searchFilters', searchFilters);
     const jobsFromAPI = await getJobs(searchFilters);
     setDataObj({
       jobs: jobsFromAPI || [],
