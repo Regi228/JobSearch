@@ -5,12 +5,12 @@ const experienceValues = Object.values(experienceMap).filter(val => val !== null
 
 /* JOB FILTER UTILS */
 export const jobFilterObject = {
-  'Remote': [
+  remote: [
     'Any',
     'On-Site',
     'Remote'
   ],
-  'Expertise': [
+  expertise: [
     'Any',
     ...expertises
   ]

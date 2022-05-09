@@ -65,7 +65,7 @@ export default function ActiveCareers() {
       </div>
       <Filters
         handleFilterChange={handleFilterChange}
-        filterObject={filterObject} />
+        defaultFilterObject={filterObject} />
       <ResultContainer
         results={filteredCareers}
         type={ RESULT_CONTAINER_TYPE }

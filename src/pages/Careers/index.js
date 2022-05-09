@@ -15,18 +15,18 @@ const RESULT_CONTAINER_TYPE = 'job';
 export default function Careers() {
   // Get location state and add any existing filters to the initial filter state
   const { state } = useLocation();
-  const initialState = Object.keys(state).length > 0 ? { ...defaultJobFilterState, ...state} : defaultJobFilterState;
+  const initialState = state && Object.keys(state).length > 0 ? { ...defaultJobFilterState, ...state} : defaultJobFilterState;
   // State
   const [dataObj, setDataObj] = useState({
     jobs: [],
     loading: true,
   });
-  const [filterObject, setFilterObject] = useState(initialState); 
-  console.log('filterObject', filterObject);
-
+  const [filterObject, setFilterObject] = useState(initialState);
 
   useEffect(async () => {
+    console.log('filterObject', filterObject);
     const searchFilters = buildSearchFilters(filterObject);
+    console.log('searchFilters', searchFilters);
     const jobsFromAPI = await getJobs(searchFilters);
     setDataObj({
       jobs: jobsFromAPI || [],

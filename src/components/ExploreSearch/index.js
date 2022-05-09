@@ -29,10 +29,10 @@ export default function ExploreSearch() {
       params.title = filterState.title;
     }
     if (filterState.Remote !== 'Any Work Setting') {
-      params.Remote = filterState.Remote;
+      params.remote = filterState.Remote;
     }
     if (filterState.Expertise !== 'Any Expertise') {
-      params.Expertise = filterState.Expertise;
+      params.expertise = filterState.Expertise;
     }
     navigate(ROUTES.careers, { state: { ...params } });
   }

@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
+import { startCase } from 'lodash';
 import downChevron from '../../assets/images/chevron-down-gray.svg';
 import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../FilterDropdown';
 
 export default function Filter({ filterType, choices, chosen, handleFilterChange }) {
-  const initialValue = chosen && chosen !== 'Any' ? chosen : filterType;
+  const initialValue = chosen && chosen !== 'Any' ? chosen : startCase(filterType);
   const [showDropdown, setShowDropdown] = useState(false);
   const [selected, setSelected] = useState(initialValue);
   const [listening, setListening] = useState(false);
