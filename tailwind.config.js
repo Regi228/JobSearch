@@ -75,9 +75,9 @@ module.exports = {
       backgroundImage: {
         'tulsa-3': 'url(\'./assets/images/tulsa-3.webp\')',
         'tulsa-3-vert': 'url(\'./assets/images/tulsa-3-vert.webp\')',
-        'explore-tulsa': 'url(\'./assets/images/Tulsa-skyline.jpg\')',
+        'explore-tulsa': 'url(\'./assets/images/home-hero.jpg\')',
         'join-hero': 'url(\'./assets/images/join-hero.jpg\')',
-        'tulsa-hero': 'url(\'./assets/images/Tulsa has a lot to offer 02.jpg\')',
+        'tulsa-hero': 'url(\'./assets/images/lifeintulsa.jpg\')',
       },
       spacing: {
         '3.5%': '3.5%',
@@ -112,7 +112,7 @@ module.exports = {
         '44': '11rem',
         '45': '11.25rem',
         '50': '12.5rem',
-        '54': '13rem',
+        '54': '13.5rem',
         '62': '15.5rem',
         '66': '16.5rem',
         '70': '17.5rem',

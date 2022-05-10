@@ -12,7 +12,7 @@ export default function ExpertiseLinks() {
   const textStyles = 'text-ml text-darkGray';
 
   return (
-    <section className='mt-100 flex flex-col items-center'>
+    <section className='mt-100 mb-54 flex flex-col items-center'>
       <h4 className='text-h4 font-spaceGrotesk font-semibold text-darkGray'>
         Browse Opportunities by Career Expertise
       </h4>
