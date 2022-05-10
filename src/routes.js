@@ -30,7 +30,6 @@ export const careerSeekers = '/career-seeker';
 export const softwareEngineering = '/software-engineering';
 export const salesBizDev = '/sales-business-development';
 export const operations = '/operations';
-export const lifeInTulsa = '/life-in-tulsa';
 
 /* EXTERNAL LINKS */
 export const gMapsIntulsa = 'https://www.google.com/maps/place/36+E+Cameron+St,+Tulsa,+OK+74103,+USA';
@@ -41,7 +40,7 @@ export const joinTalentNetwork = 'https://jobs.intulsa.com/talent-network?utm_so
 export const intulsa = 'http://intulsa.com';
 export const tulsaRemote = 'http://tulsaremote.com';
 export const campusTulsa = 'http://campustulsa.com';
-
+export const lifeInTulsa = 'https://talent.intulsa.com/life-in-tulsa';
 /* API Links */
 export const search = '/search';
 // Auth
