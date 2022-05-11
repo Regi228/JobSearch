@@ -41,7 +41,7 @@ module.exports = {
         // Neutrals
         'gray-bg': '#F6F5F6',
         footerGray: '#EBEBEB',
-        footerDarkGray: '#94949D',
+        gray: '#94949D',
         textBlack: '#3C3C4B',
         // Utility
         searchGreen: '#62CA71',
@@ -64,8 +64,7 @@ module.exports = {
         softWhite: '#F6F5F6',
         smokeGray: '#DDDDDD',
         lightGray: '#C4C4C4',
-        gray: '#94949D',
-        medGray: '#7F7F7F',
+        medGray: '#707070',
         slateGray: '#3C3C4B',
         charcoalGray: '#333332',
         darkGray: '#292938',
@@ -78,6 +77,7 @@ module.exports = {
         'explore-tulsa': 'url(\'./assets/images/home-hero.jpg\')',
         'join-hero': 'url(\'./assets/images/join-hero.jpg\')',
         'tulsa-hero': 'url(\'./assets/images/lifeintulsa.jpg\')',
+        'signup-page-hero': 'url(\'./assets/images/tulsanetwork.jpg\')',
       },
       spacing: {
         '3.5%': '3.5%',
@@ -108,6 +108,7 @@ module.exports = {
         '22': '5.5rem',
         '26': '6.5rem',
         '30': '7.5rem',
+        '34': '8.5rem',
         '35': '8.75rem',
         '44': '11rem',
         '45': '11.25rem',
@@ -158,7 +159,9 @@ module.exports = {
       },
       maxWidth: {
         '140': '35rem',
+        '208': '52rem',
         '240': '60rem',
+        '290': '72.5rem',
         '300': '75rem'
       }
     },

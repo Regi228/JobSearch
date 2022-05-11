@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import PropTypes from 'prop-types';
 
-export default function FileInput({type, name, placeholder, value, onChange, baseStyles}) {
+export default function FileInput({type, name, label, placeholder, required, value, onChange, baseStyles}) {
   const inputRef = useRef(null);
 
   function handleKeyDown(e) {
@@ -12,22 +12,17 @@ export default function FileInput({type, name, placeholder, value, onChange, bas
   }
 
   return (
-    <label 
-      htmlFor={name} 
-      tabIndex='0'
-      onKeyDown={handleKeyDown}
-      className={'flex items-center cursor-pointer ' + baseStyles}>
-      <span className='text-royalBlue'>{value.name ? value.name : placeholder}</span>
+    <div>
+      { renderLabel( name, label, value, placeholder, required, handleKeyDown, baseStyles ) }
       <input 
         className='hidden'
         type={type}
         id={name}
         name={name}
-        placeholder={placeholder}
         onChange={(e) => onChange(name, e.target.files[0])}
         ref={inputRef}
       />
-    </label>
+    </div>
   )
 }
 
@@ -39,8 +34,35 @@ FileInput.defaultProps = {
 FileInput.propTypes = {
   type: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
+  label: PropTypes.string,
   placeholder: PropTypes.string.isRequired,
+  required: PropTypes.bool,
   value: PropTypes.object.isRequired,
   onChange: PropTypes.func.isRequired,
   baseStyles: PropTypes.string.isRequired
+}
+
+function renderLabel( name, label, value, placeholder, required, handleKeyDown, baseStyles ) {
+  if ( !label ) {
+    return null;
+  }
+
+  if( required ) {
+    label += ' *';
+  }
+  const inputString = value.name ? value.name : placeholder;
+  return (
+    <label 
+      htmlFor={name} 
+      tabIndex='0'
+      onKeyDown={handleKeyDown}
+    >
+      <div className='block text-textBlack mb-2.5'>
+        {label}
+      </div>
+      <div className={'flex items-center cursor-pointer ' + baseStyles}>
+        {inputString}
+      </div>
+    </label>
+  )
 }

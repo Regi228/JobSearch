@@ -93,6 +93,7 @@ export default function CandidateDashboard() {
             handleFilterChange={handleFilterChange}
             marginBottom='10'
             defaultFilterObject={filterTemplate}
+            filterObject={filterObject}
             searchTerm={filterObject.title}
             setSearchTerm={handleSearchChange}
             handleSearchClick={handleSearchClick}

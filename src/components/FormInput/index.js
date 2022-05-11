@@ -1,20 +1,24 @@
 import PropTypes from 'prop-types';
 import TextInput from './TextInput';
 import FileInput from './FileInput';
-import SignupAccessibleDropdown from '../SignupAccessibleDropdown';
+import AccessibleDropdown from '../AccessibleDropdown';
 import TypeaheadDropdown from './TypeaheadDropdown';
 
-const inputStyles = 'placeholder-royalBlue text-sm font-bold w-full py-2 pl-2 vw-640:pl-6 mb-16 border-3 border-solid ';
-const inputHeight = 'h-20 '; // Separated from other styles to easily read and manipulate for dropdowns
-const regularBorder = 'border-royalBlue ';
+const inputStyles = 'placeholder-textBlack text-md text-textBlack bg-gray-bg w-full py-2 pl-2 pr-10 vw-640:pl-6 mb-16 border border-solid rounded-md ';
+const inputHeight = 'h-24 '; // Separated from other styles to easily read and manipulate for dropdowns
+const regularBorder = 'border-gray ';
 const errorBorder = 'border-rose-500 ';
+const dropdownStyles = 'bg-gray-bg border border-gray border-solid rounded-b-lg overflow-y-auto z-10 ';
+const dropdownItemStyles = 'text-textBlack text-md pl-8 py-7 hover:bg-royalBlue hover:text-white ';
 export default function FormInput(props) {
   const {
     type,
     dropdownType,
     name,
+    label,
     placeholder,
     value,
+    required,
     onChange,
     choices,
     choiceObject,
@@ -22,37 +26,50 @@ export default function FormInput(props) {
   } = props;
 
   const componentStyles = inputStyles + (error ? errorBorder : regularBorder);
-  const dropdownStyles = inputStyles + ' overflow-y-auto '
+
+  const stylesObject = {
+    baseStyles: componentStyles,
+    inputHeight: inputHeight,
+    inputWidth: 'w-full',
+    listStyles: dropdownStyles,
+    listItemStyles: dropdownItemStyles
+  };
   switch (type) {
     case 'file':
       return <FileInput
         type={type}
         name={name}
+        label={label}
         placeholder={placeholder}
         value={value}
+        required={required}
         onChange={onChange}
         baseStyles={componentStyles + inputHeight}
       />
     case 'single-select': // fall through
     case 'multi-select':
-      return <SignupAccessibleDropdown
+      return <AccessibleDropdown
         type={type}
         name={name}
+        label={label}
         placeholder={placeholder}
         currentChosen={value}
+        required={required}
         onChange={onChange}
         choices={choices}
         choiceObject={choiceObject}
-        baseStyles={dropdownStyles}
-        inputHeight={inputHeight}
+        stylesObject={stylesObject}
+        showDropdownArrow={true}
       />
     case 'typeahead':
       return <TypeaheadDropdown
         type={type}
         dropdownType={dropdownType}
         name={name}
+        label={label}
         placeholder={placeholder}
         currentChosen={value}
+        required={required}
         onChange={onChange}
         choices={choices}
         baseStyles={componentStyles}
@@ -63,6 +80,8 @@ export default function FormInput(props) {
       return <TextInput
         type={type}
         name={name}
+        label={label}
+        required={required}
         placeholder={placeholder}
         value={value}
         onChange={onChange}
@@ -75,12 +94,14 @@ FormInput.propTypes = {
   type: PropTypes.string.isRequired,
   dropdownType: PropTypes.string,
   name: PropTypes.string.isRequired,
-  placeholder: PropTypes.string.isRequired,
+  label: PropTypes.string,
+  placeholder: PropTypes.string,
   value: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.array,
     PropTypes.object
   ]),
+  required: PropTypes.bool,
   onChange: PropTypes.func,
   choices: PropTypes.array,
   choiceObject: PropTypes.object,

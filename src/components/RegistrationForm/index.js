@@ -136,13 +136,14 @@ export default function RegistrationForm() {
   const buttonString = addType === 'candidate' ? 'Join' : 'Add Candidate';
 
   // Conditional styles
-  const userRegisterStyles = 'flex flex-col items-center w-3/4 vw-768:w-64% max-w-140 font-spaceGrotesk vw-768:py-16 vw-1024:py-24'
+  const userRegisterStyles = 'flex flex-col items-center w-3/4 vw-768:w-70% max-w-208 font-spaceGrotesk vw-768:py-16 vw-1024:py-24'
   const addCandidateStyles = 'flex flex-col items-center w-full font-spaceGrotesk'
   const containerStyles = addType === 'candidate' ? userRegisterStyles : addCandidateStyles;
-  const midpointFlex = addType === 'candidate' ? '' : 'vw-900:flex justify-evenly';
+  const midpointFlex = addType === 'candidate' ? 'w-full' : 'vw-900:flex justify-evenly';
   const flexWidth = addType === 'candidate' ? 'w-full' : 'vw-900:w-1/3';
   const buttonBaseStyles = 'h-20 bg-royalBlue text-center text-white my-4 ';
   const buttonStyles = buttonBaseStyles + (addType === 'candidate' ? 'w-full ' : 'w-100 ');
+  const hrStyles = 'mb-15 border-medGray border border-solid';
 
   return (
     <form 
@@ -154,25 +155,41 @@ export default function RegistrationForm() {
           <FormInput
             type='text'
             name='firstName'
-            placeholder='First name' 
+            label='First Name'
+            required={true}
             error={errors.includes('firstName')}
           />
           <FormInput
             type='text'
             name='lastName'
-            placeholder='Last name' 
+            label='Last name' 
+            required={true}
             error={errors.includes('lastName')}
           />
           <FormInput
             type='text'
             name='email'
-            placeholder='Email' 
+            label='Email' 
+            required={true}
             error={errors.includes('email')}
+          />
+          <hr className={hrStyles} />
+          <FormInput
+            type='single-select'
+            name='experience'
+            label='Years of Experience' 
+            required={true}
+            placeholder='Select' 
+            value={formObj.experience}
+            onChange={handleChange}
+            choiceObject={experienceMap}
+            error={errors.includes('experience')}
           />
           <FormInput
             type='single-select'
             name='expertise'
-            placeholder='Expertise' 
+            label='Expertise' 
+            placeholder='Select' 
             value={formObj.expertise}
             onChange={handleChange}
             choices={categories}
@@ -181,7 +198,8 @@ export default function RegistrationForm() {
           <FormInput
             type='multi-select'
             name='roles'
-            placeholder={`What roles are ${pronoun} interested in?`}
+            label={`What roles are ${pronoun} interested in?`}
+            placeholder='Select'
             value={formObj.roles}
             onChange={handleChange}
             choices={formObj.expertise ? roleChoices[formObj.expertise] : []}
@@ -191,13 +209,15 @@ export default function RegistrationForm() {
             type='typeahead'
             dropdownType='tags'
             name='skills'
-            placeholder='Please select at least 3 skills' 
+            label='Your skills (select at least 3)' 
+            placeholder='Select all that apply' 
+            required={true}
             value={formObj.skills}
             onChange={handleChange}
             choices={skillChoices}
             error={errors.includes('skills')}
           />
-          <div className='flex flex-wrap mt-4 mb-16 w-full'>
+          <div className='bg-gray-bg flex flex-wrap pl-4 py-9 mt-8 mb-16 w-full'>
             {formObj.skills.length > 0 ? formObj.skills.map(skill => 
               <ChoiceTag
                 key={skill}
@@ -205,23 +225,21 @@ export default function RegistrationForm() {
                 isActive={true}
                 handleClick={() => handleChange('skills', formObj.skills.filter(s => s !== skill))}
               />
-            ) : <p className='text-royalBlue text-md'>No skills selected</p>}
+            ) : <p className='text-gray text-md'>No skills selected</p>}
           </div>
         </div>
         <div className={flexWidth}>
           <FormInput
-            type='single-select'
-            name='experience'
-            placeholder='Years of Experience' 
-            value={formObj.experience}
-            onChange={handleChange}
-            choiceObject={experienceMap}
-            error={errors.includes('experience')}
+            type='text'
+            name='linkedin'
+            label='LinkedIn Profile link with https:// prefix' 
+            error={errors.includes('linkedin')}
           />
           <FormInput
             type='single-select'
             name='employmentPreference'
-            placeholder='Preferred Employment Type' 
+            label='Preferred Employment Type' 
+            placeholder='Select' 
             value={formObj.employmentPreference}
             onChange={handleChange}
             choices={['Any', 'Full-Time', 'Contract']}
@@ -230,39 +248,28 @@ export default function RegistrationForm() {
           <FormInput
             type='single-select'
             name='workspace'
-            placeholder='Work Setting Preference (Remote, Office)' 
+            label='Work Setting Preference (Remote, Office)' 
+            placeholder='Select' 
             value={formObj.workspace}
             onChange={handleChange}
             choices={['Any', 'Remote', 'On Site', 'Hybrid']}
             error={errors.includes('workspace')}
           />
-          <FormInput
-            type='text'
-            name='linkedin'
-            placeholder='LinkedIn URL' 
-            error={errors.includes('linkedin')}
-          />
-          <FormInput
-            type='text'
-            name='referredBy'
-            placeholder={`How did ${pronoun} hear about us?`} 
-            value={formObj.referredBy}
-            onChange={handleChange}
-            error={errors.includes('referredBy')}
-          />
           {/* File input for resume */}
           <FormInput
             type='file'
             name='resumeFile'
-            placeholder='Upload Resume'
+            label='Upload Resume (2mb max / Format: pdf,doc,docx,rtf)'
+            placeholder='Select file...'
             value={formObj.resumeFile}
             onChange={handleChange}
             error={errors.includes('resumeFile')}
           />
+          <hr className={hrStyles} />
           <FormInput
             type='password'
             name='password'
-            placeholder='Password' 
+            label='Password' 
             value={formObj.password}
             onChange={handleChange}
             error={errors.includes('password')}
@@ -270,10 +277,19 @@ export default function RegistrationForm() {
           <FormInput
             type='password'
             name='verifyPassword'
-            placeholder='Verify Password' 
+            label='Verify Password' 
             value={formObj.verifyPassword}
             onChange={handleChange}
             error={errors.includes('verifyPassword')}
+          />
+          <hr className={hrStyles} />
+          <FormInput
+            type='text'
+            name='referredBy'
+            label={`How did ${pronoun} hear about us?`} 
+            value={formObj.referredBy}
+            onChange={handleChange}
+            error={errors.includes('referredBy')}
           />
         </div>
       </div>
