@@ -208,13 +208,15 @@ export default function RegistrationForm() {
             type='typeahead'
             dropdownType='tags'
             name='skills'
-            placeholder='Please select at least 3 skills' 
+            label='Your skills (select at least 3)' 
+            placeholder='Select all that apply' 
+            required={true}
             value={formObj.skills}
             onChange={handleChange}
             choices={skillChoices}
             error={errors.includes('skills')}
           />
-          <div className='flex flex-wrap mt-4 mb-16 w-full'>
+          <div className='bg-gray-bg flex flex-wrap pl-4 py-9 mt-8 mb-16 w-full'>
             {formObj.skills.length > 0 ? formObj.skills.map(skill => 
               <ChoiceTag
                 key={skill}
@@ -222,7 +224,7 @@ export default function RegistrationForm() {
                 isActive={true}
                 handleClick={() => handleChange('skills', formObj.skills.filter(s => s !== skill))}
               />
-            ) : <p className='text-royalBlue text-md'>No skills selected</p>}
+            ) : <p className='text-gray text-md'>No skills selected</p>}
           </div>
         </div>
         <div className={flexWidth}>

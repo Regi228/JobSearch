@@ -143,7 +143,7 @@ function renderLabel(name, label, required) {
   return (
     <label
       htmlFor={ name }
-      className='text-textBlack'
+      className='block text-textBlack mb-2.5'
     >
       { label }
     </label>
