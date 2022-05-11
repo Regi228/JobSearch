@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom';
 import { MdCheckCircle } from 'react-icons/md';
 import LoadingSpinner from '../../LoadingSpinner';
 import { experienceMap } from '../../../utils/dbFieldMapping';
+import * as ROUTES from '../../../routes';
 
 export function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
   if ( submissionObject.loading ) {
@@ -35,7 +37,26 @@ export function renderErrorBlock(errorBlock) {
 export function renderHeader(addType) {
   if ( addType === 'candidate' ) {
     return (
-      <h2 className='text-h4 vw-768:text-h2 text-royalBlue font-bold mb-16 text-center'>{ 'Let\'s create your account' }</h2>
+      <div className='flex flex-col justify-center'>
+        <h4 className='text-h4 text-center vw-768:text-h4 text-darkGray font-spaceGrotesk font-semibold mb-10'>
+          Create an Account
+        </h4>
+        <p className='text-md text-center text-darkGray leading-loose'>
+          {'Sign up and we\'ll keep you updated on new opportunities and put your profile in front of the people responsible for hiring at our companies.'}
+        </p>
+        <div className='mt-10 mb-20 flex justify-center'>
+          <span className='text-ml text-darkGray leading-loose mx-4'>
+            Already have an account?
+          </span>
+          <Link 
+            to={ROUTES.login}
+            className='text-ml text-royalBlue leading-loose underline mx-4'
+          >
+            Log in here.
+          </Link>
+        </div>
+        <hr className='mb-15' />
+      </div>
     )
   }
 }

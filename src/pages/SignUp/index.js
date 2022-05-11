@@ -13,7 +13,7 @@ export default function SignUp() {
         <div className='h-40 px-18 bg-blue flex justify-center items-center'>
           <h1 className='text-white font-spaceGrotesk text-[5.5rem] leading-tight'>Join the InTulsa Talent Network</h1>
         </div>
-        <div className='mt-34 w-full vw-768:w-2/3 max-w-300 bg-white border border-gray border-solid rounded-2xl flex justify-center'>
+        <div className='mt-34 w-full vw-768:w-2/3 max-w-290 bg-white border border-gray border-solid rounded-2xl flex justify-center'>
           <RegistrationForm />
         </div>
       </div>
