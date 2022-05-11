@@ -10,7 +10,9 @@ export default function AccessibleDropdown(props) {
   const {
     type,
     name,
+    label,
     placeholder,
+    required,
     onChange,
     choices,
     choiceObject,
@@ -39,24 +41,27 @@ export default function AccessibleDropdown(props) {
   
   const closeMenuOnSelect = type === MULTI_SELECT ? false : true;
   return (
-    <Wrapper
-      className={ containerStyles }
-      onSelection={ handleSelection }
-      closeOnSelection={ closeMenuOnSelect }
-    >
-      <Button className={ buttonStyles }>
-        <span>{ buttonText(name, placeholder, currentChosen) }</span>
-        { renderDropdownArrow(showDropdownArrow) }
-      </Button>
-      <Menu>
-        <ul 
-          name={ name }
-          className={ listStyles }
-        >
-          { renderMenuItems(choices, choiceObject, currentChosen, name, stylesObject) }
-        </ul>
-      </Menu>
-    </Wrapper>
+    <div>
+      { renderLabel(name, label, required) }
+      <Wrapper
+        className={ containerStyles }
+        onSelection={ handleSelection }
+        closeOnSelection={ closeMenuOnSelect }
+      >
+        <Button className={ buttonStyles }>
+          <span>{ buttonText(name, placeholder, currentChosen) }</span>
+          { renderDropdownArrow(showDropdownArrow) }
+        </Button>
+        <Menu>
+          <ul 
+            name={ name }
+            className={ listStyles }
+          >
+            { renderMenuItems(choices, choiceObject, currentChosen, name, stylesObject) }
+          </ul>
+        </Menu>
+      </Wrapper>
+    </div>
   );
 }
 
@@ -67,7 +72,9 @@ AccessibleDropdown.defaultProps = {
 AccessibleDropdown.propTypes = {
   type: PropTypes.string,
   name: PropTypes.string,
+  label: PropTypes.string,
   placeholder: PropTypes.string,
+  required: PropTypes.bool,
   onChange: PropTypes.func,
   choices: PropTypes.array,
   choiceObject: PropTypes.object,
@@ -81,7 +88,7 @@ AccessibleDropdown.propTypes = {
     inputWidth: PropTypes.string,
     marginBottom: PropTypes.string,
     listStyles: PropTypes.string,
-    listTextStyles: PropTypes.string,
+    listItemStyles: PropTypes.string,
   }).isRequired,
   showDropdownArrow: PropTypes.bool,
 }
@@ -106,8 +113,8 @@ function buttonText(name, placeholder, currentChosen) {
   if ( !placeholder ) {
     return currentChosen;
   }
-  if ( name === 'experience' ) { // Grab value from experienceMap
-    return experienceMap[currentChosen] || placeholder;
+  if ( name === 'experience' && currentChosen ) { // Grab value from experienceMap
+    return experienceMap[currentChosen] + ' years' || placeholder;
   }
 
   let buttonString = placeholder;
@@ -119,12 +126,28 @@ function buttonText(name, placeholder, currentChosen) {
       buttonString = currentChosen;
     }
   } else { // no current chosen
-    if (name === 'experience') {
-      return 'Years of Experience';
-    }
+    return buttonString
   }
   
   return buttonString;
+}
+
+function renderLabel(name, label, required) {
+  if ( !label ) {
+    return null;
+  }
+
+  if ( required ) {
+    label += ' *';
+  }
+  return (
+    <label
+      htmlFor={ name }
+      className='text-textBlack'
+    >
+      { label }
+    </label>
+  )
 }
 
 function renderDropdownArrow(dropdownArrow) {
@@ -136,7 +159,7 @@ function renderDropdownArrow(dropdownArrow) {
     <img 
       src={ downChevron } 
       alt='down arrow' 
-      className='h-4 w-6 ml-4' 
+      className='h-5 w-7 ml-4' 
     />
   );
 }
@@ -144,7 +167,7 @@ function renderDropdownArrow(dropdownArrow) {
 function renderMenuItems(choices, choiceObject, currentChosen, name, stylesObject) {
   if ( choices.length === 0 && name === 'roles' ) {
     return <li className='flex items-center justify-center'>
-      <p className='text-center text-royalBlue'>Please select an expertise</p>
+      <p className='text-center text-textBlack my-4'>Please select an expertise</p>
     </li>
   }
 
@@ -165,10 +188,16 @@ function renderMenuItems(choices, choiceObject, currentChosen, name, stylesObjec
   if ( stylesObject.listItemStyles ) {
     listItemStyles += stylesObject.listItemStyles;
   }
+
   return Object.entries(choiceObject).map( ([key, value], index) => {
     if ( !value ) {
       return null;
     }
+
+    if ( name === 'experience' ) {
+      value += ' years';
+    }
+
     return (
       <li key={key}>
         <MenuItem 
@@ -198,7 +227,7 @@ function renderActiveIcon(choice, currentChosen) {
 function renderHorizontalRule(index, arrayLength) {
   if (index !== arrayLength - 1) {
     return (
-      <hr className='border-gray border-1.5 border-solid my-2' />
+      <hr className='border-gray border-1.5 border-solid' />
     )
   }
 }

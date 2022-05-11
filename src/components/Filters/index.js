@@ -48,7 +48,7 @@ function renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) {
 }
 
 function renderFilters(defaultFilterObject, filterObject, handleFilterChange) {
-  if ( !filterObject ) {
+  if ( !filterObject && !defaultFilterObject ) {
     return null;
   }
   

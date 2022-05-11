@@ -1,13 +1,15 @@
 import PropTypes from 'prop-types';
 import TextInput from './TextInput';
 import FileInput from './FileInput';
-import SignupAccessibleDropdown from '../SignupAccessibleDropdown';
+import AccessibleDropdown from '../AccessibleDropdown';
 import TypeaheadDropdown from './TypeaheadDropdown';
 
-const inputStyles = 'placeholder-textBlack text-sm bg-gray-bg w-full py-2 pl-2 vw-640:pl-6 mb-16 border border-solid rounded-md ';
+const inputStyles = 'placeholder-textBlack text-md text-textBlack bg-gray-bg w-full py-2 pl-2 pr-10 vw-640:pl-6 mb-16 border border-solid rounded-md ';
 const inputHeight = 'h-24 '; // Separated from other styles to easily read and manipulate for dropdowns
 const regularBorder = 'border-gray ';
 const errorBorder = 'border-rose-500 ';
+const dropdownStyles = 'bg-gray-bg border border-gray border-solid rounded-b-lg overflow-y-auto z-10 ';
+const dropdownItemStyles = 'text-textBlack text-md pl-8 py-7 hover:bg-royalBlue hover:text-white ';
 export default function FormInput(props) {
   const {
     type,
@@ -24,7 +26,14 @@ export default function FormInput(props) {
   } = props;
 
   const componentStyles = inputStyles + (error ? errorBorder : regularBorder);
-  const dropdownStyles = inputStyles + ' overflow-y-auto '
+
+  const stylesObject = {
+    baseStyles: componentStyles,
+    inputHeight: inputHeight,
+    inputWidth: 'w-full',
+    listStyles: dropdownStyles,
+    listItemStyles: dropdownItemStyles
+  };
   switch (type) {
     case 'file':
       return <FileInput
@@ -39,7 +48,7 @@ export default function FormInput(props) {
       />
     case 'single-select': // fall through
     case 'multi-select':
-      return <SignupAccessibleDropdown
+      return <AccessibleDropdown
         type={type}
         name={name}
         label={label}
@@ -49,8 +58,8 @@ export default function FormInput(props) {
         onChange={onChange}
         choices={choices}
         choiceObject={choiceObject}
-        baseStyles={dropdownStyles}
-        inputHeight={inputHeight}
+        stylesObject={stylesObject}
+        showDropdownArrow={true}
       />
     case 'typeahead':
       return <TypeaheadDropdown
@@ -72,9 +81,9 @@ export default function FormInput(props) {
         type={type}
         name={name}
         label={label}
+        required={required}
         placeholder={placeholder}
         value={value}
-        required={required}
         onChange={onChange}
         baseStyles={componentStyles + inputHeight}
       />

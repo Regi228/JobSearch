@@ -172,11 +172,13 @@ export default function RegistrationForm() {
             required={true}
             error={errors.includes('email')}
           />
-          <hr className='mb-12 border-medGray border border-solid' />
+          <hr className='mb-15 border-medGray border border-solid' />
           <FormInput
             type='single-select'
             name='experience'
-            placeholder='Years of Experience' 
+            label='Years of Experience' 
+            required={true}
+            placeholder='Select' 
             value={formObj.experience}
             onChange={handleChange}
             choiceObject={experienceMap}
@@ -185,7 +187,8 @@ export default function RegistrationForm() {
           <FormInput
             type='single-select'
             name='expertise'
-            placeholder='Expertise' 
+            label='Expertise' 
+            placeholder='Select' 
             value={formObj.expertise}
             onChange={handleChange}
             choices={categories}
@@ -194,7 +197,8 @@ export default function RegistrationForm() {
           <FormInput
             type='multi-select'
             name='roles'
-            placeholder={`What roles are ${pronoun} interested in?`}
+            label={`What roles are ${pronoun} interested in?`}
+            placeholder='Select'
             value={formObj.roles}
             onChange={handleChange}
             choices={formObj.expertise ? roleChoices[formObj.expertise] : []}
