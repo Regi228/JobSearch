@@ -78,6 +78,7 @@ module.exports = {
         'join-hero': 'url(\'./assets/images/join-hero.jpg\')',
         'tulsa-hero': 'url(\'./assets/images/lifeintulsa.jpg\')',
         'signup-page-hero': 'url(\'./assets/images/tulsanetwork.jpg\')',
+        'login-page-hero': 'url(\'./assets/images/networklogin.jpg\')',
       },
       spacing: {
         '3.5%': '3.5%',
@@ -141,7 +142,8 @@ module.exports = {
         '220': '55rem',
         '230': '57.5rem',
         '240': '60rem',
-        '280': '64rem',
+        '250': '62.5rem',
+        '280': '70rem',
         '300': '75rem',
         '315': '78.75rem',
         '320': '80rem',
