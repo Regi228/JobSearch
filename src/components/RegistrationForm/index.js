@@ -150,7 +150,7 @@ export default function RegistrationForm() {
       className={containerStyles} 
       onSubmit={handleSubmit}>
       { renderHeader(addType) }
-      <div className={midpointFlex + ' yo'}>
+      <div className={midpointFlex}>
         <div className={flexWidth}>
           <FormInput
             type='text'
