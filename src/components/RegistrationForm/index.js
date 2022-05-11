@@ -143,6 +143,7 @@ export default function RegistrationForm() {
   const flexWidth = addType === 'candidate' ? 'w-full' : 'vw-900:w-1/3';
   const buttonBaseStyles = 'h-20 bg-royalBlue text-center text-white my-4 ';
   const buttonStyles = buttonBaseStyles + (addType === 'candidate' ? 'w-full ' : 'w-100 ');
+  const hrStyles = 'mb-15 border-medGray border border-solid';
 
   return (
     <form 
@@ -172,7 +173,7 @@ export default function RegistrationForm() {
             required={true}
             error={errors.includes('email')}
           />
-          <hr className='mb-15 border-medGray border border-solid' />
+          <hr className={hrStyles} />
           <FormInput
             type='single-select'
             name='experience'
@@ -229,9 +230,16 @@ export default function RegistrationForm() {
         </div>
         <div className={flexWidth}>
           <FormInput
+            type='text'
+            name='linkedin'
+            label='LinkedIn Profile link with https:// prefix' 
+            error={errors.includes('linkedin')}
+          />
+          <FormInput
             type='single-select'
             name='employmentPreference'
-            placeholder='Preferred Employment Type' 
+            label='Preferred Employment Type' 
+            placeholder='Select' 
             value={formObj.employmentPreference}
             onChange={handleChange}
             choices={['Any', 'Full-Time', 'Contract']}
@@ -240,39 +248,28 @@ export default function RegistrationForm() {
           <FormInput
             type='single-select'
             name='workspace'
-            placeholder='Work Setting Preference (Remote, Office)' 
+            label='Work Setting Preference (Remote, Office)' 
+            placeholder='Select' 
             value={formObj.workspace}
             onChange={handleChange}
             choices={['Any', 'Remote', 'On Site', 'Hybrid']}
             error={errors.includes('workspace')}
           />
-          <FormInput
-            type='text'
-            name='linkedin'
-            placeholder='LinkedIn URL' 
-            error={errors.includes('linkedin')}
-          />
-          <FormInput
-            type='text'
-            name='referredBy'
-            placeholder={`How did ${pronoun} hear about us?`} 
-            value={formObj.referredBy}
-            onChange={handleChange}
-            error={errors.includes('referredBy')}
-          />
           {/* File input for resume */}
           <FormInput
             type='file'
             name='resumeFile'
-            placeholder='Upload Resume'
+            label='Upload Resume (2mb max / Format: pdf,doc,docx,rtf)'
+            placeholder='Select file...'
             value={formObj.resumeFile}
             onChange={handleChange}
             error={errors.includes('resumeFile')}
           />
+          <hr className={hrStyles} />
           <FormInput
             type='password'
             name='password'
-            placeholder='Password' 
+            label='Password' 
             value={formObj.password}
             onChange={handleChange}
             error={errors.includes('password')}
@@ -280,10 +277,19 @@ export default function RegistrationForm() {
           <FormInput
             type='password'
             name='verifyPassword'
-            placeholder='Verify Password' 
+            label='Verify Password' 
             value={formObj.verifyPassword}
             onChange={handleChange}
             error={errors.includes('verifyPassword')}
+          />
+          <hr className={hrStyles} />
+          <FormInput
+            type='text'
+            name='referredBy'
+            label={`How did ${pronoun} hear about us?`} 
+            value={formObj.referredBy}
+            onChange={handleChange}
+            error={errors.includes('referredBy')}
           />
         </div>
       </div>

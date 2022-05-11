@@ -71,15 +71,20 @@ export function inputValidation(formObj) {
       newErrors.push(key);
     }
   });
+
+  if ( formObj.linkedin.slice(0, 8) !== 'https://' ) {
+    newErrors.push('linkedin');
+  }
   if ( !(formObj.resumeFile instanceof File) ) {
     newErrors.push('resumeFile');
   }
-  if (formObj.password !== formObj.verifyPassword) {
+  if ( formObj.password !== formObj.verifyPassword ) {
     newErrors.push('password', 'verifyPassword');
   }
-  if (formObj.skills.length < 3 ) {
+  if ( formObj.skills.length < 3 ) {
     newErrors.push('skills');
   }
+
   return newErrors;
 }
 
