@@ -41,7 +41,7 @@ module.exports = {
         // Neutrals
         'gray-bg': '#F6F5F6',
         footerGray: '#EBEBEB',
-        footerDarkGray: '#94949D',
+        gray: '#94949D',
         textBlack: '#3C3C4B',
         // Utility
         searchGreen: '#62CA71',
@@ -64,8 +64,7 @@ module.exports = {
         softWhite: '#F6F5F6',
         smokeGray: '#DDDDDD',
         lightGray: '#C4C4C4',
-        gray: '#94949D',
-        medGray: '#7F7F7F',
+        medGray: '#707070',
         slateGray: '#3C3C4B',
         charcoalGray: '#333332',
         darkGray: '#292938',

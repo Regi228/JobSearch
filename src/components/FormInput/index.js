@@ -4,17 +4,19 @@ import FileInput from './FileInput';
 import SignupAccessibleDropdown from '../SignupAccessibleDropdown';
 import TypeaheadDropdown from './TypeaheadDropdown';
 
-const inputStyles = 'placeholder-royalBlue text-sm font-bold w-full py-2 pl-2 vw-640:pl-6 mb-16 border-3 border-solid ';
-const inputHeight = 'h-20 '; // Separated from other styles to easily read and manipulate for dropdowns
-const regularBorder = 'border-royalBlue ';
+const inputStyles = 'placeholder-textBlack text-sm bg-gray-bg w-full py-2 pl-2 vw-640:pl-6 mb-16 border border-solid rounded-md ';
+const inputHeight = 'h-24 '; // Separated from other styles to easily read and manipulate for dropdowns
+const regularBorder = 'border-gray ';
 const errorBorder = 'border-rose-500 ';
 export default function FormInput(props) {
   const {
     type,
     dropdownType,
     name,
+    label,
     placeholder,
     value,
+    required,
     onChange,
     choices,
     choiceObject,
@@ -28,8 +30,10 @@ export default function FormInput(props) {
       return <FileInput
         type={type}
         name={name}
+        label={label}
         placeholder={placeholder}
         value={value}
+        required={required}
         onChange={onChange}
         baseStyles={componentStyles + inputHeight}
       />
@@ -38,8 +42,10 @@ export default function FormInput(props) {
       return <SignupAccessibleDropdown
         type={type}
         name={name}
+        label={label}
         placeholder={placeholder}
         currentChosen={value}
+        required={required}
         onChange={onChange}
         choices={choices}
         choiceObject={choiceObject}
@@ -51,8 +57,10 @@ export default function FormInput(props) {
         type={type}
         dropdownType={dropdownType}
         name={name}
+        label={label}
         placeholder={placeholder}
         currentChosen={value}
+        required={required}
         onChange={onChange}
         choices={choices}
         baseStyles={componentStyles}
@@ -63,8 +71,10 @@ export default function FormInput(props) {
       return <TextInput
         type={type}
         name={name}
+        label={label}
         placeholder={placeholder}
         value={value}
+        required={required}
         onChange={onChange}
         baseStyles={componentStyles + inputHeight}
       />
@@ -75,12 +85,14 @@ FormInput.propTypes = {
   type: PropTypes.string.isRequired,
   dropdownType: PropTypes.string,
   name: PropTypes.string.isRequired,
-  placeholder: PropTypes.string.isRequired,
+  label: PropTypes.string,
+  placeholder: PropTypes.string,
   value: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.array,
     PropTypes.object
   ]),
+  required: PropTypes.bool,
   onChange: PropTypes.func,
   choices: PropTypes.array,
   choiceObject: PropTypes.object,

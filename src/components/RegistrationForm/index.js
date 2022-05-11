@@ -139,7 +139,7 @@ export default function RegistrationForm() {
   const userRegisterStyles = 'flex flex-col items-center w-3/4 vw-768:w-70% max-w-208 font-spaceGrotesk vw-768:py-16 vw-1024:py-24'
   const addCandidateStyles = 'flex flex-col items-center w-full font-spaceGrotesk'
   const containerStyles = addType === 'candidate' ? userRegisterStyles : addCandidateStyles;
-  const midpointFlex = addType === 'candidate' ? '' : 'vw-900:flex justify-evenly';
+  const midpointFlex = addType === 'candidate' ? 'w-full' : 'vw-900:flex justify-evenly';
   const flexWidth = addType === 'candidate' ? 'w-full' : 'vw-900:w-1/3';
   const buttonBaseStyles = 'h-20 bg-royalBlue text-center text-white my-4 ';
   const buttonStyles = buttonBaseStyles + (addType === 'candidate' ? 'w-full ' : 'w-100 ');
@@ -149,25 +149,38 @@ export default function RegistrationForm() {
       className={containerStyles} 
       onSubmit={handleSubmit}>
       { renderHeader(addType) }
-      <div className={midpointFlex}>
+      <div className={midpointFlex + ' yo'}>
         <div className={flexWidth}>
           <FormInput
             type='text'
             name='firstName'
-            placeholder='First name' 
+            label='First Name'
+            required={true}
             error={errors.includes('firstName')}
           />
           <FormInput
             type='text'
             name='lastName'
-            placeholder='Last name' 
+            label='Last name' 
+            required={true}
             error={errors.includes('lastName')}
           />
           <FormInput
             type='text'
             name='email'
-            placeholder='Email' 
+            label='Email' 
+            required={true}
             error={errors.includes('email')}
+          />
+          <hr className='mb-12 border-medGray border border-solid' />
+          <FormInput
+            type='single-select'
+            name='experience'
+            placeholder='Years of Experience' 
+            value={formObj.experience}
+            onChange={handleChange}
+            choiceObject={experienceMap}
+            error={errors.includes('experience')}
           />
           <FormInput
             type='single-select'
@@ -209,15 +222,6 @@ export default function RegistrationForm() {
           </div>
         </div>
         <div className={flexWidth}>
-          <FormInput
-            type='single-select'
-            name='experience'
-            placeholder='Years of Experience' 
-            value={formObj.experience}
-            onChange={handleChange}
-            choiceObject={experienceMap}
-            error={errors.includes('experience')}
-          />
           <FormInput
             type='single-select'
             name='employmentPreference'
