@@ -78,6 +78,7 @@ module.exports = {
         'explore-tulsa': 'url(\'./assets/images/home-hero.jpg\')',
         'join-hero': 'url(\'./assets/images/join-hero.jpg\')',
         'tulsa-hero': 'url(\'./assets/images/lifeintulsa.jpg\')',
+        'signup-page-hero': 'url(\'./assets/images/tulsanetwork.jpg\')',
       },
       spacing: {
         '3.5%': '3.5%',
@@ -108,6 +109,7 @@ module.exports = {
         '22': '5.5rem',
         '26': '6.5rem',
         '30': '7.5rem',
+        '34': '8.5rem',
         '35': '8.75rem',
         '44': '11rem',
         '45': '11.25rem',
