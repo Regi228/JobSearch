@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 // import ResultCard from '../ResultCard';
 import CareerCard from '../ResultCard/CareerCard';
+import CompanyCard from '../ResultCard/CompanyCard';
 import ViewAllLink from '../ViewAllLink';
 import { pluralizedTypes } from '../../utils/constants';
 import LoadingSpinner from '../LoadingSpinner';
@@ -66,12 +67,34 @@ function renderResults(results, loading, type) {
     return <p className='text-center text-lightGray'>No results found</p>;
   }
 
-  return results.map((result, index) => 
-    <CareerCard
-      key={result.id}
-      type={type}
-      data={result} 
-      index={index}
-    />
-  )
+  switch (type) {
+    case 'candidate':
+      return results.map((result, index) => 
+        <CareerCard
+          key={result.id}
+          type={type}
+          data={result} 
+          index={index}
+        />
+      )
+    case 'company':
+      return results.map((result, index) => 
+        <CompanyCard
+          key={result.id}
+          type={type}
+          data={result} 
+          index={index}
+        />
+      )
+    case 'career':
+    default:
+      return results.map((result, index) => 
+        <CareerCard
+          key={result.id}
+          type={type}
+          data={result} 
+          index={index}
+        />
+      )
+  }
 }
