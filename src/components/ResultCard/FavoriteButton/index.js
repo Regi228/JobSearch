@@ -14,8 +14,7 @@ export default function FavoriteButton({ type, data }) {
   }
   // Return conditions
   const invalidType = !VALID_TYPES.includes(type);
-  const isInactiveJob = (type === 'job' && data.status !== 'Active');
-  if ( invalidType || isInactiveJob ) {
+  if ( invalidType ) {
     return null;
   }
   
