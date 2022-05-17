@@ -8,7 +8,7 @@ import LoadingSpinner from '../LoadingSpinner';
 
 export default function ResultContainer({results, loading, type, limit, header}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
-  const resultsContainerStyles = 'flex flex-col items-center justify-center w-full py-5 ';
+  const resultsContainerStyles = 'flex flex-col items-center justify-center w-full max-w-400 py-5 ';
 
   function renderHeader() {
     if ( !header ) {

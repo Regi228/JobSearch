@@ -19,7 +19,7 @@ export default function CompanyCard({ data }) {
     >
       <Link 
         to={`${ROUTES.companies}/${data.bh_id}`}
-        className='h-96 w-full flex mb-10 px-16 pt-16 cursor-pointer border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='h-92 w-full flex mb-10 px-16 pt-16 cursor-pointer border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
         {/* Card Image */}
@@ -29,8 +29,6 @@ export default function CompanyCard({ data }) {
         <div className='grow'>
           {/* Title */}
           <h6 className='text-h6 font-spaceGrotesk font-semibold text-textBlack leading-none'>{data.name}</h6>
-          {/* Expertise */}
-          <p className='text-royalBlue font-spaceGrotesk font-semibold mt-4'>{'EXPERTISE HERE'}</p>
           {/* First row icons */}
           <div className='w-full flex items-center mt-4'>
             {/* Location */}
