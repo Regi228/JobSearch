@@ -3,14 +3,23 @@ import * as ROUTES from '../../../routes';
 import PropTypes from 'prop-types';
 import FavoriteButton from '../FavoriteButton';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
+import { MdGroups as EmployeesIcon } from 'react-icons/md';
 import locationIcon from '../../../assets/icons/placepin.svg';
-import clockIcon from '../../../assets/icons/clock.svg';
 import { buildCompanyAddress } from '../../../utils/formatFunctions';
 
 export default function CompanyCard({ data }) {
   console.log(data);
   // Format state if not state code. 'Oklahoma' -> 'OK'
-  let addressString = buildCompanyAddress(data);
+  const addressString = buildCompanyAddress(data);
+  const employeeString = data.numEmployees ? `${data.numEmployees} Employees` : 'N/A';
+  let description = '';
+  if ( data.getro_description ) {
+    description = data.getro_description;
+  } else if ( data.bh_description ) {
+    description = data.bh_description;
+  } else {
+    description = 'No description available';
+  }
 
   return (
     <div 
@@ -26,11 +35,11 @@ export default function CompanyCard({ data }) {
         <div className='h-48 w-48 p-4 mr-10 flex justify-center items-center border border-solid border-smokeGray'>
           { renderCardImage(data) }
         </div>
-        <div className='grow'>
+        <div className='w-80%'>
           {/* Title */}
           <h6 className='text-h6 font-spaceGrotesk font-semibold text-textBlack leading-none'>{data.name}</h6>
           {/* First row icons */}
-          <div className='w-full flex items-center mt-4'>
+          <div className='w-full flex items-center mt-5'>
             {/* Location */}
             <div className='w-1/2 flex items-center'>
               <img 
@@ -38,37 +47,16 @@ export default function CompanyCard({ data }) {
                 className='h-8 mr-5' />
               <p className='text-textBlack'>{addressString}</p>
             </div>
-            {/* Employement Type */}
+            {/* Number of Employees */}
             <div className='w-1/2 flex items-center'>
-              <img 
-                src={clockIcon}
-                className='h-8 mr-5' />
-              <p className='text-textBlack'>{data.employmentType}</p>
+              <EmployeesIcon className='fill-gray h-11 w-12 mr-6' />
+              <p className='text-textBlack'>{employeeString}</p>
             </div>
           </div>
-          {/* Second row icons */}
-          <div className='w-full flex items-center mt-8'>
-            {/* Location */}
-            <div className='w-1/3 flex'>
-              <img 
-                src={locationIcon}
-                className='h-8 mr-5' />
-              <p className='text-textBlack'>{addressString}</p>
-            </div>
-            {/* Location */}
-            <div className='w-1/3 flex'>
-              <img 
-                src={locationIcon}
-                className='h-8 mr-5' />
-              <p className='text-textBlack'>{addressString}</p>
-            </div>
-            {/* Location */}
-            <div className='w-1/3 flex'>
-              <img 
-                src={locationIcon}
-                className='h-8 mr-5' />
-              <p className='text-textBlack'>{addressString}</p>
-            </div>
+          {/* Second row */}
+          <div className='flex items-center mt-5'>
+            {/* Description */}
+            <p className='text-textBlack h-28 line-clamp-3'>{description}</p>
           </div>
         </div>
       </Link>
@@ -82,13 +70,13 @@ export default function CompanyCard({ data }) {
 CompanyCard.propTypes = {
   data: PropTypes.shape({
     bh_id: PropTypes.string,
-    hidden: PropTypes.bool,
     bh_city: PropTypes.string,
     bh_state: PropTypes.string,
     logo: PropTypes.string,
     name: PropTypes.string,
-    employmentType: PropTypes.string,
-    onSite: PropTypes.string,
+    numEmployees: PropTypes.string,
+    bh_description: PropTypes.string,
+    getro_description: PropTypes.string,
   }).isRequired,
   index: PropTypes.number,
 }
