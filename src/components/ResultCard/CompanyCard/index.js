@@ -8,7 +8,6 @@ import locationIcon from '../../../assets/icons/placepin.svg';
 import { buildCompanyAddress } from '../../../utils/formatFunctions';
 
 export default function CompanyCard({ data }) {
-  console.log(data);
   // Format state if not state code. 'Oklahoma' -> 'OK'
   const addressString = buildCompanyAddress(data);
   const employeeString = data.numEmployees ? `${data.numEmployees} Employees` : 'N/A';
@@ -28,7 +27,7 @@ export default function CompanyCard({ data }) {
     >
       <Link 
         to={`${ROUTES.companies}/${data.bh_id}`}
-        className='h-92 w-full flex mb-10 px-16 pt-16 cursor-pointer border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='h-92 w-full flex mb-10 px-16 pt-16 cursor-pointer bg-white border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
         {/* Card Image */}
