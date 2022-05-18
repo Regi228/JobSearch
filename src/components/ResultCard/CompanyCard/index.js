@@ -8,7 +8,6 @@ import locationIcon from '../../../assets/icons/placepin.svg';
 import { buildCompanyAddress } from '../../../utils/formatFunctions';
 
 export default function CompanyCard({ data }) {
-  console.log(data);
   // Format state if not state code. 'Oklahoma' -> 'OK'
   const addressString = buildCompanyAddress(data);
   const employeeString = data.numEmployees ? `${data.numEmployees} Employees` : 'N/A';
