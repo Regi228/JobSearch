@@ -24,7 +24,7 @@ export default function CareerCard({ data }) {
   const addressString = `${data.address_city}, ${data.address_state}`;
 
   return (
-    <div className='relative w-full'>
+    <div className='relative w-full bg-white'>
       <Link 
         to={`${ROUTES.careers}/${data.id}`}
         className='h-96 w-full flex mb-10 px-16 pt-16 cursor-pointer border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'

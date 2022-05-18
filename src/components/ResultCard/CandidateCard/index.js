@@ -17,12 +17,12 @@ export default function CandidateCard({ data }) {
 
   return (
     <div 
-      className='relative w-full'
+      className='relative w-full bg-white'
       key={data.id}
     >
       <Link 
         to={`${ROUTES.candidates}/${data.id}`}
-        className='h-92 w-full flex mb-10 px-16 pt-16 cursor-pointer border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='h-112 w-full flex mb-10 px-16 pt-16 cursor-pointer border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
         {/* Card Image */}
@@ -50,6 +50,10 @@ export default function CandidateCard({ data }) {
           <p className='text-textBlack mt-5'>{expertiseString}</p>
           {/* Occupation */}
           <p className='text-textBlack mt-2'>{occupationString}</p>
+          {/* Skill List */}
+          <div className='w-full h-34 bg-softWhite'>
+
+          </div>
         </div>
       </Link>
       <FavoriteButton

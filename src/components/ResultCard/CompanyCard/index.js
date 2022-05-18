@@ -22,7 +22,7 @@ export default function CompanyCard({ data }) {
 
   return (
     <div 
-      className='relative w-full'
+      className='relative w-full bg-white'
       key={data.bh_id}
     >
       <Link 
