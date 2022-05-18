@@ -17,18 +17,19 @@ export default function CandidateCard({ data }) {
 
   return (
     <div 
-      className='relative w-full bg-white'
+      className='relative w-full'
       key={data.id}
     >
       <Link 
         to={`${ROUTES.candidates}/${data.id}`}
-        className='h-112 w-full flex mb-10 px-16 pt-16 cursor-pointer border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='h-112 w-full flex mb-10 px-16 pt-16 cursor-pointer bg-white border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
         {/* Card Image */}
         <div className='h-48 w-48 mr-10 flex justify-center items-center'>
           <img src={avatarUrl} />
         </div>
+        {/* Middle Column */}
         <div className='w-1/2'>
           {/* Name */}
           <h6 className='text-h6 font-spaceGrotesk font-semibold text-textBlack leading-none'>{nameString}</h6>
@@ -51,9 +52,12 @@ export default function CandidateCard({ data }) {
           {/* Occupation */}
           <p className='text-textBlack mt-2'>{occupationString}</p>
           {/* Skill List */}
-          <div className='w-full h-34 bg-softWhite'>
-
+          <div className='w-full h-34 px-4 py-3 bg-softWhite rounded-md overflow-hidden'>
+            { renderSkills(data.skills) }
           </div>
+        </div>
+        {/* Right Column */}
+        <div className='w-1/4 flex-col'>
         </div>
       </Link>
       <FavoriteButton
@@ -75,6 +79,32 @@ CandidateCard.propTypes = {
     experience: PropTypes.string,
     expertise: PropTypes.string,
     occupation: PropTypes.string,
+    skills: PropTypes.string
   }).isRequired,
   index: PropTypes.number,
+}
+
+function renderSkills(skillsString) {
+  if ( !skillsString ) {
+    return <SkillTag skill='No skills chosen' />
+  }
+  const skills = skillsString.split(',');
+  return skills.map((skill, index) => {
+    return <SkillTag 
+      skill={skill} 
+      key={index} 
+    />
+  })
+}
+
+function SkillTag({ skill }) {
+  return (
+    <span className='h-11 py-3 px-4 mb-3 inline-flex items-center justify-center bg-royalBlue text-white text-sm rounded-lg'>
+      {skill}
+    </span>
+  )
+}
+
+SkillTag.propTypes = {
+  skill: PropTypes.string.isRequired,
 }

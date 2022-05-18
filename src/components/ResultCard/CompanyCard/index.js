@@ -22,12 +22,12 @@ export default function CompanyCard({ data }) {
 
   return (
     <div 
-      className='relative w-full bg-white'
+      className='relative w-full'
       key={data.bh_id}
     >
       <Link 
         to={`${ROUTES.companies}/${data.bh_id}`}
-        className='h-92 w-full flex mb-10 px-16 pt-16 cursor-pointer border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='h-92 w-full flex mb-10 px-16 pt-16 cursor-pointer bg-white border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
         {/* Card Image */}
