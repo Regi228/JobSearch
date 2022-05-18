@@ -41,7 +41,7 @@ export default function Company() {
   if (loading) { return <LoadingSpinner /> }
 
   return (
-    <div className='px-20'>
+    <div className='bg-white max-w-400 p-16 border-2 border-gray border-solid rounded-3xl mr-20'>
       {/* Header */}
       <Header
         companyData={companyData}
