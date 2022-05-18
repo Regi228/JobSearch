@@ -22,7 +22,7 @@ export default function CandidateCard({ data }) {
     >
       <Link 
         to={`${ROUTES.candidates}/${data.id}`}
-        className='h-112 w-full flex mb-10 px-16 pt-16 cursor-pointer bg-white border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='h-116 w-full flex mb-10 px-16 pt-16 cursor-pointer bg-white border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
         {/* Card Image */}
@@ -30,7 +30,7 @@ export default function CandidateCard({ data }) {
           <img src={avatarUrl} />
         </div>
         {/* Middle Column */}
-        <div className='w-1/2'>
+        <div className='w-1/2 mr-6'>
           {/* Name */}
           <h6 className='text-h6 font-spaceGrotesk font-semibold text-textBlack leading-none'>{nameString}</h6>
           {/* First row icons */}
@@ -52,12 +52,27 @@ export default function CandidateCard({ data }) {
           {/* Occupation */}
           <p className='text-textBlack mt-2'>{occupationString}</p>
           {/* Skill List */}
-          <div className='w-full h-34 px-4 py-3 bg-softWhite rounded-md overflow-hidden'>
+          <div className='w-full h-34 mt-4 px-4 py-3 bg-softWhite rounded-md overflow-hidden'>
             { renderSkills(data.skills) }
           </div>
         </div>
         {/* Right Column */}
         <div className='w-1/4 flex-col'>
+          {/* Workspace */}
+          <InfoLabel
+            label='Workspace'
+            value={data.workspace}
+          />
+          {/* US Authorized */}
+          <InfoLabel
+            label='US Auth'
+            value={data.workAuthorized}
+          />
+          {/* Relocation */}
+          <InfoLabel
+            label='Relocation'
+            value={data.willRelocate}
+          />
         </div>
       </Link>
       <FavoriteButton
@@ -79,7 +94,10 @@ CandidateCard.propTypes = {
     experience: PropTypes.string,
     expertise: PropTypes.string,
     occupation: PropTypes.string,
-    skills: PropTypes.string
+    skills: PropTypes.string,
+    workspace: PropTypes.string,
+    workAuthorized: PropTypes.string,
+    willRelocate: PropTypes.string,
   }).isRequired,
   index: PropTypes.number,
 }
@@ -107,4 +125,67 @@ function SkillTag({ skill }) {
 
 SkillTag.propTypes = {
   skill: PropTypes.string.isRequired,
+}
+
+function InfoLabel({ label, value }) {
+  return (
+    <div className='flex items-center bg-softWhite h-15 mb-3'>
+      { renderIcon(label, value) }
+      { renderText(label, value) }
+    </div>
+  )
+}
+
+InfoLabel.propTypes = {
+  label: PropTypes.string.isRequired,
+  value: PropTypes.string.isRequired,
+}
+
+
+import { MdCommute, MdCardTravel } from 'react-icons/md';
+import { FaTruckMoving } from 'react-icons/fa';
+
+function renderIcon(label, value) {
+  let styles = 'h-8 w-8 mx-5 ';
+  if ( !value || (label !== 'Workspace' && value === 'false') ) {
+    styles += 'fill-gray';
+  } else {
+    styles += 'fill-successGreen';
+  }
+  switch (label) {
+    case 'Workspace':
+      return <MdCommute className={styles} />
+    case 'US Auth':
+      return <MdCardTravel className={styles} />
+    case 'Relocation':
+      return <FaTruckMoving className={styles} />
+    default:
+      return null;
+  }
+}
+
+function renderText(label, value) {
+  if ( label === 'Workspace' ) {
+    //! Refactor after user schema is finalized
+    if ( value === 'true' ) {
+      value = 'On Site';
+    } else if ( value === 'false' ) {
+      value = 'Remote';
+    }
+    return <p className='text-textBlack'>{value}</p>
+  }
+  // Yes or No
+  let boolText = '';
+  if ( value && value !== 'false' ) {
+    boolText = 'Yes, ';
+  } else {
+    boolText = 'No, ';
+  }
+
+  const stringToRender = boolText + label;
+  return (
+    <p className='text-textBlack'>
+      {stringToRender}
+    </p>
+  )
 }
