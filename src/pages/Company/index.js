@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Header from './Header';
 import { getCompanyById } from '../../services/API';
-import { buildAddress } from '../../utils/formatFunctions';
+import { buildCandidateAddress } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
 
 export default function Company() {
@@ -33,7 +33,7 @@ export default function Company() {
   if ( companyData.businessSectorList ) {
     companyData.businessSectorList = companyData.businessSectorList.replace(',', ', '); // Add space after commas
   }
-  companyData.address = buildAddress(companyData);
+  companyData.address = buildCandidateAddress(companyData);
   companyData.employeeString = companyData.numEmployees ? `${companyData.numEmployees} Employees` : 'N/A';
   companyData.fundingString = companyData.funding === 'not applicable' ? 'Funding N/A' : companyData.funding;
   companyData.description = companyData.getro_description ? companyData.getro_description : companyData.bh_description;

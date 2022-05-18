@@ -1,12 +1,14 @@
 import PropTypes from 'prop-types';
-import ResultCard from '../ResultCard';
+// import ResultCard from '../ResultCard';
+import CareerCard from '../ResultCard/CareerCard';
+import CompanyCard from '../ResultCard/CompanyCard';
 import ViewAllLink from '../ViewAllLink';
 import { pluralizedTypes } from '../../utils/constants';
 import LoadingSpinner from '../LoadingSpinner';
 
 export default function ResultContainer({results, loading, type, limit, header}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
-  const resultsContainerStyles = 'flex flex-col items-center justify-center w-full py-5 ';
+  const resultsContainerStyles = 'flex flex-col items-center justify-center w-full max-w-400 py-5 ';
 
   function renderHeader() {
     if ( !header ) {
@@ -65,11 +67,34 @@ function renderResults(results, loading, type) {
     return <p className='text-center text-lightGray'>No results found</p>;
   }
 
-  return results.map(result => 
-    <ResultCard
-      key={result.id}
-      type={type}
-      data={result} 
-    />
-  )
+  switch (type) {
+    case 'candidate':
+      return results.map((result, index) => 
+        <CareerCard
+          key={result.id}
+          type={type}
+          data={result} 
+          index={index}
+        />
+      )
+    case 'company':
+      return results.map((result, index) => 
+        <CompanyCard
+          key={result.id}
+          type={type}
+          data={result} 
+          index={index}
+        />
+      )
+    case 'career':
+    default:
+      return results.map((result, index) => 
+        <CareerCard
+          key={result.id}
+          type={type}
+          data={result} 
+          index={index}
+        />
+      )
+  }
 }

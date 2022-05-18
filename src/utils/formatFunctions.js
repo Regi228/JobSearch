@@ -1,9 +1,10 @@
 import fixStringNulls from './fixStringNulls';
+import { stateCodeMap } from './constants';
 
 export function formatCandidateData(candidateData) {
   const formattedData = fixStringNulls(candidateData);
 
-  formattedData.address = buildAddress(candidateData);
+  formattedData.address = buildCandidateAddress(candidateData);
   formattedData.avatar = formatAvatarUrl(candidateData.avatar, candidateData.firstname, candidateData.lastname);
   if ( !candidateData.occupation && !candidateData.companyName ) {
     formattedData.occupationString = 'No Occupation Provided';
@@ -54,9 +55,16 @@ export function formatPhoneNumber(phoneNumberString) {
   return phoneNumberString;
 }
 
-export function buildAddress(candidateData) {
+export function buildCandidateAddress(candidateData, full = false) {
   const { address1, address2, city, state, zip } = candidateData;
-  const addressArr = [address1, address2, city, state, zip];
+
+  let addressArr = [];
+  if ( full === true ) {
+    addressArr = [address1, address2, city, state, zip];
+  } else {
+    addressArr = [city, state];
+  }
+
   let address = '';
   addressArr.forEach(line => {
     if (line && line !== 'N/A') {
@@ -67,4 +75,40 @@ export function buildAddress(candidateData) {
     return 'No Address Provided';
   }
   return address.slice(0, -2);
+}
+
+// Location data could be either from Bullhorn or Getro. Default to Bullhorn data if exists, fall back to Getro if it doesn't
+export function buildCompanyAddress(companyData) {
+  const { bh_city, bh_state, bh_location, getro_locations } = companyData;
+
+  let city, state, locationString;
+  // Check if company has Bullhorn address info, if so default to that
+  if ( bh_city && bh_state ) {
+    city = bh_city;
+    state = bh_state;
+  } else if ( bh_location ) {
+    locationString = bh_location;
+  }
+  // Fall back to Getro address if exists
+  const noBullhornAddress = !locationString && !(bh_city && bh_state);
+  if ( getro_locations && noBullhornAddress ) {
+    const locationArr = getro_locations.split(', ');
+    city = locationArr[0];
+    state = locationArr[1];
+  }
+
+  /* Return conditions */
+  // No Address Provided
+  if ( (!city || !state) && !locationString ) {
+    return 'N/A';
+  }
+  // Location string
+  if ( locationString ) {
+    return locationString;
+  }
+  // City and State
+  if ( state.length > 2 ) {
+    state = stateCodeMap[state];
+  }
+  return `${city}, ${state}`;
 }
