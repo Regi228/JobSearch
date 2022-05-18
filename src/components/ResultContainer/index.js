@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 // import ResultCard from '../ResultCard';
+import CandidateCard from '../ResultCard/CandidateCard';
 import CareerCard from '../ResultCard/CareerCard';
 import CompanyCard from '../ResultCard/CompanyCard';
 import ViewAllLink from '../ViewAllLink';
@@ -70,7 +71,7 @@ function renderResults(results, loading, type) {
   switch (type) {
     case 'candidate':
       return results.map((result, index) => 
-        <CareerCard
+        <CandidateCard
           key={result.id}
           type={type}
           data={result} 
