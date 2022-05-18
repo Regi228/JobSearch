@@ -1,4 +1,5 @@
 import fixStringNulls from './fixStringNulls';
+import { experienceMap } from './dbFieldMapping';
 import { stateCodeMap } from './constants';
 
 export function formatCandidateData(candidateData) {
@@ -55,6 +56,23 @@ export function formatPhoneNumber(phoneNumberString) {
   return phoneNumberString;
 }
 
+// Candidates might have `experience` property instead which is a legacy property from database we migrated data from
+export function formatYearsExperience(experienceYears, experience) {
+  if ( experienceYears && experienceYears.length > 1 ) { // Already formatted correctly
+    return experienceYears;
+  } else if ( experienceYears && experienceYears.length === 1 ) { // experience code to match against experienceMap ("2" === "0-1")
+    return experienceMap[experienceYears];
+  } else if ( experience ) { // Legacy property
+    // '1' is null (No experience selected)
+    if ( experience === '1' ) {
+      return 'Years Experience N/A';
+    }
+    return experienceMap[experience];
+  } else {
+    return 'Years Experience N/A';
+  }
+}
+
 export function buildCandidateAddress(candidateData, full = false) {
   const { address1, address2, city, state, zip } = candidateData;
 
@@ -72,7 +90,7 @@ export function buildCandidateAddress(candidateData, full = false) {
     }
   });
   if ( address === '' ) {
-    return 'No Address Provided';
+    return 'N/A';
   }
   return address.slice(0, -2);
 }
