@@ -22,7 +22,7 @@ export default function CandidateCard({ data }) {
     >
       <Link 
         to={`${ROUTES.candidates}/${data.id}`}
-        className='h-116 w-full flex mb-10 px-16 pt-16 cursor-pointer bg-white border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='h-116 w-full flex mb-10 pl-16 pr-6 pt-16 cursor-pointer bg-white border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
         {/* Card Image */}
@@ -30,7 +30,7 @@ export default function CandidateCard({ data }) {
           <img src={avatarUrl} />
         </div>
         {/* Middle Column */}
-        <div className='w-1/2 mr-6'>
+        <div className='w-1/2 mr-10'>
           {/* Name */}
           <h6 className='text-h6 font-spaceGrotesk font-semibold text-textBlack leading-none'>{nameString}</h6>
           {/* First row icons */}
