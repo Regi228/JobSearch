@@ -1,26 +1,24 @@
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import bullhornIcon from '../../assets/images/bullhorn.webp';
 import inTulsaIcon from '../../assets/images/inTulsa-logo.webp';
-import { BsBuilding, BsCheckLg } from 'react-icons/bs';
-import { RiShareBoxLine } from 'react-icons/ri';
+import { BsCheckLg } from 'react-icons/bs';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
-import { MdLocationOn } from 'react-icons/md';
-import { HiWifi } from 'react-icons/hi';
+import { MdOutlineLaptopMac as LaptopIcon } from 'react-icons/md';
+import locationIcon from '../../assets/icons/placepin.svg';
+import clockIcon from '../../assets/icons/clock.svg';
 import { getJobById } from '../../services/API';
 import ApplyModal from '../../components/ApplyModal';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
 
-const headerRowStyles = 'flex mb-10 ';
-const headerIconStyles = 'h-12 w-12 mr-3 ';
-const headerRowTextStyles = 'text-xl font-bold ';
-const sectionHeaderStyles = 'font-bold text-h4 text-black70% mb-12 ';
-const hrStyles = 'mb-24 ';
+const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-xl text-textBlack mb-6 ';
+const hrStyles = 'mb-10 border-smokeGray ';
 
 export default function CareerPage() {
   const role = AuthService.getUserRole();
+  const navigate = useNavigate();
   /* STATE */
   const { id } = useParams();
   const [careerData, setCareerData] = useState({});
@@ -35,38 +33,66 @@ export default function CareerPage() {
     setCareerData({ ...career });
   }, []);
   
-  const locationString = `${careerData.address_city}, ${careerData.address_state}`;
+  const addressString = `${careerData.address_city}, ${careerData.address_state}`;
   const salaryString = careerData.salary ? careerData.salary : 'Not Listed';
 
   if ( !careerData.id ) { return <LoadingSpinner /> }
   return (
-    <section className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
-      {renderApplyModal(modalOpen, setModalOpen, role, id)}
+    <section className='bg-white max-w-400 p-16 border-2 border-gray border-solid rounded-3xl mb-26 ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
       {/* Header */}
       <div className='flex items-start'>
         { renderLogo(careerData.company_logo) }
         <div className='grow'>
-          <div className='flex items-center mb-8'>
-            <h2 className='grow text-h2 font-bold'>{careerData.title}</h2>
-            { renderApplyIcon(role, setModalOpen) }
+          {/* Title */}
+          <h4 className='grow text-h4 text-textBlack font-spaceGrotesk font-semibold leading-none'>{careerData.title}</h4>
+          {/* Expertise */}
+          <p className='text-royalBlue font-spaceGrotesk font-semibold mt-4'>{careerData.company_name}</p>
+          {/* First row icons */}
+          <div className='w-full flex items-center mt-4'>
+            {/* Location */}
+            <div className='w-1/3 flex items-center'>
+              <img 
+                src={locationIcon}
+                className='h-8 mr-5' />
+              <p className='text-textBlack'>{addressString}</p>
+            </div>
+            {/* Employement Type */}
+            <div className='w-1/3 flex items-center'>
+              <img 
+                src={clockIcon}
+                className='h-8 mr-5' />
+              <p className='text-textBlack'>{careerData.employmentType}</p>
+            </div>
+            {/* Remote/Onsite/Hybrid */}
+            <div className='w-1/3 flex items-center'>
+              <LaptopIcon
+                className='fill-gray h-8 w-8 mr-5' />
+              <p className='text-textBlack'>{careerData.onSite}</p>
+            </div>
           </div>
-          <div className={headerRowStyles}>
-            <BsBuilding
-              className={headerIconStyles}
-            />
-            <p className={headerRowTextStyles}>{careerData.company_name}</p>
-          </div>
-          <div className={headerRowStyles}>
-            <MdLocationOn
-              className={headerIconStyles}
-            />
-            <p className={headerRowTextStyles}>{locationString}</p>
-          </div>
-          <div className={headerRowStyles}>
-            <HiWifi
-              className={headerIconStyles}
-            />
-            <p className={headerRowTextStyles}>{careerData.onSite}</p>
+          {/* Second row icons */}
+          <div className='w-full flex items-center mt-8 mb-15'>
+            {/* Location */}
+            <div className='w-1/3 flex'>
+              <img 
+                src={locationIcon}
+                className='h-8 mr-5' />
+              <p className='text-textBlack'>{addressString}</p>
+            </div>
+            {/* Location */}
+            <div className='w-1/3 flex'>
+              <img 
+                src={locationIcon}
+                className='h-8 mr-5' />
+              <p className='text-textBlack'>{addressString}</p>
+            </div>
+            {/* Location */}
+            <div className='w-1/3 flex'>
+              <img 
+                src={locationIcon}
+                className='h-8 mr-5' />
+              <p className='text-textBlack'>{addressString}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -75,25 +101,39 @@ export default function CareerPage() {
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
       <p 
-        className='text-xl text-black70% mb-20'
+        className='font-spaceGrotesk text-textBlack text-md mb-10'
         dangerouslySetInnerHTML={{ __html: careerData.description }}
       />
       <hr className={hrStyles} />
       {/* Salary */}
       <h4 className={sectionHeaderStyles}>Salary Range</h4>
-      <p className='text-xl mb-28'>{ salaryString }</p>
+      <p className='font-spaceGrotesk text-textBlack text-md mb-10'>{ salaryString }</p>
       { renderAboutCompanySection(careerData, role) }
+      <hr className={hrStyles} />
+      {/* Apply */}
+      <div className='flex mt-26'>
+        { renderApplyIcon(role, setModalOpen) }
+        <button
+          className='text-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg ml-10'
+          onClick={() => navigate(-1)}
+        >
+          Back
+        </button>
+      </div>
+      { renderApplyModal(modalOpen, setModalOpen, role, id) }
     </section>
   )
 }
 
 function renderLogo( logo ) {
   if ( !logo ) {
-    return <CareerIcon className='w-90 h-80 object-contain mr-20' />
+    return <div className='w-50 h-50 flex justify-center items-center border border-smokeGray border-solid object-contain mr-10'>
+      <CareerIcon className='w-30 h-30 fill-royalBlue' />
+    </div>
   }
   return <img 
     src={logo} 
-    className='w-90 h-80 object-contain mr-20'
+    className='w-50 h-50 object-contain mr-10'
   />
 }
 
@@ -125,7 +165,7 @@ function renderAboutCompanySection(careerData, role) {
     {/* About Company */}
     <h4 className={sectionHeaderStyles}>{headerString}</h4>
     <p 
-      className='text-xl text-black70% mb-20'
+      className='font-spaceGrotesk text-textBlack text-md mb-10'
       dangerouslySetInnerHTML={{ __html: careerData.description }}
     />
   </>)
@@ -139,11 +179,10 @@ function renderApplyIcon(role, setModalOpen) {
   if (role === 'candidate') {
     return (
       <button 
-        className='flex items-center justify-evenly h-20 w-45 px-3 bg-royalBlue rounded-2xl'
+        className='px-14 py-6 bg-royalBlue rounded-lg'
         onClick={openModal}
       >
-        <span className='text-white text-lg font-bold'>Apply</span>
-        <RiShareBoxLine className='h-10 w-10 fill-white' />
+        <span className='text-white text-lg'>Apply Now</span>
       </button>
     )
   } else {
