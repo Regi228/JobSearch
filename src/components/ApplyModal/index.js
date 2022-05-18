@@ -122,7 +122,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
     <Modal
       id='apply_modal'
       isOpen={isOpen}
-      className='w-300 h-80% bg-white overflow-y-hidden border-lightGray border-2 border-solid rounded-2xl absolute relative top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 '
+      className='w-300 h-70% bg-white overflow-y-hidden border-lightGray border-2 border-solid rounded-2xl absolute relative top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 '
       closeTimeoutMS={150}
       contentLabel='Job Apply Form'
       shouldCloseOnOverlayClick={true}
