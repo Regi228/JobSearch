@@ -6,7 +6,6 @@ import locationIcon from '../../../assets/icons/placepin.svg';
 import { buildCandidateAddress, formatAvatarUrl, formatYearsExperience } from '../../../utils/formatFunctions';
 
 export default function CandidateCard({ data }) {
-  console.log(data);
  
   const avatarUrl = formatAvatarUrl(data.avatar, data.firstname, data.lastname);
   const nameString = data.firstname + ' ' + data.lastname;
