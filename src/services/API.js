@@ -5,7 +5,7 @@ import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
-  baseURL: 'https://intulsa-be.onrender.com'
+  baseURL: 'https://intulsadev.com:5000'
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
