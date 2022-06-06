@@ -73,6 +73,7 @@ export default function Candidates() {
       <Filters 
         handleFilterChange={handleFilterChange}
         defaultFilterObject={candidateFilterObject}
+        filterObject={filterObject}
         searchTerm={filterObject.firstname}
         setSearchTerm={handleSearchChange}
         handleSearchClick={handleSearchClick}

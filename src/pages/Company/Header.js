@@ -10,15 +10,15 @@ const iconStyles = 'w-12 h-12 mr-5 ';
 
 function HeaderContent({ companyData, setEditMode }) {
   const headerRowStyles = 'flex mb-4 ';
-  const headerIconStyles = 'h-12 w-12 mr-3';
-  const headerRowTextStyles = 'text-xl font-bold text-black70%';
+  const headerIconStyles = 'h-12 w-12 mr-3 fill-gray';
+  const headerRowTextStyles = 'text-xl text-textBlack';
 
   return (
     <>
       { renderCompanyLogo(companyData.logo, companyData.name) }
       <div className='grow'>
         <div className='flex items-center mb-4'>
-          <h2 className='grow text-h2 font-bold'>{companyData.name}</h2>
+          <h4 className='text-h4 font-spaceGrotesk font-semibold'>{companyData.name}</h4>
           { renderEditIcon(companyData, setEditMode) }
         </div>
         <div className={headerRowStyles}>
@@ -79,7 +79,7 @@ function renderHeaderContent(companyData, handleCompanyUpdate, editMode, setEdit
 }
 
 function renderCompanyLogo(logoUrl, name) {
-  const logoStyles = 'w-90 h-60 mr-20 my-auto object-contain ';
+  const logoStyles = 'w-80 h-60 mr-10 my-auto object-contain ';
   if (!logoUrl) {
     return (
       <BsBuilding className={logoStyles} />
