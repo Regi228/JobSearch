@@ -50,8 +50,8 @@ function renderPlaceholder(noDefault, currentChosen) {
   }
   return (
     <option
-      value=''
-      selected={ currentChosen === '' }
+      defaultValue=''
+      value={ currentChosen === '' }
       disabled={true}
     >
       Choose One...

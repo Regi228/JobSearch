@@ -3,6 +3,9 @@ import { getSavedJobs, getSavedCompanies } from './API';
 
 class AuthService {
   getProfile() {
+    if ( !this.loggedIn() ) {
+      return null;
+    }
     return decode(this.getToken());
   }
 
@@ -24,6 +27,7 @@ class AuthService {
     try {
       const decoded = decode(token);
       if (decoded.exp < Date.now() / 1000) {
+        this.clearStorage();
         return true;
       } else return false;
     } catch (err) {
@@ -44,11 +48,15 @@ class AuthService {
   }
 
   logout() {
+    this.clearStorage();
+    window.location.assign('/landing-page');
+  }
+
+  clearStorage() {
     // Clear user token and profile data from localStorage
     localStorage.removeItem('id_token');
     localStorage.removeItem('savedJobs');
     localStorage.removeItem('savedCompanies');
-    window.location.assign('/landing-page');
   }
 
   async refreshSavedJobAndCompanies() {

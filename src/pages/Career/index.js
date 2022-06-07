@@ -120,7 +120,7 @@ export default function CareerPage() {
           Back
         </button>
       </div>
-      { renderApplyModal(modalOpen, setModalOpen, role, id) }
+      { renderApplyModal(modalOpen, setModalOpen, id) }
     </section>
   )
 }
@@ -176,7 +176,7 @@ function renderApplyIcon(role, setModalOpen) {
     setModalOpen(true);
   }
   
-  if (role === 'candidate') {
+  if (role !== 'coordinator' && role !== 'company') {
     return (
       <button 
         className='px-14 py-6 bg-royalBlue rounded-lg'
@@ -190,14 +190,12 @@ function renderApplyIcon(role, setModalOpen) {
   } 
 }
 
-function renderApplyModal(modalOpen, setModalOpen, role, id) {
-  if ( role === 'candidate' ) {
-    return <ApplyModal
-      isOpen={modalOpen}
-      setIsOpen={setModalOpen}
-      jobId={id}
-    />
-  }
+function renderApplyModal(modalOpen, setModalOpen, id) {
+  return <ApplyModal
+    isOpen={modalOpen}
+    setIsOpen={setModalOpen}
+    jobId={id}
+  />
 }
 
 function renderActiveIcon(status) {

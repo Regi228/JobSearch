@@ -18,7 +18,7 @@ const veteranStatusChoices = Object.values(veteranStatusMap);
 const disabilityChoices = Object.values(disabilityMap);
 
 export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
-  const { user_id } = AuthService.getProfile();
+  const isLoggedIn = AuthService.loggedIn();
   const [originalObject, setOriginalObject] = useState({});
   const [applicationObject, setApplicationObject] = useState(defaultState);
   const [useExistingResume, setUseExistingResume] = useState(false);
@@ -30,7 +30,13 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   useEffect(async () => { // TODO: ENHANCEMENT: Store all profile data in JWT, no need for fetch call then
     if ( isOpen ) {
       document.body.style.overflow = 'hidden';
+      if ( !isLoggedIn ) {
+        setOriginalObject(defaultState);
+        setApplicationObject({ ...defaultState, loading: false });
+        return;
+      }
       try {
+        const { user_id } = AuthService.getProfile();
         const profileFromAPI = await getCandidateById(user_id);
         const mockExtendedCandidateData = {
           ethnicity: 'White/Caucasian',
