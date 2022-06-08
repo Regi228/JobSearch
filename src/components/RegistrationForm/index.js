@@ -173,6 +173,14 @@ export default function RegistrationForm() {
             required={true}
             error={errors.includes('email')}
           />
+          <FormInput
+            type='text'
+            name='phone'
+            label='Phone' 
+            value={formObj.phone}
+            onChange={handleChange}
+            error={errors.includes('phone')}
+          />
           <hr className={hrStyles} />
           <FormInput
             type='single-select'
