@@ -1,18 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
-import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import { getSavedCandidates } from '../../services/API';
 import AuthService from '../../services/auth';
-
-const filterObject = {
-  'Status': [
-    'Any',
-    'Looking',
-    'Inactive'
-  ]
-}
 
 export default function SavedCandidates() {
   // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
@@ -36,15 +27,9 @@ export default function SavedCandidates() {
     });
   }, []);
 
-  function handleFilterChange() {
-    console.log('BARK'); // TODO: API: filter by correct properties
-  }
   return (
     <section>
       <DashboardHeader headerText='Your Saved Candidates' />
-      <Filters
-        handleFilterChange={handleFilterChange}
-        defaultFilterObject={filterObject} />
       <ResultContainer
         results={candidateData.filteredCandidates}
         loading={candidateData.loading}
