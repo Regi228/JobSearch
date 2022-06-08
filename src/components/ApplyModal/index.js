@@ -367,7 +367,6 @@ function renderUseExistingResumeCheckbox(useExistingResume, setUseExistingResume
 }
 
 function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
-  console.log(submissionObject);
   if ( submissionObject.loading ) {
     return <LoadingSpinner />
   }
