@@ -39,10 +39,6 @@ export default function SavedCandidates() {
   function handleFilterChange() {
     console.log('BARK'); // TODO: API: filter by correct properties
   }
-
-  if (candidateData.loading) {
-    return <div>Loading...</div>
-  }
   return (
     <section>
       <DashboardHeader headerText='Your Saved Candidates' />
@@ -51,6 +47,7 @@ export default function SavedCandidates() {
         defaultFilterObject={filterObject} />
       <ResultContainer
         results={candidateData.filteredCandidates}
+        loading={candidateData.loading}
         type='candidate'
       />
     </section>
