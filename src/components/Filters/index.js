@@ -55,12 +55,13 @@ function renderFilters(defaultFilterObject, filterObject, handleFilterChange) {
   return Object.entries(defaultFilterObject).map(([key, value]) => {
     const filterType = key;
     const choices = value;
+    const chosen = filterObject ? filterObject[filterType] : null;
     return (
       <Filter
         key={filterType}
         filterType={filterType}
         choices={choices}
-        chosen={filterObject[filterType]}
+        chosen={chosen}
         handleFilterChange={handleFilterChange}
       />
     )

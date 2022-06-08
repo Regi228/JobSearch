@@ -57,6 +57,11 @@ export async function updateCandidate(newData, id) { // id is optional, if no id
   return normalizeData(data);
 }
 
+export async function getSavedCandidates() {
+  const { data } = await API.get(ROUTES.APIsavedCandidates);
+  return normalizeData(data.candidates);
+}
+
 //* COMPANIES
 export async function getCompanies(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {

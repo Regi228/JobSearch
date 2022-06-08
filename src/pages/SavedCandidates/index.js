@@ -1,9 +1,9 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../components/Filters';
 import ResultContainer from '../../components/ResultContainer';
-import { CandidateContext } from '../../services/CandidateContext';
+import { getSavedCandidates } from '../../services/API';
 import AuthService from '../../services/auth';
 
 const filterObject = {
@@ -21,21 +21,26 @@ export default function SavedCandidates() {
     return <Navigate to='/' />
   }
   
-  const [filteredCandidates, setFilteredCandidates] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const { candidates } = useContext(CandidateContext);
+  const [candidateData, setCandidateData] = useState({
+    candidates: [],
+    filteredCandidates: [],
+    loading: true,
+  });
 
-  useEffect(() => {
-    console.log('API call to get user\'s saved candidates'); // TODO: API: get saved candidates
-    setFilteredCandidates([candidates[0]]);
-    setLoading(false);
+  useEffect( async () => {
+    const savedCandidates = await getSavedCandidates();
+    setCandidateData({
+      candidates: savedCandidates,
+      filteredCandidates: savedCandidates,
+      loading: false,
+    });
   }, []);
 
   function handleFilterChange() {
     console.log('BARK'); // TODO: API: filter by correct properties
   }
 
-  if (loading) {
+  if (candidateData.loading) {
     return <div>Loading...</div>
   }
   return (
@@ -45,7 +50,7 @@ export default function SavedCandidates() {
         handleFilterChange={handleFilterChange}
         defaultFilterObject={filterObject} />
       <ResultContainer
-        results={filteredCandidates}
+        results={candidateData.filteredCandidates}
         type='candidate'
       />
     </section>

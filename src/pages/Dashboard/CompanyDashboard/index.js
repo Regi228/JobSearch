@@ -73,7 +73,7 @@ export default function CompanyDashboard() {
           <ResultContainer 
             key={dataObj.candidates} // Needed to trigger re-render when filteredCandidates changes
             results={ dataObj.candidates }
-            type='candidates'
+            type='candidate'
             loading={dataObj.loading}
           />
         </div>

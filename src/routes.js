@@ -41,6 +41,7 @@ export const intulsa = 'http://intulsa.com';
 export const tulsaRemote = 'http://tulsaremote.com';
 export const campusTulsa = 'http://campustulsa.com';
 export const lifeInTulsa = 'https://talent.intulsa.com/life-in-tulsa';
+
 /* API Links */
 export const search = '/search';
 // Auth
@@ -51,6 +52,7 @@ export const APIupload = '/api/upload';
 const APIcandidateBase = '/api/candidate';
 export const APIcandidates = APIcandidateBase + '/search';
 export const APIcandidateUpdate = '/user/update';
+export const APIsavedCandidates = APIcandidateBase + '/saved';
 // Companies
 const APIcompanyBase = '/api/company';
 export const APIcompanies = APIcompanyBase + '/search';
