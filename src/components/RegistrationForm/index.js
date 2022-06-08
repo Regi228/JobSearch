@@ -306,6 +306,30 @@ export default function RegistrationForm() {
             onChange={handleChange}
             error={errors.includes('referredBy')}
           />
+          {/* Terms and Conditions */}
+          <div className='flex items-center mb-6'>
+            <input
+              type='checkbox'
+              name='terms'
+              id='terms'
+              value={formObj.terms}
+              onChange={handleChange}
+              required={true}
+              error={errors.includes('terms')}
+              className='mr-4 h-7 w-7'
+            />
+            <p>
+              <span>I have read and accept the </span>
+              <a 
+                href='https://talent.intulsa.com/about/terms-conditions' 
+                target='_blank'
+                rel='noopener noreferrer'
+                className='text-royalBlue underline'
+              >
+                Terms and Conditions
+              </a>
+            </p>
+          </div>
         </div>
       </div>
       { renderErrorBlock(errorBlock) }
