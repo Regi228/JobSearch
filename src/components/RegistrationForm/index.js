@@ -20,6 +20,7 @@ import { CategoryContext } from '../../services/CategoryContext';
 import { experienceMap } from '../../utils/dbFieldMapping';
 
 const defaultState = {
+  phone: '',
   expertise: '',
   roles: [],
   skills: [],

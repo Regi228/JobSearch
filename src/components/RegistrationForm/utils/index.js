@@ -62,8 +62,12 @@ export function renderHeader(addType) {
 }
 
 export function inputValidation(formObj) {
-  const newErrors = [];
+  // Remove non-required properties
+  delete formObj.referredBy;
 
+  let newErrors = [];
+
+  // Check each property for falsy values
   Object.entries(formObj).forEach(([key, value]) => {
     // If value is empty string or empty array, add to errors
     if (value === '' || (Array.isArray(value) && value.length === 0)) {
@@ -71,17 +75,25 @@ export function inputValidation(formObj) {
     }
   });
 
-  if ( formObj.linkedin.slice(0, 8) !== 'https://' ) {
+  if ( formObj.linkedin.slice(0, 8) !== 'https://' ) { // Ensure valid URL
     newErrors.push('linkedin');
   }
-  if ( !(formObj.resumeFile instanceof File) ) {
+  if ( !(formObj.resumeFile instanceof File) ) { // Ensure resume is a file
     newErrors.push('resumeFile');
   }
-  if ( formObj.password !== formObj.verifyPassword ) {
+  if ( formObj.password !== formObj.verifyPassword ) { // Match passwords
     newErrors.push('password', 'verifyPassword');
   }
-  if ( formObj.skills.length < 3 ) {
+  if ( formObj.skills.length < 3 ) { // Ensure at least 3 skills chosen
     newErrors.push('skills');
+  }
+
+  // Only need LinkedIn OR resume, not both. 
+  // If one is missing but the other is present, remove either from errors array.
+  if ( newErrors.includes('linkedin') && !newErrors.includes('resumeFile') ) {
+    newErrors = newErrors.filter(error => error !== 'linkedin');
+  } else if ( newErrors.includes('resumeFile') && !newErrors.includes('linkedin') ) {
+    newErrors = newErrors.filter(error => error !== 'resumeFile');
   }
 
   return newErrors;
