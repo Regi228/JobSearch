@@ -1,22 +1,19 @@
 import PropTypes from 'prop-types';
+import PhoneInput from 'react-phone-number-input/input';
 
 export default function TextInput({type, name, placeholder, label, value, required, onChange, baseStyles}) {
   function handleChange(e) {
-    onChange(name, e.target.value);
+    if ( name !== 'phone' ) {
+      onChange(name, e.target.value);
+    } else {
+      onChange(name, e);
+    }
   }
 
   return (
     <div className='w-full'>
       { renderLabel( label, required, name ) }
-      <input 
-        id={ name }
-        type={ type }
-        name={ name }
-        className={ baseStyles }
-        placeholder={ placeholder || '' }
-        value={ value || undefined }
-        onChange={ onChange ? handleChange : null }
-      />
+      { renderInput( name, type, baseStyles, placeholder, value, onChange, handleChange ) }
     </div>
   )
 }
@@ -46,4 +43,35 @@ function renderLabel( label, required, name ) {
       {labelString}
     </label>
   )
+}
+
+function renderInput (name, type, baseStyles, placeholder, value, onChange, handleChange) {
+  if ( name !== 'phone' ) {
+    return (
+      <input 
+        id={ name }
+        type={ type }
+        name={ name }
+        className={ baseStyles }
+        placeholder={ placeholder || '' }
+        value={ value || undefined }
+        onChange={ onChange ? handleChange : null }
+      />
+    )
+  } else {
+    return (
+      <PhoneInput
+        id={ name }
+        type={ type }
+        name={ name }
+        className={ baseStyles }
+        placeholder={ placeholder || '' }
+        value={ value || undefined }
+        onChange={ onChange ? handleChange : null }
+        country="US"
+        international
+        withCountryCallingCode
+      />
+    )
+  }
 }

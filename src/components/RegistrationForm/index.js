@@ -20,6 +20,7 @@ import { CategoryContext } from '../../services/CategoryContext';
 import { experienceMap } from '../../utils/dbFieldMapping';
 
 const defaultState = {
+  phone: '',
   expertise: '',
   roles: [],
   skills: [],
@@ -173,6 +174,14 @@ export default function RegistrationForm() {
             required={true}
             error={errors.includes('email')}
           />
+          <FormInput
+            type='text'
+            name='phone'
+            label='Phone' 
+            value={formObj.phone}
+            onChange={handleChange}
+            error={errors.includes('phone')}
+          />
           <hr className={hrStyles} />
           <FormInput
             type='single-select'
@@ -189,6 +198,7 @@ export default function RegistrationForm() {
             type='single-select'
             name='expertise'
             label='Expertise' 
+            required={true}
             placeholder='Select' 
             value={formObj.expertise}
             onChange={handleChange}
@@ -199,6 +209,7 @@ export default function RegistrationForm() {
             type='multi-select'
             name='roles'
             label={`What roles are ${pronoun} interested in?`}
+            required={true}
             placeholder='Select'
             value={formObj.roles}
             onChange={handleChange}
@@ -239,6 +250,7 @@ export default function RegistrationForm() {
             type='single-select'
             name='employmentPreference'
             label='Preferred Employment Type' 
+            required={true}
             placeholder='Select' 
             value={formObj.employmentPreference}
             onChange={handleChange}
@@ -249,6 +261,7 @@ export default function RegistrationForm() {
             type='single-select'
             name='workspace'
             label='Work Setting Preference (Remote, Office)' 
+            required={true}
             placeholder='Select' 
             value={formObj.workspace}
             onChange={handleChange}
@@ -270,6 +283,7 @@ export default function RegistrationForm() {
             type='password'
             name='password'
             label='Password' 
+            required={true}
             value={formObj.password}
             onChange={handleChange}
             error={errors.includes('password')}
@@ -278,6 +292,7 @@ export default function RegistrationForm() {
             type='password'
             name='verifyPassword'
             label='Verify Password' 
+            required={true}
             value={formObj.verifyPassword}
             onChange={handleChange}
             error={errors.includes('verifyPassword')}
