@@ -62,6 +62,20 @@ export async function getSavedCandidates() {
   return normalizeData(data.candidates);
 }
 
+export async function saveCandidate(userId, candidateId) {
+  const { data } = await API.put(ROUTES.APItoggleSaveCandidate, {
+    'company': userId,
+    'candidate': candidateId,
+  });
+
+  if ( data.messsage === 'saved candidate' ) {
+    AuthService.toggleSavedCandidate(candidateId, 'save');
+  } else {
+    AuthService.toggleSavedCandidate(candidateId, 'unsave');
+  }
+  return normalizeData(data);
+}
+
 //* COMPANIES
 export async function getCompanies(filterValue, filterKey, count) {
   const { data } = await API.post(ROUTES.APIcompanies, {

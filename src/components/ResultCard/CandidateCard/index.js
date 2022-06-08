@@ -75,7 +75,7 @@ export default function CandidateCard({ data }) {
         </div>
       </Link>
       <FavoriteButton
-        type={'company'}
+        type={'candidate'}
         data={data} />
     </div>
   )

@@ -52,6 +52,7 @@ export const APIupload = '/api/upload';
 const APIcandidateBase = '/api/candidate';
 export const APIcandidates = APIcandidateBase + '/search';
 export const APIcandidateUpdate = '/user/update';
+export const APItoggleSaveCandidate = APIcandidateBase + '/save';
 export const APIsavedCandidates = APIcandidateBase + '/saved';
 // Companies
 const APIcompanyBase = '/api/company';

@@ -1,5 +1,5 @@
 import decode from 'jwt-decode';
-import { getSavedJobs, getSavedCompanies } from './API';
+import { getSavedJobs, getSavedCompanies, getSavedCandidates } from './API';
 
 class AuthService {
   getProfile() {
@@ -41,8 +41,11 @@ class AuthService {
 
   async login(idToken) {
     localStorage.setItem('id_token', idToken);
-    if ( this.getUserRole() === 'candidate' ) {
+    const role = this.getUserRole();
+    if ( role === 'candidate' ) {
       await this.refreshSavedJobAndCompanies();
+    } else if ( role === 'company' ) {
+      await this.refreshSavedCandidates();
     }
     window.location.assign('/');
   }
@@ -57,6 +60,7 @@ class AuthService {
     localStorage.removeItem('id_token');
     localStorage.removeItem('savedJobs');
     localStorage.removeItem('savedCompanies');
+    localStorage.removeItem('savedCandidates');
   }
 
   async refreshSavedJobAndCompanies() {
@@ -66,6 +70,13 @@ class AuthService {
     const companyIDs = companies.map(company => company.bh_id);
     localStorage.setItem('savedJobs', JSON.stringify(jobIDs));
     localStorage.setItem('savedCompanies', JSON.stringify(companyIDs));
+  }
+
+  async refreshSavedCandidates() {
+    const { user_id } = this.getProfile();
+    const candidates = await getSavedCandidates(user_id);
+    const candidateIDs = candidates.map(candidate => candidate.candidate);
+    localStorage.setItem('savedCandidates', JSON.stringify(candidateIDs));
   }
 
   toggleSavedJob(jobID, action) {
@@ -94,6 +105,21 @@ class AuthService {
 
   getSavedCompanyIDs() {
     return JSON.parse(localStorage.getItem('savedCompanies')) || [];
+  }
+
+  toggleSavedCandidate(candidateID, action) {
+    const savedCandidates = this.getSavedCandidateIDs();
+    if ( action === 'save' ) {
+      savedCandidates.push(candidateID);
+    } else {
+      savedCandidates.splice(savedCandidates.indexOf(candidateID), 1);
+    }
+    localStorage.setItem('savedCandidates', JSON.stringify(savedCandidates));
+  }
+
+  getSavedCandidateIDs() {
+    console.log(localStorage.getItem('savedCandidates'));
+    return JSON.parse(localStorage.getItem('savedCandidates')) || [];
   }
 }
 

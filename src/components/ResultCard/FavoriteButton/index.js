@@ -2,12 +2,12 @@ import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { IoMdHeartEmpty, IoMdHeart } from 'react-icons/io';
 import AuthService from '../../../services/auth';
-import { saveJob, saveCompany } from '../../../services/API';
+import { saveJob, saveCompany, saveCandidate } from '../../../services/API';
 
 const VALID_TYPES = ['job', 'company', 'candidate'];
 
 export default function FavoriteButton({ type, data }) {
-  const item_id = data.bh_id ? data.bh_id : data.id;
+  console.log(data);
   const role = AuthService.getUserRole();
   if ( !AuthService.loggedIn() || role === 'coordinator' ) {
     return null;
@@ -19,7 +19,9 @@ export default function FavoriteButton({ type, data }) {
     return null;
   }
   
+  const item_id = getIdByType(type, data); // data.bh_id ? data.bh_id : data.id;
   const savedItems = getItemsByType(type);
+  console.log(type);
   const isSaved = savedItems.includes(item_id);
   const { user_id } = AuthService.getProfile();
   const [isFavorite, setIsFavorite] = useState(isSaved);
@@ -50,8 +52,22 @@ FavoriteButton.propTypes = {
   data: PropTypes.shape({
     id: PropTypes.string,
     bh_id: PropTypes.string,
+    candidate: PropTypes.string,
     status: PropTypes.string,
   }).isRequired
+}
+
+function getIdByType(type, data) {
+  switch (type) {
+    case 'job':
+      return data.bh_id ? data.bh_id : data.id;
+    case 'company':
+      return data.bh_id ? data.bh_id : data.id;
+    case 'candidate':
+      return data.candidate;
+    default:
+      return '';
+  }
 }
 
 function getItemsByType(type) {
@@ -60,6 +76,8 @@ function getItemsByType(type) {
       return AuthService.getSavedJobIDs();
     case 'company':
       return AuthService.getSavedCompanyIDs();
+    case 'candidate':
+      return AuthService.getSavedCandidateIDs();
     default:
       return [];
   }
@@ -71,6 +89,8 @@ async function saveItemByType(type, user_id, item_id) {
       return await saveJob(user_id, item_id);
     case 'company':
       return await saveCompany(user_id, item_id);
+    case 'candidate':
+      return await saveCandidate(user_id, item_id);
     default:
       return null;
   }
