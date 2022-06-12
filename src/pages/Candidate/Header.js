@@ -12,6 +12,23 @@ import { appendPathToBaseUrl } from '../../services/API';
 const iconStyles = 'w-12 h-12 mr-5 ';
 const subtextStyles = 'text-black70% text-xl ';
 
+export default function Header({ candidateData, handleCandidateUpdate }) {
+  const [editMode, setEditMode] = useState(false);
+  return (
+    <>
+      <section className='flex w-full mb-10'>
+        { renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) }
+      </section>
+    </>
+  )
+}
+
+Header.propTypes = {
+  candidateData: PropTypes.object.isRequired,
+  handleCandidateUpdate: PropTypes.func.isRequired
+}
+
+
 function HeaderContent({ candidateData, setEditMode }) {
   const avatarUrl = appendPathToBaseUrl(candidateData.avatar);
   return (
@@ -75,23 +92,6 @@ HeaderContent.propTypes = {
   }),
   setEditMode: PropTypes.func.isRequired
 }
-
-export default function Header({ candidateData, handleCandidateUpdate }) {
-  const [editMode, setEditMode] = useState(false);
-  return (
-    <>
-      <section className='flex w-full mb-10'>
-        { renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) }
-      </section>
-    </>
-  )
-}
-
-Header.propTypes = {
-  candidateData: PropTypes.object.isRequired,
-  handleCandidateUpdate: PropTypes.func.isRequired
-}
-
 function renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) {
   if (editMode) {
     return <EditHeaderForm 
