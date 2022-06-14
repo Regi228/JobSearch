@@ -4,6 +4,7 @@ import Dropdown from '../../components/UniversalDropdown';
 import AuthService from '../../services/auth';
 import * as ROUTES from '../../routes';
 import AddCandidate from './AddCandidate';
+import AddCompanyUser from './AddCompanyUser';
 import AddCoordinator from './AddCoordinator';
 
 export default function AddUser() {
@@ -40,6 +41,8 @@ function renderFormByType(formType) {
   switch (formType) {
     case 'Candidate':
       return <AddCandidate />
+    case 'Company':
+      return <AddCompanyUser />
     case 'Coordinator':
       return <AddCoordinator />
     default:
