@@ -35,7 +35,6 @@ export function appendPathToBaseUrl(path) {
 //* CANDIDATES
 export async function getCandidates(filtersArr, count) {
   const formattedFilters = formatCandidateFilters(filtersArr);
-  console.log('formattedFilters', formattedFilters);
   const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': formattedFilters,
     'count': count || 5,
