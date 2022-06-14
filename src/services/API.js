@@ -271,13 +271,19 @@ function formatCandidateFilters(filtersArr) {
         const categories = JSON.parse(localStorage.getItem('categories'));
         const categoryId = categories.find(category => category.name === filter.value).id;
         return {
-          key: 'expertise',
+          key: 'category',
           value: categoryId
         }
       }
       case 'degree': {
         return {
           key: 'educationDegree',
+          value: filter.value
+        }
+      }
+      case 'remotepref': {
+        return {
+          key: 'workspace',
           value: filter.value
         }
       }
