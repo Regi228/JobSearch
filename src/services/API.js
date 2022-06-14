@@ -129,10 +129,15 @@ export async function getSavedCompanies(id) {
  *  ...
  * ] 
  */
-export async function getJobs(filtersArr, count) {
+export async function getJobs(filtersArr, count, operator) {
+  const validFilters = filtersArr.filter(filter => {
+    return !!filter.value;
+  })
+
   const { data } = await API.post(ROUTES.APIjobs, {
-    'filters': filtersArr,
-    'count': count || 5
+    'filters': validFilters,
+    'count': count || 5,
+    'operator': operator || 'AND'
   });
   return normalizeData(data.jobs);
 }
