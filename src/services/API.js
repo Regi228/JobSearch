@@ -35,6 +35,7 @@ export function appendPathToBaseUrl(path) {
 //* CANDIDATES
 export async function getCandidates(filtersArr, count) {
   const formattedFilters = formatCandidateFilters(filtersArr);
+  console.log('formattedFilters', formattedFilters);
   const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': formattedFilters,
     'count': count || 5,
@@ -271,13 +272,19 @@ function formatCandidateFilters(filtersArr) {
         const categories = JSON.parse(localStorage.getItem('categories'));
         const categoryId = categories.find(category => category.name === filter.value).id;
         return {
-          key: 'expertise',
+          key: 'category',
           value: categoryId
         }
       }
       case 'degree': {
         return {
           key: 'educationDegree',
+          value: filter.value
+        }
+      }
+      case 'remotepref': {
+        return {
+          key: 'workspace',
           value: filter.value
         }
       }

@@ -116,7 +116,7 @@ export function formatFormObj(formObj, categoriesArray) {
   newFormObj.role = 'candidate';
 
   const categoryObjectFromName = categoriesArray.find(category => category.name === newFormObj.expertise);
-  newFormObj.expertise = categoryObjectFromName.id;
+  newFormObj.category = categoryObjectFromName.id;
 
   for(let [key, value] of Object.entries(experienceMap)) {
     if ( newFormObj.experience === value ) {

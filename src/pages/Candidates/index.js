@@ -32,6 +32,7 @@ export default function Candidates() {
   useEffect(async () => {
     if ( dataObj.loading ) {
       const searchFilters = buildSearchFilters(filterObject);
+      console.log('searchFilters', searchFilters);
       const candidatesFromAPI = await getCandidates(searchFilters);
       setDataObj({
         candidates: candidatesFromAPI || [],
