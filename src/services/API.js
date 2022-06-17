@@ -248,6 +248,18 @@ export async function uploadFile(folderType, file) {
   }
 }
 
+//* STATS
+export async function getLandingPageStats() {
+  try {
+    const { data } = await API.get(ROUTES.APIlandingPageStats);
+    return normalizeData(data);
+  } catch(err) {
+    console.log(err);
+    return err;
+  }
+}
+
+//* UTILITIES
 function formatCandidateFilters(filtersArr) {
   return filtersArr.map(filter => {
     switch ( filter.key ) {

@@ -1,13 +1,25 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ExploreSearch from '../../components/ExploreSearch';
 import ExpertiseLinks from '../../components/ExpertiseLinks';
 import * as ROUTES from '../../routes';
+import { getLandingPageStats } from '../../services/API';
 import { MdLocationOn } from 'react-icons/md';
 
 // Styles
 const heroStyles = 'relative flex flex-col items-center h-100 vw-480:h-110 vw-768:h-120 vw-1024:h-180 vw-1280:h-280 relative -mt-18 z-10 bg-cover bg-center bg-explore-tulsa ';
 
 export default function LandingPage() {
+  const [statsObject, setStatsObject] = useState({
+    totalJobsCount: 0,
+    totalCompaniesCount: 0,
+  });
+
+  useEffect(async () => {
+    const response = await getLandingPageStats();
+    setStatsObject(response);
+  }, {});
+
   return (
     <main className='bg-white'>
       {/* Hero */}
@@ -36,7 +48,10 @@ export default function LandingPage() {
           </Link>
         </div>
         {/* Explore Search Form */}
-        <ExploreSearch />
+        <ExploreSearch 
+          totalJobs={statsObject.totalJobsCount}
+          totalCompanies={statsObject.totalCompaniesCount}
+        />
       </section>
       {/* Browse Opportunities by Expertise */}
       <ExpertiseLinks />
