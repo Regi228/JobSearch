@@ -165,6 +165,12 @@ function renderDropdownArrow(dropdownArrow) {
 }
 
 function renderMenuItems(choices, choiceObject, currentChosen, name, stylesObject) {
+  if ( !choices ) {
+    return <li className='flex items-center justify-center'>
+      <p className='text-center text-textBlack my-4'>Error loading choices</p>
+    </li>
+  }
+  
   if ( choices.length === 0 && name === 'roles' ) {
     return <li className='flex items-center justify-center'>
       <p className='text-center text-textBlack my-4'>Please select an expertise</p>
