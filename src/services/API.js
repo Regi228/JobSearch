@@ -129,10 +129,15 @@ export async function getSavedCompanies(id) {
  *  ...
  * ] 
  */
-export async function getJobs(filtersArr, count) {
+export async function getJobs(filtersArr, count, operator) {
+  const validFilters = filtersArr.filter(filter => {
+    return !!filter.value;
+  })
+
   const { data } = await API.post(ROUTES.APIjobs, {
-    'filters': filtersArr,
-    'count': count || 5
+    'filters': validFilters,
+    'count': count || 5,
+    'operator': operator || 'AND'
   });
   return normalizeData(data.jobs);
 }
@@ -243,6 +248,18 @@ export async function uploadFile(folderType, file) {
   }
 }
 
+//* STATS
+export async function getLandingPageStats() {
+  try {
+    const { data } = await API.get(ROUTES.APIlandingPageStats);
+    return normalizeData(data);
+  } catch(err) {
+    console.log(err);
+    return err;
+  }
+}
+
+//* UTILITIES
 function formatCandidateFilters(filtersArr) {
   return filtersArr.map(filter => {
     switch ( filter.key ) {
@@ -271,13 +288,19 @@ function formatCandidateFilters(filtersArr) {
         const categories = JSON.parse(localStorage.getItem('categories'));
         const categoryId = categories.find(category => category.name === filter.value).id;
         return {
-          key: 'expertise',
+          key: 'category',
           value: categoryId
         }
       }
       case 'degree': {
         return {
           key: 'educationDegree',
+          value: filter.value
+        }
+      }
+      case 'remotepref': {
+        return {
+          key: 'workspace',
           value: filter.value
         }
       }

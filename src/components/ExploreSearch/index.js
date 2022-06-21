@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import FilterSearch from '../FilterSearch';
 import AccessibleDropdown from '../AccessibleDropdown';
 import { jobFilterObject } from '../../utils/filterObjects';
@@ -14,7 +15,7 @@ function adjustJobFilterObject() {
   return adjustedJobFilterObject;
 }
 
-export default function ExploreSearch() {
+export default function ExploreSearch({ totalJobs, totalCompanies }) {
   const navigate = useNavigate();
   const filterObject = adjustJobFilterObject();
   const [filterState, setFilterState] = useState({
@@ -51,7 +52,7 @@ export default function ExploreSearch() {
   return (
     <div className=' absolute -bottom-76 h-144 flex flex-col items-center w-380 bg-gradient-to-b from-royalBlue to-blue rounded-2xl'>
       <h5 className='text-[3rem] text-white font-spaceGrotesk font-semibold text-center mt-18 mb-16'>
-        {'Search from {2500} Opportunities from {350} Companies'}
+        {`Search from ${totalJobs} Opportunities from ${totalCompanies} Companies`}
       </h5>
       <FilterSearch
         searchTerm={ filterState.title }
@@ -102,4 +103,9 @@ export default function ExploreSearch() {
       </div>
     </div>
   )
+}
+
+ExploreSearch.propTypes = {
+  totalJobs: PropTypes.number.isRequired,
+  totalCompanies: PropTypes.number.isRequired,
 }

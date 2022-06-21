@@ -7,7 +7,6 @@ import { saveJob, saveCompany, saveCandidate } from '../../../services/API';
 const VALID_TYPES = ['job', 'company', 'candidate'];
 
 export default function FavoriteButton({ type, data }) {
-  console.log(data);
   const role = AuthService.getUserRole();
   if ( !AuthService.loggedIn() || role === 'coordinator' ) {
     return null;
@@ -21,7 +20,6 @@ export default function FavoriteButton({ type, data }) {
   
   const item_id = getIdByType(type, data); // data.bh_id ? data.bh_id : data.id;
   const savedItems = getItemsByType(type);
-  console.log(type);
   const isSaved = savedItems.includes(item_id);
   const { user_id } = AuthService.getProfile();
   const [isFavorite, setIsFavorite] = useState(isSaved);
