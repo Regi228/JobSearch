@@ -64,19 +64,30 @@ class AuthService {
   }
 
   async refreshSavedJobAndCompanies() {
-    const { user_id } = this.getProfile();
-    const [jobs = [], companies = []] = await Promise.all([getSavedJobs(user_id), getSavedCompanies(user_id)]);
-    const jobIDs = jobs.map(job => job.id);
-    const companyIDs = companies.map(company => company.bh_id);
-    localStorage.setItem('savedJobs', JSON.stringify(jobIDs));
-    localStorage.setItem('savedCompanies', JSON.stringify(companyIDs));
+    try {
+      const { user_id } = this.getProfile();
+      const [jobs = [], companies = []] = await Promise.all([getSavedJobs(user_id), getSavedCompanies(user_id)]);
+      const jobIDs = jobs.map(job => job.id);
+      const companyIDs = companies.map(company => company.bh_id);
+      localStorage.setItem('savedJobs', JSON.stringify(jobIDs));
+      localStorage.setItem('savedCompanies', JSON.stringify(companyIDs));
+    } catch(e) {
+      console.log(e);
+      localStorage.setItem('savedJobs', JSON.stringify([]));
+      localStorage.setItem('savedCompanies', JSON.stringify([]));
+    }
   }
 
   async refreshSavedCandidates() {
-    const { user_id } = this.getProfile();
-    const candidates = await getSavedCandidates(user_id);
-    const candidateIDs = candidates.map(candidate => candidate.candidate);
-    localStorage.setItem('savedCandidates', JSON.stringify(candidateIDs));
+    try {
+      const { user_id } = this.getProfile();
+      const candidates = await getSavedCandidates(user_id);
+      const candidateIDs = candidates.map(candidate => candidate.candidate);
+      localStorage.setItem('savedCandidates', JSON.stringify(candidateIDs));
+    } catch(e) {
+      console.log(e);
+      localStorage.setItem('savedCandidates', JSON.stringify([]));
+    }
   }
 
   toggleSavedJob(jobID, action) {
