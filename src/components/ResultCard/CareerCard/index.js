@@ -10,7 +10,7 @@ import clockIcon from '../../../assets/icons/clock.svg';
 export default function CareerCard({ data }) {
   console.log(data);
   // Format state if not state code. 'Oklahoma' -> 'OK'
-  const addressString = `${data.address_city}, ${data.address_state}`;
+  const addressString = `${data.city}, ${data.state}`;
 
   return (
     <div 
@@ -30,7 +30,7 @@ export default function CareerCard({ data }) {
           {/* Title */}
           <h6 className='text-h6 font-spaceGrotesk font-semibold text-textBlack leading-none'>{data.title}</h6>
           {/* Expertise */}
-          <p className='text-royalBlue font-spaceGrotesk font-semibold mt-4'>{'EXPERTISE HERE'}</p>
+          <p className='text-royalBlue font-spaceGrotesk font-semibold mt-4'>{data.category?.name}</p>
           {/* First row icons */}
           <div className='w-full flex items-center mt-4'>
             {/* Location */}
@@ -51,7 +51,7 @@ export default function CareerCard({ data }) {
             <div className='w-1/3 flex items-center'>
               <LaptopIcon
                 className='fill-gray h-8 w-8 mr-5' />
-              <p className='text-textBlack'>{data.onSite}</p>
+              <p className='text-textBlack'>{data.onSite ? 'On-Site' : 'Remote'}</p>
             </div>
           </div>
           {/* Second row icons */}
@@ -90,12 +90,16 @@ export default function CareerCard({ data }) {
 CareerCard.propTypes = {
   data: PropTypes.shape({
     id: PropTypes.string,
-    address_city: PropTypes.string,
-    address_state: PropTypes.string,
+    city: PropTypes.string,
+    state: PropTypes.string,
     company_logo: PropTypes.string,
     title: PropTypes.string,
     employmentType: PropTypes.string,
     onSite: PropTypes.string,
+    category: PropTypes.shape({
+      id: PropTypes.number,
+      name: PropTypes.string
+    })
   }).isRequired,
   index: PropTypes.number,
 }
