@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useState, useEffect, useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
@@ -29,9 +30,10 @@ const defaultState = {
   workspace: '',
   linkedin: '',
   referredBy: '',
-  resumeFile: {},
+  resume: {},
   password: '',
   verifyPassword: '',
+  terms: false
 };
 export default function RegistrationForm() {
   const {categories} = useContext(CategoryContext);
@@ -62,9 +64,8 @@ export default function RegistrationForm() {
       }
       
       // Attempt to upload resume before submitting user data
-      const resumeURL = await uploadFile('resumes', formObj.resumeFile);
+      const resumeURL = await uploadFile('resumes', formObj.resume);
       formObj.resume = resumeURL;
-      delete formObj.resumeFile;
       
       // Format formObj
       const formattedFormObj = formatFormObj(formObj, categories);
@@ -271,12 +272,12 @@ export default function RegistrationForm() {
           {/* File input for resume */}
           <FormInput
             type='file'
-            name='resumeFile'
+            name='resume'
             label='Upload Resume (2mb max / Format: pdf,doc,docx,rtf)'
             placeholder='Select file...'
-            value={formObj.resumeFile}
+            value={formObj.resume}
             onChange={handleChange}
-            error={errors.includes('resumeFile')}
+            error={errors.includes('resume')}
           />
           <hr className={hrStyles} />
           <FormInput
@@ -307,14 +308,13 @@ export default function RegistrationForm() {
             error={errors.includes('referredBy')}
           />
           {/* Terms and Conditions */}
-          <div className='flex items-center mb-6'>
+          <div className={`flex items-center mb-6 ${errors.includes('terms') ? 'border-rose-500 border-solid border rounded-md p-2' : ''}`}>
             <input
               type='checkbox'
               name='terms'
               id='terms'
               value={formObj.terms}
-              onChange={handleChange}
-              required={true}
+              onChange={(e) => handleChange(e.target.name, e.target.checked)}
               error={errors.includes('terms')}
               className='mr-4 h-7 w-7'
             />

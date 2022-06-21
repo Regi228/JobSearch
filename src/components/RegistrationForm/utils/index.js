@@ -68,18 +68,21 @@ export function inputValidation(formObj) {
   let newErrors = [];
 
   // Check each property for falsy values
+  const valuesToSkip = ['referredBy', 'phone'];
   Object.entries(formObj).forEach(([key, value]) => {
-    // If value is empty string or empty array, add to errors
-    if (value === '' || (Array.isArray(value) && value.length === 0)) {
-      newErrors.push(key);
+    if ( !valuesToSkip.includes(key) ) {
+      // If value is empty string or empty array, add to errors
+      if (!value || (Array.isArray(value) && value.length === 0)) {
+        newErrors.push(key);
+      }
     }
   });
 
   if ( formObj.linkedin.slice(0, 8) !== 'https://' ) { // Ensure valid URL
     newErrors.push('linkedin');
   }
-  if ( !(formObj.resumeFile instanceof File) ) { // Ensure resume is a file
-    newErrors.push('resumeFile');
+  if ( !(formObj.resume instanceof File) ) { // Ensure resume is a file
+    newErrors.push('resume');
   }
   if ( formObj.password !== formObj.verifyPassword ) { // Match passwords
     newErrors.push('password', 'verifyPassword');
@@ -90,10 +93,10 @@ export function inputValidation(formObj) {
 
   // Only need LinkedIn OR resume, not both. 
   // If one is missing but the other is present, remove either from errors array.
-  if ( newErrors.includes('linkedin') && !newErrors.includes('resumeFile') ) {
+  if ( newErrors.includes('linkedin') && !newErrors.includes('resume') ) {
     newErrors = newErrors.filter(error => error !== 'linkedin');
-  } else if ( newErrors.includes('resumeFile') && !newErrors.includes('linkedin') ) {
-    newErrors = newErrors.filter(error => error !== 'resumeFile');
+  } else if ( newErrors.includes('resume') && !newErrors.includes('linkedin') ) {
+    newErrors = newErrors.filter(error => error !== 'resume');
   }
 
   return newErrors;
@@ -108,6 +111,7 @@ export function formatFormObj(formObj, categoriesArray) {
   newFormObj.lastname = newFormObj.lastName;
   delete newFormObj.firstName;
   delete newFormObj.lastName;
+  delete newFormObj.terms;
 
   newFormObj.roles = newFormObj.roles.join(', ');
 
@@ -117,12 +121,16 @@ export function formatFormObj(formObj, categoriesArray) {
 
   const categoryObjectFromName = categoriesArray.find(category => category.name === newFormObj.expertise);
   newFormObj.category = categoryObjectFromName.id;
+  delete newFormObj.expertise;
 
   for(let [key, value] of Object.entries(experienceMap)) {
     if ( newFormObj.experience === value ) {
       newFormObj.experience = experienceMap[key];
     }
   }
+
+  if ( newFormObj.linkedin && !newFormObj.resume ) { delete newFormObj.resume; }
+  if ( !newFormObj.linkedin && newFormObj.resume ) { delete newFormObj.linkedin; }
 
   return newFormObj;
 }
