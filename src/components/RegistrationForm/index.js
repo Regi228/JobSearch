@@ -315,7 +315,6 @@ export default function RegistrationForm() {
               id='terms'
               value={formObj.terms}
               onChange={(e) => handleChange(e.target.name, e.target.checked)}
-              error={errors.includes('terms')}
               className='mr-4 h-7 w-7'
             />
             <p>
