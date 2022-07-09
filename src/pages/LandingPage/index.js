@@ -13,12 +13,13 @@ export default function LandingPage() {
   const [statsObject, setStatsObject] = useState({
     totalJobsCount: 0,
     totalCompaniesCount: 0,
+    loading: true,
   });
 
   useEffect(async () => {
     const response = await getLandingPageStats();
-    setStatsObject(response);
-  }, {});
+    setStatsObject({ ...response });
+  }, []);
 
   return (
     <main className='bg-white'>
@@ -51,6 +52,7 @@ export default function LandingPage() {
         <ExploreSearch 
           totalJobs={statsObject.totalJobsCount}
           totalCompanies={statsObject.totalCompaniesCount}
+          loading={statsObject.loading}
         />
       </section>
       {/* Browse Opportunities by Expertise */}
