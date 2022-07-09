@@ -57,13 +57,13 @@ function DesktopNavBarLayout() {
         <Link to={ROUTES.companies}>
           <span className='text-ml text-black70% mx-4 vw-1350:mx-8 vw-1440:mx-12'>Browse Companies</span>
         </Link>
-        <Link 
-          to={ROUTES.intulsa}
+        <a 
+          href={ROUTES.intulsa}
           className='flex items-center mx-4 vw-1350:mx-8 vw-1440:mx-12'
         >
           <span className='text-ml text-black70%'>Our Website</span>
           <HiOutlineExternalLink className='stroke-smokeGray h-7 w-7 ml-3' />
-        </Link>
+        </a>
         <Link 
           to={ROUTES.login}
           className='ml-4 vw-1350:ml-8 mr-4'
@@ -80,13 +80,13 @@ function DesktopNavBarLayout() {
             <span className='text-white'>Create Account</span>
           </button>
         </Link>
-        <Link to={ROUTES.linkedin}>
+        <a href={ROUTES.linkedin}>
           <img
             src={linkedin_grey}
             className='text-royalBlue h-14'
             alt='linkedin'
           />
-        </Link>
+        </a>
       </div>
     </nav>
   )

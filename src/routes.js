@@ -34,13 +34,13 @@ export const operations = '/operations';
 /* EXTERNAL LINKS */
 export const gMapsIntulsa = 'https://www.google.com/maps/place/36+E+Cameron+St,+Tulsa,+OK+74103,+USA';
 export const mailToIntulsa = 'mailto:info@intulsa.com?subject=Message%20from%20Talent%20InTulsa%20website';
-export const careersInTulsa = 'https://careers.intulsa.com/';
-export const exploreCareers = 'https://careers.intulsa.com/?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer';
-export const joinTalentNetwork = 'https://jobs.intulsa.com/talent-network?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer';
-export const intulsa = 'http://intulsa.com';
-export const tulsaRemote = 'http://tulsaremote.com';
-export const campusTulsa = 'http://campustulsa.com';
-export const lifeInTulsa = 'https://talent.intulsa.com/life-in-tulsa';
+export const careersInTulsa = 'https://www.careers.intulsa.com/';
+export const exploreCareers = 'https://www.careers.intulsa.com/?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer';
+export const joinTalentNetwork = 'https://www.jobs.intulsa.com/talent-network?utm_source=talentwebsite&amp;utm_medium=web&amp;utm_campaign=footer';
+export const intulsa = 'https://www.intulsa.com';
+export const tulsaRemote = 'https://www.tulsaremote.com';
+export const campusTulsa = 'https://www.campustulsa.com';
+export const lifeInTulsa = 'https://www.talent.intulsa.com/life-in-tulsa';
 
 /* API Links */
 export const search = '/search';
@@ -81,6 +81,5 @@ export const instagram = 'https://www.instagram.com/talentintulsa/?utm_source=ta
 export const youtube = 'https://www.youtube.com/channel/UCkIjDMz9QaOBZgXVgwYoyNA/videos';
 
 /* Privacy Policy and TOS */
-// TODO: Add correct privacy policy and TOS links
-export const privacyPolicy = 'https://www.intulsa.com/privacy-policy';
-export const termsOfService = 'https://www.intulsa.com/terms-of-service';
+export const privacyPolicy = 'https://talent.intulsa.com/about/privacy-policy';
+export const termsOfService = 'https://talent.intulsa.com/about/terms-conditions';
