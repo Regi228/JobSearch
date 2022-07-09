@@ -321,7 +321,7 @@ export default function RegistrationForm() {
             <p>
               <span>I have read and accept the </span>
               <a 
-                href='https://talent.intulsa.com/about/terms-conditions' 
+                href={ROUTES.termsOfService} 
                 target='_blank'
                 rel='noopener noreferrer'
                 className='text-royalBlue underline'
