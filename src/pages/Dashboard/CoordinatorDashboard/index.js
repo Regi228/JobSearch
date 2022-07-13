@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
+import DashboardHeader from '../../../components/DashboardHeader';
 import Filters from '../../../components/Filters';
 import TabContainer from '../../../components/TabContainer';
 import ResultContainer from '../../../components/ResultContainer';
@@ -106,6 +107,7 @@ export default function CoordinatorDashboard({ userType }) {
   }
   return (
     <>
+      <DashboardHeader headerText={`Coordinator Dashboard`} />
       <Stats 
         headerStyles={headerStyles} 
         userType={userType}
