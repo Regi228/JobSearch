@@ -33,8 +33,8 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
     listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown);
   }, [showDropdown]);
 
-  const dynamicStyles = showDropdown ? ' border-t border-x rounded-t-lg ' : ' border rounded-lg ';
-  const wrapperStyles = dynamicStyles + 'flex justify-between items-center pl-6 h-20 border-gray w-96 cursor-pointer bg-white ';
+  const dynamicStyles = showDropdown ? ' border rounded-t-lg ' : ' border rounded-lg ';
+  const wrapperStyles = dynamicStyles + 'flex justify-between items-center pl-6 h-20 border-gray w-114 cursor-pointer bg-white ';
   
   return (
     <div
@@ -46,9 +46,9 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
         className={ wrapperStyles }>
         <p
           id='title'
-          className='text-md text-slateGray'>{ timeframe }</p>
+          className='Desktop-Body-textBody-paragraph-2 text-charcoal'>{ timeframe }</p>
         <img 
-          className='w-10 h-10 mr-4'
+          className='w-6 mr-5'
           src={ chevronDownGray }
           alt='chevron down'  
         />
