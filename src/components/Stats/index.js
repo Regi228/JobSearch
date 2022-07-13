@@ -12,7 +12,7 @@ const statFilterChoices = [
   'Last 90 Days'
 ];
 
-export default function Stats({ headerStyles, userType }) {
+export default function Stats({ userType }) {
   const [timeframe, setTimeframe] = useState(statFilterChoices[3]);
   const [stats, setStats] = useState({});
   
@@ -40,9 +40,9 @@ export default function Stats({ headerStyles, userType }) {
   }, [timeframe])
 
   return (
-    <div className='mb-20 vw-640:mb-30 w-full bg-blue rounded-2xl pt-14 px-12 pb-11'>
+    <div className='mb-20 vw-640:mb-30 w-full bg-blue rounded-3xl border border-disabled pt-14 px-12 pb-11'>
       <div className='flex justify-between items-center mb-16'>
-        <h2 className={headerStyles + ' text-white text-h4'}> Quick Stats</h2>
+        <h5 className='text-lightGray text-h5'> Quick Stats</h5>
         <div 
           id='dropdown-container'
           className='relative'
@@ -71,7 +71,6 @@ Stats.defaultProps = {
 }
 
 Stats.propTypes = {
-  headerStyles: PropTypes.string.isRequired,
   userType: PropTypes.string.isRequired,
 }
 

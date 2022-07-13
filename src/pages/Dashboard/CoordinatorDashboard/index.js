@@ -98,7 +98,6 @@ export default function CoordinatorDashboard({ userType }) {
     setActiveTab(tabChoice);
   }
 
-  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-royalBlue ';
   let filterTemplate = {};
   if ( activeTab === 'jobs' ) {
     filterTemplate = jobFilterObject;
@@ -108,10 +107,7 @@ export default function CoordinatorDashboard({ userType }) {
   return (
     <>
       <DashboardHeader headerText={`Coordinator Dashboard`} />
-      <Stats 
-        headerStyles={headerStyles} 
-        userType={userType}
-      />
+      <Stats userType={userType} />
       <div className='w-full mb-10'>
         <TabContainer
           tabChoices={['jobs', 'companies', 'candidates']}
