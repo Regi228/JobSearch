@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import Dropdown from '../FilterDropdown';
-import chevronDownGray from '../../assets/images/chevron-down-gray.svg';
+import chevronDownGray from '../../assets/icons/chevron-down-gray.svg';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
 export default function TimeframeFilter({ choices, timeframe, handleFilterChange }) {
@@ -33,7 +33,7 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
     listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown);
   }, [showDropdown]);
 
-  const dynamicStyles = showDropdown ? ' border-t-2 border-x-2 rounded-t-2xl ' : ' border-2 rounded-2xl ';
+  const dynamicStyles = showDropdown ? ' border-t border-x rounded-t-lg ' : ' border rounded-lg ';
   const wrapperStyles = dynamicStyles + 'flex justify-between items-center pl-6 h-20 border-gray w-96 cursor-pointer bg-white ';
   
   return (
