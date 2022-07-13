@@ -42,7 +42,7 @@ module.exports = {
         lightGray: '#F6F5F6',
         footerGray: '#EBEBEB',
         gray: '#94949D',
-        textBlack: '#3C3C4B',
+        charcoal: '#3C3C4B',
         // Utility
         searchGreen: '#62CA71',
         successGreen: '#2EA248',
@@ -125,6 +125,7 @@ module.exports = {
         '105': '26.25rem',
         '110': '27.5rem',
         '112': '28rem',
+        '114': '28.5rem',
         '116': '29rem',
         '120': '30rem',
         '125': '31.25rem',
