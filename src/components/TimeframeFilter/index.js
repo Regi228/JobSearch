@@ -34,12 +34,12 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
   }, [showDropdown]);
 
   const dynamicStyles = showDropdown ? ' border rounded-t-lg ' : ' border rounded-lg ';
-  const wrapperStyles = dynamicStyles + 'flex justify-between items-center pl-6 h-20 border-gray w-114 cursor-pointer bg-white ';
+  const wrapperStyles = dynamicStyles + 'flex justify-between items-center pl-6 h-20 border-gray w-100 vw-400:w-114 cursor-pointer bg-white ';
   
   return (
     <div
       ref={menuRef}
-      className='relative ml-10'>
+      className='relative'>
       <div
         id='title-wrapper'
         onClick={() => setShowDropdown(showDropdown => !showDropdown)}
@@ -48,7 +48,7 @@ export default function TimeframeFilter({ choices, timeframe, handleFilterChange
           id='title'
           className='Desktop-Body-textBody-paragraph-2 text-charcoal'>{ timeframe }</p>
         <img 
-          className='w-6 mr-5'
+          className='w-6 mr-7'
           src={ chevronDownGray }
           alt='chevron down'  
         />

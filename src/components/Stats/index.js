@@ -41,8 +41,8 @@ export default function Stats({ userType }) {
 
   return (
     <div className='mb-20 vw-640:mb-30 w-full bg-blue rounded-3xl border border-disabled pt-14 px-12 pb-11'>
-      <div className='flex justify-between items-center mb-16'>
-        <h5 className='text-lightGray text-h5'> Quick Stats</h5>
+      <div className='flex flex-wrap justify-between items-center mb-16'>
+        <h5 className='text-lightGray text-h5 mr-10'> Quick Stats</h5>
         <div 
           id='dropdown-container'
           className='relative'
@@ -77,7 +77,7 @@ Stats.propTypes = {
 function StatCard({ stat, value }) {
   const deviationPercentage = Math.trunc((value.count - value.prevCount) / value.prevCount * 100);
 
-  let numberStyles = 'text-h2 font-bold font-spaceGrotesk leading-tight';
+  let numberStyles = 'text-h2 font-medium font-spaceGrotesk leading-tight';
   if (deviationPercentage > 0) {
     numberStyles += ' text-successGreen';
   } else if (deviationPercentage === 0) {
@@ -88,11 +88,11 @@ function StatCard({ stat, value }) {
   return (
     <div 
       key={stat} 
-      className='flex flex-col justify-between h-56 w-56 vw-400:h-60 vw-400:w-72 mr-5 mb-5 bg-white border border-gray border-solid rounded-2xl pl-4 vw-400:pl-8 pb-4 pt-8'
+      className='flex flex-[1_1_31%] flex-col justify-between mr-5 mb-5 bg-white rounded-xl pl-4 vw-400:pl-8 pb-4 pt-8'
     >
       <div className='font-spaceGrotesk'>
         <h2 className={numberStyles}>{value.count}</h2>
-        <p className='text-md'>{stat}</p>
+        <p className='text-md text-charcoal'>{stat}</p>
       </div>
       { renderDeviation(deviationPercentage) }
     </div>
@@ -116,7 +116,7 @@ function renderDeviation(deviationPercentage) {
 }
 
 function renderStyledDeviation(deviationPercentage) {
-  const textStyles = 'font-spaceGrotesk text-md mr-2 ';
+  const textStyles = 'font-spaceGrotesk font-semibold text-md mr-2 ';
   if ( deviationPercentage > 0 ) {
     return (<>
       <BsArrowUpSquare className='w-6 h-6 mr-2 fill-successGreen' />
