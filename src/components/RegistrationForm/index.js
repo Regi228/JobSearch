@@ -229,7 +229,7 @@ export default function RegistrationForm() {
             choices={skillChoices}
             error={errors.includes('skills')}
           />
-          <div className='bg-gray-bg flex flex-wrap pl-4 py-9 mt-8 mb-16 w-full'>
+          <div className='bg-lightGray flex flex-wrap pl-4 py-9 mt-8 mb-16 w-full'>
             {formObj.skills.length > 0 ? formObj.skills.map(skill => 
               <ChoiceTag
                 key={skill}

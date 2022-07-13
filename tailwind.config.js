@@ -39,7 +39,7 @@ module.exports = {
         cyan: '#1ECADB',
         footerBlack: '#23242D',
         // Neutrals
-        'gray-bg': '#F6F5F6',
+        lightGray: '#F6F5F6',
         footerGray: '#EBEBEB',
         gray: '#94949D',
         textBlack: '#3C3C4B',
@@ -63,7 +63,6 @@ module.exports = {
         darkGreen: '#008000',
         softWhite: '#F6F5F6',
         smokeGray: '#DDDDDD',
-        lightGray: '#C4C4C4',
         medGray: '#707070',
         slateGray: '#3C3C4B',
         charcoalGray: '#333332',
