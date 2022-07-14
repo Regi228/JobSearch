@@ -1,4 +1,4 @@
-import Stats from '../../../components/Stats';
+import Stats from '../../../features/Stats';
 import { useEffect, useState } from 'react';
 import Filters from '../../../components/Filters';
 import TabContainer from '../../../components/TabContainer';
