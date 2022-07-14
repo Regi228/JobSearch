@@ -46,7 +46,7 @@ function App() {
               element={<Company />} />
             <Route
               path={ROUTES.root + '*'}
-              element={<Auth userRole={userRole} />} />
+              element={<Auth />} />
             <Route
               path="*"
               element={<Navigate to={ROUTES.landingPage} />}
