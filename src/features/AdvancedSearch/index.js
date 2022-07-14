@@ -112,8 +112,8 @@ export default function AdvancedSearch({ userType }) {
   }
 
   return (
-    <div className='w-full'>
-      <div className='w-full max-w-400 bg-smokeGray '>
+    <div className='w-full pt-14'>
+      <div className='relative w-full max-w-400 bg-smokeGray pt-28'>
         <TabContainer
           tabChoices={ availableChoicesByUserType[userType] }
           activeTab={activeTab}
