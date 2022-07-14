@@ -3,23 +3,19 @@ import Filter from './Filter';
 import FilterSearch from '../FilterSearch';
 
 export default function Filters({ handleFilterChange, defaultFilterObject, filterObject, searchTerm, setSearchTerm, handleSearchClick, marginBottom }) {
-  let containerStyles = 'w-full max-w-400 ';
+  
+  let filterContainerStyles = 'pt-10 px-14 ';
   if ( marginBottom ) {
-    containerStyles += `mb-${marginBottom} `;
+    filterContainerStyles += `mb-${marginBottom} `;
   }
-
-  let filterContainerStyles = 'bg-smokeGray pt-10 px-14 ';
   if ( filterObject && Object.keys(filterObject).length > 0 ) {
     filterContainerStyles += 'pb-6 ';
   }
   return (
-    <div className={ containerStyles }>
-      <h4 className='font-bold text-slateGray text-h4 mb-8 mt-2'>Filter</h4>
-      <div className={ filterContainerStyles }>
-        { renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) }
-        <div className='flex flex-wrap'>
-          { renderFilters(defaultFilterObject, filterObject, handleFilterChange) }
-        </div>
+    <div className={ filterContainerStyles }>
+      { renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) }
+      <div className='flex flex-wrap'>
+        { renderFilters(defaultFilterObject, filterObject, handleFilterChange) }
       </div>
     </div>
   )
