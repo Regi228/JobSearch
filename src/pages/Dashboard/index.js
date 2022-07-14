@@ -4,19 +4,15 @@ import CandidateDashboard from './CandidateDashboard';
 import CompanyDashboard from './CompanyDashboard';
 import CoordinatorDashboard from './CoordinatorDashboard';
 import * as ROUTES from '../../routes';
+import AuthService from '../../services/auth';
 
-function DashboardType({ userType }) {
-  if (userType === 'candidate') { 
-    return <CandidateDashboard userType={userType} />
-  } else if (userType === 'company') { 
-    return <CompanyDashboard userType={userType} />
-  } else if (userType === 'coordinator') { 
-    return <CoordinatorDashboard userType={userType} />
-  }
-}
-
-DashboardType.propTypes = {
-  userType: PropTypes.string.isRequired
+export default function Dashboard() {
+  let userType = AuthService.getUserRole();
+  return (
+    <main>
+      <DashboardRoutes userType={userType} />
+    </main>
+  )
 }
 
 function DashboardRoutes({ userType }) {  
@@ -36,15 +32,16 @@ DashboardRoutes.propTypes = {
   userType: PropTypes.string.isRequired
 }
 
-
-export default function Dashboard({ userType }) {
-  return (
-    <main>
-      <DashboardRoutes userType={userType} />
-    </main>
-  )
+function DashboardType({ userType }) {
+  if (userType === 'candidate') { 
+    return <CandidateDashboard userType={userType} />
+  } else if (userType === 'company') { 
+    return <CompanyDashboard userType={userType} />
+  } else if (userType === 'coordinator') { 
+    return <CoordinatorDashboard userType={userType} />
+  }
 }
 
-Dashboard.propTypes = {
+DashboardType.propTypes = {
   userType: PropTypes.string.isRequired
 }

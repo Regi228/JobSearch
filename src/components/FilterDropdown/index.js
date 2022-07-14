@@ -11,9 +11,9 @@ export default function Dropdown({ choices, handleChoiceClick, additionalStyles 
   return (
     <div
       id='dropdown-wrapper'
-      className={'absolute z-10 top-full w-full border-solid border-x-2 border-b-2 rounded-b-2xl cursor-pointer border-' + color}>
+      className={'absolute z-10 top-full w-full border-solid border-x border-b rounded-b-lg cursor-pointer border-' + color}>
       {objectifiedChoices.map((choice, index) => {
-        const choiceStyles = `bg-white w-full pl-4 pr-2 py-1 text-${textColor} text-md hover:bg-royalBlue hover:text-white ` + color + (index === choices.length - 1 ? ' rounded-b-xl' : ' border-b-2 border-solid border-lightGray');
+        const choiceStyles = `bg-lightGray w-full pl-4 pr-2 py-2 text-${textColor} Desktop-Body-textBody-paragraph hover:bg-royalBlue hover:text-white ` + color + (index === choices.length - 1 ? ' rounded-b-lg' : ' border-b border-solid border-gray');
         return (
           <div
             onClick={() => handleChoiceClick(choice.id)}
@@ -30,7 +30,7 @@ export default function Dropdown({ choices, handleChoiceClick, additionalStyles 
 Dropdown.defaultProps = {
   additionalStyles: {
     color: 'gray',
-    textColor: 'slateGray',
+    textColor: 'charcoal',
   },
 }
 

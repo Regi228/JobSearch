@@ -39,10 +39,11 @@ module.exports = {
         cyan: '#1ECADB',
         footerBlack: '#23242D',
         // Neutrals
-        'gray-bg': '#F6F5F6',
+        lightGray: '#F6F5F6',
         footerGray: '#EBEBEB',
         gray: '#94949D',
-        textBlack: '#3C3C4B',
+        grey: '#EBEBEB',
+        charcoal: '#3C3C4B',
         // Utility
         searchGreen: '#62CA71',
         successGreen: '#2EA248',
@@ -63,7 +64,6 @@ module.exports = {
         darkGreen: '#008000',
         softWhite: '#F6F5F6',
         smokeGray: '#DDDDDD',
-        lightGray: '#C4C4C4',
         medGray: '#707070',
         slateGray: '#3C3C4B',
         charcoalGray: '#333332',
@@ -81,6 +81,18 @@ module.exports = {
         'login-page-hero': 'url(\'./assets/images/networklogin.jpg\')',
       },
       spacing: {
+        // Styleguide Spacing
+        'spacing-xxs': '4px',
+        'spacing-xs': '8px',
+        'spacing-s': '12px',
+        'spacing-m': '16px',
+        'spacing-l': '20px',
+        'spacing-xl': '24px',
+        'spacing-xxl': '28px',
+        'spacing-xxl-2': '32px',
+        'spacing-xxl-3': '36px',
+        'spacing-xxl-4': '40px',
+        // General Spacing
         '3.5%': '3.5%',
         '5%': '5%',
         '9%': '9%',
@@ -126,6 +138,7 @@ module.exports = {
         '105': '26.25rem',
         '110': '27.5rem',
         '112': '28rem',
+        '114': '28.5rem',
         '116': '29rem',
         '120': '30rem',
         '125': '31.25rem',

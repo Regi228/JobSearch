@@ -19,7 +19,7 @@ function App() {
   return (
     <div className="App">
       <NavBar />
-      <main className='bg-gray-bg pt-44 vw-1280:flex'>
+      <main className='bg-lightGray pt-44 vw-1280:flex'>
         <SideNav userType={userRole} />
         <div className='grow min-h-280 mt-18'>
           <Routes>
@@ -46,7 +46,7 @@ function App() {
               element={<Company />} />
             <Route
               path={ROUTES.root + '*'}
-              element={<Auth userRole={userRole} />} />
+              element={<Auth />} />
             <Route
               path="*"
               element={<Navigate to={ROUTES.landingPage} />}

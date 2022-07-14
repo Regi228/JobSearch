@@ -1,5 +1,4 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import PropTypes from 'prop-types';
 import {
   ActiveCareers,
   AddUser,
@@ -17,7 +16,7 @@ import AuthService from './services/auth';
 import * as ROUTES from './routes';
 
 
-export default function Auth({ userRole }) {
+export default function Auth() {
   if (!AuthService.loggedIn()) {
     return <Navigate to={ROUTES.landingPage} />
   }
@@ -27,7 +26,7 @@ export default function Auth({ userRole }) {
       <Routes>
         <Route
           path='/'
-          element={<Dashboard userType={userRole} />} 
+          element={<Dashboard />} 
         />
         <Route
           path={ROUTES.profile}
@@ -62,8 +61,4 @@ export default function Auth({ userRole }) {
       </Routes>
     </div>
   )
-}
-
-Auth.propTypes = {
-  userRole: PropTypes.string.isRequired
 }

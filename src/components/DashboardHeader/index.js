@@ -1,9 +1,18 @@
 import PropTypes from 'prop-types';
+import gaugeIcon from '../../assets/icons/gauge.svg';
 
 export default function DashboardHeader({ headerText }) {
-  const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-royalBlue ';
   return (
-    <h1 className={headerStyles}>{headerText}</h1> 
+    <div className='flex items-center mb-10'>
+      <img
+        src={ gaugeIcon }
+        alt='dashboard icon'
+        className='w-16 h-16 mr-10'
+      />
+      <h1 className='font-spaceGrotesk font-medium text-h2 text-royalBlue'>
+        { headerText }
+      </h1> 
+    </div>
   )
 }
 
