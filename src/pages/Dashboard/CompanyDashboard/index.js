@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Filters from '../../../components/Filters';
 import ResultContainer from '../../../components/ResultContainer';
+import AssistanceCard from './AssistanceCard';
 import {
   candidateFilterObject,
   defaultCandidateFilterState as defaultFilterState,
@@ -55,7 +56,8 @@ export default function CompanyDashboard() {
 
   return (
     <>
-      <h2 className={headerStyles + 'mb-12'}>Candidate Recommendations for you</h2>
+      <AssistanceCard />
+      <h2 className={headerStyles + 'mb-12'}>Search</h2>
       <div className={containerStyles}>
         {/* Filters */}
         <div className='w-full mb-10'>
