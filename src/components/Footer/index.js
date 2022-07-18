@@ -1,100 +1,77 @@
 import * as ROUTES from '../../routes';
-import linkedInIcon from './assets/linkedin-circle.svg';
-import twitterIcon from './assets/twitter-circle.svg';
-import facebookIcon from './assets/facebook-circle.svg';
-import instagramIcon from './assets/instagram-circle.svg';
-import youtubeIcon from './assets/youtube-circle.svg';
-
-const hoverTranslate = 'hover:-translate-y-1 ';
-const socialLinkMargin = 'mr-16 ';
+import intulsaLogo from '../../assets/images/intulsa-logo-white-small.svg';
+import intulsaTalentLogo from '../../assets/images/intulsa-talent-white-small.svg';
+import intulsaBusinessLogo from '../../assets/images/inTulsa-business-logo-web-white.svg';
 
 export default function Footer() {
-  function handleBackToTopClick() {
-    window.scrollTo(0, 0);
-  }
-
   return (
     <div
       id='footer'
-      className='flex flex-col'>
+      className='flex flex-col'
+    >
       {/* Social Links */}
-      <div className='bg-slateGray flex justify-center items-center'>
-        <div className='flex justify-between w-full px-50 py-24'>
+      <div className='bg-midGrey flex justify-center items-center'>
+        <div className='flex flex-col vw-900:flex-row justify-center items-center gap-[36px] vw-900:gap-[96px] w-full px-24 py-24'>
+          {/* Dicover the InTulsa Network */}
+          <p className='font-spaceGrotesk text-lightGrey'>DISCOVER THE INTULSA NETWORK</p>
           {/* Links Container */}
-          <div className='flex'>
+          <div className='flex flex-col vw-640:flex-row gap-[35px] vw-1024:gap-[96px]'>
             <a
-              href={ROUTES.linkedin}
-              className={hoverTranslate + socialLinkMargin}
+              href='https://intulsa.com/'
               target='_blank'
-              rel="noreferrer">
+              rel='noopener noreferrer'
+            >
               <img
-                src={linkedInIcon}
-                alt="linkedIn" 
+                src={intulsaLogo}
+                alt='Intulsa'  
+                className='w-auto h-auto'
               />
             </a>
             <a
-              href={ROUTES.twitter}
-              className={hoverTranslate + socialLinkMargin}
+              href='https://talent.intulsa.com/'
               target='_blank'
-              rel="noreferrer">
+              rel='noopener noreferrer'
+            >
               <img
-                src={twitterIcon}
-                alt="twitter" 
+                src={intulsaTalentLogo}
+                alt='Intulsa Talent'  
+                className='w-auto h-auto'
               />
             </a>
             <a
-              href={ROUTES.facebook}
-              className={hoverTranslate + socialLinkMargin}
+              href='https://business.intulsa.com/'
               target='_blank'
-              rel="noreferrer">
+              rel='noopener noreferrer'
+            >
               <img
-                src={facebookIcon}
-                alt="facebook" 
+                src={intulsaBusinessLogo}
+                alt='Intulsa Logo'  
+                className='w-auto h-auto'
               />
             </a>
-            <a
-              href={ROUTES.instagram}
-              className={hoverTranslate + socialLinkMargin}
-              target='_blank'
-              rel="noreferrer">
-              <img
-                src={instagramIcon}
-                alt="instagram" 
-              />
-            </a>
-            <a
-              href={ROUTES.youtube}
-              target='_blank'
-              className={hoverTranslate}
-              rel="noreferrer">
-              <img
-                src={youtubeIcon}
-                alt="youtube"
-              />
-            </a>
-          </div>
-          {/* Back to Top */}
-          <div
-            onClick={handleBackToTopClick}
-            className='w-72 h-19 border-white border-2 border-solid rounded-full py-3 bg-darkGray transition-transform duration-300 cursor-pointer hover:-translate-y-1.5'>
-            <p className='text-white text-md text-center'>BACK TO TOP</p>
           </div>
         </div>
       </div>
       {/* Copyright / Privacy Policy / TOS */}
-      <div className='flex justify-center bg-darkGray h-28'>
+      <div className='flex justify-center items-center bg-legal-bg h-28'>
         {/* TODO: Change anchor tag links to correct Privacy Policy and TOS links */}
-        <div className='text-midGrey w-1/2 text-xs font-bold m-auto'>
+        <div className='text-grey w-1/2 text-xs text-center'>
           <span>© 2022 Talent inTulsa initiatives, LLC. All rights reserved | </span>
           <a
             href={ROUTES.privacyPolicy}
-            className='text-royalBlue hover:underline'>
+            className='underline'
+            target='_blank'
+            rel='noreferrer'
+          >
               Privacy Policy
           </a>
           <span> | </span>
           <a
             href={ROUTES.termsOfService}
-            className='text-royalBlue hover:underline'>
+            className='underline'
+            target='_blank'
+            rel='noreferrer'
+          >
               Terms of Service
           </a>
         </div>
