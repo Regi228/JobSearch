@@ -133,7 +133,7 @@ DropdownContent.propTypes = {
 function renderActiveAlertsDot() {
   return (
     <div className='absolute right-0 top-1'>
-      <div className='bg-alertRed h-4 w-4 rounded-full'></div>
+      <div className='bg-magenta h-4 w-4 rounded-full'></div>
     </div>
   )
 }

@@ -89,7 +89,7 @@ export default function ReferralSearch() {
         choices={filteredChoices}
         dropdownOpen={dropdownOpen}
         setDropdownOpen={setDropdownOpen}
-        baseStyles='w-full text-xl font-bold border-lightGray border-solid border-2 rounded-2xl pl-24 placeholder-black '
+        baseStyles='w-full text-xl font-bold border-lightGrey border-solid border-2 rounded-2xl pl-24 placeholder-black '
         inputHeight='h-40 '
       />
     </div>

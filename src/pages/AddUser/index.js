@@ -22,7 +22,7 @@ export default function AddUser() {
     <h2 className='text-h4 vw-768:text-h2 text-royalBlue font-bold mb-16 text-center'>
       <span>Add a new</span>
       <Dropdown
-        inputStyles='text-h5 vw-768:text-h3 font-bold mx-4 p-2 border-lightGray border-solid border-2 rounded-2xl'
+        inputStyles='text-h5 vw-768:text-h3 font-bold mx-4 p-2 border-lightGrey border-solid border-2 rounded-2xl'
         name='formType'
         currentChosen={formType}
         choices={['Candidate', 'Company', 'Coordinator']}

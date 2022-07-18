@@ -65,7 +65,7 @@ function renderResults(results, loading, type) {
   }
 
   if ( !results || !results.length ) {
-    return <p className='text-center text-lightGray'>No results found</p>;
+    return <p className='text-center text-lightGrey'>No results found</p>;
   }
 
   switch (type) {

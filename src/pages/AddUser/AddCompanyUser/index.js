@@ -84,7 +84,7 @@ export default function AddCompanyUser() {
   }
 
   const inputStyles = 'w-80 vw-768:w-100 h-20 pl-4 mt-4 text-md vw-768:text-lg font-bold font-spaceGrotesk border-solid border-2 rounded-2xl ';
-  const validInputStyles = inputStyles + 'border-lightGray ';
+  const validInputStyles = inputStyles + 'border-lightGrey ';
   const invalidInputStyles = inputStyles + 'border-rose-500 ';
   const buttonStyles = 'text-md vw-768:text-lg bg-royalBlue font-semibold text-white rounded-2xl px-6 py-4 font-spaceGrotesk';
   const buttonString = 'Add Company User';

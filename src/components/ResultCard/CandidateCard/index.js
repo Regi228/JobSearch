@@ -21,7 +21,7 @@ export default function CandidateCard({ data }) {
     >
       <Link 
         to={`${ROUTES.candidates}/${data.id}`}
-        className='h-116 w-full flex mb-10 pl-16 pr-6 pt-16 cursor-pointer bg-white border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='h-116 w-full flex mb-10 pl-16 pr-6 pt-16 cursor-pointer bg-white border border-midGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
         {/* Card Image */}
@@ -147,9 +147,9 @@ import { FaTruckMoving } from 'react-icons/fa';
 function renderIcon(label, value) {
   let styles = 'h-8 w-8 mx-5 ';
   if ( !value || (label !== 'Workspace' && value === 'false') ) {
-    styles += 'fill-gray';
+    styles += 'fill-midGrey';
   } else {
-    styles += 'fill-successGreen';
+    styles += 'fill-success';
   }
   switch (label) {
     case 'Workspace':

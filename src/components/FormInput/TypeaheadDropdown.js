@@ -162,7 +162,7 @@ function renderDropdown(dropdownType, dropdownOpen, choices, currentChosen, hand
   const containerStyles = ' flex flex-wrap overflow-y-auto w-full max-h-120 p-2 bg-white rounded-b-2xl left-0 top-full';
   if (dropdownOpen) {
     return (
-      <div className='absolute rounded-b-2xl border-x border-b border-gray border-solid overflow-auto z-10 '>
+      <div className='absolute rounded-b-2xl border-x border-b border-midGrey border-solid overflow-auto z-10 '>
         <div className={containerStyles}>
           { renderChosen(dropdownType, currentChosen, handleClick) }
           { renderTagsOrListItems(dropdownType, filteredChoices, handleClick) }

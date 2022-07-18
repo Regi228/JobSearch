@@ -229,7 +229,7 @@ export default function RegistrationForm() {
             choices={skillChoices}
             error={errors.includes('skills')}
           />
-          <div className='bg-lightGray flex flex-wrap pl-4 py-9 mt-8 mb-16 w-full'>
+          <div className='bg-lightGrey flex flex-wrap pl-4 py-9 mt-8 mb-16 w-full'>
             {formObj.skills.length > 0 ? formObj.skills.map(skill => 
               <ChoiceTag
                 key={skill}
@@ -237,7 +237,7 @@ export default function RegistrationForm() {
                 isActive={true}
                 handleClick={() => handleChange('skills', formObj.skills.filter(s => s !== skill))}
               />
-            ) : <p className='text-gray text-md'>No skills selected</p>}
+            ) : <p className='text-midGrey text-md'>No skills selected</p>}
           </div>
         </div>
         <div className={flexWidth}>

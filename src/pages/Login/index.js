@@ -26,7 +26,7 @@ export default function Login() {
 
   const renderError = () => {
     if ( error ) {
-      return ( <div className='text-errorRed mb-4'>{error}</div> )
+      return ( <div className='text-error mb-4'>{error}</div> )
     }
   }
 
@@ -39,14 +39,14 @@ export default function Login() {
         {/* Shapes */}
         <div className='relative h-24 w-26 mt-34'>
           <div className='absolute top-0 right-0 h-9 w-9 bg-orangeHeroOverlay' />
-          <div className='absolute bottom-0 left-0 h-14 w-14 bg-alertRed' />
+          <div className='absolute bottom-0 left-0 h-14 w-14 bg-magenta' />
         </div>
         {/* Header */}
-        <div className='flex justify-center items-center h-40 bg-blue py-6 px-36 mt-16'>
+        <div className='flex justify-center items-center h-40 bg-aquaBlue py-6 px-36 mt-16'>
           <h1 className='text-white text-[5.5rem] font-spaceGrotesk'>InTulsa Talent Network</h1>
         </div>
         <form 
-          className='w-3/4 vw-640:w-250 font-spaceGrotesk rounded-3xl border border-gray border-solid bg-white mt-22 px-24' 
+          className='w-3/4 vw-640:w-250 font-spaceGrotesk rounded-3xl border border-midGrey border-solid bg-white mt-22 px-24' 
           onSubmit={(e) => handleSubmit(e)}
         >
           <h4 className='w-full text-h4 vw-640:text-h4 text-darkGray font-spaceGrotesk font-semibold mt-14 text-center'>Welcome back!</h4>

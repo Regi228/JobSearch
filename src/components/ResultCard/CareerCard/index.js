@@ -19,7 +19,7 @@ export default function CareerCard({ data }) {
     >
       <Link 
         to={`${ROUTES.careers}/${data.id}`}
-        className='h-96 w-full flex mb-10 px-16 pt-16 cursor-pointer border border-gray border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='h-96 w-full flex mb-10 px-16 pt-16 cursor-pointer border border-midGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
         {/* Card Image */}
@@ -50,7 +50,7 @@ export default function CareerCard({ data }) {
             {/* Remote/Onsite/Hybrid */}
             <div className='w-1/3 flex items-center'>
               <LaptopIcon
-                className='fill-gray h-8 w-8 mr-5' />
+                className='fill-midGrey h-8 w-8 mr-5' />
               <p className='text-textBlack'>{data.onSite ? 'On-Site' : 'Remote'}</p>
             </div>
           </div>

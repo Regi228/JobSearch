@@ -29,7 +29,7 @@ export default function Filter({ filterType, choices, chosen, handleFilterChange
   }, [showDropdown]);
 
   const dropdownBorder = showDropdown ? ' border-2 rounded-t-lg' : ' border-2 rounded-lg';
-  const filterStyles = 'flex justify-between items-center pl-10 pr-3 h-18 border-gray bg-white cursor-pointer w-88 ' + dropdownBorder;
+  const filterStyles = 'flex justify-between items-center pl-10 pr-3 h-18 border-midGrey bg-white cursor-pointer w-88 ' + dropdownBorder;
 
   return (
     <div
@@ -46,7 +46,7 @@ export default function Filter({ filterType, choices, chosen, handleFilterChange
           />}
         <p
           id='title'
-          className='text-md text-gray'>{ selected }</p>
+          className='text-md text-midGrey'>{ selected }</p>
         <img
           src={downChevron}
           alt='open'

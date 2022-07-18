@@ -40,9 +40,9 @@ export default function Stats({ userType }) {
   }, [timeframe])
 
   return (
-    <div className='mb-20 vw-640:mb-30 w-full bg-blue rounded-3xl border border-disabled pt-14 px-12 pb-11'>
+    <div className='mb-20 vw-640:mb-30 w-full bg-aquaBlue rounded-3xl border border-disabled pt-14 px-12 pb-11'>
       <div className='flex flex-wrap justify-between items-center mb-16'>
-        <h5 className='text-lightGray text-h5 mr-10'> Quick Stats</h5>
+        <h5 className='text-lightGrey text-h5 mr-10'> Quick Stats</h5>
         <div 
           id='dropdown-container'
           className='relative'
@@ -79,11 +79,11 @@ function StatCard({ stat, value }) {
 
   let numberStyles = 'text-h2 font-medium font-spaceGrotesk leading-tight';
   if (deviationPercentage > 0) {
-    numberStyles += ' text-successGreen';
+    numberStyles += ' text-success';
   } else if (deviationPercentage === 0) {
-    numberStyles += ' text-gray';
+    numberStyles += ' text-midGrey';
   } else {
-    numberStyles += ' text-errorRed';
+    numberStyles += ' text-error';
   }
   return (
     <div 
@@ -119,17 +119,17 @@ function renderStyledDeviation(deviationPercentage) {
   const textStyles = 'font-spaceGrotesk font-semibold text-md mr-2 ';
   if ( deviationPercentage > 0 ) {
     return (<>
-      <BsArrowUpSquare className='w-6 h-6 mr-2 fill-successGreen' />
-      <p className={textStyles + 'text-successGreen'}>{Math.abs(deviationPercentage)}%</p>
+      <BsArrowUpSquare className='w-6 h-6 mr-2 fill-success' />
+      <p className={textStyles + 'text-success'}>{Math.abs(deviationPercentage)}%</p>
     </>)
   } else if ( deviationPercentage === 0 ) {
     return (<>
-      <p className={textStyles + 'text-gray'}>N/A</p>
+      <p className={textStyles + 'text-midGrey'}>N/A</p>
     </>)
   } else {
     return (<>
-      <BsArrowDownSquare className='w-6 h-6 mr-2 fill-errorRed' />
-      <p className={textStyles + 'text-errorRed'}>{Math.abs(deviationPercentage)}%</p>
+      <BsArrowDownSquare className='w-6 h-6 mr-2 fill-error' />
+      <p className={textStyles + 'text-error'}>{Math.abs(deviationPercentage)}%</p>
     </>)
   }
 }

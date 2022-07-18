@@ -50,7 +50,7 @@ export default function ExploreSearch({ totalJobs, totalCompanies, loading }) {
     handleFilterChange('title', searchTerm);
   }
 
-  const containerStyles = ' absolute -bottom-76 h-144 flex flex-col items-center w-380 bg-gradient-to-b from-royalBlue to-blue rounded-2xl';
+  const containerStyles = ' absolute -bottom-76 h-144 flex flex-col items-center w-380 bg-gradient-to-b from-royalBlue to-aquaBlue rounded-2xl';
   
   if ( loading ) {
     return (
@@ -79,11 +79,11 @@ export default function ExploreSearch({ totalJobs, totalCompanies, loading }) {
           currentChosen={filterState.remote}
           onChange={handleFilterChange}
           stylesObject={{
-            baseStyles: 'bg-white text-gray tracking-wide border-gray border-2 border-solid rounded-l-2xl pl-10 pr-6 ',
+            baseStyles: 'bg-white text-midGrey tracking-wide border-midGrey border-2 border-solid rounded-l-2xl pl-10 pr-6 ',
             inputHeight: 'h-18 ',
             inputWidth: 'w-80 ',
             marginBottom: 'mb-0 ',
-            listStyles: 'bg-white text-black70% border-gray border-2 border-solid ',
+            listStyles: 'bg-white text-black70% border-midGrey border-2 border-solid ',
             listItemStyles: 'pl-6 pr-2 py-2 tracking-wide '
           }}
           showDropdownArrow={true}
@@ -95,11 +95,11 @@ export default function ExploreSearch({ totalJobs, totalCompanies, loading }) {
           currentChosen={filterState.expertise}
           onChange={handleFilterChange}
           stylesObject={{
-            baseStyles: 'bg-white text-gray tracking-wide border-gray border-y-2 border-solid pl-10 pr-6 ',
+            baseStyles: 'bg-white text-midGrey tracking-wide border-midGrey border-y-2 border-solid pl-10 pr-6 ',
             inputHeight: 'h-18 ',
             inputWidth: 'w-92 ',
             marginBottom: 'mb-0 ',
-            listStyles: 'bg-white text-black70% border-gray border-2 border-solid ',
+            listStyles: 'bg-white text-black70% border-midGrey border-2 border-solid ',
             listItemStyles: 'pl-6 pr-2 py-2 tracking-wide '
           }}
           showDropdownArrow={true}

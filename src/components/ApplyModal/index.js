@@ -122,13 +122,13 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
   }
   
   const labelStyles = 'text-lg font-semibold font-spaceGrotesk mt-4 ';
-  const inputStyles = 'block w-90 h-16 text-md border-2 border-solid border-lightGray rounded-2xl px-4 py-2 mt-2 cursor-pointer disabled:bg-lightGray disabled:cursor-not-allowed ';
+  const inputStyles = 'block w-90 h-16 text-md border-2 border-solid border-lightGrey rounded-2xl px-4 py-2 mt-2 cursor-pointer disabled:bg-lightGrey disabled:cursor-not-allowed ';
 
   return (
     <Modal
       id='apply_modal'
       isOpen={isOpen}
-      className='w-300 h-70% bg-white overflow-y-hidden border-lightGray border-2 border-solid rounded-2xl absolute relative top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 '
+      className='w-300 h-70% bg-white overflow-y-hidden border-lightGrey border-2 border-solid rounded-2xl absolute relative top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 '
       closeTimeoutMS={150}
       contentLabel='Job Apply Form'
       shouldCloseOnOverlayClick={true}
@@ -145,7 +145,7 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
             <div className='h-full scrollbar-minimal overflow-y-scroll py-10'>
               <button 
                 onClick={toggleModal}
-                className='absolute top-0 right-4 p-4 text-h6 font-bold text-lightGray hover:text-lightGray-hover cursor-pointer'
+                className='absolute top-0 right-4 p-4 text-h6 font-bold text-lightGrey hover:text-lightGrey-hover cursor-pointer'
               >
                 X
               </button>

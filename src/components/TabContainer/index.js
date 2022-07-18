@@ -28,7 +28,7 @@ function TabButton({ choice, activeTab, setActiveTab }) {
 
   const titleCasedTab = choice.charAt(0).toUpperCase() + choice.slice(1);
   let tabStyles = 'px-14 py-3 rounded-full cursor-pointer Mobile-Body-textmobile-text-size-large-2 ';
-  tabStyles += activeTab === choice ? 'bg-royalBlue text-white' : 'bg-white text-royalBlue hover:bg-blue hover:text-white ';
+  tabStyles += activeTab === choice ? 'bg-royalBlue text-white' : 'bg-white text-royalBlue hover:bg-aquaBlue hover:text-white ';
   return (
     <button 
       key={choice} 

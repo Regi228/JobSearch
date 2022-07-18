@@ -10,7 +10,7 @@ const iconStyles = 'w-12 h-12 mr-5 ';
 
 function HeaderContent({ companyData, setEditMode }) {
   const headerRowStyles = 'flex mb-4 ';
-  const headerIconStyles = 'h-12 w-12 mr-3 fill-gray';
+  const headerIconStyles = 'h-12 w-12 mr-3 fill-midGrey';
   const headerRowTextStyles = 'text-xl text-textBlack';
 
   return (

@@ -38,7 +38,7 @@ export default function CareerPage() {
 
   if ( !careerData.id ) { return <LoadingSpinner /> }
   return (
-    <section className='bg-white max-w-400 p-16 border-2 border-gray border-solid rounded-3xl mb-26 ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
+    <section className='bg-white max-w-400 p-16 border-2 border-midGrey border-solid rounded-3xl mb-26 ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
       {/* Header */}
       <div className='flex items-start'>
         { renderLogo(careerData.company_logo) }
@@ -66,7 +66,7 @@ export default function CareerPage() {
             {/* Remote/Onsite/Hybrid */}
             <div className='w-1/3 flex items-center'>
               <LaptopIcon
-                className='fill-gray h-8 w-8 mr-5' />
+                className='fill-midGrey h-8 w-8 mr-5' />
               <p className='text-textBlack'>{careerData.onSite}</p>
             </div>
           </div>
