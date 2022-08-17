@@ -100,7 +100,7 @@ export function buildCareerAddress(city, state) {
     return 'Not Listed';
   }
 
-  if ( state.length > 2 ) { // State is a full state name
+  if ( state.length > 2 ) { // Get State Code if `state` is a full state name
     state = stateCodeMap[state] || state;
   }
   return `${city} ${state}`;
