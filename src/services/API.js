@@ -5,7 +5,7 @@ import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
-  baseURL: 'https://intulsa-backend.onrender.com' // https://intulsadev.com:5000
+  baseURL: 'https://intulsadev.com:5000'
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -134,12 +134,13 @@ export async function getJobs(filtersArr, count, operator) {
     return !!filter.value;
   })
 
-  const { data } = await API.post(ROUTES.APIjobs, {
+  const jobs = await API.post(ROUTES.APIjobs, {
     'filters': validFilters,
     'count': count || 5,
     'operator': operator || 'AND'
   });
-  return normalizeData(data.jobs);
+  console.log(jobs);
+  return normalizeData(jobs);
 }
 
 export async function getJobById(id) {
