@@ -190,6 +190,7 @@ module.exports = {
     fontSize: {
       xs: '1.2rem',
       sm: '1.4rem',
+      base: '1.6rem',
       md: '1.8rem',
       ml: '2rem',
       lg: '2.2rem',
