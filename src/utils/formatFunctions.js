@@ -95,6 +95,17 @@ export function buildCandidateAddress(candidateData, full = false) {
   return address.slice(0, -2);
 }
 
+export function buildCareerAddress(city, state) {
+  if ( !city || !state ) {
+    return 'Not Listed';
+  }
+
+  if ( state.length > 2 ) { // State is a full state name
+    state = stateCodeMap[state] || state;
+  }
+  return `${city} ${state}`;
+}
+
 // Location data could be either from Bullhorn or Getro. Default to Bullhorn data if exists, fall back to Getro if it doesn't
 export function buildCompanyAddress(companyData) {
   const { bh_city, bh_state, bh_location, getro_locations } = companyData;
