@@ -27,8 +27,7 @@ export default function Careers() {
     const searchFilters = buildSearchFilters(filterObject);
     const jobsFromAPI = await getJobs(searchFilters);
     setDataObj({
-      jobs: jobsFromAPI || [],
-      companies: []
+      jobs: jobsFromAPI || []
     });
   }, [dataObj.loading]);
 

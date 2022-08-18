@@ -134,13 +134,13 @@ export async function getJobs(filtersArr, count, operator) {
     return !!filter.value;
   })
 
-  const jobs = await API.post(ROUTES.APIjobs, {
+  const { data } = await API.post(ROUTES.APIjobs, {
     'filters': validFilters,
     'count': count || 5,
     'operator': operator || 'AND'
   });
-  console.log(jobs);
-  return normalizeData(jobs);
+
+  return normalizeData(data.jobs);
 }
 
 export async function getJobById(id) {

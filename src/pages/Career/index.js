@@ -12,6 +12,7 @@ import ApplyModal from '../../components/ApplyModal';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
+import { buildCareerAddress } from '../../utils/formatFunctions';
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-xl text-textBlack mb-6 ';
 const hrStyles = 'mb-10 border-smokeGray ';
@@ -33,7 +34,7 @@ export default function CareerPage() {
     setCareerData({ ...career });
   }, []);
   
-  const addressString = `${careerData.address_city}, ${careerData.address_state}`;
+  const addressString = buildCareerAddress(careerData.city, careerData.state);
   const salaryString = careerData.salary ? careerData.salary : 'Not Listed';
 
   if ( !careerData.id ) { return <LoadingSpinner /> }

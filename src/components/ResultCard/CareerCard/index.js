@@ -6,11 +6,11 @@ import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdOutlineLaptopMac as LaptopIcon } from 'react-icons/md';
 import locationIcon from '../../../assets/icons/placepin.svg';
 import clockIcon from '../../../assets/icons/clock.svg';
+import { buildCareerAddress } from '../../../utils/formatFunctions';
 
 export default function CareerCard({ data }) {
-  console.log(data);
   // Format state if not state code. 'Oklahoma' -> 'OK'
-  const addressString = `${data.city}, ${data.state}`;
+  const addressString = buildCareerAddress(data.city, data.state);
 
   return (
     <div 
@@ -51,7 +51,7 @@ export default function CareerCard({ data }) {
             <div className='w-1/3 flex items-center'>
               <LaptopIcon
                 className='fill-midGrey h-8 w-8 mr-5' />
-              <p className='text-textBlack'>{data.onSite ? 'On-Site' : 'Remote'}</p>
+              <p className='text-textBlack'>{data.onSite}</p>
             </div>
           </div>
           {/* Second row icons */}
