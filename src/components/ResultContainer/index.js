@@ -68,7 +68,6 @@ function renderResults(results, loading, type) {
     return <p className='text-center text-lightGrey'>No results found</p>;
   }
 
-  console.log(type);
   switch (type) {
     case 'candidates':
       return results.map((result, index) => 
