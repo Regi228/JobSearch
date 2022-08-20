@@ -39,7 +39,6 @@ export async function getCandidates(filtersArr, count) {
     'filters': formattedFilters,
     'count': count || 5,
   });
-  console.log(data.candidates);
   return normalizeData(data.candidates);
 }
 
