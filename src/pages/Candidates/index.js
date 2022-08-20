@@ -14,7 +14,7 @@ import AuthService from '../../services/auth';
 import * as ROUTES from '../../routes';
 
 const ENTITY = 'Candidate';
-const RESULT_CONTAINER_TYPE = 'candidate';
+const RESULT_CONTAINER_TYPE = 'candidates';
 
 export default function Candidates() {
   // Redirect if userRole is 'candidate', candidates should not be able to see other candidates

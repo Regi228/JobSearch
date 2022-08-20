@@ -6,9 +6,8 @@ import locationIcon from '../../../assets/icons/placepin.svg';
 import { buildCandidateAddress, formatAvatarUrl, formatYearsExperience } from '../../../utils/formatFunctions';
 
 export default function CandidateCard({ data }) {
- 
-  const avatarUrl = formatAvatarUrl(data.avatar, data.firstname, data.lastname);
-  const nameString = data.firstname + ' ' + data.lastname;
+  const avatarUrl = formatAvatarUrl(data.avatar, data.firstName, data.lastName);
+  const nameString = data.firstName + ' ' + data.lastName;
   const experienceString = formatYearsExperience(data.experienceYears, data.experience);
   const addressString = buildCandidateAddress(data);
   const expertiseString = data.expertise ? data.expertise : 'No expertise listed';
@@ -87,8 +86,8 @@ CandidateCard.propTypes = {
     city: PropTypes.string,
     state: PropTypes.string,
     avatar: PropTypes.string,
-    firstname: PropTypes.string,
-    lastname: PropTypes.string,
+    firstName: PropTypes.string,
+    lastName: PropTypes.string,
     experienceYears: PropTypes.string,
     experience: PropTypes.string,
     expertise: PropTypes.string,

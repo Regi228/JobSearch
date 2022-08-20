@@ -69,7 +69,7 @@ function renderResults(results, loading, type) {
   }
 
   switch (type) {
-    case 'candidate':
+    case 'candidates':
       return results.map((result, index) => 
         <CandidateCard
           key={result.id}
@@ -78,7 +78,7 @@ function renderResults(results, loading, type) {
           index={index}
         />
       )
-    case 'company':
+    case 'companies':
       return results.map((result, index) => 
         <CompanyCard
           key={result.id}
@@ -87,7 +87,7 @@ function renderResults(results, loading, type) {
           index={index}
         />
       )
-    case 'career':
+    case 'jobs':
     default:
       return results.map((result, index) => 
         <CareerCard

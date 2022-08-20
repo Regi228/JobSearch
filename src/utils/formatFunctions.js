@@ -64,7 +64,7 @@ export function formatYearsExperience(experienceYears, experience) {
     return experienceMap[experienceYears];
   } else if ( experience ) { // Legacy property
     // '1' is null (No experience selected)
-    if ( experience === '1' ) {
+    if ( experience === 1 ) {
       return 'Years Experience N/A';
     }
     return experienceMap[experience];
@@ -74,13 +74,13 @@ export function formatYearsExperience(experienceYears, experience) {
 }
 
 export function buildCandidateAddress(candidateData, full = false) {
-  const { address1, address2, city, state, zip } = candidateData;
+  const { address_address1, address_address2, address_city, address_state, address_zip } = candidateData;
 
   let addressArr = [];
   if ( full === true ) {
-    addressArr = [address1, address2, city, state, zip];
+    addressArr = [address_address1, address_address2, address_city, address_state, address_zip];
   } else {
-    addressArr = [city, state];
+    addressArr = [address_city, address_state];
   }
 
   let address = '';
@@ -103,7 +103,7 @@ export function buildCareerAddress(city, state) {
   if ( state.length > 2 ) { // Get State Code if `state` is a full state name
     state = stateCodeMap[state] || state;
   }
-  return `${city} ${state}`;
+  return `${city}, ${state}`;
 }
 
 // Location data could be either from Bullhorn or Getro. Default to Bullhorn data if exists, fall back to Getro if it doesn't
