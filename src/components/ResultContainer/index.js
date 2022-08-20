@@ -68,6 +68,7 @@ function renderResults(results, loading, type) {
     return <p className='text-center text-lightGrey'>No results found</p>;
   }
 
+  console.log(type);
   switch (type) {
     case 'candidates':
       return results.map((result, index) => 
@@ -78,7 +79,7 @@ function renderResults(results, loading, type) {
           index={index}
         />
       )
-    case 'company':
+    case 'companies':
       return results.map((result, index) => 
         <CompanyCard
           key={result.id}
@@ -87,7 +88,7 @@ function renderResults(results, loading, type) {
           index={index}
         />
       )
-    case 'career':
+    case 'jobs':
     default:
       return results.map((result, index) => 
         <CareerCard

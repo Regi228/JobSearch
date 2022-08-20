@@ -103,7 +103,7 @@ export function buildCareerAddress(city, state) {
   if ( state.length > 2 ) { // Get State Code if `state` is a full state name
     state = stateCodeMap[state] || state;
   }
-  return `${city} ${state}`;
+  return `${city}, ${state}`;
 }
 
 // Location data could be either from Bullhorn or Getro. Default to Bullhorn data if exists, fall back to Getro if it doesn't
