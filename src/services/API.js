@@ -263,11 +263,11 @@ export async function getLandingPageStats() {
 //* UTILITIES
 function formatCandidateFilters(filtersArr) {
   // Remove any falsey values from filtersArr
-  filtersArr = filtersArr.filter(filter => {
+  const truthyFilters = filtersArr.filter(filter => {
     return !!filter.value;
   });
-  // Format filters and return array
-  return filtersArr.map(filter => {
+  // Format filters
+  const formattedFilters = truthyFilters.map(filter => {
     switch ( filter.key ) {
       case 'experience': {
         const experienceId = getKeyByValue(experienceMap, filter.value);
@@ -314,6 +314,12 @@ function formatCandidateFilters(filtersArr) {
         return filter;
     }
   });
+  // Add status filter before sending request
+  formattedFilters.push({
+    key: 'status',
+    value: 'Active'
+  });
+  return formattedFilters;
 }
 
 function normalizeData(data) {

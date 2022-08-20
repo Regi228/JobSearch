@@ -69,7 +69,7 @@ function renderResults(results, loading, type) {
   }
 
   switch (type) {
-    case 'candidate':
+    case 'candidates':
       return results.map((result, index) => 
         <CandidateCard
           key={result.id}
