@@ -39,6 +39,7 @@ export async function getCandidates(filtersArr, count) {
     'filters': formattedFilters,
     'count': count || 5,
   });
+  console.log(data.candidates);
   return normalizeData(data.candidates);
 }
 
@@ -262,6 +263,11 @@ export async function getLandingPageStats() {
 
 //* UTILITIES
 function formatCandidateFilters(filtersArr) {
+  // Remove any falsey values from filtersArr
+  filtersArr = filtersArr.filter(filter => {
+    return !!filter.value;
+  });
+  // Format filters and return array
   return filtersArr.map(filter => {
     switch ( filter.key ) {
       case 'experience': {
