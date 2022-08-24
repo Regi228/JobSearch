@@ -9,6 +9,7 @@ import clockIcon from '../../../assets/icons/clock.svg';
 import { buildCareerAddress } from '../../../utils/formatFunctions';
 
 export default function CareerCard({ data }) {
+  console.log(data);
   // Format state if not state code. 'Oklahoma' -> 'OK'
   const addressString = buildCareerAddress(data.city, data.state);
 
