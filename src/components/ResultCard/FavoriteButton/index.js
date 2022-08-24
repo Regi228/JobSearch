@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import { IoMdHeartEmpty, IoMdHeart } from 'react-icons/io';
+import favoriteIconOutline from '../../../assets/icons/Favorite-outline.svg';
+import favoriteIconFilled from '../../../assets/icons/Favorite-filled.svg';
 import AuthService from '../../../services/auth';
 import { saveJob, saveCompany, saveCandidate } from '../../../services/API';
+import useWindowDimensions from '../../../hooks/windowDimensions';
 
 const VALID_TYPES = ['job', 'company', 'candidate'];
 
@@ -23,6 +25,8 @@ export default function FavoriteButton({ type, data }) {
   const isSaved = savedItems.includes(item_id);
   const { user_id } = AuthService.getProfile();
   const [isFavorite, setIsFavorite] = useState(isSaved);
+  const { width } = useWindowDimensions();
+  const isMobile = width < 768;
 
   const handleFavoriteClick = async () => {
     setIsFavorite(isFavorite => !isFavorite);
@@ -34,14 +38,14 @@ export default function FavoriteButton({ type, data }) {
     }
   }
 
-  const iconStyles = 'h-10 w-10 fill-white';
+  let styles = 'absolute flex justify-center items-center cursor-pointer ';
+  styles += isMobile ? 'h-10 w-10 top-4 right-4 ' : 'h-20 w-20 top-10 right-12 ';
   return (
-    <div 
-      onClick={ handleFavoriteClick }
-      className='absolute top-0 right-0 flex justify-center items-center h-14 w-14 bg-royalBlue rounded-bl-2xl rounded-tr-2xl cursor-pointer'
-    >
-      { isFavorite ? <IoMdHeart className={iconStyles} /> : <IoMdHeartEmpty className={iconStyles} /> }
-    </div>
+    <img 
+      src={ isFavorite ? favoriteIconFilled : favoriteIconOutline }
+      className={styles} 
+      onClick={handleFavoriteClick}
+    /> 
   )
 }
 
