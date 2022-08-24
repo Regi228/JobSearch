@@ -106,6 +106,24 @@ export function buildCareerAddress(city, state) {
   return `${city}, ${state}`;
 }
 
+export function buildSalaryString(salary, salaryUnit) {
+  if ( !salary ) {
+    return 'Not Posted';
+  }
+
+  const unit = salaryUnit ? salaryUnit : '$';
+
+  let formattedSalary = salary.toString();
+  if ( formattedSalary.length > 6 ) {
+    formattedSalary = formattedSalary.slice(0, -6) + ',' + formattedSalary.slice(-6);
+  }
+  if ( formattedSalary.length > 3 ) {
+    formattedSalary = formattedSalary.slice(0, -3) + ',' + formattedSalary.slice(-3);
+  }
+
+  return `${unit}${formattedSalary}`;
+}
+
 // Location data could be either from Bullhorn or Getro. Default to Bullhorn data if exists, fall back to Getro if it doesn't
 export function buildCompanyAddress(companyData) {
   const { bh_city, bh_state, bh_location, getro_locations } = companyData;
@@ -140,4 +158,23 @@ export function buildCompanyAddress(companyData) {
     state = stateCodeMap[state];
   }
   return `${city}, ${state}`;
+}
+
+export function calculatePostingAge(postingDate) {
+  const postingDateObj = new Date(postingDate);
+  const currentDate = new Date();
+  const diff = currentDate - postingDateObj;
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+  if ( days < 1 ) {
+    return 'Today';
+  } else if ( days < 31 ) {
+    return `${days} days ago`;
+  } else if ( days < 365 ) {
+    return `${days} months ago`;
+  } else if ( days >= 365 ) {
+    return `${days} years ago`;
+  } else {
+    return 'N/A';
+  }
 }
