@@ -30,7 +30,7 @@ export default function Company() {
   if ( companyData.name.includes('(mc)') ) { // Remove (mc) from companyData.name if exists
     companyData.name = companyData.name.replace(' (mc)', '');
   }
-  if ( companyData.businessSectorList ) {
+  if ( companyData.businessSectorList && companyData.businessSectorList.length > 0 ) {
     companyData.businessSectorList = companyData.businessSectorList.replace(',', ', '); // Add space after commas
   }
   companyData.address = buildCandidateAddress(companyData);
