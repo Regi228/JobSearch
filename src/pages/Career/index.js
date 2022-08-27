@@ -14,6 +14,7 @@ import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
 import { buildCareerAddress } from '../../utils/formatFunctions';
 import BackButton from '../../components/BackButton';
+import DetailsHeader from '../../components/DetailsHeader';
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-xl text-textBlack mb-6 ';
 const hrStyles = 'mb-10 border-smokeGray ';
@@ -39,9 +40,10 @@ export default function CareerPage() {
   const salaryString = careerData.salary ? careerData.salary : 'Not Listed';
 
   if ( !careerData.id ) { return <LoadingSpinner /> }
-  return (<>
+  return (<div className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
+    <DetailsHeader type='career' />
     <BackButton />
-    <section className='bg-white max-w-400 p-16 border-2 border-midGrey border-solid rounded-3xl mb-26 ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
+    <section className='bg-white max-w-400 p-16 border-2 border-midGrey border-solid rounded-3xl mb-26'>
       {/* Header */}
       <div className='flex items-start'>
         { renderLogo(careerData.company_logo) }
@@ -125,7 +127,7 @@ export default function CareerPage() {
       </div>
       { renderApplyModal(modalOpen, setModalOpen, id) }
     </section>
-  </>)
+  </div>)
 }
 
 function renderLogo( logo ) {
