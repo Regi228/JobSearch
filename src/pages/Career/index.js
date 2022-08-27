@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { getJobById } from '../../services/API';
+import MobileLayout from './MobileLayout';
 import DesktopLayout from './DesktopLayout';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
-import { buildCareerAddress } from '../../utils/formatFunctions';
+import { buildCareerAddress, calculatePostingAge } from '../../utils/formatFunctions';
 import BackButton from '../../components/BackButton';
 import DetailsHeader from '../../components/DetailsHeader';
 import useWindowDimensions from '../../hooks/windowDimensions';
@@ -29,12 +30,16 @@ export default function CareerPage() {
 
   if ( !careerData.id ) { return <LoadingSpinner /> }
 
+  const categoryString = careerData.category?.name.toUpperCase() || 'CATEGORY N/A';
   const addressString = buildCareerAddress(careerData.city, careerData.state);
   const salaryString = careerData.salary ? careerData.salary : 'Not Listed';
+  const postingAge = calculatePostingAge(careerData.createdAt);
   const data = {
     careerData,
+    categoryString,
     addressString,
     salaryString,
+    postingAge,
     role
   }
 
@@ -43,7 +48,7 @@ export default function CareerPage() {
     <BackButton />
     {
       isMobile ?
-        <DesktopLayout data={data} /> :
+        <MobileLayout data={data} /> :
         <DesktopLayout data={data} />
     }
   </div>)
