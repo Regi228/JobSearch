@@ -4,7 +4,7 @@ import FilterSearch from '../FilterSearch';
 
 export default function Filters({ handleFilterChange, defaultFilterObject, filterObject, searchTerm, setSearchTerm, handleSearchClick, marginBottom }) {
   
-  let filterContainerStyles = 'pt-10 px-14 ';
+  let filterContainerStyles = 'pt-10 vw-768:px-14 ';
   if ( marginBottom ) {
     filterContainerStyles += `mb-${marginBottom} `;
   }

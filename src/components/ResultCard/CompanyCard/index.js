@@ -130,7 +130,6 @@ function renderCardImage(data) {
 }
 
 function MobileCard({ data, addressString, employeeString }) {
-  console.log(data)
   return (
     <div 
       className='relative w-full'

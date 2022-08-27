@@ -12,7 +12,7 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
     }
   }
   
-  let inputStyles = 'h-full border-midGrey border-solid border-y-2 border-l-2 rounded-l-2xl pl-10 text-midGrey text-md tracking-wide ';
+  let inputStyles = 'h-full border-midGrey border-solid border-y-2 border-l-2 rounded-l-2xl pl-5 vw-768:pl-10 text-midGrey text-md tracking-wide ';
   if (width) {
     inputStyles += width;
   }
@@ -36,7 +36,7 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
         <img
           src={ searchIcon }
           alt='search'
-          className='w-10 h-10 mr-5'
+          className='v-8 vw-768:w-10 h-8 vw-768:h-10 mr-3 vw-768:mr-5'
         />
         <span>Search</span>
       </button>

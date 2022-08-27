@@ -3,7 +3,7 @@ import gaugeIcon from '../../assets/icons/gauge.svg';
 
 export default function DashboardHeader({ headerText }) {
   return (
-    <div className='flex items-center mb-10'>
+    <div className='flex items-center mb-5 vw-720:mb-10'>
       <img
         src={ gaugeIcon }
         alt='dashboard icon'
