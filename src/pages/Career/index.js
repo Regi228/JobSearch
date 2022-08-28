@@ -6,7 +6,7 @@ import DesktopLayout from './DesktopLayout';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
-import { buildCareerAddress, calculatePostingAge } from '../../utils/formatFunctions';
+import { buildCareerAddress, calculatePostingAge, buildSalaryString } from '../../utils/formatFunctions';
 import BackButton from '../../components/BackButton';
 import DetailsHeader from '../../components/DetailsHeader';
 import useWindowDimensions from '../../hooks/windowDimensions';
@@ -32,7 +32,7 @@ export default function CareerPage() {
 
   const categoryString = careerData.category?.name.toUpperCase() || 'CATEGORY N/A';
   const addressString = buildCareerAddress(careerData.city, careerData.state);
-  const salaryString = careerData.salary ? careerData.salary : 'Not Listed';
+  const salaryString = buildSalaryString(careerData.salary, careerData.salaryUnit);
   const postingAge = calculatePostingAge(careerData.createdAt);
   const data = {
     careerData,

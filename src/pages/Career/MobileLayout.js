@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import OtherCareers from './OtherCareers';
 import bullhornIcon from '../../assets/images/bullhorn.webp';
 import inTulsaIcon from '../../assets/images/inTulsa-logo.webp';
 import { BsCheckLg } from 'react-icons/bs';
@@ -11,6 +12,7 @@ import clockIcon from '../../assets/icons/clock.svg';
 import postingAgeIcon from '../../assets/icons/calendar.svg';
 import salaryIcon from '../../assets/icons/salary.svg';
 import ApplyModal from '../../components/ApplyModal';
+import FavoriteButton from '../../components/ResultCard/FavoriteButton';
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-xl text-charcoal mb-4 ';
 const hrStyles = 'mb-10 border-midGrey ';
@@ -28,7 +30,7 @@ export default function MobileLayout(props) {
   const [modalOpen, setModalOpen] = useState(false);
   
   return (<>
-    <section className='bg-white max-w-400 px-xl py-xxl border-2 border-disabled border-solid rounded-3xl mb-26'>
+    <section className='relative bg-white max-w-400 px-xl py-xxl border-2 border-disabled border-solid rounded-3xl mb-26'>
       {/* Header */}
       <div className='flex flex-col items-start'>
         { renderLogo(careerData.company_logo) }
@@ -84,6 +86,10 @@ export default function MobileLayout(props) {
         </div>
       </div>
       { renderStatusSection(careerData, role) }
+      <FavoriteButton 
+        type='job'
+        data={careerData}
+      />
       <hr className={hrStyles} />
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
@@ -104,6 +110,7 @@ export default function MobileLayout(props) {
       </div>
       { renderApplyModal(modalOpen, setModalOpen, careerData.id) }
     </section>
+    <OtherCareers careerData={careerData} />
   </>)
 }
 
