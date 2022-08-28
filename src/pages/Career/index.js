@@ -43,13 +43,15 @@ export default function CareerPage() {
     role
   }
 
-  return (<div className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
-    <DetailsHeader type='career' />
-    <BackButton />
-    {
-      isMobile ?
-        <MobileLayout data={data} /> :
-        <DesktopLayout data={data} />
-    }
-  </div>)
+  return (
+    <div className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
+      <DetailsHeader type='career' />
+      <BackButton />
+      {
+        isMobile ?
+          <MobileLayout data={data} /> :
+          <DesktopLayout data={data} />
+      }
+    </div>
+  )
 }
