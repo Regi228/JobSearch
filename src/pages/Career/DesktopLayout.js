@@ -2,9 +2,7 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import OtherCareers from './OtherCareers';
-import bullhornIcon from '../../assets/images/bullhorn.webp';
-import inTulsaIcon from '../../assets/images/inTulsa-logo.webp';
-import { BsCheckLg } from 'react-icons/bs';
+import featuredIcon from '../../assets/icons/pyramid.svg';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdOutlineLaptopMac as LaptopIcon } from 'react-icons/md';
 import locationIcon from '../../assets/icons/placepin.svg';
@@ -37,7 +35,10 @@ export default function DesktopLayout(props) {
         { renderLogo(careerData.company_logo) }
         <div className='relative grow'>
           {/* Title */}
-          <h4 className='grow text-xl text-charcoal font-spaceGrotesk font-semibold leading-none'>{careerData.title}</h4>
+          <div className='flex gap-xl items-center'>
+            <h4 className='text-xl text-charcoal font-spaceGrotesk font-semibold leading-none'>{careerData.title}</h4>
+            { renderFeaturedIcon(true) /* TODO: Switch to pass in careerData.isFeatured when back-end supports it */ }
+          </div>
           {/* Expertise */}
           <p className='text-royalBlue font-spaceGrotesk font-semibold mt-xl'>{categoryString}</p>
           {/* First row icons */}
@@ -85,7 +86,6 @@ export default function DesktopLayout(props) {
           </span>
         </div>
       </div>
-      { renderStatusSection(careerData, role) }
       <FavoriteButton 
         type='job'
         data={careerData}
@@ -138,24 +138,6 @@ function renderLogo( logo ) {
   />
 }
 
-function renderStatusSection(careerData, role) {
-  const allFalsey = !careerData.source && !careerData.isFeatured && (!careerData.status !== 'Active');
-  if (role !== 'coordinator' || allFalsey) {
-    return null;
-  }
-  return (<>
-    {/* Status */}
-    <div>
-      <h4 className={sectionHeaderStyles}>Status</h4>
-      <div className='flex mb-16'>
-        { renderActiveIcon(careerData.status) }
-        { renderBullhornIcon(careerData.source) }
-        { renderFeaturedIcon(careerData.isFeatured) }
-      </div>
-    </div>
-  </>)
-}
-
 function renderAboutCompanySection(careerData, companyName) {
   const headerString = `About ${companyName}`;
   return (<>
@@ -196,44 +178,16 @@ function renderApplyModal(modalOpen, setModalOpen, id) {
   />
 }
 
-function renderActiveIcon(status) {
-  if (status !== 'Active') {
-    return null;
-  }
-  return (
-    <div className='flex items-center mr-20'>
-      <BsCheckLg
-        color='green'
-        className='w-8 h-8 mx-2' 
-      />
-      <p className='font-bold text-xl text-darkGreen'>Active</p>
-    </div>
-  )
-}
-
-function renderBullhornIcon(source) {
-  if (source !== 'bullhorn') {
-    return null;
-  }
-  return (
-    <img 
-      src={bullhornIcon} 
-      alt='bullhorn' 
-      className='h-16 w-24 mr-20' />
-  )
-}
-
 function renderFeaturedIcon(isFeatured) {
   if (!isFeatured) {
     return null;
   } else {
     return (
-      <div className='flex items-center mr-20'>
+      <div className='flex gap-[10px] items-center px-m py-xxs bg-searchGreen rounded-full'>
         <img 
-          src={inTulsaIcon} 
-          alt='intulsa' 
-          className='mr-2' />
-        <p className='text-xl font-bold text-cyan'>Featured</p>
+          src={featuredIcon} 
+          alt='intulsa' />
+        <p className='text-sm font-bold text-white'>InTulsa Featured</p>
       </div>
     )
   }
