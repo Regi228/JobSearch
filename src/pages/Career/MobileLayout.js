@@ -2,9 +2,6 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import OtherCareers from './OtherCareers';
-import bullhornIcon from '../../assets/images/bullhorn.webp';
-import inTulsaIcon from '../../assets/images/inTulsa-logo.webp';
-import { BsCheckLg } from 'react-icons/bs';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdOutlineLaptopMac as LaptopIcon } from 'react-icons/md';
 import locationIcon from '../../assets/icons/placepin.svg';
@@ -85,7 +82,6 @@ export default function MobileLayout(props) {
           </div>
         </div>
       </div>
-      { renderStatusSection(careerData, role) }
       <FavoriteButton 
         type='job'
         data={careerData}
@@ -137,24 +133,6 @@ function renderLogo( logo ) {
   />
 }
 
-function renderStatusSection(careerData, role) {
-  const allFalsey = !careerData.source && !careerData.isFeatured && (!careerData.status !== 'Active');
-  if (role !== 'coordinator' || allFalsey) {
-    return null;
-  }
-  return (<>
-    {/* Status */}
-    <div>
-      <h4 className={sectionHeaderStyles}>Status</h4>
-      <div className='flex mb-16'>
-        { renderActiveIcon(careerData.status) }
-        { renderBullhornIcon(careerData.source) }
-        { renderFeaturedIcon(careerData.isFeatured) }
-      </div>
-    </div>
-  </>)
-}
-
 function renderAboutCompanySection(careerData, role) {
   if (role !== 'candidate' || !careerData.company_description) {
     return null;
@@ -197,47 +175,4 @@ function renderApplyModal(modalOpen, setModalOpen, id) {
     setIsOpen={setModalOpen}
     jobId={id}
   />
-}
-
-function renderActiveIcon(status) {
-  if (status !== 'Active') {
-    return null;
-  }
-  return (
-    <div className='flex items-center mr-20'>
-      <BsCheckLg
-        color='green'
-        className='w-8 h-8 mx-2' 
-      />
-      <p className='font-bold text-xl text-darkGreen'>Active</p>
-    </div>
-  )
-}
-
-function renderBullhornIcon(source) {
-  if (source !== 'bullhorn') {
-    return null;
-  }
-  return (
-    <img 
-      src={bullhornIcon} 
-      alt='bullhorn' 
-      className='h-16 w-24 mr-20' />
-  )
-}
-
-function renderFeaturedIcon(isFeatured) {
-  if (!isFeatured) {
-    return null;
-  } else {
-    return (
-      <div className='flex items-center mr-20'>
-        <img 
-          src={inTulsaIcon} 
-          alt='intulsa' 
-          className='mr-2' />
-        <p className='text-xl font-bold text-cyan'>Featured</p>
-      </div>
-    )
-  }
 }
