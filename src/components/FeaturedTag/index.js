@@ -1,15 +1,25 @@
+import PropTypes from 'prop-types';
 import pyramid from '../../assets/icons/pyramid.svg';
 
-export default function FeaturedTag () {
-
+export default function FeaturedTag ({ hide, addClass }) {
+  let classes = 'flex items-center px-8 py-2 bg-emerald-400 rounded-full text-white text-sm ';
+  const allClasses = classes += addClass;
+  if( hide ) {
+    return null;
+  }
   return (
-    <div className='flex items-center px-8 py-2 bg-emerald-400 rounded-full text-white mt-8 mb-4'>
+    <span className={ allClasses }>
       <img
         className='mr-6'
         src={pyramid}
         alt='featured icon'
       />
       InTulsa Featured
-    </div>
+    </span>
   )
+}
+
+FeaturedTag.propTypes = {
+  hide: PropTypes.bool,
+  addClass: PropTypes.string
 }
