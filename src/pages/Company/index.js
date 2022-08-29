@@ -41,7 +41,7 @@ export default function Company() {
   if (loading) { return <LoadingSpinner /> }
 
   return (
-    <div className='bg-white max-w-400 p-16 border-2 border-midGrey border-solid rounded-3xl mr-20 test'>
+    <div className='bg-white max-w-400 py-16 border-2 border-midGrey border-solid rounded-3xl'>
       {/* Header */}
       <Header
         companyData={companyData}
@@ -49,16 +49,10 @@ export default function Company() {
       />
       <hr className={stylesObject.hrStyles + 'mt-12'} />
       {/* Summary */}
-      <h4 className={stylesObject.sectionHeaderStyles}>Summary</h4>
-      <p className='text-xl mb-10'>{companyData.description}</p>
-      <hr className={stylesObject.hrStyles} />
-      {/* Business Sectors */}
-      <h4 className={stylesObject.sectionHeaderStyles}>Business Sectors</h4>
-      <p className='text-xl mb-10'>{companyData.businessSectorList}</p>
-      <hr className={stylesObject.hrStyles} />
-      {/* Funding */}
-      <h4 className={stylesObject.sectionHeaderStyles}>Funding</h4>
-      <p className='text-xl mb-10'>{companyData.fundingString}</p>
+      <div className='p-6'>
+        <h4 className={stylesObject.sectionHeaderStyles}>About {companyData.name}</h4>
+        <p className='text-xl mb-10'>{companyData.description}</p>
+      </div>
       {/* Active Careers */}
       {/* TODO: Active Careers */}
     </div>

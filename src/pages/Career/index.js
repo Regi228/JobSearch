@@ -33,7 +33,7 @@ export default function CareerPage() {
 
     setCareerData({ ...career });
   }, []);
-  
+
   const addressString = buildCareerAddress(careerData.city, careerData.state);
   const salaryString = careerData.salary ? careerData.salary : 'Not Listed';
 
@@ -52,14 +52,14 @@ export default function CareerPage() {
           <div className='w-full flex items-center mt-4'>
             {/* Location */}
             <div className='w-1/3 flex items-center'>
-              <img 
+              <img
                 src={locationIcon}
                 className='h-8 mr-5' />
               <p className='text-textBlack'>{addressString}</p>
             </div>
             {/* Employement Type */}
             <div className='w-1/3 flex items-center'>
-              <img 
+              <img
                 src={clockIcon}
                 className='h-8 mr-5' />
               <p className='text-textBlack'>{careerData.employmentType}</p>
@@ -75,21 +75,21 @@ export default function CareerPage() {
           <div className='w-full flex items-center mt-8 mb-15'>
             {/* Location */}
             <div className='w-1/3 flex'>
-              <img 
+              <img
                 src={locationIcon}
                 className='h-8 mr-5' />
               <p className='text-textBlack'>{addressString}</p>
             </div>
             {/* Location */}
             <div className='w-1/3 flex'>
-              <img 
+              <img
                 src={locationIcon}
                 className='h-8 mr-5' />
               <p className='text-textBlack'>{addressString}</p>
             </div>
             {/* Location */}
             <div className='w-1/3 flex'>
-              <img 
+              <img
                 src={locationIcon}
                 className='h-8 mr-5' />
               <p className='text-textBlack'>{addressString}</p>
@@ -101,7 +101,7 @@ export default function CareerPage() {
       <hr className={hrStyles} />
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
-      <p 
+      <p
         className='font-spaceGrotesk text-textBlack text-md mb-10'
         dangerouslySetInnerHTML={{ __html: careerData.description }}
       />
@@ -132,8 +132,8 @@ function renderLogo( logo ) {
       <CareerIcon className='w-30 h-30 fill-royalBlue' />
     </div>
   }
-  return <img 
-    src={logo} 
+  return <img
+    src={logo}
     className='w-50 h-50 object-contain mr-10'
   />
 }
@@ -165,7 +165,7 @@ function renderAboutCompanySection(careerData, role) {
     <hr className={hrStyles} />
     {/* About Company */}
     <h4 className={sectionHeaderStyles}>{headerString}</h4>
-    <p 
+    <p
       className='font-spaceGrotesk text-textBlack text-md mb-10'
       dangerouslySetInnerHTML={{ __html: careerData.description }}
     />
@@ -176,10 +176,10 @@ function renderApplyIcon(role, setModalOpen) {
   function openModal() {
     setModalOpen(true);
   }
-  
+
   if (role !== 'coordinator' && role !== 'company') {
     return (
-      <button 
+      <button
         className='px-14 py-6 bg-royalBlue rounded-lg'
         onClick={openModal}
       >
@@ -188,7 +188,7 @@ function renderApplyIcon(role, setModalOpen) {
     )
   } else {
     return null;
-  } 
+  }
 }
 
 function renderApplyModal(modalOpen, setModalOpen, id) {
@@ -207,7 +207,7 @@ function renderActiveIcon(status) {
     <div className='flex items-center mr-20'>
       <BsCheckLg
         color='green'
-        className='w-8 h-8 mx-2' 
+        className='w-8 h-8 mx-2'
       />
       <p className='font-bold text-xl text-darkGreen'>Active</p>
     </div>
@@ -219,9 +219,9 @@ function renderBullhornIcon(source) {
     return null;
   }
   return (
-    <img 
-      src={bullhornIcon} 
-      alt='bullhorn' 
+    <img
+      src={bullhornIcon}
+      alt='bullhorn'
       className='h-16 w-24 mr-20' />
   )
 }
@@ -232,9 +232,9 @@ function renderFeaturedIcon(isFeatured) {
   } else {
     return (
       <div className='flex items-center mr-20'>
-        <img 
-          src={inTulsaIcon} 
-          alt='intulsa' 
+        <img
+          src={inTulsaIcon}
+          alt='intulsa'
           className='mr-2' />
         <p className='text-xl font-bold text-cyan'>Featured</p>
       </div>
