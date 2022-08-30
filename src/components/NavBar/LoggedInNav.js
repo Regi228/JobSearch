@@ -14,7 +14,7 @@ import { formatAvatarUrl } from '../../utils/formatFunctions';
 
 export default function NavBar() {
   const { width } = useWindowDimensions();
-  
+
   if ( width < 1280 ) {
     return <MobileNavBarLayout />
   } else {
@@ -45,7 +45,7 @@ function MobileNavBarLayout() {
 
 function DesktopNavBarLayout() {
   return (
-    <nav className='h-44 pl-14 pr-10 flex justify-between items-center shadow-md bg-white fixed top-0 left-0 right-0 z-50 '>
+    <nav className='h-44 pl-14 pr-10 flex justify-between items-center shadow-md bg-white fixed top-0 left-0 right-0 z-50 test '>
       {/* Logo */}
       <Link to={ROUTES.root}>
         <img
@@ -88,7 +88,7 @@ function DropdownMenu() {
   }
   return (
     <div className='relative ml-6 mr-10'>
-      <div 
+      <div
         className='flex items-center h-24 bg-royalBlue-bg rounded-md pl-6 cursor-pointer'
         onClick={handleClick}
       >
@@ -116,7 +116,7 @@ function DropdownContent({ isOpen }) {
 
   return (
     <div className='absolute top-full left-0'>
-      <Link 
+      <Link
         className='hover:bg-royalBlue hover:text-white cursor-pointer'
         to={ROUTES.logout}
       >
