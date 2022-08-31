@@ -2,8 +2,16 @@ import { Link } from 'react-router-dom';
 import * as ROUTES from '../../../routes';
 import PropTypes from 'prop-types';
 import FavoriteButton from '../FavoriteButton';
+import eyeCon from '../../../assets/icons/eye-con.svg'; // Get it? eyeCon instead of icon? It's funny.
+import linkedinIcon from '../../../assets/icons/linkedin-circle.svg';
 import locationIcon from '../../../assets/icons/placepin.svg';
-import { buildCandidateAddress, formatAvatarUrl, formatYearsExperience } from '../../../utils/formatFunctions';
+import experienceIcon from '../../../assets/icons/star-banner.svg';
+import {
+  buildCandidateAddress,
+  formatAvatarUrl,
+  formatYearsExperience,
+  buildOccupationString,
+} from '../../../utils/formatFunctions';
 
 export default function CandidateCard({ data }) {
   const avatarUrl = formatAvatarUrl(data.avatar, data.firstName, data.lastName);
@@ -11,7 +19,7 @@ export default function CandidateCard({ data }) {
   const experienceString = formatYearsExperience(data.experienceYears, data.experience);
   const addressString = buildCandidateAddress(data);
   const expertiseString = data.expertise ? data.expertise : 'No expertise listed';
-  const occupationString = data.occupation ? data.occupation : 'No occupation listed';
+  const occupationString = buildOccupationString(data.occupation, data.companyName);
 
   return (
     <div 
@@ -20,57 +28,68 @@ export default function CandidateCard({ data }) {
     >
       <Link 
         to={`${ROUTES.candidates}/${data.id}`}
-        className='h-116 w-full flex mb-10 pl-16 pr-6 pt-16 cursor-pointer bg-white border border-midGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='w-full flex mb-xl px-xxl-2 py-xxl-3 cursor-pointer bg-white border border-disabled border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
-        {/* Card Image */}
-        <div className='h-48 w-48 mr-10 flex justify-center items-center'>
-          <img src={avatarUrl} />
+        {/* Card Image and New Lead Label */}
+        <div className='flex flex-col items-center gap-m mr-20'>
+          <div className='h-48 w-48 flex justify-center items-center'>
+            <img
+              src={avatarUrl}
+              className='rounded-full'
+            />
+          </div>
+          <NewLeadLabel date={data.userDateAdded} />
         </div>
-        {/* Middle Column */}
-        <div className='w-1/2 mr-10'>
-          {/* Name */}
-          <h6 className='text-h6 font-spaceGrotesk font-semibold text-textBlack leading-none'>{nameString}</h6>
+        {/* Main Content */}
+        <div className='relative grow'>
+          {/* Name and Active Status */}
+          <div className='flex gap-s items-center'>
+            <h5 className='text-h5 font-spaceGrotesk font-semibold text-charcoal leading-none'>{nameString}</h5>
+            { renderActiveStatus(data.status) }
+          </div>
+          {/* Occupation */}
+          <p className='text-charcoal mt-l'>{occupationString}</p>
+          {/* Expertise */}
+          <p className='text-royalBlue font-spaceGrotesk font-semibold text-md mt-[18px]'>{expertiseString}</p>
           {/* First row icons */}
-          <div className='w-full flex items-center mt-5'>
+          <div className='w-full flex flex-wrap justify-between items-center mt-l'>
+            {/* Linkedin */}
+            <div className='w-1/3 flex items-center'>
+              <img 
+                src={linkedinIcon}
+                className='h-8 mr-5' />
+              <a
+                href='#'
+                className='text-charcoal underline'
+              >
+                LinkedIn
+              </a>
+            </div>
             {/* Location */}
-            <div className='w-1/2 flex items-center'>
+            <div className='w-1/3 flex items-center'>
               <img 
                 src={locationIcon}
                 className='h-8 mr-5' />
-              <p className='text-textBlack'>{addressString}</p>
+              <p className='text-charcoal'>{addressString}</p>
             </div>
             {/* Years Experience */}
-            <div className='w-1/2 flex items-center'>
-              <p className='text-textBlack'>{experienceString}</p>
+            <div className='w-1/3 flex items-center'>
+              <img 
+                src={experienceIcon}
+                className='h-8 mr-5' />
+              <p className='text-charcoal'>{experienceString}</p>
             </div>
           </div>
-          {/* Expertise */}
-          <p className='text-textBlack mt-5'>{expertiseString}</p>
-          {/* Occupation */}
-          <p className='text-textBlack mt-2'>{occupationString}</p>
-          {/* Skill List */}
-          <div className='w-full h-34 mt-4 px-4 py-3 bg-softWhite rounded-md overflow-hidden'>
-            { renderSkills(data.skills) }
-          </div>
-        </div>
-        {/* Right Column */}
-        <div className='w-1/4 flex-col'>
-          {/* Workspace */}
-          <InfoLabel
-            label='Workspace'
-            value={data.workspace}
-          />
-          {/* US Authorized */}
-          <InfoLabel
-            label='US Auth'
-            value={data.workAuthorized}
-          />
           {/* Relocation */}
           <InfoLabel
             label='Relocation'
             value={data.willRelocate}
           />
+          {/* Skill List */}
+          <div className='flex flex-wrap gap-m mt-[18px]'>
+            { renderSkills(data.skills) }
+          </div>
         </div>
       </Link>
       <FavoriteButton
@@ -83,21 +102,60 @@ export default function CandidateCard({ data }) {
 CandidateCard.propTypes = {
   data: PropTypes.shape({
     id: PropTypes.string,
-    city: PropTypes.string,
-    state: PropTypes.string,
     avatar: PropTypes.string,
-    firstName: PropTypes.string,
-    lastName: PropTypes.string,
+    city: PropTypes.string,
+    companyName: PropTypes.string,
     experienceYears: PropTypes.string,
     experience: PropTypes.string,
     expertise: PropTypes.string,
+    firstName: PropTypes.string,
+    lastName: PropTypes.string,
     occupation: PropTypes.string,
     skills: PropTypes.string,
+    state: PropTypes.string,
+    status: PropTypes.string,
+    userDateAdded: PropTypes.string,
     workspace: PropTypes.string,
     workAuthorized: PropTypes.string,
     willRelocate: PropTypes.string,
   }).isRequired,
   index: PropTypes.number,
+}
+
+function renderActiveStatus(status) {
+  if (status === 'Active') {
+    return (
+      <div className='flex items-center gap-[10px] px-s py-xxs bg-success rounded-full'>
+        <img
+          src={eyeCon}
+          className='w-[15px] h-[11px]'
+        />
+        <p className='text-white text-sm text-xxs'>Actively Looking</p>
+      </div>
+    )
+  }
+
+  return null;
+}
+
+function NewLeadLabel({ date }) {
+  const dateAdded = new Date(date);
+  const today = new Date();
+  const daysDifference = Math.floor((today - dateAdded) / (1000 * 60 * 60 * 24));
+  if (daysDifference < 700) { // TODO: What is deemed a new lead? 7 days? 30?
+    return (
+      <div className='flex items-center justify-center gap-xxs border border-grey300 rounded-md py-[3px] px-xs'>
+        <span className='bg-error h-[6px] w-[6px] rounded-full'></span>
+        <p className='text-grey700 text-sm font-semibold'>New Lead</p>
+      </div>
+    )
+  }
+
+  return null;
+}
+
+NewLeadLabel.propTypes = {
+  date: PropTypes.string,
 }
 
 function renderSkills(skillsString) {
@@ -115,7 +173,7 @@ function renderSkills(skillsString) {
 
 function SkillTag({ skill }) {
   return (
-    <span className='h-11 py-3 px-4 mb-3 inline-flex items-center justify-center bg-royalBlue text-white text-sm rounded-lg'>
+    <span className='px-7 py-1 mb-3 inline-flex items-center justify-center bg-cyan text-white rounded-full'>
       {skill}
     </span>
   )
@@ -127,7 +185,7 @@ SkillTag.propTypes = {
 
 function InfoLabel({ label, value }) {
   return (
-    <div className='flex items-center bg-softWhite h-15 mb-3'>
+    <div className='flex items-center mt-l'>
       { renderIcon(label, value) }
       { renderText(label, value) }
     </div>
@@ -144,7 +202,7 @@ import { MdCommute, MdCardTravel } from 'react-icons/md';
 import { FaTruckMoving } from 'react-icons/fa';
 
 function renderIcon(label, value) {
-  let styles = 'h-8 w-8 mx-5 ';
+  let styles = 'h-8 w-8 mr-5 ';
   if ( !value || (label !== 'Workspace' && value === 'false') ) {
     styles += 'fill-midGrey';
   } else {
@@ -170,7 +228,7 @@ function renderText(label, value) {
     } else if ( value === 'false' ) {
       value = 'Remote';
     }
-    return <p className='text-textBlack'>{value}</p>
+    return <p className='text-charcoal'>{value}</p>
   }
   // Yes or No
   let boolText = '';
@@ -182,7 +240,7 @@ function renderText(label, value) {
 
   const stringToRender = boolText + label;
   return (
-    <p className='text-textBlack'>
+    <p className='text-charcoal'>
       {stringToRender}
     </p>
   )
