@@ -4,41 +4,50 @@ import AuthService from '../../services/auth';
 import ChoicesContainer from './ChoicesContainer';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 
+import chevronDownBlue from '../../assets/images/down-chevron-blue.svg';
+
 const WIDE_MENU_ROLES = ['candidate', 'company'];
 const WIDE_MENU_WIDTH = 'w-110';
 
 export default function NavMenu() {
+
+  const [ isOpen, setIsOpen ] = useState(false);
+  const profile = AuthService.getProfile();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [ firstRender, setFirstRender ] = useState(true);
 
-  function handleMenuClick() {
-    setMenuOpen(menuOpen => !menuOpen);
-  }
-
-  function handleOptionClick(e) {
-    setMenuOpen(false);
-    if ( e.currentTarget.id === 'logout' ) {
-      AuthService.logout();
+  function handleClick() {
+    setIsOpen(isOpen => !isOpen);
+    if ( firstRender ) {
+      setFirstRender(false);
     }
   }
-  
-  const borderStyles = menuOpen ? 'border-t-2 border-l-2 border-r-2 rounded-t-2xl' : 'border-2 rounded-2xl'
-  const buttonStyles = 'h-18 w-26 px-6 flex items-center justify-center border-lightGrey border-solid ' + borderStyles;
+
+  let chevronStyles = 'h-4 w-4 ml-2 mr-4 ';
+  if ( isOpen ) {
+    chevronStyles += 'animate-spin';
+  } else if ( !firstRender && !isOpen ) {
+    chevronStyles += 'animate-spin-reverse';
+  }
+
+  const borderStyles = menuOpen ? 'rounded-t-2xl' : 'rounded-2xl'
+  const buttonStyles = 'h-18 px-1 ml-3 flex items-center justify-center border-lightGrey border-solid bg-sky-100 ' + borderStyles;
   return (
     <div className='relative'>
-      <button 
+      <button
         className={buttonStyles}
-        onClick={handleMenuClick}  
+        onClick={handleClick}
       >
-        <div className='w-8 h-8 flex flex-col justify-between'>
-          <div className='border-royalBlue border-solid border-2'></div>
-          <div className='border-royalBlue border-solid border-2'></div>
-          <div className='border-royalBlue border-solid border-2'></div>
-        </div>
+      <span className='text-xs text-royalBlue ml-7'>{ profile.firstname || 'Firstname' /* Remove conditional when backend returns firstname in JWT */ }</span>
+      <img
+        src={chevronDownBlue}
+        alt='chevron'
+        className={chevronStyles}
+      />
       </button>
-      <Menu 
+      <Menu
         key={menuOpen}
-        menuOpen={menuOpen} 
-        handleOptionClick={handleOptionClick} 
+        menuOpen={menuOpen}
         setMenuOpen={setMenuOpen} />
     </div>
   )
@@ -61,11 +70,11 @@ function Menu({ menuOpen, handleOptionClick, setMenuOpen }) {
   const menuWidth = WIDE_MENU_ROLES.includes(userRole) ? WIDE_MENU_WIDTH : 'w-90';
   const menuStyles = 'absolute right-0 border-royalBlue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow bg-white z-20 ' + menuWidth;
   return (
-    <div 
+    <div
       className={menuStyles}
       ref={menuRef}
     >
-      <ChoicesContainer 
+      <ChoicesContainer
         userRole={userRole}
         handleOptionClick={handleOptionClick} />
     </div>

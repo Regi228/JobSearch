@@ -3,7 +3,8 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import inTulsaLogoText from '../../assets/images/intulsa-talent-careers.svg';
 import chevronDownBlue from '../../assets/images/down-chevron-blue.svg';
-import GlobalSearch from '../GlobalSearch';
+import SearchMinified from '../SearchMinified';
+import Notification from '../Notification';
 import NavMenu from '../NavMenu';
 import { ImSearch } from 'react-icons/im';
 import { FaRegBell } from 'react-icons/fa';
@@ -25,20 +26,20 @@ export default function NavBar() {
 function MobileNavBarLayout() {
   return (
     <nav className='shadow-md bg-white fixed top-0 left-0 right-0 z-50 '>
-      <div className='h-30 pl-16 pr-20 flex justify-between items-center'>
+      <div className='h-30 px-8 flex justify-between items-center'>
         <Link to={ROUTES.root}>
           <img
+            className='basis-2/5 my-8 w-3/4'
             src={inTulsaLogoText}
             alt='logo'
           />
         </Link>
+        <SearchMinified imgClass='basis-1/5 ' />
+        <Notification imgClass='basis-1/5 ' />
         {/* Nav Menu */}
-        <NavMenu />
+        <NavMenu className='basis-1/5' />
       </div>
       {/* Global Search */}
-      <div className='flex justify-center'>
-        <GlobalSearch placeholder='Search...' />
-      </div>
     </nav>
   )
 }
