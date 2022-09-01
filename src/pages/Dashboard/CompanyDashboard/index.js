@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import Filters from '../../../components/Filters';
+import Filters from '../../../features/Filters';
 import ResultContainer from '../../../components/ResultContainer';
 import AssistanceCard from './AssistanceCard';
 import {

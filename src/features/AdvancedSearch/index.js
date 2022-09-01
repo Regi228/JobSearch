@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import Filters from '../../components/Filters';
+import Filters from '../../features/Filters';
 import ResultContainer from '../../components/ResultContainer';
 import TabContainer from '../../components/TabContainer';
 import { getCompanies, getJobs, getCandidates } from '../../services/API';

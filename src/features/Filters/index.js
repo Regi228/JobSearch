@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import Filter from './Filter';
-import FilterSearch from '../FilterSearch';
+import FilterSearch from '../../components/FilterSearch';
 
 export default function Filters({ handleFilterChange, defaultFilterObject, filterObject, searchTerm, setSearchTerm, handleSearchClick, marginBottom }) {
   
