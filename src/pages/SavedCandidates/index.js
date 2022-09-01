@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
-import ResultContainer from '../../components/ResultContainer';
+import ResultContainer from '../../features/ResultContainer';
 import { getSavedCandidates } from '../../services/API';
 import AuthService from '../../services/auth';
 

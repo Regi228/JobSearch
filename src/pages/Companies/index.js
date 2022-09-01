@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import DashboardHeader from '../../components/DashboardHeader';
-import ResultContainer from '../../components/ResultContainer';
+import ResultContainer from '../../features/ResultContainer';
 import Filters from '../../features/Filters';
 import { getCompanies } from '../../services/API';
 

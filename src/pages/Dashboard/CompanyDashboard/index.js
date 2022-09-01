@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Filters from '../../../features/Filters';
-import ResultContainer from '../../../components/ResultContainer';
+import ResultContainer from '../../../features/ResultContainer';
 import AssistanceCard from './AssistanceCard';
 import {
   candidateFilterObject,

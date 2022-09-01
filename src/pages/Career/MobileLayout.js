@@ -9,7 +9,7 @@ import clockIcon from '../../assets/icons/clock.svg';
 import postingAgeIcon from '../../assets/icons/calendar.svg';
 import salaryIcon from '../../assets/icons/salary.svg';
 import ApplyModal from '../../components/ApplyModal';
-import FavoriteButton from '../../components/ResultCard/FavoriteButton';
+import FavoriteButton from '../../features/ResultCard/FavoriteButton';
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-xl text-charcoal mb-4 ';
 const hrStyles = 'mb-10 border-midGrey ';

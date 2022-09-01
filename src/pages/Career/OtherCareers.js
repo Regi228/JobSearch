@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
-import CareerCard from '../../components/ResultCard/CareerCard';
+import CareerCard from '../../features/ResultCard/CareerCard';
 
 // TODO: This component should ideally only need to take in a company ID and a career ID (to ensure we don't get back the career we're already listing)
 export default function OtherCareers({ careerData }) {

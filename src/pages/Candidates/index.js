@@ -3,7 +3,7 @@ import {  Navigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import AddEntityButton from '../../components/AddEntityButton';
 import Filters from '../../features/Filters';
-import ResultContainer from '../../components/ResultContainer';
+import ResultContainer from '../../features/ResultContainer';
 import {
   candidateFilterObject,
   defaultCandidateFilterState as defaultFilterState,
