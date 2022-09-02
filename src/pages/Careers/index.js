@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
-import Filters from '../../components/Filters';
-import ResultContainer from '../../components/ResultContainer';
+import Filters from '../../features/Filters';
+import ResultContainer from '../../features/ResultContainer';
 import { getJobs } from '../../services/API';
 import { 
   jobFilterObject,

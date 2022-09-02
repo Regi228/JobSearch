@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
-// import ResultCard from '../ResultCard';
+// import ResultCard from '../../features/ResultCard';
 import CandidateCard from '../ResultCard/CandidateCard';
 import CareerCard from '../ResultCard/CareerCard';
 import CompanyCard from '../ResultCard/CompanyCard';
-import ViewAllLink from '../ViewAllLink';
+import ViewAllLink from '../../components/ViewAllLink';
 import { pluralizedTypes } from '../../utils/constants';
-import LoadingSpinner from '../LoadingSpinner';
+import LoadingSpinner from '../../components/LoadingSpinner';
 
 export default function ResultContainer({results, loading, type, limit, header}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';

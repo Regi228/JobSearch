@@ -4,7 +4,7 @@ import { startCase } from 'lodash';
 import downChevron from '../../assets/icons/chevron-down-gray.svg';
 import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
-import Dropdown from '../FilterDropdown';
+import Dropdown from '../../components/FilterDropdown';
 
 export default function Filter({ filterType, choices, chosen, handleFilterChange }) {
   const initialValue = chosen && chosen !== 'Any' ? chosen : startCase(filterType);

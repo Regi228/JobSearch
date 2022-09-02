@@ -95,6 +95,17 @@ export function buildCandidateAddress(candidateData, full = false) {
   return address.slice(0, -2);
 }
 
+export function buildOccupationString(occupation, companyName) {
+  if ( occupation && companyName ) {
+    const occupationString = `${occupation} @ ${companyName}`;
+    return occupationString;
+  } else if ( occupation && !companyName ) {
+    return occupation;
+  } else {
+    return 'No Occupation Provided';
+  }
+}
+
 export function buildCareerAddress(city, state) {
   if ( !city || !state ) {
     return 'Not Listed';

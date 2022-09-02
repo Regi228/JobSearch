@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import DashboardHeader from '../../components/DashboardHeader';
-import Filters from '../../components/Filters';
-import ResultContainer from '../../components/ResultContainer';
+import Filters from '../../features/Filters';
+import ResultContainer from '../../features/ResultContainer';
 import { getAppliedJobs } from '../../services/API';
 import { jobStatusFilter } from '../../utils/filterObjects';
 import { openJobStatuses } from '../../utils/constants';

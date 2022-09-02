@@ -1,8 +1,8 @@
 import Stats from '../../../features/Stats';
 import { useEffect, useState } from 'react';
-import Filters from '../../../components/Filters';
+import Filters from '../../../features/Filters';
 import TabContainer from '../../../components/TabContainer';
-import ResultContainer from '../../../components/ResultContainer';
+import ResultContainer from '../../../features/ResultContainer';
 import { getCompanies, getJobs } from '../../../services/API';
 import {
   jobFilterObject,
