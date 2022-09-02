@@ -14,17 +14,17 @@ import {
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
 
-const availableChoicesByUserType = {
+const availableTabChoicesByUserType = {
   coordinator: ['candidates', 'jobs', 'companies'],
   candidate: ['jobs', 'companies'],
   company: ['candidates', 'jobs']
 }
 
-
-
-export default function AdvancedSearch({ userType }) {
+export default function AdvancedSearch({ userType, isTabsDisabled }) {
+  /* STATE */
+  // ActiveTabState is used to persist the active tab when revisiting the page
   const [activeTab, setActiveTab] = useActiveTabState( userType === 'candidate' ? 'jobs' : 'candidates' );
-  const [dataObj, setDataObj] = useState({
+  const [dataObj, setDataObj] = useState({ // TODO: Enhancement: Memoize this state
     jobs: [],
     companies: [],
     candidates: [],
@@ -113,15 +113,15 @@ export default function AdvancedSearch({ userType }) {
 
   return (
     <div className='w-full pt-14'>
-      <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28'>
+      <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-18'>
         <TabContainer
-          tabChoices={ availableChoicesByUserType[userType] }
+          tabChoices={ availableTabChoicesByUserType[userType] }
           activeTab={activeTab}
           setActiveTab={handleTabChange}
+          isLocked={!!isTabsDisabled}
         />
         <Filters 
           handleFilterChange={handleFilterChange}
-          marginBottom='10'
           defaultFilterObject={filterTemplate}
           filterObject={filterObject}
           searchTerm={filterObject.title}
@@ -139,5 +139,6 @@ export default function AdvancedSearch({ userType }) {
 }
 
 AdvancedSearch.propTypes = {
-  userType: PropTypes.string.isRequired
+  userType: PropTypes.string.isRequired,
+  isTabsDisabled: PropTypes.bool
 }

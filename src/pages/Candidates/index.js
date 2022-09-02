@@ -1,17 +1,8 @@
-import { useState, useEffect } from 'react';
-import {  Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import headerIcon from '../../assets/icons/user-folder.png';
 import PageHeader from '../../components/PageHeader';
-import Filters from '../../features/Filters';
-import ResultContainer from '../../features/ResultContainer';
-import {
-  candidateFilterObject,
-  defaultCandidateFilterState as defaultFilterState,
-  buildSearchFilters
-} from '../../utils/filterObjects';
-import { getCandidates } from '../../services/API';
+import AdvancedSearch from '../../features/AdvancedSearch';
 import AuthService from '../../services/auth';
-const RESULT_CONTAINER_TYPE = 'candidates';
 
 export default function Candidates() {
   // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
@@ -20,65 +11,15 @@ export default function Candidates() {
     return <Navigate to='/' />
   }
 
-  const [dataObj, setDataObj] = useState({
-    candidates: [],
-    loading: true,
-  });
-  const [filterObject, setFilterObject] = useState(defaultFilterState); 
-
-  useEffect(async () => {
-    if ( dataObj.loading ) {
-      const searchFilters = buildSearchFilters(filterObject);
-      const candidatesFromAPI = await getCandidates(searchFilters);
-      setDataObj({
-        candidates: candidatesFromAPI || [],
-        loading: false,
-      })
-    }
-  }, [dataObj.loading]);
-
-  function handleSearchChange(searchTerm) {
-    setFilterObject({
-      ...filterObject,
-      'firstname': searchTerm
-    });
-  }
-
-  function handleSearchClick() {
-    setDataObj({ ...dataObj, loading: true });
-  }
-
-  async function handleFilterChange(filterType, choice) {
-    filterType = filterType.replace(' ', '');
-    filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
-    setFilterObject({
-      ...filterObject,
-      [filterType]: choice
-    });
-    setDataObj({ ...dataObj, loading: true });
-  }
-
   return (
     <section className='mr-20'>
-      <div className='flex justify-between items-center my-16'>
-        <PageHeader
-          headerText='Candidates'
-          icon={headerIcon}
-        />
-      </div>
-      <Filters 
-        handleFilterChange={handleFilterChange}
-        defaultFilterObject={candidateFilterObject}
-        filterObject={filterObject}
-        searchTerm={filterObject.firstname}
-        setSearchTerm={handleSearchChange}
-        handleSearchClick={handleSearchClick}
-        marginBottom='10'
+      <PageHeader
+        headerText='Candidates List'
+        icon={headerIcon}
       />
-      <ResultContainer
-        results={dataObj.candidates}
-        loading={dataObj.loading}
-        type={ RESULT_CONTAINER_TYPE }
+      <AdvancedSearch
+        userType={ role }
+        isTabsDisabled={true}  
       />
     </section>
   )
