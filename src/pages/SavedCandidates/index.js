@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
-import DashboardHeader from '../../components/DashboardHeader';
+import PageHeader from '../../components/PageHeader';
 import ResultContainer from '../../features/ResultContainer';
 import { getSavedCandidates } from '../../services/API';
 import AuthService from '../../services/auth';
@@ -29,7 +29,7 @@ export default function SavedCandidates() {
 
   return (
     <section>
-      <DashboardHeader headerText='Your Saved Candidates' />
+      <PageHeader headerText='Your Saved Candidates' />
       <ResultContainer
         results={candidateData.filteredCandidates}
         loading={candidateData.loading}

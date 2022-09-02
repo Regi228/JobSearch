@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from 'react';
-import DashboardHeader from '../../components/DashboardHeader';
+import PageHeader from '../../components/PageHeader';
 import SearchBar from '../../components/SearchBar';
 import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
@@ -56,7 +56,7 @@ export default function ActiveCareers() {
   }
   return (
     <section>
-      <DashboardHeader headerText='Active Careers' />
+      <PageHeader headerText='Active Careers' />
       <div className='flex mt-16'>
         <SearchBar 
           handleSearchChange={handleSearchChange}

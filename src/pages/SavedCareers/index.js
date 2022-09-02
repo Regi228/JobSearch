@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import DashboardHeader from '../../components/DashboardHeader';
+import PageHeader from '../../components/PageHeader';
 import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
 import { getSavedJobs } from '../../services/API';
@@ -44,7 +44,7 @@ export default function SavedCareers() {
 
   return (
     <section className='mr-20'>
-      <DashboardHeader headerText='Your Saved Careers' />
+      <PageHeader headerText='Your Saved Careers' />
       <Filters
         handleFilterChange={handleFilterChange}
         defaultFilterObject={jobStatusFilter} />

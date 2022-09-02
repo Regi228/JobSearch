@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import {  Navigate } from 'react-router-dom';
-import DashboardHeader from '../../components/DashboardHeader';
+import PageHeader from '../../components/PageHeader';
 import AddEntityButton from '../../components/AddEntityButton';
 import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
@@ -64,7 +64,7 @@ export default function Candidates() {
   return (
     <section className='mr-20'>
       <div className='flex justify-between items-center my-16'>
-        <DashboardHeader headerText='Candidates' />
+        <PageHeader headerText='Candidates' />
         <AddEntityButton 
           entity={ ENTITY }
           route={ROUTES.addUser}

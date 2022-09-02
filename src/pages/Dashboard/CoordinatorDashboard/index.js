@@ -1,12 +1,16 @@
 import PropTypes from 'prop-types';
-import DashboardHeader from '../../../components/DashboardHeader';
+import PageHeader from '../../../components/PageHeader';
 import AdvancedSearch from '../../../features/AdvancedSearch';
 import Stats from '../../../features/Stats';
+import gaugeIcon from '../../../assets/icons/gauge.svg';
 
 export default function CoordinatorDashboard({ userType }) {
   return (
     <>
-      <DashboardHeader headerText={`Coordinator Dashboard`} />
+      <PageHeader
+        headerText={`Coordinator Dashboard`}
+        iconSrc={gaugeIcon}
+      />
       <Stats userType={userType} />
       <AdvancedSearch userType={userType} />
     </>

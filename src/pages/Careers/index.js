@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import DashboardHeader from '../../components/DashboardHeader';
+import PageHeader from '../../components/PageHeader';
 import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
 import { getJobs } from '../../services/API';
@@ -55,7 +55,7 @@ export default function Careers() {
 
   return (
     <section className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
-      <DashboardHeader headerText='Careers' />
+      <PageHeader headerText='Careers' />
       <Filters 
         handleFilterChange={handleFilterChange}
         defaultFilterObject={jobFilterObject}

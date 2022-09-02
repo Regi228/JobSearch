@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import DashboardHeader from '../../components/DashboardHeader';
+import PageHeader from '../../components/PageHeader';
 import ResultContainer from '../../features/ResultContainer';
 import Filters from '../../features/Filters';
 import { getCompanies } from '../../services/API';
@@ -25,7 +25,7 @@ export default function Companies() {
 
   return (
     <section className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
-      <DashboardHeader headerText='Companies' />
+      <PageHeader headerText='Companies' />
       <Filters 
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
