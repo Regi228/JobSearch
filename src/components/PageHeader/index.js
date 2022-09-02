@@ -1,12 +1,12 @@
 import PropTypes from 'prop-types';
 
-// Only the headerText will render if no iconSrc is passed
-export default function PageHeader({ headerText, iconSrc }) {
+// Only the headerText will render if no icon is passed
+export default function PageHeader({ headerText, icon }) {
   return (
     <div className='flex items-center mb-5 vw-720:mb-10'>
-      { iconSrc && (
+      { icon && (
         <img
-          src={ iconSrc }
+          src={ icon }
           alt='header icon'
           className='h-16 mr-10'
         />
@@ -20,5 +20,5 @@ export default function PageHeader({ headerText, iconSrc }) {
 
 PageHeader.propTypes = {
   headerText: PropTypes.string.isRequired,
-  iconSrc: PropTypes.string,
+  icon: PropTypes.string,
 }

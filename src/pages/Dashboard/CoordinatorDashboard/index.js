@@ -9,7 +9,7 @@ export default function CoordinatorDashboard({ userType }) {
     <>
       <PageHeader
         headerText={`Coordinator Dashboard`}
-        iconSrc={gaugeIcon}
+        icon={gaugeIcon}
       />
       <Stats userType={userType} />
       <AdvancedSearch userType={userType} />

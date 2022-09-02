@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import {  Navigate } from 'react-router-dom';
+import headerIcon from '../../assets/icons/user-folder.png';
 import PageHeader from '../../components/PageHeader';
-import AddEntityButton from '../../components/AddEntityButton';
 import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
 import {
@@ -11,9 +11,6 @@ import {
 } from '../../utils/filterObjects';
 import { getCandidates } from '../../services/API';
 import AuthService from '../../services/auth';
-import * as ROUTES from '../../routes';
-
-const ENTITY = 'Candidate';
 const RESULT_CONTAINER_TYPE = 'candidates';
 
 export default function Candidates() {
@@ -64,10 +61,9 @@ export default function Candidates() {
   return (
     <section className='mr-20'>
       <div className='flex justify-between items-center my-16'>
-        <PageHeader headerText='Candidates' />
-        <AddEntityButton 
-          entity={ ENTITY }
-          route={ROUTES.addUser}
+        <PageHeader
+          headerText='Candidates'
+          icon={headerIcon}
         />
       </div>
       <Filters 
