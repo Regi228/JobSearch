@@ -31,7 +31,7 @@ export default function NavMenu() {
   }
 
   const borderStyles = menuOpen ? 'rounded-t-2xl' : 'rounded-2xl'
-  const buttonStyles = 'h-18 px-1 ml-3 flex items-center justify-center border-lightGrey border-solid bg-sky-100 ' + borderStyles;
+  const buttonStyles = 'absolute right-0 border-royalBlue border-solid border-2 rounded-b-2xl rounded-l-2xl shadow-resultCardShadow bg-white z-20' + borderStyles;
   return (
     <div className='relative'>
       <button
