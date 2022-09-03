@@ -21,7 +21,7 @@ export default function Filters(props) {
   return (
     <div className={ filterContainerStyles }>
       <div className='flex flex-wrap gap-xxl-4'>
-        { renderFilters(defaultFilterObject, filterObject, handleFilterChange) }
+        { renderDropdownFilters(defaultFilterObject, filterObject, handleFilterChange) }
       </div>
       { renderSearchBar(searchLabel, searchTerm, setSearchTerm, handleSearchClick) }
     </div>
@@ -52,12 +52,15 @@ function renderSearchBar(searchLabel, searchTerm, setSearchTerm, handleSearchCli
   }
 }
 
-function renderFilters(defaultFilterObject, filterObject, handleFilterChange) {
+export function renderDropdownFilters(defaultFilterObject, filterObject, handleFilterChange) {
   if ( !filterObject && !defaultFilterObject ) {
     return null;
   }
   
   return Object.entries(defaultFilterObject).map(([key, value]) => {
+    if ( !filterObject[key] ) {
+      return null;
+    }
     const filterType = key;
     const choices = value;
     const chosen = filterObject ? filterObject[filterType] : null;
@@ -69,6 +72,34 @@ function renderFilters(defaultFilterObject, filterObject, handleFilterChange) {
         chosen={chosen}
         handleFilterChange={handleFilterChange}
       />
+    )
+  })
+}
+
+export function renderCheckboxFilters(defaultFilterObject, filterObject, handleFilterChange) {
+  if ( !filterObject && !defaultFilterObject ) {
+    return null;
+  }
+  
+  return Object.entries(defaultFilterObject).map(([key, value]) => {
+    if ( !filterObject[key] ) {
+      return null;
+    }
+    const filterType = key;
+    return (
+      <label
+        key={filterType}
+        className='grow flex items-center gap-m'
+      >
+        <input
+          type='checkbox'
+          name={filterType}
+          value={value}
+          onChange={handleFilterChange}
+          className='w-12 h-12'
+        />
+        <span className='text-md'>{filterType}</span>
+      </label>
     )
   })
 }

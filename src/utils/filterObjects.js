@@ -58,16 +58,23 @@ export const candidateFilterObject = {
     'Any',
     ...experienceValues
   ],
-  'Relocation': [
+  'Willing to Relocate': [
     'Any',
     'Yes',
     'No'
   ],
-  'Remote Pref': [
+  'Remote Availability': [
     'Any',
     'Remote',
     'On Site',
     'Hybrid'
+  ],
+  'Employment Type': [
+    'Any',
+    'Full Time',
+    'Part Time',
+    'Contract',
+    'Contract to Hire',
   ],
   'US Authorized': [
     'Any',

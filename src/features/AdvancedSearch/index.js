@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
 import TabContainer from '../../components/TabContainer';
+import CandidateFilterLayout from './CandidateFilterLayout';
 import { getCompanies, getJobs, getCandidates } from '../../services/API';
 import {
   candidateFilterObject,
@@ -111,23 +111,35 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
     filterTemplate = candidateFilterObject;
   }
 
+  const filterProps = {
+    handleFilterChange: handleFilterChange,
+    defaultFilterObject: filterTemplate,
+    filterObject: filterObject,
+    searchTerm: filterObject.title,
+    setSearchTerm: handleSearchChange,
+    handleSearchClick: handleSearchClick,
+  };
   return (
     <div className='w-full pt-14'>
-      <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28'>
+      <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28 px-xxl-4 pb-xxl'>
         <TabContainer
           tabChoices={ availableTabChoicesByUserType[userType] }
           activeTab={activeTab}
           setActiveTab={handleTabChange}
           isLocked={!!isTabsDisabled}
         />
-        <Filters 
+        <FilterLayout
+          activeTab={activeTab}
+          filterProps={filterProps}
+        />
+        {/* <Filters 
           handleFilterChange={handleFilterChange}
           defaultFilterObject={filterTemplate}
           filterObject={filterObject}
           searchTerm={filterObject.title}
           setSearchTerm={handleSearchChange}
           handleSearchClick={handleSearchClick}
-        />
+        /> */}
       </div>
       <ResultContainer 
         key={dataObj}
@@ -141,4 +153,22 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
 AdvancedSearch.propTypes = {
   userType: PropTypes.string.isRequired,
   isTabsDisabled: PropTypes.bool
+}
+
+function FilterLayout({ activeTab, filterProps }) {
+  switch (activeTab) {
+    case 'candidates':
+      return <CandidateFilterLayout {...filterProps} />
+    // case 'jobs':
+    //   return <JobFilterLayout {...filterProps} />
+    // case 'companies':
+    //   return <CompanyFilterLayout {...filterProps} />
+    default:
+      return null;
+  }
+}
+
+FilterLayout.propTypes = {
+  activeTab: PropTypes.string.isRequired,
+  filterProps: PropTypes.object.isRequired
 }
