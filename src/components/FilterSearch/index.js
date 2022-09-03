@@ -19,7 +19,7 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
   const placeholderString = placeholder || 'Keywords';
   return (
     <div 
-      className='flex items-center rounded-2xl h-26 mb-12 '
+      className='flex items-center rounded-2xl h-26 '
       onKeyDown={handleKeydown}
     >
       <input

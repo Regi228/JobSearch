@@ -113,7 +113,7 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
 
   return (
     <div className='w-full pt-14'>
-      <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-18'>
+      <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28'>
         <TabContainer
           tabChoices={ availableTabChoicesByUserType[userType] }
           activeTab={activeTab}

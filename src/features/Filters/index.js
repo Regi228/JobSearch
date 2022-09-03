@@ -2,21 +2,28 @@ import PropTypes from 'prop-types';
 import Filter from './Filter';
 import FilterSearch from '../../components/FilterSearch';
 
-export default function Filters({ handleFilterChange, defaultFilterObject, filterObject, searchTerm, setSearchTerm, handleSearchClick, marginBottom }) {
-  
-  let filterContainerStyles = 'pt-10 vw-768:px-14 ';
+export default function Filters(props) {
+  const {
+    handleFilterChange,
+    defaultFilterObject,
+    filterObject,
+    searchLabel,
+    searchTerm,
+    setSearchTerm,
+    handleSearchClick,
+    marginBottom
+  } = props;
+
+  let filterContainerStyles = 'flex flex-col justify-between gap-xxl-4 pb-9 vw-768:px-14 ';
   if ( marginBottom ) {
     filterContainerStyles += `mb-${marginBottom} `;
   }
-  if ( filterObject && Object.keys(filterObject).length > 0 ) {
-    filterContainerStyles += 'pb-6 ';
-  }
   return (
     <div className={ filterContainerStyles }>
-      { renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) }
-      <div className='flex flex-wrap'>
+      <div className='flex flex-wrap gap-xxl-4'>
         { renderFilters(defaultFilterObject, filterObject, handleFilterChange) }
       </div>
+      { renderSearchBar(searchLabel, searchTerm, setSearchTerm, handleSearchClick) }
     </div>
   )
 }
@@ -26,18 +33,20 @@ Filters.propTypes = {
   marginBottom: PropTypes.string,
   defaultFilterObject: PropTypes.object, // Shape changes significantly
   filterObject: PropTypes.object, // Shape changes significantly
+  searchLabel: PropTypes.string,
   searchTerm: PropTypes.string,
   setSearchTerm: PropTypes.func,
   handleSearchClick: PropTypes.func,
 }
 
-function renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) {
+function renderSearchBar(searchLabel, searchTerm, setSearchTerm, handleSearchClick) {
   if ( setSearchTerm ) { // if provided a function, render search bar
     return (
       <FilterSearch
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
         handleSearchClick={handleSearchClick}
+        placeholder={searchLabel}
       />
     )
   }
