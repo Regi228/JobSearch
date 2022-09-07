@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import inTulsaLogoText from '../../assets/images/intulsa-talent-careers.svg';
 import chevronDownBlue from '../../assets/images/down-chevron-blue.svg';
-import SearchMinified from '../SearchMinified';
 import Notification from '../Notification';
 import NavSearch from '../NavSearch';
 import * as ROUTES from '../../routes';
@@ -38,7 +37,7 @@ function NavBarLayout() {
             alt='logo'
           />
         </Link>
-        <SearchMinified imgClass='basis-1/5 ' />
+        <NavSearch />
         <Notification imgClass='basis-1/5 ' />
         {/* Nav Menu */}
         <DropdownMenu />
@@ -89,7 +88,7 @@ function DropdownMenu() {
     chevronStyles += 'animate-spin-reverse';
   }
   return (
-    <div className='relative ml-6 mr-6'>
+    <div className='relative'>
       <div
         className='flex items-center bg-royalBlue-bg rounded-md cursor-pointer bg-sky-100 pr-3 pl-5 py-4 rounded-lg'
         onClick={handleClick}
@@ -117,7 +116,7 @@ function DropdownContent({ isOpen }) {
   }
 
   return (
-    <div className='absolute top-full right-0 top-30 bg-white border-2 border-neutral-500 w-90 '>
+    <div className='absolute top-full right-0 top-30 bg-white border-2 border-neutral-500 w-90 rounded-xl '>
       { renderChoices(userType) }
     </div>
   )
@@ -137,7 +136,7 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
     }
   }
 
-  let baseChoiceStyles = 'w-full h-20 flex items-center cursor-pointer border-b border-solid border-smokeGray ';
+  let baseChoiceStyles = 'w-full h-20 flex items-center cursor-pointer hover:bg-sky-100 transition ease-in-out ';
   const selectedChoice = choice === selected;
   let selectedClass = ' bg-royalBlue text-white ';
   if (index === 0) selectedClass += ' rounded-t-2xl '; // round top card if selected
@@ -145,6 +144,8 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
     selectedClass += ' rounded-b-2xl border-t border-solid border-midGrey'; // round bottom card if selected
     baseChoiceStyles += ' border-b-0'; // remove border if last card
   }
+
+  if( index === choicesLength - 2 ) baseChoiceStyles += 'border-t-4 border-smokeGray ';
 
   const choiceStyles = selectedChoice ? baseChoiceStyles + selectedClass : baseChoiceStyles;
   let iconStyles = 'w-10 h-10 mx-9 ';

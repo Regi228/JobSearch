@@ -7,6 +7,7 @@ import CandidateResults from './CandidateResults';
 import CompanyResults from './CompanyResults';
 import JobResults from './JobResults';
 import searchWhite from '../../assets/images/search-white.webp';
+import searchGray from '../../assets/images/search-gray.svg';
 
 import { getCompanies, getJobs, getCandidates } from '../../services/API';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
@@ -80,8 +81,8 @@ export default function NavSearch({ placeholder }) {
 
   /* STYLES & RENDER */
   const stylesObject = {
-    containerStyles: 'flex flex-row-reverse items-center justify-evenly pl-6 vw-480:w-160 bg-white border-solid border-2 border-lightGrey rounded-2xl ',
-    searchIconStyles: 'h-12 px-6 ml-6 bg-searchGreen text-white flex justify-center items-center rounded-r-2xl rounded',
+    containerStyles: 'flex flex-row-reverse items-center justify-evenly ml-12 pl-6 bg-white border-solid border-2 border-lightGrey rounded-lg ',
+    searchIconStyles: 'h-12 px-8 ml-6 bg-searchGreen text-white flex justify-center items-center rounded-r-lg rounded',
     inputStyles: 'flex-1 h-5/6 vw-480:placeholder:text-sm vw-1024:placeholder:text-xs'
   }
 
@@ -142,11 +143,25 @@ function renderResults( results ) {
 const defaultStylesObject = {
   containerStyles: 'flex items-center justify-evenly p-4 h-24 vw-480:w-160 vw-1024:h-36 vw-1024:w-210 bg-white border-solid border-2 border-lightGrey rounded-2xl ',
   searchIconStyles: 'h-16 w-16 vw-1024:h-24 vw-1024:w-24 vw-480:ml-6 mr-10 bg-royalBlue flex justify-center items-center',
-  inputStyles: 'flex-1 h-5/6 vw-480:placeholder:text-md vw-1024:placeholder:text-xl px-5'
+  inputStyles: 'flex-1 h-8 vw-480:placeholder:text-md vw-1024:placeholder:text-xl px-5'
 }
+
 
 function NavSearchBar({ searchTerm, setSearchTerm, placeholder, marginBottom, alternateStylesObject }) {
   const styleObject = { ...defaultStylesObject, ...alternateStylesObject };
+  const offObject = {
+    containerStyles: 'flex items-end ',
+    searchIconStyles: 'fill-neutral-400',
+    inputStyles: 'hidden '
+  }
+  const [isOpen, setIsOpen ] = useState(false);
+
+  function handleClick() {
+    if( !searchTerm ) {
+      setIsOpen(isOpen => !isOpen);
+    }
+  }
+
   if ( marginBottom ) {
     styleObject.containerStyles += `mb-${marginBottom} `;
   }
@@ -158,24 +173,27 @@ function NavSearchBar({ searchTerm, setSearchTerm, placeholder, marginBottom, al
   const placeholderText = placeholder || 'Search for companies or jobs...';
   return (
     <label
-      className={ styleObject.containerStyles }
+      className={ !isOpen ? offObject.containerStyles : styleObject.containerStyles }
       htmlFor={ placeholder }
     >
-      <div className={ styleObject.searchIconStyles }>
+      <div
+        className={ !isOpen ? offObject.searchIconStyles : styleObject.searchIconStyles }
+        onClick={ handleClick }
+      >
         <img
-          src={ searchWhite }
+          src={ !isOpen ? searchGray : searchWhite }
           alt='search icon'
-          className='w-8 mr-4'
+          className={ !isOpen ? 'w-12 mr-6' : 'w-6 mr-2'}
         />
-          Search
+        { !isOpen ? '' : 'Search'}
       </div>
       <input
         type='text'
         id={ placeholder }
-        placeholder={ placeholderText }
+        placeholder={ !isOpen ? '' : placeholderText  }
         value={ searchTerm }
         onChange={ handleChange }
-        className={ styleObject.inputStyles } />
+        className={ !isOpen ? offObject.inputStyles : styleObject.inputStyles } />
     </label>
   )
 }
