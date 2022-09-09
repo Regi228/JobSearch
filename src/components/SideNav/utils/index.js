@@ -1,47 +1,49 @@
 import { useLocation } from 'react-router-dom';
-import { MdOutlineNotificationsActive as AlertIcon } from 'react-icons/md';
+// import { MdOutlineNotificationsActive as AlertIcon } from 'react-icons/md';
 import { ImProfile as ApplicationIcon } from 'react-icons/im';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { BsBuilding as CompanyIcon } from 'react-icons/bs';
-import { 
-  FiUserPlus as AddUserIcon,
-  FiHome as AccountIcon 
-} from 'react-icons/fi';
-import { MdLogout as LogoutIcon } from 'react-icons/md';
-import { 
+import { BsFillTelephoneFill as ContactIcon } from 'react-icons/bs';
+import { FiUserPlus as AddUserIcon } from 'react-icons/fi';
+import {
+  MdLogout as LogoutIcon,
+  MdMailOutline as InvitationIcon,
+  MdStars as FavoritesIcon
+} from 'react-icons/md';
+import {
   RiFolderUserLine as CandidatesIcon,
   RiDashboard3Line as DashboardIcon,
 } from 'react-icons/ri';
 
+
+
 // Map choices to appropriate icons
 export const candidateChoices = {
-  'My Account': AccountIcon,
-  'Dashboard': DashboardIcon,
-  'Applications': ApplicationIcon,
+  'My Dashboard': DashboardIcon,
+  'My Profile': CandidatesIcon,
+  'Invitations to Apply': InvitationIcon,
+  'My Applications': ApplicationIcon,
+  'My Favorites': FavoritesIcon,
   'Careers': CareerIcon,
   'Companies': CompanyIcon,
-  'Saved Careers': CareerIcon,
-  'Saved Companies': CompanyIcon,
-  'Alerts': AlertIcon,
+  'Talent.InTulsa.com': ContactIcon,
   'Logout': LogoutIcon,
 };
 export const companyChoices = {
-  'My Account': AccountIcon,
-  'Dashboard': DashboardIcon,
+  'My Dashboard': DashboardIcon,
   'Candidates': CandidatesIcon,
-  'Saved Candidates': ApplicationIcon,
+  'My Favorites': FavoritesIcon,
   'Active Careers': CareerIcon,
-  'Alerts': AlertIcon,
+  'Contact InTulsa': ContactIcon,
   'Logout': LogoutIcon,
 };
 export const coordinatorChoices = {
-  'My Account': AccountIcon,
-  'Dashboard': DashboardIcon,
+  'My Dashboard': DashboardIcon,
   'Candidates': CandidatesIcon,
   'Careers': CareerIcon,
   'Companies': CompanyIcon,
+  'My Favorites': FavoritesIcon,
   'Add User': AddUserIcon,
-  'Alerts': AlertIcon,
   'Logout': LogoutIcon,
 };
 export const guestChoices = {
@@ -75,6 +77,10 @@ export function findSelectedFromPath() {
       return 'Add User';
     case 'alerts':
       return 'Alerts';
+    case 'contact':
+      return 'Contact InTulsa';
+    case 'my-favorites':
+      return 'My Favorites';
     default:
       return 'Dashboard';
   }

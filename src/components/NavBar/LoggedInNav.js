@@ -139,7 +139,7 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   let baseChoiceStyles = 'w-full h-20 flex items-center cursor-pointer hover:bg-sky-100 transition ease-in-out ';
   const selectedChoice = choice === selected;
   let selectedClass = ' bg-royalBlue text-white ';
-  if (index === 0) selectedClass += ' rounded-t-2xl '; // round top card if selected
+  if (index === 0) selectedClass += ' rounded-t-xl '; // round top card if selected
   if (index === choicesLength - 1) {
     selectedClass += ' rounded-b-2xl border-t border-solid border-midGrey'; // round bottom card if selected
     baseChoiceStyles += ' border-b-0'; // remove border if last card

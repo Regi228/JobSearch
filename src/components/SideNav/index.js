@@ -16,7 +16,7 @@ export default function SideNav({ userType }) {
   if ( hiddenPages.includes(pathname) ) {
     return null;
   }
-  
+
   const { width } = useWindowDimensions();
   if ( width < 1280 ) {
     return null;
@@ -45,7 +45,7 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   let baseChoiceStyles = 'w-full h-30 flex items-center cursor-pointer border-b border-solid border-smokeGray ';
   const selectedChoice = choice === selected;
   let selectedClass = ' bg-royalBlue text-white ';
-  if (index === 0) selectedClass += ' rounded-t-2xl '; // round top card if selected
+  if (index === 0) selectedClass += ' rounded-t-xl '; // round top card if selected
   if (index === choicesLength - 1) {
     selectedClass += ' rounded-b-2xl border-t border-solid border-midGrey'; // round bottom card if selected
     baseChoiceStyles += ' border-b-0'; // remove border if last card
@@ -61,12 +61,12 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   }
   const choiceTextStyles = 'text-xl mr-9 ' + (selectedChoice ? 'text-white' : 'text-royalBlue');
   return (
-    <Link 
+    <Link
       to={choiceLink}
       className={choiceStyles}
       key={choice}
     >
-      <Icon 
+      <Icon
         className={iconStyles} />
       <p className={choiceTextStyles}>{choice}</p>
     </Link>
@@ -76,7 +76,7 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
 function renderChoices(userType) {
   let choicesToRender;
   if ( userType === 'coordinator' ) {
-    choicesToRender = coordinatorChoices; 
+    choicesToRender = coordinatorChoices;
   }
   else if ( userType === 'company' ) {
     choicesToRender = companyChoices;
@@ -87,7 +87,7 @@ function renderChoices(userType) {
   else { // fall back to guest choices
     choicesToRender = guestChoices
   }
-  
+
   const choicesLength = Object.keys(choicesToRender).length;
   const selected = findSelectedFromPath();
 
