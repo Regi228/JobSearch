@@ -10,6 +10,7 @@ import postingAgeIcon from '../../assets/icons/calendar.svg';
 import salaryIcon from '../../assets/icons/salary.svg';
 import ApplyModal from '../../components/ApplyModal';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
+import favoriteIconOutline from '../../assets/icons/Favorite-outline.svg';
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-xl text-charcoal mb-4 ';
 const hrStyles = 'mb-10 border-midGrey ';
@@ -25,13 +26,18 @@ export default function MobileLayout(props) {
   } = props.data;
   const navigate = useNavigate();
   const [modalOpen, setModalOpen] = useState(false);
-  
+  const skillList = careerData.skillList;
+
   return (<>
     <section className='relative bg-white max-w-400 px-xl py-xxl border-2 border-disabled border-solid rounded-3xl mb-26'>
       {/* Header */}
       <div className='flex flex-col items-start'>
         { renderLogo(careerData.company_logo) }
-        <p className='text-sm text-midGrey font-semibold my-2'>{'{CompanyName}'}</p>
+        <img
+          src={ favoriteIconOutline }
+          className='w-20 absolute right-4 top-8'
+        />
+        <p className='text-xxs text-zinc-700 font-roboto mt-6'>{ careerData.clientCorporation }</p>
         <div className='w-full'>
           {/* Title */}
           <h6 className='grow text-xl text-legal-bg font-spaceGrotesk font-semibold leading-none my-2'>{careerData.title}</h6>
@@ -41,7 +47,7 @@ export default function MobileLayout(props) {
           <div className='w-full flex items-center mt-xxl mb-m'>
             {/* Location */}
             <div className='flex w-1/2 items-center'>
-              <img 
+              <img
                 src={locationIcon}
                 className='h-8 mr-5' />
               <p className='text-textBlack'>{addressString}</p>
@@ -57,14 +63,14 @@ export default function MobileLayout(props) {
           <div className='w-full flex items-center mt-8 mb-m'>
             {/* Posting age */}
             <div className='w-1/2 flex items-center pr-4'>
-              <img 
+              <img
                 src={postingAgeIcon}
                 className='h-11 mr-5' />
               <p className='text-textBlack'>{postingAge}</p>
             </div>
             {/* Employement Type */}
             <div className='w-1/2 flex items-center'>
-              <img 
+              <img
                 src={clockIcon}
                 className='h-8 mr-5' />
               <p className='text-textBlack'>{careerData.employmentType}</p>
@@ -74,7 +80,7 @@ export default function MobileLayout(props) {
           <div className='w-full flex items-center mt-8 mb-m'>
             {/* Salary */}
             <div className='w-1/2 flex items-center pr-4'>
-              <img 
+              <img
                 src={salaryIcon}
                 className='h-11 mr-5' />
               <p className='text-textBlack'>{salaryString}</p>
@@ -82,17 +88,18 @@ export default function MobileLayout(props) {
           </div>
         </div>
       </div>
-      <FavoriteButton 
+      <FavoriteButton
         type='job'
         data={careerData}
       />
       <hr className={hrStyles} />
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
-      <p 
+      <p
         className='font-spaceGrotesk text-textBlack text-md mb-6'
         dangerouslySetInnerHTML={{ __html: careerData.description }}
       />
+      { renderSkillsSection(skillList) }
       { renderAboutCompanySection(careerData, role) }
       {/* Apply */}
       <div className='flex mt-6'>
@@ -127,8 +134,8 @@ function renderLogo( logo ) {
       <CareerIcon className='w-24 h-24 fill-royalBlue' />
     </div>
   }
-  return <img 
-    src={logo} 
+  return <img
+    src={logo}
     className='w-36 h-36 object-contain mr-10'
   />
 }
@@ -142,7 +149,7 @@ function renderAboutCompanySection(careerData, role) {
     <hr className={hrStyles} />
     {/* About Company */}
     <h4 className={sectionHeaderStyles}>{headerString}</h4>
-    <p 
+    <p
       className='font-spaceGrotesk text-textBlack text-md mb-10'
       dangerouslySetInnerHTML={{ __html: careerData.description }}
     />
@@ -150,14 +157,44 @@ function renderAboutCompanySection(careerData, role) {
   </>)
 }
 
+function renderSkillsSection({skillList}) {
+  return(<>
+    <hr className={hrStyles} />
+    {/* Skills Required */}
+    <h4 className={sectionHeaderStyles}>Skills Required</h4>
+    <SkillsList items={skillList} />
+  </>)
+}
+function SkillsList({items}) {
+  if( !items ) {
+    return (
+      <ul className='list-disc ml-8 mb-20'>
+        <li>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</li>
+        <li>Lorem Ipsum has been the industries standard dummy text ever since the 1500s</li>
+        <li>when an unknown printer took a galley of type and scrambled it to make a type specimen book.</li>
+      </ul>
+    )
+  }
+  return (
+    <ul className='list-disc ml-8 mb-20'>
+      {items.map((item, index) => (
+        <li key={index}>{item}</li>
+      ))}
+    </ul>
+  )
+}
+SkillsList.propTypes = {
+  items: PropTypes.array
+}
+
 function renderApplyIcon(role, setModalOpen) {
   function openModal() {
     setModalOpen(true);
   }
-  
+
   if (role !== 'coordinator' && role !== 'company') {
     return (
-      <button 
+      <button
         className='px-14 py-6 bg-royalBlue rounded-lg'
         onClick={openModal}
       >
@@ -166,7 +203,7 @@ function renderApplyIcon(role, setModalOpen) {
     )
   } else {
     return null;
-  } 
+  }
 }
 
 function renderApplyModal(modalOpen, setModalOpen, id) {

@@ -27,7 +27,7 @@ export default function CareerCard({ data }) {
   };
 
   return (
-    <div 
+    <div
       className='relative w-full'
       key={data.id}
     >
@@ -67,7 +67,7 @@ CareerCard.propTypes = {
 function DesktopCard({ dataObj }) {
   const { data, categoryString, salaryString, postingAge } = dataObj;
   return (
-    <Link 
+    <Link
       to={`${ROUTES.careers}/${data.id}`}
       className='w-full flex mb-10 px-16 pt-16 pb-14 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
       tabIndex='0'
@@ -88,21 +88,21 @@ function DesktopCard({ dataObj }) {
         <div className='w-full flex items-center mt-10'>
           {/* Candidate Favorites */}
           <div className='w-1/3 flex items-center pr-4'>
-            <img 
+            <img
               src={candidateFavoriteIcon}
               className='h-11 mr-5' />
             <p className='text-textBlack'>{`${'XX'} Candidate Favs`}</p>
           </div>
           {/* Number of Applications */}
           <div className='w-1/3 flex items-center pr-4'>
-            <img 
+            <img
               src={applicationsIcon}
               className='h-11 mr-5' />
             <p className='text-textBlack'>{`${'XX'} Applications`}</p>
           </div>
           {/* Posting age */}
           <div className='w-1/3 flex items-center pr-4'>
-            <img 
+            <img
               src={postingAgeIcon}
               className='h-11 mr-5' />
             <p className='text-textBlack'>{postingAge}</p>
@@ -118,14 +118,14 @@ function DesktopCard({ dataObj }) {
           </div>
           {/* Employment Type */}
           <div className='w-1/3 flex items-center pr-4'>
-            <img 
+            <img
               src={clockIcon}
               className='h-11 mr-5' />
             <p className='text-textBlack'>{data.employmentType}</p>
           </div>
           {/* Salary */}
           <div className='w-1/3 flex items-center pr-4'>
-            <img 
+            <img
               src={salaryIcon}
               className='h-11 mr-5' />
             <p className='text-textBlack'>{salaryString}</p>
@@ -163,9 +163,9 @@ DesktopCard.propTypes = {
 function MobileCard({ dataObj }) {
   const { data, salaryString, postingAge } = dataObj;
   return (
-    <Link 
+    <Link
       to={`${ROUTES.careers}/${data.id}`}
-      className='w-full flex mb-10 pl-8 pt-9 pr-4 pb-8 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+      className='w-full flex mb-10 pl-4 pt-9 pr-8 pb-8 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
       tabIndex='0'
     >
       {/* Card Image */}
@@ -177,12 +177,12 @@ function MobileCard({ dataObj }) {
       <div className='grow'>
         {/* Title */}
         <h6 className='text-md font-spaceGrotesk font-semibold text-charcoal leading-none mt-2'>{data.title}</h6>
-        <p className='mt-2'>CompanyName</p>
+        <p className='mt-2 text-sm'>CompanyName</p>
         {/* First row icons */}
         <div className='w-full flex items-center mt-5'>
           {/* Posting age */}
           <div className='w-1/2 flex items-center pr-4'>
-            <img 
+            <img
               src={postingAgeIcon}
               className='h-8 mr-5' />
             <p className='text-textBlack'>{postingAge}</p>
@@ -198,14 +198,14 @@ function MobileCard({ dataObj }) {
         <div className='w-full flex items-center mt-5'>
           {/* Employment Type */}
           <div className='w-1/2 flex items-center pr-4'>
-            <img 
+            <img
               src={clockIcon}
               className='h-8 mr-5' />
             <p className='text-textBlack'>{data.employmentType}</p>
           </div>
           {/* Salary */}
           <div className='w-1/2 flex items-center pr-4'>
-            <img 
+            <img
               src={salaryIcon}
               className='h-8 mr-5' />
             <p className='text-textBlack'>{salaryString}</p>
