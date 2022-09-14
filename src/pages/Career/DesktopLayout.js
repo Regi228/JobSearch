@@ -30,7 +30,7 @@ export default function DesktopLayout(props) {
   const skillList = careerData.skillList;
 
   return (<>
-    <section className='relative bg-white max-w-400 px-xxl-3 py-xxl-2 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
+    <section className='relative bg-white px-xxl-3 py-xxl-2 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
       {/* Header */}
       <div className='flex items-start'>
         <div className='test'>
@@ -69,7 +69,7 @@ export default function DesktopLayout(props) {
               <img
                 src={postingAgeIcon}
                 className='h-11 mr-5' />
-              <p className='text-textBlack'>{postingAge}</p>
+              <p className='text-textBlack'>Posted {postingAge}</p>
             </div>
           </div>
           {/* Second row icons */}
@@ -99,7 +99,7 @@ export default function DesktopLayout(props) {
         data={careerData}
       />
     </section>
-    <section className='bg-white max-w-400 p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
+    <section className='bg-white p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
       <p

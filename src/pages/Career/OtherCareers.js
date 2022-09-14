@@ -11,6 +11,7 @@ export default function OtherCareers({ careerData }) {
   } , []);
 
   const companyName = careerData.clientCorporation || '{companyName}';
+
   return (<>
     <h4 className='text-h4 font-spaceGrotesk text-charcoal font-semibold mb-xxl-2'>Other Careers open at {companyName}</h4>
     {
