@@ -77,7 +77,7 @@ export async function saveCandidate(userId, candidateId) {
 }
 
 //* COMPANIES
-export async function getCompanies(filterValue, filterKey, count) {
+export async function getCompanies(filterValue, filterKey, count, page) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
       {
@@ -85,7 +85,8 @@ export async function getCompanies(filterValue, filterKey, count) {
         'value': filterValue || '',
       }
     ],
-    'count': count || 5
+    'count': count || 5,
+    'page' : page || null
   });
   return normalizeData(data.companies);
 }

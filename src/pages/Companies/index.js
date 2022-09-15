@@ -1,27 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import DashboardHeader from '../../components/DashboardHeader';
 import ResultContainer from '../../features/ResultContainer';
 import Filters from '../../features/Filters';
-import { getCompanies } from '../../services/API';
+import { useGetCompanies } from '../../hooks/queries/useGetCompanies';
 
 const RESULT_CONTAINER_TYPE = 'companies';
 
 export default function Companies() {
-  const [companies, setCompanies] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [page] = useState(1);
 
-  /* INITIAL FETCH */
-  useEffect(async () => {
-    const companiesFromAPI = await getCompanies(null, null, 20);
-    setCompanies(companiesFromAPI);
-    setLoading(false);
-  }, []);
+  const { companies, loading } = useGetCompanies({ count: 5, page });
 
-  /* EVENT HANDLERS */
-  function handleSearchClick() {
-    setLoading(true);
-  }
 
   return (
     <section className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
@@ -29,7 +19,6 @@ export default function Companies() {
       <Filters 
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
-        handleSearchClick={handleSearchClick}
         marginBottom='10'
       />
       <ResultContainer
