@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import inTulsaLogoText from '../../assets/images/intulsa-talent-careers.svg';
 import chevronDownBlue from '../../assets/images/down-chevron-blue.svg';
-import Notification from '../Notification';
 import NavSearch from '../NavSearch';
 import * as ROUTES from '../../routes';
 import AuthService from '../../services/auth';
@@ -38,7 +37,6 @@ function NavBarLayout() {
           />
         </Link>
         <NavSearch />
-        <Notification imgClass='basis-1/5 ' />
         {/* Nav Menu */}
         <DropdownMenu />
       </div>
