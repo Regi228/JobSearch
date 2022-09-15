@@ -6,12 +6,14 @@ import AuthService from '../../services/auth';
 const iconStyles = 'w-12 h-12 mr-5 ';
 import FeaturedTag from '../../components/FeaturedTag';
 import useWindowDimensions from '../../hooks/windowDimensions';
+import FavoriteButton from '../../features/ResultCard/FavoriteButton';
 
 // Icons
 import PlacePin from '../../assets/icons/placepin.svg';
 import LinkedIn from '../../assets/icons/linkedin-circle.svg';
+import Globe from '../../assets/icons/globe.svg';
+import Triangle from '../../assets/icons/triangle.svg';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
-import { MdLocationOn } from 'react-icons/md';
 import { FaUsers } from 'react-icons/fa';
 import { FiEdit } from 'react-icons/fi';
 import { BsBuilding } from 'react-icons/bs';
@@ -19,14 +21,13 @@ import { BsBuilding } from 'react-icons/bs';
 function HeaderContent({ companyData, setEditMode }) {
   const { width } = useWindowDimensions();
   const headerRowStyles = 'flex mb-8 flex-row justify-between flex-wrap';
-  const headerIconStyles = 'h-12 w-12 mr-3 fill-midGrey';
-  const headerRowTextStyles = 'text-sm text-textBlack';
+  const headerIconStyles = 'h-12 w-10 mr-3 fill-midGrey';
+  const headerRowTextStyles = 'text-md text-textBlack ';
   const headerGroupStyles = 'flex items-center basis-1/2 my-4';
   const headerGroupStylesDesktop = 'flex items-center basis-1/3 my-4';
   const headerTitle = 'text-h4 font-spaceGrotesk font-semibold basis-2/3';
   const headerTitleDesktop = 'text-h4 font-spaceGrotesk font-semibold basis-2/3 flex items-center'
 
-  // console.log(companyData);
   return (
     <>
       { renderDesktopLogo(companyData.logo, companyData.name ) }
@@ -48,7 +49,7 @@ function HeaderContent({ companyData, setEditMode }) {
           { renderEditIcon(companyData, setEditMode) }
         </div>
         <div>
-          <h5 className='text-lg font-spaceGrotestk font-semibold text-royalBlue mb-8'>Marketing</h5>
+          { renderBusinessSector(companyData.businessSectorList, 'text-lg font-spaceGrotesk text-royalBlue mb-8') }
         </div>
         <div className={headerRowStyles}>
           <div className={ (width >= 1280) ? headerGroupStylesDesktop : headerGroupStyles }>
@@ -75,21 +76,27 @@ function HeaderContent({ companyData, setEditMode }) {
               src={LinkedIn}
               className={headerIconStyles}
             />
-            <p className={headerRowTextStyles}>LinkedIn</p>
+            { renderLinkedIn(companyData.linkedin_url, headerRowTextStyles) }
           </div>
           <div className={ (width >= 1280) ? headerGroupStylesDesktop : headerGroupStyles }>
-            <MdLocationOn
+            <img
+              src={Globe}
               className={headerIconStyles}
             />
-            <p className={headerRowTextStyles}>Company Website</p>
+            { renderCompanyWebsite(companyData.companyURL, headerRowTextStyles) }
           </div>
           <div className={ (width >= 1280) ? headerGroupStylesDesktop : headerGroupStyles }>
-            <MdLocationOn
+            <img
+              src={Triangle}
               className={headerIconStyles}
             />
-            <p className={headerRowTextStyles}>Industry</p>
+            { renderIndustry(companyData.industryList[0], headerRowTextStyles) }
           </div>
         </div>
+
+        <FavoriteButton
+          type={'company'}
+          data={companyData} />
       </div>
     </>
   )
@@ -100,6 +107,10 @@ HeaderContent.propTypes = {
     bh_id: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
     logo: PropTypes.string,
+    businessSectorList: PropTypes.string,
+    linkedin_url: PropTypes.string,
+    companyURL: PropTypes.string,
+    industryList: PropTypes.array,
     address: PropTypes.string,
     employeeString: PropTypes.string,
     city: PropTypes.string,
@@ -227,4 +238,86 @@ function renderAddress( city, state ) {
       <p>{city}, {state}</p>
     )
   }
+}
+
+function renderLinkedIn( url, headerRowTextStyles ) {
+  const textStyles = headerRowTextStyles += 'underline text-sky-700';
+  if( !url ) {
+    return (
+      <a
+        className={textStyles}
+        href='https://www.linkedin.com/'
+      >
+      LinkedIn
+      </a>
+    )
+  }
+  return (
+    <a
+      className={textStyles}
+      href={url}
+    >
+    LinkedIn
+    </a>
+  )
+}
+
+function renderCompanyWebsite( url, headerRowTextStyles ) {
+  const textStyles = headerRowTextStyles += 'underline text-sky-700';
+  if( !url ) {
+    return (<>
+      <a
+        className={textStyles}
+        href='https://www.intulsa.com/'
+      >
+      Company Website
+      </a>
+    </>)
+  }
+
+  let http = 'https://';
+  return (<>
+    <a
+      className={textStyles}
+      href={isValidHttpUrl(url) ? url : http += url }
+    >
+    Company Website
+    </a>
+  </>)
+}
+
+function isValidHttpUrl(string) {
+  let url;
+
+  try {
+    url = new URL(string);
+  } catch (_) {
+    return false;
+  }
+
+  return url.protocol === 'http:' || url.protocol === 'https:';
+}
+
+function renderIndustry(item, headerRowTextStyles) {
+
+  if( !item ) {
+    return (<>
+      <p className={headerRowTextStyles}>Industry</p>
+    </>)
+  }
+  return (<>
+    <p className={headerRowTextStyles}>{item}</p>
+  </>)
+}
+
+function renderBusinessSector(item, textStyles) {
+
+  if( !item ) {
+    return(<>
+      <h5 className={textStyles}>Marketing</h5>
+    </>)
+  }
+  return (<>
+    <h5 className={textStyles}>{item}</h5>
+  </>)
 }
