@@ -23,7 +23,7 @@ export default function Filters(props) {
       <div className='flex flex-wrap gap-xxl-4'>
         { renderDropdownFilters(defaultFilterObject, filterObject, handleFilterChange) }
       </div>
-      { renderSearchBar(searchLabel, searchTerm, setSearchTerm, handleSearchClick) }
+      { renderSearchBarRow(searchLabel, searchTerm, setSearchTerm, handleSearchClick) }
     </div>
   )
 }
@@ -39,7 +39,7 @@ Filters.propTypes = {
   handleSearchClick: PropTypes.func,
 }
 
-function renderSearchBar(searchLabel, searchTerm, setSearchTerm, handleSearchClick) {
+export function renderSearchBarRow(searchLabel, searchTerm, setSearchTerm, handleSearchClick) {
   if ( setSearchTerm ) { // if provided a function, render search bar
     return (
       <FilterSearch

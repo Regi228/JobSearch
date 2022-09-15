@@ -24,6 +24,11 @@ export default function Filter({ filterType, choices, chosen, handleFilterChange
     handleFilterChange(filterType, choice);
   }
 
+  useEffect(() => {
+    const value = chosen && chosen !== 'Any' ? chosen : formattedFilterType;
+    setSelected(value);
+  }, [chosen]);
+
   // Used to close dropdown when clicking outside of it
   useEffect(() => {
     listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown);

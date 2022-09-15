@@ -1,7 +1,5 @@
 import PropTypes from 'prop-types';
-// import Filter from '../Filters/Filter';
-// import FilterSearch from '../../components/FilterSearch';
-import { renderDropdownFilters, renderCheckboxFilters } from '../Filters';
+import { renderDropdownFilters, renderCheckboxFilters, renderSearchBarRow } from '../Filters';
 
 const dropdownFilters = [
   'Category',
@@ -15,11 +13,14 @@ const checkboxFilters = [
 ];
 
 export default function CandidateFilterLayout(props) {
-  console.log(props.defaultFilterObject);
   const {
     defaultFilterObject,
     filterObject,
     handleFilterChange,
+    searchTerm,
+    setSearchTerm,
+    handleSearchClick,
+    clearFilters,
   } = props;
   
   const dropdownFilterObject = {};
@@ -31,7 +32,6 @@ export default function CandidateFilterLayout(props) {
     checkboxFilterObject[filter] = filterObject[filter];
   });
 
-
   return (
     <div className='flex flex-col gap-xxl-4'>
       <div className='flex flex-wrap gap-xxl-4'>
@@ -40,6 +40,7 @@ export default function CandidateFilterLayout(props) {
       <div className='flex flex-wrap gap-xxl-4'>
         { renderCheckboxFilters(defaultFilterObject, dropdownFilterObject, handleFilterChange) }
       </div>
+      { renderSearchBarRow('Search Candidates', searchTerm, setSearchTerm, handleSearchClick, clearFilters) }
     </div>
   );
 }
@@ -48,4 +49,8 @@ CandidateFilterLayout.propTypes = {
   defaultFilterObject: PropTypes.object,
   filterObject: PropTypes.object,
   handleFilterChange: PropTypes.func,
+  searchTerm: PropTypes.string,
+  setSearchTerm: PropTypes.func,
+  handleSearchClick: PropTypes.func,
+  clearFilters: PropTypes.func,
 };

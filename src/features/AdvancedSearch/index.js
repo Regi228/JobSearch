@@ -78,8 +78,6 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
   }, [activeTab]);
 
   function handleFilterChange(filterType, choice) {
-    filterType = filterType.replace(' ', '');
-    filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     setFilterObject({
       ...filterObject,
       [filterType]: choice
@@ -103,6 +101,10 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
     }
     setActiveTab(tabChoice);
   }
+
+  function clearFilters() {
+    setFilterObject(initialFilterState);
+  }
   
   let filterTemplate = {};
   if ( activeTab === 'jobs' ) {
@@ -118,6 +120,7 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
     searchTerm: filterObject.title,
     setSearchTerm: handleSearchChange,
     handleSearchClick: handleSearchClick,
+    clearFilters: clearFilters
   };
   return (
     <div className='w-full pt-14'>
@@ -132,14 +135,6 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
           activeTab={activeTab}
           filterProps={filterProps}
         />
-        {/* <Filters 
-          handleFilterChange={handleFilterChange}
-          defaultFilterObject={filterTemplate}
-          filterObject={filterObject}
-          searchTerm={filterObject.title}
-          setSearchTerm={handleSearchChange}
-          handleSearchClick={handleSearchClick}
-        /> */}
       </div>
       <ResultContainer 
         key={dataObj}
