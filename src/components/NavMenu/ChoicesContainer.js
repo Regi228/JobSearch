@@ -50,7 +50,7 @@ ChoicesContainer.propTypes = {
 }
 
 function renderRoleChoices({ userRole, handleOptionClick }) {
-  let menuChoicesByRole = {};
+  let menuChoicesByRole = [];
   if (userRole === 'candidate') {
     menuChoicesByRole = candidateChoices;
   } else if (userRole === 'company') {
@@ -68,16 +68,16 @@ function renderRoleChoices({ userRole, handleOptionClick }) {
   if ( width > 1280 && !forceShowPages.includes(pathname) ) {
     return null;
   }
-  return Object.entries(menuChoicesByRole).map( ([key, value], index) => {
+  return menuChoicesByRole.map( (choice, index) => {
     const linkStyles = index === 0 ? topLinkStyles : baseLinkStyles;
     const choiceStylesObject = {
       ...stylesObject,
       linkStyles
     }
     return <Choice
-      key={key}
-      choice={key}
-      Icon={value}
+      key={choice.label}
+      choice={choice.label}
+      Icon={choice.icon}
       handleOptionClick={handleOptionClick}
       stylesObject={choiceStylesObject}
     />
