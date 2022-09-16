@@ -19,7 +19,7 @@ export default function FavoriteButton({ type, data }) {
   if ( invalidType || isInactiveJob ) {
     return null;
   }
-  
+
   const item_id = getIdByType(type, data); // data.bh_id ? data.bh_id : data.id;
   const savedItems = getItemsByType(type);
   const isSaved = savedItems.includes(item_id);
@@ -39,13 +39,13 @@ export default function FavoriteButton({ type, data }) {
   }
 
   let styles = 'absolute flex justify-center items-center cursor-pointer ';
-  styles += isMobile ? 'h-10 w-10 top-4 right-4 ' : 'h-20 w-20 top-10 right-12 ';
+  styles += isMobile ? 'h-8 w-8 top-4 right-4 ' : 'h-20 w-20 top-10 right-12 ';
   return (
-    <img 
+    <img
       src={ isFavorite ? favoriteIconFilled : favoriteIconOutline }
-      className={styles} 
+      className={styles}
       onClick={handleFavoriteClick}
-    /> 
+    />
   )
 }
 

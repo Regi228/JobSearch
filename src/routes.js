@@ -6,6 +6,7 @@ export const about = '/about';
 export const login = '/login';
 export const logout = '/logout';
 export const profile = '/profile';
+export const favorites = '/favorites';
 export const signup = '/signup';
 export const settings = '/settings';
 export const recovery = '/account-recovery';
@@ -16,6 +17,7 @@ export const careers = '/careers';
 export const companies = '/companies';
 // Candidate Dashboard
 export const applications = '/applications';
+export const invitationsToApply = '/invitations-to-apply';
 export const savedCareers = '/saved-careers';
 export const savedCompanies = '/saved-companies';
 // Company Dashboard
@@ -40,6 +42,7 @@ export const joinTalentNetwork = 'https://www.jobs.intulsa.com/talent-network?ut
 export const intulsa = 'https://www.intulsa.com';
 export const tulsaRemote = 'https://www.tulsaremote.com';
 export const campusTulsa = 'https://www.campustulsa.com';
+export const talentInTulsa = 'https://www.talent.intulsa.com/';
 export const lifeInTulsa = 'https://www.talent.intulsa.com/life-in-tulsa';
 
 /* API Links */

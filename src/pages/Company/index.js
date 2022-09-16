@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Header from './Header';
 import { getCompanyById } from '../../services/API';
 import { buildCandidateAddress } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
+import OtherCareers from './OtherCareers';
 
 export default function Company() {
   const { id } = useParams();
@@ -28,10 +30,10 @@ export default function Company() {
   // Format data
   companyData.name = urlDecode(companyData.name);
   if ( companyData.name.includes('(mc)') ) { // Remove (mc) from companyData.name if exists
-    companyData.name = companyData.name.replace(' (mc)', '');
+    companyData.name = companyData.name.toString().replace(' (mc)', '');
   }
   if ( companyData.businessSectorList && companyData.businessSectorList.length > 0 ) {
-    companyData.businessSectorList = companyData.businessSectorList.replace(',', ', '); // Add space after commas
+    companyData.businessSectorList = companyData.businessSectorList.toString().replace(',', ', '); // Add space after commas
   }
   companyData.address = buildCandidateAddress(companyData);
   companyData.employeeString = companyData.numEmployees ? `${companyData.numEmployees} Employees` : 'N/A';
@@ -41,26 +43,40 @@ export default function Company() {
   if (loading) { return <LoadingSpinner /> }
 
   return (
-    <div className='bg-white max-w-400 p-16 border-2 border-midGrey border-solid rounded-3xl mr-20'>
-      {/* Header */}
-      <Header
-        companyData={companyData}
-        handleCompanyUpdate={setCompanyData}
-      />
-      <hr className={stylesObject.hrStyles + 'mt-12'} />
-      {/* Summary */}
-      <h4 className={stylesObject.sectionHeaderStyles}>Summary</h4>
-      <p className='text-xl mb-10'>{companyData.description}</p>
-      <hr className={stylesObject.hrStyles} />
-      {/* Business Sectors */}
-      <h4 className={stylesObject.sectionHeaderStyles}>Business Sectors</h4>
-      <p className='text-xl mb-10'>{companyData.businessSectorList}</p>
-      <hr className={stylesObject.hrStyles} />
-      {/* Funding */}
-      <h4 className={stylesObject.sectionHeaderStyles}>Funding</h4>
-      <p className='text-xl mb-10'>{companyData.fundingString}</p>
-      {/* Active Careers */}
-      {/* TODO: Active Careers */}
+    <div className='vw-1280:pr-12 mx-[5%]'>
+      <div className='bg-white p-16 border-2 border-midGrey border-solid rounded-3xl relative'>
+        {/* Header */}
+        <Header
+          companyData={companyData}
+          handleCompanyUpdate={setCompanyData}
+        />
+        <hr className={stylesObject.hrStyles + 'mt-12'} />
+        {/* Summary */}
+        <div className='p-6'>
+          <h4 className={stylesObject.sectionHeaderStyles}>About {companyData.name}</h4>
+          { renderCompanyDescription(companyData.companyDescription, 'text-md mb-10 leading-[32px]') }
+        </div>
+      </div>
+      <OtherCareers companyData={companyData} />
+    </div>
+  )
+}
+Company.propTypes = {
+  companyDescription: PropTypes.string
+}
+
+function renderCompanyDescription(description, textStyles) {
+
+  const lorem = 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.';
+
+  if( !description ) {
+    return (<>
+      <p className={textStyles}>{lorem}</p>
+    </>)
+  }
+  return (
+    <div className={textStyles}>
+      {description}
     </div>
   )
 }

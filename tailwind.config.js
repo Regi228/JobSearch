@@ -191,6 +191,7 @@ module.exports = {
       },
     },
     fontSize: {
+      xxs: '0.9rem',
       xs: '1.2rem',
       sm: '1.4rem',
       base: '1.6rem',
@@ -208,7 +209,7 @@ module.exports = {
     fontFamily: {
       'roboto': ['Roboto', 'Helvetica', 'Arial', 'sans-serif'],
       'spaceGrotesk': ['Space Grotesk', 'Helvetica', 'Arial', 'sans-serif']
-    },  
+    },
     minWidth: {
       '120': '30rem',
       '125': '32.5rem',
