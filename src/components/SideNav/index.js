@@ -32,18 +32,9 @@ SideNav.propTypes = {
   userType: PropTypes.string.isRequired
 }
 
-function renderChoice(choice, Icon, selected, index, choicesLength) {
-  let choiceLink = '/';
-  if (choice !== 'Dashboard') {
-    if ( choice === 'My Account' ) {
-      choiceLink = ROUTES.profile;
-    } else {
-      choiceLink += choice.toLowerCase().replace(' ', '-');
-    }
-  }
-
+function renderChoice(choice, selected, index, choicesLength) {
   let baseChoiceStyles = 'w-full h-30 flex items-center cursor-pointer border-b border-solid border-smokeGray ';
-  const selectedChoice = choice === selected;
+  const selectedChoice = choice.label === selected;
   let selectedClass = ' bg-royalBlue text-white ';
   if (index === 0) selectedClass += ' rounded-t-xl '; // round top card if selected
   if (index === choicesLength - 1) {
@@ -55,20 +46,21 @@ function renderChoice(choice, Icon, selected, index, choicesLength) {
   let iconStyles = 'w-14 h-14 mx-9 ';
   const strokeIcons = ['Add User', 'My Account']; // These icons use stroke, rest use fill
   if ( selectedChoice ) {
-    iconStyles += strokeIcons.includes(choice) ? 'stroke-white' : 'fill-white';
+    iconStyles += strokeIcons.includes(choice.label) ? 'stroke-white' : 'fill-white';
   } else {
-    iconStyles += strokeIcons.includes(choice) ? 'stroke-royalBlue' : 'fill-royalBlue';
+    iconStyles += strokeIcons.includes(choice.label) ? 'stroke-royalBlue' : 'fill-royalBlue';
   }
   const choiceTextStyles = 'text-xl mr-9 ' + (selectedChoice ? 'text-white' : 'text-royalBlue');
+  const Icon = choice.icon;
   return (
     <Link
-      to={choiceLink}
+      to={choice.link}
       className={choiceStyles}
-      key={choice}
+      key={choice.label}
     >
       <Icon
         className={iconStyles} />
-      <p className={choiceTextStyles}>{choice}</p>
+      <p className={choiceTextStyles}>{choice.label}</p>
     </Link>
   )
 }
@@ -88,10 +80,10 @@ function renderChoices(userType) {
     choicesToRender = guestChoices
   }
 
-  const choicesLength = Object.keys(choicesToRender).length;
+  const choicesLength = choicesToRender.length;
   const selected = findSelectedFromPath();
 
   return (<>
-    {Object.entries(choicesToRender).map(([choice, Icon], index) => renderChoice(choice, Icon, selected, index, choicesLength))}
+    {choicesToRender.map((choice, index) => renderChoice(choice, selected, index, choicesLength))}
   </>)
 }

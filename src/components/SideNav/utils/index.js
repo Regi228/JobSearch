@@ -14,42 +14,103 @@ import {
   RiFolderUserLine as CandidatesIcon,
   RiDashboard3Line as DashboardIcon,
 } from 'react-icons/ri';
+import * as ROUTES from '../../../routes';
 
-
+export const choices = {
+  dashboard: {
+    label: 'My Dashboard',
+    icon: DashboardIcon,
+    link: ROUTES.dashboard,
+  },
+  profile: {
+    label: 'My Profile',
+    icon: ApplicationIcon,
+    link: ROUTES.profile,
+  },
+  careers: {
+    label: 'Careers',
+    icon: CareerIcon,
+    link: ROUTES.careers,
+  },
+  companies: {
+    label: 'Companies',
+    icon: CompanyIcon,
+    link: ROUTES.companies,
+  },
+  candidates: {
+    label: 'Candidates',
+    icon: CandidatesIcon,
+    link: ROUTES.candidates,
+  },
+  invitationsToApply: {
+    label: 'Invitations to Apply',
+    icon: InvitationIcon,
+    link: ROUTES.invitationsToApply,
+  },
+  myApplications: {
+    label: 'My Applications',
+    icon: ApplicationIcon,
+    link: ROUTES.applications,
+  },
+  myFavorites: {
+    label: 'My Favorites',
+    icon: FavoritesIcon,
+    link: ROUTES.favorites,
+  },
+  addUser: {
+    label: 'Add User',
+    icon: AddUserIcon,
+    link: ROUTES.addUser,
+  },
+  activeCareers: {
+    label: 'Active Careers',
+    icon: CareerIcon,
+    link: ROUTES.activeCareers,
+  },
+  talentInTulsa: {
+    label: 'Talent.InTulsa.com',
+    icon: ContactIcon,
+    link: ROUTES.talentInTulsa,
+  },
+  logout: {
+    label: 'Logout',
+    icon: LogoutIcon,
+    link: ROUTES.logout,
+  },
+}
 
 // Map choices to appropriate icons
-export const candidateChoices = {
-  'My Dashboard': DashboardIcon,
-  'My Profile': CandidatesIcon,
-  'Invitations to Apply': InvitationIcon,
-  'My Applications': ApplicationIcon,
-  'My Favorites': FavoritesIcon,
-  'Careers': CareerIcon,
-  'Companies': CompanyIcon,
-  'Talent.InTulsa.com': ContactIcon,
-  'Logout': LogoutIcon,
-};
-export const companyChoices = {
-  'My Dashboard': DashboardIcon,
-  'Candidates': CandidatesIcon,
-  'My Favorites': FavoritesIcon,
-  'Active Careers': CareerIcon,
-  'Contact InTulsa': ContactIcon,
-  'Logout': LogoutIcon,
-};
-export const coordinatorChoices = {
-  'My Dashboard': DashboardIcon,
-  'Candidates': CandidatesIcon,
-  'Careers': CareerIcon,
-  'Companies': CompanyIcon,
-  'My Favorites': FavoritesIcon,
-  'Add User': AddUserIcon,
-  'Logout': LogoutIcon,
-};
-export const guestChoices = {
-  'Careers': CareerIcon,
-  'Companies': CompanyIcon,
-};
+export const candidateChoices = [
+  choices.dashboard,
+  choices.profile,
+  choices.invitationsToApply,
+  choices.myApplications,
+  choices.myFavorites,
+  choices.careers,
+  choices.companies,
+  choices.talentInTulsa,
+  choices.logout
+];
+
+export const companyChoices = [
+  choices.dashboard,
+  choices.candidates,
+  choices.myFavorites,
+  choices.activeCareers,
+  choices.logout
+];
+export const coordinatorChoices = [
+  choices.dashboard,
+  choices.candidates,
+  choices.careers,
+  choices.companies,
+  choices.addUser,
+  choices.logout
+];
+export const guestChoices = [
+  choices.careers,
+  choices.companies,
+];
 
 export function findSelectedFromPath() {
   // TODO: ENHANCEMENT: Just split at the dashes in the pathname and capitalize each word
