@@ -39,7 +39,7 @@ export default function CandidateCard({ data }) {
               className='rounded-full'
             />
           </div>
-          <NewLeadLabel date={data.userDateAdded} />
+          <NewLeadLabel status={data.status} />
         </div>
         {/* Main Content */}
         <div className='relative grow'>
@@ -138,11 +138,8 @@ function renderActiveStatus(status) {
   return null;
 }
 
-function NewLeadLabel({ date }) {
-  const dateAdded = new Date(date);
-  const today = new Date();
-  const daysDifference = Math.floor((today - dateAdded) / (1000 * 60 * 60 * 24));
-  if (daysDifference < 700) { // TODO: What is deemed a new lead? 7 days? 30?
+function NewLeadLabel({ status }) {
+  if (status === 'New Lead') {
     return (
       <div className='flex items-center justify-center gap-xxs border border-grey300 rounded-md py-[3px] px-xs'>
         <span className='bg-error h-[6px] w-[6px] rounded-full'></span>
@@ -155,7 +152,7 @@ function NewLeadLabel({ date }) {
 }
 
 NewLeadLabel.propTypes = {
-  date: PropTypes.string,
+  status: PropTypes.string,
 }
 
 function renderSkills(skillsString) {
