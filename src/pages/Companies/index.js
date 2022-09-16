@@ -26,7 +26,7 @@ export default function Companies() {
   }
 
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
-  
+
   return (
     <section className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
       <DashboardHeader headerText='Companies' />
@@ -143,13 +143,14 @@ export default function Companies() {
             {'>'}
           </button>}
         </div>
-        <div>
+        {!loading && <div>
           <p className="text-sm">
             Showing <span className="font-medium">{total === 0 ? 0 : startCount}</span> to{' '}
             <span className="font-medium">{endCount}</span> of{' '}
             <span className="font-medium">{total}</span> results
           </p>
         </div>
+        }
       </nav>
     </section>
   )
