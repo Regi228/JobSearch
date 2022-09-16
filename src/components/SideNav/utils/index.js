@@ -1,53 +1,116 @@
 import { useLocation } from 'react-router-dom';
-import { MdOutlineNotificationsActive as AlertIcon } from 'react-icons/md';
+// import { MdOutlineNotificationsActive as AlertIcon } from 'react-icons/md';
 import { ImProfile as ApplicationIcon } from 'react-icons/im';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { BsBuilding as CompanyIcon } from 'react-icons/bs';
-import { 
-  FiUserPlus as AddUserIcon,
-  FiHome as AccountIcon 
-} from 'react-icons/fi';
-import { MdLogout as LogoutIcon } from 'react-icons/md';
-import { 
+import { BsFillTelephoneFill as ContactIcon } from 'react-icons/bs';
+import { FiUserPlus as AddUserIcon } from 'react-icons/fi';
+import {
+  MdLogout as LogoutIcon,
+  MdMailOutline as InvitationIcon,
+  MdStars as FavoritesIcon
+} from 'react-icons/md';
+import {
   RiFolderUserLine as CandidatesIcon,
   RiDashboard3Line as DashboardIcon,
 } from 'react-icons/ri';
+import * as ROUTES from '../../../routes';
+
+export const choices = {
+  dashboard: {
+    label: 'My Dashboard',
+    icon: DashboardIcon,
+    link: ROUTES.dashboard,
+  },
+  profile: {
+    label: 'My Profile',
+    icon: ApplicationIcon,
+    link: ROUTES.profile,
+  },
+  careers: {
+    label: 'Careers',
+    icon: CareerIcon,
+    link: ROUTES.careers,
+  },
+  companies: {
+    label: 'Companies',
+    icon: CompanyIcon,
+    link: ROUTES.companies,
+  },
+  candidates: {
+    label: 'Candidates',
+    icon: CandidatesIcon,
+    link: ROUTES.candidates,
+  },
+  invitationsToApply: {
+    label: 'Invitations to Apply',
+    icon: InvitationIcon,
+    link: ROUTES.invitationsToApply,
+  },
+  myApplications: {
+    label: 'My Applications',
+    icon: ApplicationIcon,
+    link: ROUTES.applications,
+  },
+  myFavorites: {
+    label: 'My Favorites',
+    icon: FavoritesIcon,
+    link: ROUTES.favorites,
+  },
+  addUser: {
+    label: 'Add User',
+    icon: AddUserIcon,
+    link: ROUTES.addUser,
+  },
+  activeCareers: {
+    label: 'Active Careers',
+    icon: CareerIcon,
+    link: ROUTES.activeCareers,
+  },
+  talentInTulsa: {
+    label: 'Talent.InTulsa.com',
+    icon: ContactIcon,
+    link: ROUTES.talentInTulsa,
+  },
+  logout: {
+    label: 'Logout',
+    icon: LogoutIcon,
+    link: ROUTES.logout,
+  },
+}
 
 // Map choices to appropriate icons
-export const candidateChoices = {
-  'My Account': AccountIcon,
-  'Dashboard': DashboardIcon,
-  'Applications': ApplicationIcon,
-  'Careers': CareerIcon,
-  'Companies': CompanyIcon,
-  'Saved Careers': CareerIcon,
-  'Saved Companies': CompanyIcon,
-  'Alerts': AlertIcon,
-  'Logout': LogoutIcon,
-};
-export const companyChoices = {
-  'My Account': AccountIcon,
-  'Dashboard': DashboardIcon,
-  'Candidates': CandidatesIcon,
-  'Saved Candidates': ApplicationIcon,
-  'Active Careers': CareerIcon,
-  'Alerts': AlertIcon,
-  'Logout': LogoutIcon,
-};
-export const coordinatorChoices = {
-  'My Account': AccountIcon,
-  'Dashboard': DashboardIcon,
-  'Candidates': CandidatesIcon,
-  'Careers': CareerIcon,
-  'Companies': CompanyIcon,
-  'Add User': AddUserIcon,
-  'Alerts': AlertIcon,
-  'Logout': LogoutIcon,
-};
-export const guestChoices = {
-  'Careers': CareerIcon,
-  'Companies': CompanyIcon,
-};
+export const candidateChoices = [
+  choices.dashboard,
+  choices.profile,
+  choices.invitationsToApply,
+  choices.myApplications,
+  choices.myFavorites,
+  choices.careers,
+  choices.companies,
+  choices.talentInTulsa,
+  choices.logout
+];
+
+export const companyChoices = [
+  choices.dashboard,
+  choices.candidates,
+  choices.myFavorites,
+  choices.activeCareers,
+  choices.logout
+];
+export const coordinatorChoices = [
+  choices.dashboard,
+  choices.candidates,
+  choices.careers,
+  choices.companies,
+  choices.addUser,
+  choices.logout
+];
+export const guestChoices = [
+  choices.careers,
+  choices.companies,
+];
 
 export function findSelectedFromPath() {
   // TODO: ENHANCEMENT: Just split at the dashes in the pathname and capitalize each word
@@ -75,6 +138,10 @@ export function findSelectedFromPath() {
       return 'Add User';
     case 'alerts':
       return 'Alerts';
+    case 'contact':
+      return 'Contact InTulsa';
+    case 'my-favorites':
+      return 'My Favorites';
     default:
       return 'Dashboard';
   }
