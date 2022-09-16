@@ -39,7 +39,7 @@ export default function FavoriteButton({ type, data }) {
   }
 
   let styles = 'absolute flex justify-center items-center cursor-pointer ';
-  styles += isMobile ? 'h-6 w-6 top-4 right-4 ' : 'h-20 w-20 top-10 right-12 ';
+  styles += isMobile ? 'h-8 w-8 top-4 right-4 ' : 'h-20 w-20 top-10 right-12 ';
   return (
     <img
       src={ isFavorite ? favoriteIconFilled : favoriteIconOutline }

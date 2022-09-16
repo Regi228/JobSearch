@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
-import CareerCard from '../../features/ResultCard/CareerCard';
+// import CareerCard from '../../features/ResultCard/CareerCard';
+import CompanyCard from '../../features/ResultCard/CompanyCard';
 
 // TODO: This component should ideally only need to take in a company ID and a career ID (to ensure we don't get back the career we're already listing)
 export default function OtherCareers({ companyData }) {
@@ -18,7 +19,7 @@ export default function OtherCareers({ companyData }) {
       {
         otherCareerData.map((career, index) => {
           console.log(career);
-          return <CareerCard
+          return <CompanyCard
             key={index}
             data={career}
           />

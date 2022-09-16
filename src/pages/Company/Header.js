@@ -1,9 +1,5 @@
-import { useState } from 'react';
 import PropTypes from 'prop-types';
 
-import EditHeaderForm from './EditHeaderForm';
-import AuthService from '../../services/auth';
-const iconStyles = 'w-12 h-12 mr-5 ';
 import FeaturedTag from '../../components/FeaturedTag';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
@@ -15,10 +11,9 @@ import Globe from '../../assets/icons/globe.svg';
 import Triangle from '../../assets/icons/triangle.svg';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { FaUsers } from 'react-icons/fa';
-import { FiEdit } from 'react-icons/fi';
 import { BsBuilding } from 'react-icons/bs';
 
-function HeaderContent({ companyData, setEditMode }) {
+function HeaderContent({ companyData }) {
   const { width } = useWindowDimensions();
   const headerRowStyles = 'flex mb-8 flex-row justify-between flex-wrap';
   const headerIconStyles = 'h-12 w-10 mr-3 fill-midGrey';
@@ -46,7 +41,6 @@ function HeaderContent({ companyData, setEditMode }) {
             hide={ (width >= 1280 ) ? true : false }
             addClass='mt-8'
           />
-          { renderEditIcon(companyData, setEditMode) }
         </div>
         <div>
           { renderBusinessSector(companyData.businessSectorList, 'text-lg font-spaceGrotesk text-royalBlue mb-8') }
@@ -120,12 +114,11 @@ HeaderContent.propTypes = {
   setEditMode: PropTypes.func.isRequired
 }
 
-export default function Header({ companyData, handleCompanyUpdate }) {
-  const [editMode, setEditMode] = useState(false);
+export default function Header({ companyData }) {
   return (
     <>
       <section className='flex w-full mb-10 px-4'>
-        { renderHeaderContent(companyData, handleCompanyUpdate, editMode, setEditMode) }
+        <HeaderContent companyData={companyData} />
       </section>
     </>
   )
@@ -134,19 +127,6 @@ export default function Header({ companyData, handleCompanyUpdate }) {
 Header.propTypes = {
   companyData: PropTypes.object.isRequired,
   handleCompanyUpdate: PropTypes.func.isRequired
-}
-
-function renderHeaderContent(companyData, handleCompanyUpdate, editMode, setEditMode) {
-  if (editMode) {
-    return <EditHeaderForm
-      companyData={companyData}
-      handleCompanyUpdate={handleCompanyUpdate}
-      setEditMode={setEditMode}
-      iconStyles={iconStyles} />
-  }
-  return <HeaderContent
-    companyData={companyData}
-    setEditMode={setEditMode} />
 }
 
 function renderCompanyLogo(logoUrl, name) {
@@ -195,23 +175,6 @@ function renderDesktopLogo(logoUrl, name) {
       />
     </div>
   )
-}
-
-function renderEditIcon(companyData, setEditMode) {
-  if ( !AuthService.loggedIn() ) {
-    return null;
-  }
-  const handleClick = () => {
-    setEditMode(true);
-  }
-  const isProfileOwner = companyData.bh_id === AuthService.getProfile().id;
-  const isCoordinator = AuthService.getProfile().role === 'coordinator';
-  if ( !isProfileOwner && !isCoordinator ) {
-    return null;
-  }
-  return <FiEdit
-    className='h-20 w-20 ml-4 stroke-royalBlue cursor-pointer'
-    onClick={handleClick} />
 }
 
 function FillerIcon () {

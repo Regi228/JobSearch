@@ -19,7 +19,6 @@ export default function Company() {
     setLoading(false);
   }, []);
 
-  console.log(companyData);
   const stylesObject = {
     headerRowStyles: 'flex mb-4 ',
     headerIconStyles: 'h-12 w-12 mr-3',
@@ -44,7 +43,7 @@ export default function Company() {
   if (loading) { return <LoadingSpinner /> }
 
   return (
-    <div className='vw-1280:pr-12'>
+    <div className='vw-1280:pr-12 mx-[5%]'>
       <div className='bg-white p-16 border-2 border-midGrey border-solid rounded-3xl relative'>
         {/* Header */}
         <Header
