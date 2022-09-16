@@ -59,13 +59,13 @@ export default function CompanyDashboard() {
 
   return (
     <>
-    <div className='flex items-center justify-start mb-12'>
+      <div className='flex items-center justify-start mb-12'>
         <img
           src={Gauge}
           alt='Gauge Icon'
         />
         <h1 className='ml-8 text-royalBlue text-lg vw-1280:text-[32px] font-spaceGrotesk'>{ profile.firstname } Dashboard</h1>
-    </div>
+      </div>
       <AssistanceCard />
       <h2 className={headerStyles + 'mb-12'}>Search</h2>
       <div className={containerStyles}>
