@@ -81,9 +81,9 @@ export default function NavSearch({ placeholder }) {
 
   /* STYLES & RENDER */
   const stylesObject = {
-    containerStyles: 'flex flex-row-reverse items-center justify-evenly ml-12 pl-6 bg-white border-solid border-2 border-lightGrey rounded-lg ',
+    containerStyles: 'flex flex-row-reverse items-center justify-evenly pl-6 bg-white border-solid border-2 border-lightGrey rounded-lg ',
     searchIconStyles: 'h-12 px-8 ml-6 bg-searchGreen text-white flex justify-center items-center rounded-r-lg rounded',
-    inputStyles: 'flex-1 h-5/6 vw-480:placeholder:text-sm vw-1024:placeholder:text-xs'
+    inputStyles: 'flex-1 h-5/6 vw-1280:w-96 vw-480:placeholder:text-sm vw-1024:placeholder:text-base'
   }
 
   return (
@@ -143,7 +143,7 @@ function renderResults( results ) {
 const defaultStylesObject = {
   containerStyles: 'flex items-center justify-evenly p-4 h-24 vw-480:w-160 vw-1024:h-36 vw-1024:w-210 bg-white border-solid border-2 border-lightGrey rounded-2xl ',
   searchIconStyles: 'h-16 w-16 vw-1024:h-24 vw-1024:w-24 vw-480:ml-6 mr-10 bg-royalBlue flex justify-center items-center',
-  inputStyles: 'flex-1 h-8 vw-480:placeholder:text-md vw-1024:placeholder:text-xl px-5'
+  inputStyles: 'flex-1 h-8 bg-lightGrey vw-480:placeholder:text-md vw-1024:placeholder:text-xl px-5'
 }
 
 

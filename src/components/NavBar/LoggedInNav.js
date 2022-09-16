@@ -31,14 +31,19 @@ function NavBarLayout() {
       <div className='h-30 px-8 flex justify-between items-center'>
         <Link to={ROUTES.root}>
           <img
-            className='basis-2/5 my-8 w-3/4'
+            className='my-8 w-3/4'
             src={inTulsaLogoText}
             alt='logo'
           />
         </Link>
-        <NavSearch />
         {/* Nav Menu */}
-        <DropdownMenu />
+        <div className='flex items-center font-spaceGrotesk'>
+          <div className='mr-8'>
+            { renderNavSearch() }
+          </div>
+          {/* Dropdown Menu */}
+          <DropdownMenu />
+        </div>
       </div>
       {/* Nav Search */}
     </nav>
@@ -57,7 +62,7 @@ function DesktopNavBarLayout() {
       </Link>
       {/* Nav Menu */}
       <div className='flex items-center font-spaceGrotesk'>
-        <div>
+        <div className='mr-14'>
           { renderNavSearch() }
         </div>
         {/* Dropdown Menu */}
