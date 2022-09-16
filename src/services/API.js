@@ -5,7 +5,7 @@ import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
-  baseURL: 'https://intulsadev.com:5000'
+  baseURL: 'http://localhost:5001'
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -78,6 +78,10 @@ export async function saveCandidate(userId, candidateId) {
 
 //* COMPANIES
 export async function getCompanies(filterValue, filterKey, count, page) {
+  return (await getCompaniesFull(filterValue, filterKey, count, page)).companies;
+}
+
+export async function getCompaniesFull(filterValue, filterKey, count, page) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
       {
@@ -88,7 +92,10 @@ export async function getCompanies(filterValue, filterKey, count, page) {
     'count': count || 5,
     'page' : page || null
   });
-  return normalizeData(data.companies);
+  return {
+    companies: normalizeData(data.companies),
+    total: data.total,
+  }
 }
 
 export async function getCompanyById(id) {
