@@ -77,7 +77,11 @@ export async function saveCandidate(userId, candidateId) {
 }
 
 //* COMPANIES
-export async function getCompanies(filterValue, filterKey, count) {
+export async function getCompanies(filterValue, filterKey, count, page) {
+  return (await getCompaniesFull(filterValue, filterKey, count, page)).companies;
+}
+
+export async function getCompaniesFull(filterValue, filterKey, count, page) {
   const { data } = await API.post(ROUTES.APIcompanies, {
     'filters': [
       {
@@ -85,14 +89,18 @@ export async function getCompanies(filterValue, filterKey, count) {
         'value': filterValue || '',
       }
     ],
-    'count': count || 5
+    'count': count || 5,
+    'page' : page || null
   });
-  return normalizeData(data.companies);
+  return {
+    companies: normalizeData(data.companies),
+    total: data.total,
+  }
 }
 
 export async function getCompanyById(id) {
-  const key = id.slice(0, 3) === 'bl-' ? 'bh_id' : 'id';
-  const companies = await getCompanies(id, key, 1);
+  // const key = id.slice(0, 3) === 'bl-' ? 'bh_id' : 'id';
+  const companies = await getCompanies(id, 'id', 1);
   return normalizeData(companies[0]);
 }
 
