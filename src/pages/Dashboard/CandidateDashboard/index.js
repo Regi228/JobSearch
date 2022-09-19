@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Filters from '../../../features/Filters';
 import TabContainer from '../../../components/TabContainer';
 import ResultContainer from '../../../features/ResultContainer';
+import Home from '../../../assets/icons/home.svg';
 import { getCompanies, getJobs } from '../../../services/API';
 import {
   jobFilterObject,
@@ -21,7 +22,7 @@ export default function CandidateDashboard() {
     companies: [],
     loading: true,
   });
-  const [filterObject, setFilterObject] = useState(defaultFilterState); 
+  const [filterObject, setFilterObject] = useState(defaultFilterState);
 
   // Request new results on initial load and when tab changes
   useEffect(async () => {
@@ -69,7 +70,7 @@ export default function CandidateDashboard() {
     setActiveTab(tab);
     setDataObj({ ...dataObj, loading: true });
   }
-  
+
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-royalBlue ';
   const h2Styles = headerStyles + 'mb-16';
@@ -79,6 +80,13 @@ export default function CandidateDashboard() {
   }
   return (
     <>
+      <div className='flex items-center justify-start mb-12'>
+        <img
+          src={Home}
+          alt='Home Icon'
+        />
+        <h1 className='ml-8 text-royalBlue text-lg vw-1280:text-[32px] font-spaceGrotesk'>My Dashboard</h1>
+      </div>
       <Stats headerStyles={headerStyles} />
       <h2 className={h2Styles}>Recommended for you</h2>
       <div className={containerStyles}>
@@ -89,7 +97,7 @@ export default function CandidateDashboard() {
             setActiveTab={handleTabChange}
           />
           {/* Filters */}
-          <Filters 
+          <Filters
             handleFilterChange={handleFilterChange}
             marginBottom='10'
             defaultFilterObject={filterTemplate}
@@ -100,7 +108,7 @@ export default function CandidateDashboard() {
           />
         </div>
         {/* Search Results */}
-        <ResultContainer 
+        <ResultContainer
           key={dataObj}
           results={dataObj[activeTab]}
           type={activeTab}
