@@ -33,7 +33,7 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
                 className={`${
                   page === pageNumber && `${activeButtonStyles}`
                 } ${buttonStyles}`}
-                onClick={() => setPage()}
+                onClick={() => setPage(pageNumber)}
               >
                 {pageNumber}
               </button>
