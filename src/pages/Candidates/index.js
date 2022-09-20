@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {  Navigate } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import AddEntityButton from '../../components/AddEntityButton';
@@ -9,12 +9,14 @@ import {
   defaultCandidateFilterState as defaultFilterState,
   buildSearchFilters
 } from '../../utils/filterObjects';
-import { getCandidates } from '../../services/API';
 import AuthService from '../../services/auth';
 import * as ROUTES from '../../routes';
+import { prefetchCandidates, useGetCandidates } from '../../hooks/queries/useGetCandidates';
+import { usePaginatedControls } from '../../hooks/usePaginatedControls';
 
 const ENTITY = 'Candidate';
 const RESULT_CONTAINER_TYPE = 'candidates';
+const ITEMS_PER_PAGE = 5;
 
 export default function Candidates() {
   // Redirect if userRole is 'candidate', candidates should not be able to see other candidates
@@ -23,33 +25,26 @@ export default function Candidates() {
     return <Navigate to='/' />
   }
 
-  const [dataObj, setDataObj] = useState({
-    candidates: [],
-    loading: true,
-  });
+  const [page, setPage] = useState(1);
   const [filterObject, setFilterObject] = useState(defaultFilterState); 
-
-  useEffect(async () => {
-    if ( dataObj.loading ) {
-      const searchFilters = buildSearchFilters(filterObject);
-      const candidatesFromAPI = await getCandidates(searchFilters);
-      setDataObj({
-        candidates: candidatesFromAPI || [],
-        loading: false,
-      })
-    }
-  }, [dataObj.loading]);
 
   function handleSearchChange(searchTerm) {
     setFilterObject({
       ...filterObject,
       'firstname': searchTerm
     });
+    setPage(1);
   }
 
-  function handleSearchClick() {
-    setDataObj({ ...dataObj, loading: true });
+  const filtersArr = buildSearchFilters(filterObject);
+
+  const { candidates, total, isLoading } = useGetCandidates({ filtersArr, count: ITEMS_PER_PAGE, page });
+
+  const prefetchFunc = (page) => {
+    prefetchCandidates({ filtersArr, count: ITEMS_PER_PAGE, page });
   }
+
+  const { PaginatedControls } = usePaginatedControls({ total, page, setPage, itemsPerPage: ITEMS_PER_PAGE, isLoading, prefetchFunc });
 
   async function handleFilterChange(filterType, choice) {
     filterType = filterType.replace(' ', '');
@@ -58,7 +53,7 @@ export default function Candidates() {
       ...filterObject,
       [filterType]: choice
     });
-    setDataObj({ ...dataObj, loading: true });
+    setPage(1);
   }
 
   return (
@@ -76,14 +71,14 @@ export default function Candidates() {
         filterObject={filterObject}
         searchTerm={filterObject.firstname}
         setSearchTerm={handleSearchChange}
-        handleSearchClick={handleSearchClick}
         marginBottom='10'
       />
       <ResultContainer
-        results={dataObj.candidates}
-        loading={dataObj.loading}
+        results={candidates}
+        loading={isLoading}
         type={ RESULT_CONTAINER_TYPE }
       />
+      <PaginatedControls />
     </section>
   )
 }

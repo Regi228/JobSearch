@@ -33,13 +33,21 @@ export function appendPathToBaseUrl(path) {
 
 /* FETCH FUNCTIONS */
 //* CANDIDATES
-export async function getCandidates(filtersArr, count) {
+export async function getCandidates(filtersArr, count, page) {
+  return (await getCandidatesFull(filtersArr, count, page)).candidates;
+}
+
+export async function getCandidatesFull(filtersArr, count, page) {
   const formattedFilters = formatCandidateFilters(filtersArr);
   const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': formattedFilters,
     'count': count || 5,
+    'page': page || null
   });
-  return normalizeData(data.candidates);
+  return {
+    candidates: normalizeData(data.candidates),
+    total: data.total
+  }
 }
 
 export async function getCandidateById(id) {
@@ -137,7 +145,11 @@ export async function getSavedCompanies(id) {
  *  ...
  * ] 
  */
-export async function getJobs(filtersArr, count, operator) {
+export async function getJobs(filtersArr, count, operator, page) {
+  return (await getJobsFull(filtersArr, count, operator, page)).jobs;
+}
+
+export async function getJobsFull(filtersArr, count, operator, page) {
   const validFilters = filtersArr.filter(filter => {
     return !!filter.value;
   })
@@ -145,10 +157,14 @@ export async function getJobs(filtersArr, count, operator) {
   const { data } = await API.post(ROUTES.APIjobs, {
     'filters': validFilters,
     'count': count || 5,
+    'page': page || null,
     'operator': operator || 'AND'
   });
 
-  return normalizeData(data.jobs);
+  return {
+    jobs: normalizeData(data.jobs),
+    total: data.total,
+  }
 }
 
 export async function getJobById(id) {
@@ -315,6 +331,12 @@ function formatCandidateFilters(filtersArr) {
       case 'remotepref': {
         return {
           key: 'workspace',
+          value: filter.value
+        }
+      }
+      case 'firstname': {
+        return {
+          key: 'firstName',
           value: filter.value
         }
       }
