@@ -1,13 +1,12 @@
+import { MoreEllipsis } from '../components/Pagination/MoreEllipsis';
+import { PaginationButton } from '../components/Pagination/PaginationButton';
+import { PaginationCounts } from '../components/Pagination/PaginationCounts';
 import { usePagination } from './usePagination'
 
 export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loading, prefetchFunc }) => {
   const { totalPages, nextPage, prevPage, startCount, endCount } = usePagination({ total, itemsPerPage, page, setPage })
 
   const navStyles = 'flex flex-col space-y-4 items-center justify-center py-6 max-w-400';
-  const buttonStyles = 'ml-3 border-royalBlue border-2 text-royalBlue h-16 w-16 px-2 py-2 rounded-md'
-  const activeButtonStyles = 'bg-royalBlue text-white'
-  const disabledButtonStyles = 'disabled:opacity-50 disabled:bg-gray-500 disabled:border-none disabled:text-white cursor-not-allowed'
-  const ellipsisStyles = 'ml-3 flex items-center justify-center text-lg border-royalBlue border-2 text-royalBlue h-16 w-16 px-2 py-2 rounded-md'
 
   const PaginatedControls = () => (
     <nav 
@@ -15,137 +14,108 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
       aria-label="Pagination"
     >
       <div className="flex-1 flex justify-end">
-        {total !== 0 && <button
-          className={`${
-            page === 1 && `${disabledButtonStyles}`
-          }  ${buttonStyles}`}
-          disabled={page === 1}
-          onClick={prevPage}
-          onMouseOver={() => {
-            prefetchFunc?.(page - 1)
-          }}
-        >
-          {'<'}
-        </button>}
+        {total !== 0 && 
+          <PaginationButton
+            page={page - 1}
+            disabled={page === 1}
+            prefetchFunc={prefetchFunc}
+            setPage={prevPage}
+          >
+            {'<'}
+          </PaginationButton>
+        }
         {totalPages <= 5 ? (
           Array(totalPages).fill().map((_, index) => {
             const pageNumber = index + 1
             return (
-              <button
+              <PaginationButton
                 key={pageNumber}
-                className={`${
-                  page === pageNumber && `${activeButtonStyles}`
-                } ${buttonStyles}`}
-                onClick={() => setPage(pageNumber)}
-                onMouseOver={() => {
-                  prefetchFunc?.(pageNumber)
-                }}
+                page={pageNumber}
+                setPage={setPage}
+                prefetchFunc={prefetchFunc}
+                active={pageNumber === page}
               >
                 {pageNumber}
-              </button>
+              </PaginationButton>
             )})) : (
           <>
-            <button
+            <PaginationButton
               key={1}
-              className={`${
-                page === 1 && `${activeButtonStyles}`
-              } ${buttonStyles}`}
-              onClick={() => setPage(1)}
-              onMouseOver={() => {
-                prefetchFunc?.(1)
-              }}
+              active={page === 1}
+              setPage={setPage}
+              page={1}
+              prefetchFunc={prefetchFunc}
             >
               {1}
-            </button>
+            </PaginationButton>
 
             {page > 3 && (
-              <span className={ellipsisStyles}>...</span>
+              <MoreEllipsis />
             )}
 
             {page > 2 && (
-              <button
+              <PaginationButton
                 key={page - 1}
-                className={`${
-                  page === page - 1 && `${activeButtonStyles}`
-                } ${buttonStyles}`}
-                onClick={() => setPage(page - 1)}
-                onMouseOver={() => {
-                  prefetchFunc?.(page - 1)
-                }}
+                page={page - 1}
+                setPage={setPage}
+                prefetchFunc={prefetchFunc}
               >
                 {page - 1}
-              </button>
+              </PaginationButton>
             )}
 
-            {page !== 1 && page !== totalPages && <button
+            {page !== 1 && page !== totalPages && <PaginationButton
               key={page}
-              className={`${
-                page === page && `${activeButtonStyles}`
-              } ${buttonStyles}`}
-              onClick={() => setPage(page)}
-              onMouseOver={() => {
-                prefetchFunc?.(page)
-              }}
+              page={page}
+              active={true}
+              setPage={setPage}
             >
               {page}
-            </button>
+            </PaginationButton>
             }
 
             {page < totalPages - 1 && (
-              <button
+              <PaginationButton
                 key={page + 1}
-                className={`${
-                  page === page + 1 && `${activeButtonStyles}`
-                } ${buttonStyles}`}
-                onClick={() => setPage(page + 1)}
-                onMouseOver={() => {
-                  prefetchFunc?.(page + 1)
-                }}
+                page={page + 1}
+                setPage={setPage}
+                prefetchFunc={prefetchFunc}
               >
                 {page + 1}
-              </button>
+              </PaginationButton>
             )}
 
             {page < totalPages - 2 && (
-              <span className={ellipsisStyles}>...</span>
+              <MoreEllipsis />
             )}
 
-            <button
+            <PaginationButton
               key={totalPages}
-              className={`${
-                page === totalPages && `${activeButtonStyles}`
-              } ${buttonStyles}`}
-              onClick={() => setPage(totalPages)}
-              onMouseOver={() => {
-                prefetchFunc?.(totalPages)
-              }}
+              active={page === totalPages}
+              page={totalPages}
+              setPage={setPage}
+              prefetchFunc={prefetchFunc}
             >
               {totalPages}
-            </button>
+            </PaginationButton>
           </>   
                 
         ) 
         }
-        {total !== 0 && <button
-          className={`${
-            page === totalPages && `${disabledButtonStyles}`
-          } ${buttonStyles}`}
+        {total !== 0 && <PaginationButton
           disabled={page === totalPages}
-          onClick={nextPage}
-          onMouseOver={() => {
-            prefetchFunc?.(page + 1)
-          }}
+          page={page + 1}
+          setPage={nextPage}
+          prefetchFunc={prefetchFunc}
         >
           {'>'}
-        </button>}
+        </PaginationButton>}
       </div>
-      {!loading && <div>
-        <p className="text-sm">
-            Showing <span className="font-medium">{total === 0 ? 0 : startCount}</span> to{' '}
-          <span className="font-medium">{endCount}</span> of{' '}
-          <span className="font-medium">{total}</span> results
-        </p>
-      </div>
+      {!loading && <PaginationCounts 
+        startCount={startCount} 
+        endCount={endCount} 
+        total={total}             
+      />
       }
     </nav>
   )
