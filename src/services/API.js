@@ -137,7 +137,11 @@ export async function getSavedCompanies(id) {
  *  ...
  * ] 
  */
-export async function getJobs(filtersArr, count, operator) {
+export async function getJobs(filtersArr, count, operator, page) {
+  return (await getJobsFull(filtersArr, count, operator, page)).jobs;
+}
+
+export async function getJobsFull(filtersArr, count, operator, page) {
   const validFilters = filtersArr.filter(filter => {
     return !!filter.value;
   })
@@ -145,10 +149,14 @@ export async function getJobs(filtersArr, count, operator) {
   const { data } = await API.post(ROUTES.APIjobs, {
     'filters': validFilters,
     'count': count || 5,
+    'page': page || null,
     'operator': operator || 'AND'
   });
 
-  return normalizeData(data.jobs);
+  return {
+    jobs: normalizeData(data.jobs),
+    total: data.total,
+  }
 }
 
 export async function getJobById(id) {
