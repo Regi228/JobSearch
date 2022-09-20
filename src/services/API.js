@@ -5,7 +5,7 @@ import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
-  baseURL: 'http://localhost:5001'
+  baseURL: 'https://intulsadev.com:5000'
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -39,7 +39,7 @@ export async function getCandidates(filtersArr, count, page) {
 
 export async function getCandidatesFull(filtersArr, count, page) {
   const formattedFilters = formatCandidateFilters(filtersArr);
-  const { data } = await API.post(ROUTES.APIcandidatesFull, {
+  const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': formattedFilters,
     'count': count || 5,
     'page': page || null
@@ -331,6 +331,12 @@ function formatCandidateFilters(filtersArr) {
       case 'remotepref': {
         return {
           key: 'workspace',
+          value: filter.value
+        }
+      }
+      case 'firstname': {
+        return {
+          key: 'firstName',
           value: filter.value
         }
       }

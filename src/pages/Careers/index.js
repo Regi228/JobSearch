@@ -29,6 +29,7 @@ export default function Careers() {
       ...filterObject,
       title: searchTerm
     })
+    setPage(1);
   }
 
   const filtersArr = buildSearchFilters(filterObject)
