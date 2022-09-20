@@ -2,7 +2,7 @@ import { useState } from 'react';
 import DashboardHeader from '../../components/DashboardHeader';
 import ResultContainer from '../../features/ResultContainer';
 import Filters from '../../features/Filters';
-import { useGetCompanies } from '../../hooks/queries/useGetCompanies';
+import { prefetchCompanies, useGetCompanies } from '../../hooks/queries/useGetCompanies';
 import { usePaginatedControls } from '../../hooks/usePaginatedControls';
 
 const RESULT_CONTAINER_TYPE = 'companies';
@@ -14,7 +14,11 @@ export default function Companies() {
 
   const { companies, total, loading } = useGetCompanies({ count: ITEMS_PER_PAGE, page, filterKey: 'name', filterValue: searchTerm });
 
-  const { PaginatedControls } = usePaginatedControls({ total, page, setPage, itemsPerPage: ITEMS_PER_PAGE, loading });
+  const prefetchFunc = (page) => {
+    prefetchCompanies({ filterValue: searchTerm, filterKey: 'name', count: ITEMS_PER_PAGE, page })
+  }
+
+  const { PaginatedControls } = usePaginatedControls({ total, page, setPage, itemsPerPage: ITEMS_PER_PAGE, loading, prefetchFunc });
 
   const handleSearch = (term) => {
     setSearchTerm(term);

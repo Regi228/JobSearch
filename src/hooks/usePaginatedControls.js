@@ -1,6 +1,6 @@
 import { usePagination } from './usePagination'
 
-export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loading }) => {
+export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loading, prefetchFunc }) => {
   const { totalPages, nextPage, prevPage, startCount, endCount } = usePagination({ total, itemsPerPage, page, setPage })
 
   const navStyles = 'flex flex-col space-y-4 items-center justify-center py-6 max-w-400';
@@ -21,6 +21,9 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
           }  ${buttonStyles}`}
           disabled={page === 1}
           onClick={prevPage}
+          onMouseOver={() => {
+            prefetchFunc?.(page - 1)
+          }}
         >
           {'<'}
         </button>}
@@ -34,6 +37,9 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
                   page === pageNumber && `${activeButtonStyles}`
                 } ${buttonStyles}`}
                 onClick={() => setPage(pageNumber)}
+                onMouseOver={() => {
+                  prefetchFunc?.(pageNumber)
+                }}
               >
                 {pageNumber}
               </button>
@@ -45,6 +51,9 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
                 page === 1 && `${activeButtonStyles}`
               } ${buttonStyles}`}
               onClick={() => setPage(1)}
+              onMouseOver={() => {
+                prefetchFunc?.(1)
+              }}
             >
               {1}
             </button>
@@ -60,6 +69,9 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
                   page === page - 1 && `${activeButtonStyles}`
                 } ${buttonStyles}`}
                 onClick={() => setPage(page - 1)}
+                onMouseOver={() => {
+                  prefetchFunc?.(page - 1)
+                }}
               >
                 {page - 1}
               </button>
@@ -71,6 +83,9 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
                 page === page && `${activeButtonStyles}`
               } ${buttonStyles}`}
               onClick={() => setPage(page)}
+              onMouseOver={() => {
+                prefetchFunc?.(page)
+              }}
             >
               {page}
             </button>
@@ -83,6 +98,9 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
                   page === page + 1 && `${activeButtonStyles}`
                 } ${buttonStyles}`}
                 onClick={() => setPage(page + 1)}
+                onMouseOver={() => {
+                  prefetchFunc?.(page + 1)
+                }}
               >
                 {page + 1}
               </button>
@@ -98,10 +116,13 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
                 page === totalPages && `${activeButtonStyles}`
               } ${buttonStyles}`}
               onClick={() => setPage(totalPages)}
+              onMouseOver={() => {
+                prefetchFunc?.(totalPages)
+              }}
             >
               {totalPages}
             </button>
-          </>
+          </>   
                 
         ) 
         }
@@ -111,6 +132,9 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
           } ${buttonStyles}`}
           disabled={page === totalPages}
           onClick={nextPage}
+          onMouseOver={() => {
+            prefetchFunc?.(page + 1)
+          }}
         >
           {'>'}
         </button>}
