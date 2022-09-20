@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import DashboardHeader from '../../components/DashboardHeader';
 import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
-import { getJobs } from '../../services/API';
+import { prefetchJobs, useGetJobs } from '../../hooks/queries/useGetJobs';
+import { usePaginatedControls } from '../../hooks/usePaginatedControls';
+
 import { 
   jobFilterObject,
   defaultJobFilterState,
@@ -11,26 +13,16 @@ import {
 } from '../../utils/filterObjects';
 
 const RESULT_CONTAINER_TYPE = 'job';
+const ITEMS_PER_PAGE = 5;
 
 export default function Careers() {
   // Get location state and add any existing filters to the initial filter state
   const { state } = useLocation();
   const initialState = state && Object.keys(state).length > 0 ? { ...defaultJobFilterState, ...state} : defaultJobFilterState;
   // State
-  const [dataObj, setDataObj] = useState({
-    jobs: [],
-    loading: true,
-  });
+  const [page, setPage] = useState(1);
   const [filterObject, setFilterObject] = useState(initialState);
-
-  useEffect(async () => {
-    const searchFilters = buildSearchFilters(filterObject);
-    const jobsFromAPI = await getJobs(searchFilters);
-    setDataObj({
-      jobs: jobsFromAPI || []
-    });
-  }, [dataObj.loading]);
-
+  
   /* EVENT HANDLERS */
   function handleSearchChange( searchTerm ) {
     setFilterObject({
@@ -39,9 +31,15 @@ export default function Careers() {
     })
   }
 
-  function handleSearchClick() {
-    setDataObj({ ...dataObj, loading: true });
+  const filtersArr = buildSearchFilters(filterObject)
+
+  const { jobs, total, isLoading }= useGetJobs({ filtersArr, count: ITEMS_PER_PAGE, page});
+
+  const prefetchFunc = (page) => {
+    prefetchJobs({ filtersArr, count: ITEMS_PER_PAGE, page })
   }
+
+  const { PaginatedControls } = usePaginatedControls({ total, page, setPage, itemsPerPage: ITEMS_PER_PAGE, isLoading, prefetchFunc });
 
   function handleFilterChange(filterType, choice) {
     filterType = filterType.replace(' ', '');
@@ -50,7 +48,7 @@ export default function Careers() {
       ...filterObject,
       [filterType]: choice
     });
-    setDataObj({ ...dataObj, loading: true });
+    setPage(1);
   }
 
   return (
@@ -62,14 +60,14 @@ export default function Careers() {
         filterObject={filterObject}
         searchTerm={filterObject.title}
         setSearchTerm={handleSearchChange}
-        handleSearchClick={handleSearchClick}
         marginBottom='10'
       />
       <ResultContainer
-        results={dataObj.jobs}
-        loading={dataObj.loading}
+        results={jobs}
+        loading={isLoading}
         type={ RESULT_CONTAINER_TYPE }
       />
+      <PaginatedControls />
     </section>
   )
 }

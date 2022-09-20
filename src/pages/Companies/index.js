@@ -12,13 +12,13 @@ export default function Companies() {
   const [searchTerm, setSearchTerm] = useState('');
   const [page, setPage] = useState(1);
 
-  const { companies, total, loading } = useGetCompanies({ count: ITEMS_PER_PAGE, page, filterKey: 'name', filterValue: searchTerm });
+  const { companies, total, isLoading } = useGetCompanies({ count: ITEMS_PER_PAGE, page, filterKey: 'name', filterValue: searchTerm });
 
   const prefetchFunc = (page) => {
     prefetchCompanies({ filterValue: searchTerm, filterKey: 'name', count: ITEMS_PER_PAGE, page })
   }
 
-  const { PaginatedControls } = usePaginatedControls({ total, page, setPage, itemsPerPage: ITEMS_PER_PAGE, loading, prefetchFunc });
+  const { PaginatedControls } = usePaginatedControls({ total, page, setPage, itemsPerPage: ITEMS_PER_PAGE, isLoading, prefetchFunc });
 
   const handleSearch = (term) => {
     setSearchTerm(term);
@@ -35,7 +35,7 @@ export default function Companies() {
       />
       <ResultContainer
         results={companies}
-        loading={loading}
+        loading={isLoading}
         type={ RESULT_CONTAINER_TYPE }
       />
       <PaginatedControls />

@@ -3,7 +3,7 @@ import { PaginationButton } from '../components/Pagination/PaginationButton';
 import { PaginationCounts } from '../components/Pagination/PaginationCounts';
 import { usePagination } from './usePagination'
 
-export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loading, prefetchFunc }) => {
+export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, isLoading, prefetchFunc }) => {
   const { totalPages, nextPage, prevPage, startCount, endCount } = usePagination({ total, itemsPerPage, page, setPage })
 
   const navStyles = 'flex flex-col space-y-4 items-center justify-center py-6 max-w-400';
@@ -32,7 +32,7 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
                 key={pageNumber}
                 page={pageNumber}
                 setPage={setPage}
-                prefetchFunc={prefetchFunc}
+                prefetchFunc={pageNumber !== page && prefetchFunc}
                 active={pageNumber === page}
               >
                 {pageNumber}
@@ -111,7 +111,7 @@ export const usePaginatedControls = ({ total, page, setPage, itemsPerPage, loadi
           {'>'}
         </PaginationButton>}
       </div>
-      {!loading && <PaginationCounts 
+      {!isLoading && <PaginationCounts 
         startCount={startCount} 
         endCount={endCount} 
         total={total}             
