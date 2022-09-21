@@ -20,15 +20,15 @@ export default function AddUser() {
   }
 
   return (<>
-    <h2 className='text-h4 vw-768:text-h2 text-royalBlue font-spaceGrotesk font-bold mb-16 text-center flex items-center'>
+    <h2 className='text-lg vw-768:text-h2 text-royalBlue font-spaceGrotesk font-bold mb-16 text-center flex items-center'>
       <img
         src={User}
         alt='User Icon'
-        className='w-24 h-24 mr-8'
+        className='w-12 h-12 vw-768:w-24 vw-768:h-24 mr-8'
       />
       <span>Add new</span>
       <Dropdown
-        inputStyles='text-md font-bold mx-4 px-2 py-4 ml-8 border-lightGrey border-solid border-2 rounded-2xl'
+        inputStyles='text-md vw-768:text-lg font-bold mx-4 px-2 py-4 ml-8 border-lightGrey border-solid border-2 rounded-2xl'
         name='formType'
         currentChosen={formType}
         choices={['Candidate', 'Company', 'Coordinator']}
@@ -37,7 +37,7 @@ export default function AddUser() {
       />
     </h2>
     <div className='bg-white border-solid border-2 border-neutral-300 remove-outline rounded-3xl py-12'>
-      <div className='flex w-full vw-1280:max-w-400 px-15 vw-1280:px-0 3vw-1280:ml-10'>
+      <div className='flex w-full px-15 vw-1280:px-0 3vw-1280:ml-10'>
         { renderFormByType(formType) }
       </div>
     </div>
