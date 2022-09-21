@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import FormInput from '../FormInput';
 import ChoiceTag from '../ChoiceTag';
-import { 
+import {
   roles as roleChoices,
   skills as skillChoices,
 } from '../../utils/skillHierarchyMap';
@@ -35,7 +35,7 @@ const defaultState = {
   verifyPassword: '',
   terms: false
 };
-export default function RegistrationForm() {
+export default function RegistrationForm({ loggedIn }) {
   const {categories} = useContext(CategoryContext);
   const [formObj, setFormObj] = useState(defaultState);
   const [errors, setErrors] = useState([]);
@@ -60,13 +60,13 @@ export default function RegistrationForm() {
           loading: false,
           success: false,
         });
-        return; 
+        return;
       }
-      
+
       // Attempt to upload resume before submitting user data
       const resumeURL = await uploadFile('resumes', formObj.resume);
       formObj.resume = resumeURL;
-      
+
       // Format formObj
       const formattedFormObj = formatFormObj(formObj, categories);
 
@@ -142,18 +142,20 @@ export default function RegistrationForm() {
   const addCandidateStyles = 'flex flex-col items-center w-full font-spaceGrotesk'
   const containerStyles = addType === 'candidate' ? userRegisterStyles : addCandidateStyles;
   const midpointFlex = addType === 'candidate' ? 'w-full' : 'vw-900:flex justify-evenly';
+  const midpointFlexLoggedIn = 'w-full flex flex-col vw-900:flex-row vw-900:px-12';
   const flexWidth = addType === 'candidate' ? 'w-full' : 'vw-900:w-1/3';
+  const flexWidthLoggedIn = 'w-full vw-900:w-1/2 vw-900:mx-6';
   const buttonBaseStyles = 'h-20 bg-royalBlue text-center text-white my-4 ';
   const buttonStyles = buttonBaseStyles + (addType === 'candidate' ? 'w-full ' : 'w-100 ');
   const hrStyles = 'mb-15 border-medGray border border-solid';
 
   return (
-    <form 
-      className={containerStyles} 
+    <form
+      className={containerStyles}
       onSubmit={handleSubmit}>
       { renderHeader(addType) }
-      <div className={midpointFlex}>
-        <div className={flexWidth}>
+      <div className={!loggedIn ? midpointFlex : midpointFlexLoggedIn}>
+        <div className={!loggedIn ? flexWidth : flexWidthLoggedIn}>
           <FormInput
             type='text'
             name='firstName'
@@ -164,21 +166,21 @@ export default function RegistrationForm() {
           <FormInput
             type='text'
             name='lastName'
-            label='Last name' 
+            label='Last name'
             required={true}
             error={errors.includes('lastName')}
           />
           <FormInput
             type='text'
             name='email'
-            label='Email' 
+            label='Email'
             required={true}
             error={errors.includes('email')}
           />
           <FormInput
             type='text'
             name='phone'
-            label='Phone' 
+            label='Phone'
             value={formObj.phone}
             onChange={handleChange}
             error={errors.includes('phone')}
@@ -187,9 +189,9 @@ export default function RegistrationForm() {
           <FormInput
             type='single-select'
             name='experience'
-            label='Years of Experience' 
+            label='Years of Experience'
             required={true}
-            placeholder='Select' 
+            placeholder='Select'
             value={formObj.experience}
             onChange={handleChange}
             choiceObject={experienceMap}
@@ -198,9 +200,9 @@ export default function RegistrationForm() {
           <FormInput
             type='single-select'
             name='expertise'
-            label='Expertise' 
+            label='Expertise'
             required={true}
-            placeholder='Select' 
+            placeholder='Select'
             value={formObj.expertise}
             onChange={handleChange}
             choices={categories}
@@ -221,8 +223,8 @@ export default function RegistrationForm() {
             type='typeahead'
             dropdownType='tags'
             name='skills'
-            label='Your skills (select at least 3)' 
-            placeholder='Select all that apply' 
+            label='Your skills (select at least 3)'
+            placeholder='Select all that apply'
             required={true}
             value={formObj.skills}
             onChange={handleChange}
@@ -230,7 +232,7 @@ export default function RegistrationForm() {
             error={errors.includes('skills')}
           />
           <div className='bg-lightGrey flex flex-wrap pl-4 py-9 mt-8 mb-16 w-full'>
-            {formObj.skills.length > 0 ? formObj.skills.map(skill => 
+            {formObj.skills.length > 0 ? formObj.skills.map(skill =>
               <ChoiceTag
                 key={skill}
                 label={skill}
@@ -240,19 +242,19 @@ export default function RegistrationForm() {
             ) : <p className='text-midGrey text-md'>No skills selected</p>}
           </div>
         </div>
-        <div className={flexWidth}>
+        <div className={!loggedIn ? flexWidth : flexWidthLoggedIn}>
           <FormInput
             type='text'
             name='linkedin'
-            label='LinkedIn Profile link with https:// prefix' 
+            label='LinkedIn Profile link with https:// prefix'
             error={errors.includes('linkedin')}
           />
           <FormInput
             type='single-select'
             name='employmentPreference'
-            label='Preferred Employment Type' 
+            label='Preferred Employment Type'
             required={true}
-            placeholder='Select' 
+            placeholder='Select'
             value={formObj.employmentPreference}
             onChange={handleChange}
             choices={['Any', 'Full-Time', 'Contract']}
@@ -261,9 +263,9 @@ export default function RegistrationForm() {
           <FormInput
             type='single-select'
             name='workspace'
-            label='Work Setting Preference (Remote, Office)' 
+            label='Work Setting Preference (Remote, Office)'
             required={true}
-            placeholder='Select' 
+            placeholder='Select'
             value={formObj.workspace}
             onChange={handleChange}
             choices={['Any', 'Remote', 'On Site', 'Hybrid']}
@@ -283,7 +285,7 @@ export default function RegistrationForm() {
           <FormInput
             type='password'
             name='password'
-            label='Password' 
+            label='Password'
             required={true}
             value={formObj.password}
             onChange={handleChange}
@@ -292,7 +294,7 @@ export default function RegistrationForm() {
           <FormInput
             type='password'
             name='verifyPassword'
-            label='Verify Password' 
+            label='Verify Password'
             required={true}
             value={formObj.verifyPassword}
             onChange={handleChange}
@@ -302,7 +304,7 @@ export default function RegistrationForm() {
           <FormInput
             type='text'
             name='referredBy'
-            label={`How did ${pronoun} hear about us?`} 
+            label={`How did ${pronoun} hear about us?`}
             value={formObj.referredBy}
             onChange={handleChange}
             error={errors.includes('referredBy')}
@@ -319,8 +321,8 @@ export default function RegistrationForm() {
             />
             <p>
               <span>I have read and accept the </span>
-              <a 
-                href={ROUTES.termsOfService} 
+              <a
+                href={ROUTES.termsOfService}
                 target='_blank'
                 rel='noopener noreferrer'
                 className='text-royalBlue underline'
@@ -339,5 +341,5 @@ export default function RegistrationForm() {
 
 RegistrationForm.propTypes = {
   header: PropTypes.string,
+  loggedIn: PropTypes.bool
 }
-
