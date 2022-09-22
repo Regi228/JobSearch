@@ -6,10 +6,11 @@ export const prefetchCandidates = async ({filtersArr, count, page}) => {
   await queryClient.prefetchQuery(getCandidatesKey({filtersArr, count, page}), () => getCandidatesFull(filtersArr, count, page));
 }
 
-export const useGetCandidates = ({ count, page, filtersArr }) => {
+export const useGetCandidates = ({ count, page, filtersArr, enabled = true }) => {
   const { data, error, isLoading } = useQuery(
     getCandidatesKey({filtersArr, count, page}),
     () => getCandidatesFull(filtersArr, count, page),
+    { enabled }
   );
 
   return { candidates: data?.candidates, total: data?.total || 0, error, isLoading };
