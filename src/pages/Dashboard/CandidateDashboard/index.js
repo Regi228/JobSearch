@@ -1,10 +1,12 @@
 import Stats from '../../../features/Stats';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Filters from '../../../features/Filters';
 import TabContainer from '../../../components/TabContainer';
 import ResultContainer from '../../../features/ResultContainer';
 import Home from '../../../assets/icons/home.svg';
-import { getCompanies, getJobs } from '../../../services/API';
+import { useGetJobs, prefetchJobs } from '../../../hooks/queries/useGetJobs';
+import { useGetCompanies, prefetchCompanies } from '../../../hooks/queries/useGetCompanies';
+import { usePaginatedControls } from '../../../hooks/usePaginatedControls';
 import {
   jobFilterObject,
   defaultJobFilterState as defaultFilterState,
@@ -13,36 +15,18 @@ import {
 import useLocationChange, { clearPersistedState } from '../../../hooks/useLocationChange';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
+const ITEMS_PER_PAGE = 5;
 
 export default function CandidateDashboard() {
   useLocationChange(() => clearPersistedState('activeTab')); // Clear activeTab when route changes
   const [activeTab, setActiveTab] = useActiveTabState('jobs');
-  const [dataObj, setDataObj] = useState({
-    jobs: [],
-    companies: [],
-    loading: true,
-  });
   const [filterObject, setFilterObject] = useState(defaultFilterState);
+  const [page, setPage] = useState(1);
 
-  // Request new results on initial load and when tab changes
-  useEffect(async () => {
-    if ( activeTab === 'jobs' ) {
-      const searchFilters = buildSearchFilters(filterObject);
-      const jobsFromAPI = await getJobs(searchFilters);
-      setDataObj({
-        jobs: jobsFromAPI || [],
-        companies: [],
-        loading: false,
-      });
-    } else {
-      const companiesFromAPI = await getCompanies(filterObject.title);
-      setDataObj({
-        jobs: [],
-        companies: companiesFromAPI || [],
-        loading: false,
-      });
-    }
-  }, [activeTab, dataObj.loading]);
+  const filtersArr = buildSearchFilters(filterObject);
+
+  const { jobs, total: totalJobs, isLoading: isLoadingJobs} = useGetJobs({ filtersArr, count: ITEMS_PER_PAGE, page, enabled: activeTab === 'jobs' });
+  const { companies, total: totalCompanies, isLoadingCompanies} = useGetCompanies({ filtersArr, count: ITEMS_PER_PAGE, page, enabled: activeTab === 'companies' });
 
   /* EVENT HANDLERS */
   function handleSearchChange( searchTerm ) {
@@ -50,10 +34,7 @@ export default function CandidateDashboard() {
       ...filterObject,
       title: searchTerm
     })
-  }
-
-  function handleSearchClick() {
-    setDataObj({ ...dataObj, loading: true });
+    setPage(1);
   }
 
   function handleFilterChange(filterType, choice) {
@@ -63,21 +44,34 @@ export default function CandidateDashboard() {
       ...filterObject,
       [filterType]: choice
     });
-    setDataObj({ ...dataObj, loading: true });
+    setPage(1);
   }
 
   function handleTabChange(tab) {
     setActiveTab(tab);
-    setDataObj({ ...dataObj, loading: true });
+    setPage(1);
   }
 
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-royalBlue ';
   const h2Styles = headerStyles + 'mb-16';
-  let filterTemplate = {};
-  if ( activeTab === 'jobs' ) {
-    filterTemplate = jobFilterObject;
+
+  // active tab dependent variables
+  const isJobsTab = activeTab === 'jobs';
+  const filterTemplate = isJobsTab ? jobFilterObject : {};
+  const activeResults = isJobsTab ? jobs : companies;
+  const totalResults = isJobsTab ? totalJobs : totalCompanies;
+  const isLoading = isJobsTab ? isLoadingJobs : isLoadingCompanies;
+  const prefetchFunc = (page) => {
+    if ( isJobsTab ) {
+      prefetchJobs({ filtersArr, count: ITEMS_PER_PAGE, page });
+    } else {
+      prefetchCompanies({ filtersArr, count: ITEMS_PER_PAGE, page });
+    }
   }
+
+  const { PaginatedControls } = usePaginatedControls({ total: totalResults, page, setPage, itemsPerPage: ITEMS_PER_PAGE, isLoading, prefetchFunc });
+
   return (
     <>
       <div className='flex items-center justify-start mb-12'>
@@ -104,15 +98,15 @@ export default function CandidateDashboard() {
             filterObject={filterObject}
             searchTerm={filterObject.title}
             setSearchTerm={handleSearchChange}
-            handleSearchClick={handleSearchClick}
           />
         </div>
         {/* Search Results */}
         <ResultContainer
-          key={dataObj}
-          results={dataObj[activeTab]}
+          key={activeResults}
+          results={activeResults}
           type={activeTab}
-          loading={dataObj.loading} />
+          loading={isLoading} />
+        <PaginatedControls />
       </div>
     </>
   )
