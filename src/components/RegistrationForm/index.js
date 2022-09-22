@@ -140,7 +140,8 @@ export default function RegistrationForm({ loggedIn }) {
   // Conditional styles
   const userRegisterStyles = 'flex flex-col items-center w-3/4 vw-768:w-70% max-w-208 font-spaceGrotesk vw-768:py-16 vw-1024:py-24'
   const addCandidateStyles = 'flex flex-col items-center w-full font-spaceGrotesk'
-  const containerStyles = addType === 'candidate' ? userRegisterStyles : addCandidateStyles;
+  let containerStyles = addType === 'candidate' ? userRegisterStyles : addCandidateStyles;
+  const loggedInContainerStyles = containerStyles += ' py-8';
   const midpointFlex = addType === 'candidate' ? 'w-full' : 'vw-900:flex justify-evenly';
   const midpointFlexLoggedIn = 'w-full flex flex-col vw-900:flex-row vw-900:px-12';
   const flexWidth = addType === 'candidate' ? 'w-full' : 'vw-900:w-1/3';
@@ -151,7 +152,7 @@ export default function RegistrationForm({ loggedIn }) {
 
   return (
     <form
-      className={containerStyles}
+      className={!loggedIn ? containerStyles : loggedInContainerStyles}
       onSubmit={handleSubmit}>
       { renderHeader(addType) }
       <div className={!loggedIn ? midpointFlex : midpointFlexLoggedIn}>
