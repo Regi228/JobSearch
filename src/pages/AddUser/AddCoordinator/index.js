@@ -10,7 +10,7 @@ export default function AddCoordinator() {
     success: false,
     errors: {},
   });
-  
+
   // Submit form data when submissionObject.loading is set to true
   useEffect(async () => {
     if ( submissionObject.loading ) {
@@ -83,69 +83,91 @@ export default function AddCoordinator() {
     }
   }
 
-  const inputStyles = 'w-80 vw-768:w-100 h-20 pl-4 mt-4 text-md vw-768:text-lg font-bold font-spaceGrotesk border-solid border-2 rounded-2xl ';
-  const validInputStyles = inputStyles + 'border-lightGrey ';
-  const invalidInputStyles = inputStyles + 'border-rose-500 ';
-  const buttonStyles = 'w-80 text-md vw-768:text-lg bg-royalBlue font-semibold text-white rounded-2xl px-4 py-4 font-spaceGrotesk';
-  const buttonString = 'Add Coordinator';
+  const inputStyles = 'h-20 pl-4 text-sm bg-neutral-100 font-roboto border-solid border rounded-2xl border-neutral-400 ';
+  let validInputStyles = inputStyles + 'border-lightGrey ';
+  let invalidInputStyles = inputStyles + 'border-rose-500 ';
+  const labelStyles = 'opacity-70 text-xs';
+  const addInputStyles = ' w-full';
+  const inputContainer = 'w-100 vw-900:w-6/12 vw-900:pr-8 flex flex-col mb-12';
+  const buttonStyles = 'w-100 text-md bg-royalBlue font-semibold text-white rounded-2xl px-6 py-8 font-spaceGrotesk';
+  const buttonString = 'Create Coordinator';
   return (
-    <form 
-      className='flex flex-col items-center w-full vw-1280:max-w-400 px-15 vw-1280:px-0 3vw-1280:ml-10'
-      onSubmit={handleSubmit}  
+    <form
+      className='flex flex-row flex-wrap items-center w-full vw-1280:max-w-400 vw-900:px-15 py-8 3vw-1280:ml-10'
+      onSubmit={handleSubmit}
     >
-      {/* First Name */}
-      <input
-        type='text'
-        className={ submissionObject.errors.firstname ? invalidInputStyles : validInputStyles }
-        name='firstname'
-        placeholder='First Name'
-        value={formObject.firstname}
-        onChange={handleInputChange}
-      />
-      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.firstname }</p>
-      {/* Last Name */}
-      <input
-        type='text'
-        className={ submissionObject.errors.lastname ? invalidInputStyles : validInputStyles }
-        name='lastname'
-        placeholder='Last Name'
-        value={formObject.lastname}
-        onChange={handleInputChange}
-      />
-      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.lastname }</p>
-      {/* Email */}
-      <input
-        type='text'
-        className={ submissionObject.errors.email ? invalidInputStyles : validInputStyles }
-        name='email'
-        placeholder='Email'
-        value={formObject.email}
-        onChange={handleInputChange}
-      />
-      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.email }</p>
-      {/* Password */}
-      <input
-        type='password'
-        className={ submissionObject.errors.password ? invalidInputStyles : validInputStyles }
-        name='password'
-        placeholder='Password'
-        value={formObject.password}
-        onChange={handleInputChange}
-      />
-      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.password }</p>
-      {/* Verify Password */}
-      <input
-        type='password'
-        className={ submissionObject.errors.verifyPassword ? invalidInputStyles : validInputStyles }
-        name='verifyPassword'
-        placeholder='Verify Password'
-        value={formObject.verifyPassword}
-        onChange={handleInputChange}
-      />
-      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.verifyPassword }</p>
+      <div className={inputContainer}>
+        {/* First Name */}
+        <label className={labelStyles}>First Name</label>
+        <input
+          type='text'
+          className={ submissionObject.errors.firstname ? invalidInputStyles : validInputStyles += addInputStyles }
+          name='firstname'
+          placeholder='First Name'
+          value={formObject.firstname}
+          onChange={handleInputChange}
+        />
+        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.firstname }</p>
+      </div>
+      <div className={inputContainer}>
+        {/* Last Name */}
+        <label className={labelStyles}>Last Name</label>
+        <input
+          type='text'
+          className={ submissionObject.errors.lastname ? invalidInputStyles : validInputStyles += addInputStyles }
+          name='lastname'
+          placeholder='Last Name'
+          value={formObject.lastname}
+          onChange={handleInputChange}
+        />
+        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.lastname }</p>
+      </div>
+      <div className={inputContainer}>
+        {/* Email */}
+        <label className={labelStyles}>Email</label>
+        <input
+          type='text'
+          className={ submissionObject.errors.email ? invalidInputStyles : validInputStyles }
+          name='email'
+          placeholder='Email'
+          value={formObject.email}
+          onChange={handleInputChange}
+        />
+        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.email }</p>
+      </div>
+      <div className={inputContainer}></div>
+      <div className={inputContainer}>
+        {/* Password */}
+        <label className={labelStyles}>Password</label>
+        <input
+          type='password'
+          className={ submissionObject.errors.password ? invalidInputStyles : validInputStyles }
+          name='password'
+          placeholder='Password'
+          value={formObject.password}
+          onChange={handleInputChange}
+        />
+        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.password }</p>
+      </div>
+      <div className={inputContainer}>
+        {/* Verify Password */}
+        <label className={labelStyles}>Verify Password</label>
+        <input
+          type='password'
+          className={ submissionObject.errors.verifyPassword ? invalidInputStyles : validInputStyles }
+          name='verifyPassword'
+          placeholder='Verify Password'
+          value={formObject.verifyPassword}
+          onChange={handleInputChange}
+        />
+        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.verifyPassword }</p>
+      </div>
       {/* Add Button / Loading Spinner */}
       <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk mt-12'>{ submissionObject.errors.submit }</p>
-      { renderButtonOrLoading( submissionObject, buttonString, buttonStyles ) }
+      <div className='flex flex-col vw-900:flex-row vw-900:mt-8'>
+        { renderButtonOrLoading( submissionObject, buttonString, buttonStyles ) }
+        <button className='w-50 text-md text-royalBlue border border-royalBlue rounded-2xl px-2 py-8 mt-8 vw-900:mt-0 mx-auto vw-900:ml-12'>Cancel</button>
+      </div>
     </form>
   )
 }
