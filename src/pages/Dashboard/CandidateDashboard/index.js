@@ -26,7 +26,7 @@ export default function CandidateDashboard() {
   const filtersArr = buildSearchFilters(filterObject);
 
   const { jobs, total: totalJobs, isLoading: isLoadingJobs} = useGetJobs({ filtersArr, count: ITEMS_PER_PAGE, page, enabled: activeTab === 'jobs' });
-  const { companies, total: totalCompanies, isLoadingCompanies} = useGetCompanies({ filtersArr, count: ITEMS_PER_PAGE, page, enabled: activeTab === 'companies' });
+  const { companies, total: totalCompanies, isLoadingCompanies} = useGetCompanies({ filterKey: 'name', filterValue: filterObject.title, count: ITEMS_PER_PAGE, page, enabled: activeTab === 'companies' });
 
   /* EVENT HANDLERS */
   function handleSearchChange( searchTerm ) {
@@ -66,7 +66,7 @@ export default function CandidateDashboard() {
     if ( isJobsTab ) {
       prefetchJobs({ filtersArr, count: ITEMS_PER_PAGE, page });
     } else {
-      prefetchCompanies({ filtersArr, count: ITEMS_PER_PAGE, page });
+      prefetchCompanies({ filterKey: 'name', filterValue: filterObject.title, count: ITEMS_PER_PAGE, page });
     }
   }
 
