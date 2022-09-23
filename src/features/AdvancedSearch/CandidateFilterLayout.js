@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { renderDropdownFilters, renderCheckboxFilters, renderSearchBarRow } from '../Filters';
+import { renderDropdownFilters, renderCheckboxFilters } from '../Filters';
+import FilterSearch from '../../components/FilterSearch';
 
 const dropdownFilters = [
   'Category',
@@ -38,9 +39,30 @@ export default function CandidateFilterLayout(props) {
         { renderDropdownFilters(defaultFilterObject, dropdownFilterObject, handleFilterChange) }
       </div>
       <div className='flex flex-wrap gap-xxl-4'>
-        { renderCheckboxFilters(defaultFilterObject, dropdownFilterObject, handleFilterChange) }
+        { renderCheckboxFilters(defaultFilterObject, checkboxFilterObject, handleFilterChange) }
       </div>
-      { renderSearchBarRow('Search Candidates', searchTerm, setSearchTerm, handleSearchClick, clearFilters) }
+      <div className='flex justify-between items-center gap-[65px]'>
+        <FilterSearch
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
+          handleSearchClick={handleSearchClick}
+          placeholder='Search Candidates'
+          width='w-1/2'
+        />
+        <button
+          className='text-royalBlue text-sm whitespace-nowrap'
+          onClick={clearFilters}
+        >
+          Clear All
+        </button>
+        {
+          renderDropdownFilters(
+            defaultFilterObject,
+            { 'Status': filterObject['Status'] },
+            handleFilterChange
+          )
+        }
+      </div>
     </div>
   );
 }

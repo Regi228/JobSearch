@@ -84,6 +84,14 @@ export const candidateFilterObject = {
   'Degree': [
     'Any',
     ...educationChoices
+  ],
+  'Status': [
+    'Any',
+    'Active',
+    'New Lead',
+    'Warm Lead',
+    'Passive',
+    'Hired',
   ]
 };
 
