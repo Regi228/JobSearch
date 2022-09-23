@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Filters from '../../../features/Filters';
 import ResultContainer from '../../../features/ResultContainer';
 import AssistanceCard from './AssistanceCard';
@@ -9,27 +9,20 @@ import {
   defaultCandidateFilterState as defaultFilterState,
   buildSearchFilters
 } from '../../../utils/filterObjects';
-import { getCandidates } from '../../../services/API';
+import { useGetCandidates, prefetchCandidates } from '../../../hooks/queries/useGetCandidates';
+import { usePaginatedControls } from '../../../hooks/usePaginatedControls'; 
 import useLocationChange, { clearPersistedState } from '../../../hooks/useLocationChange';
+
+const ITEMS_PER_PAGE = 5;
 
 export default function CompanyDashboard() {
   useLocationChange(() => clearPersistedState('activeTab')); // Clear activeTab when route changes
-  const [dataObj, setDataObj] = useState({
-    candidates: [],
-    loading: true,
-  });
   const [filterObject, setFilterObject] = useState(defaultFilterState);
+  const [page, setPage] = useState(1);
 
-  useEffect(async () => {
-    if ( dataObj.loading ) {
-      const searchFilters = buildSearchFilters(filterObject);
-      const candidatesFromAPI = await getCandidates(searchFilters);
-      setDataObj({
-        candidates: candidatesFromAPI || [],
-        loading: false,
-      })
-    }
-  }, [dataObj.loading]);
+  const filtersArr = buildSearchFilters(filterObject);
+
+  const { candidates, total, isLoading } = useGetCandidates({ filtersArr, count: ITEMS_PER_PAGE, page });
 
   async function handleFilterChange(filterType, choice) {
     filterType = filterType.replace(' ', '');
@@ -38,7 +31,7 @@ export default function CompanyDashboard() {
       ...filterObject,
       [filterType]: choice
     });
-    setDataObj({ ...dataObj, loading: true });
+    setPage(1);
   }
 
   function handleSearchChange(searchTerm) {
@@ -48,10 +41,11 @@ export default function CompanyDashboard() {
     });
   }
 
-  function handleSearchClick() {
-    setDataObj({ ...dataObj, loading: true });
+  const prefetchFunc = (page) => {
+    prefetchCandidates({ filtersArr, count: ITEMS_PER_PAGE, page });
   }
 
+  const { PaginatedControls } = usePaginatedControls({ total, page, setPage, itemsPerPage: ITEMS_PER_PAGE, isLoading, prefetchFunc });
 
   const containerStyles = 'flex flex-col items-center w-full max-w-400 relative';
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-royalBlue ';
@@ -77,17 +71,17 @@ export default function CompanyDashboard() {
             defaultFilterObject={candidateFilterObject}
             searchTerm={filterObject.title}
             setSearchTerm={handleSearchChange}
-            handleSearchClick={handleSearchClick}
           />
         </div>
         {/* Search Results */}
         <div className={containerStyles}>
           <ResultContainer
-            key={dataObj.candidates} // Needed to trigger re-render when filteredCandidates changes
-            results={ dataObj.candidates }
+            key={candidates}
+            results={candidates}
             type='candidate'
-            loading={dataObj.loading}
+            loading={isLoading}
           />
+          <PaginatedControls />
         </div>
       </div>
     </>
