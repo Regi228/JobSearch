@@ -12,7 +12,7 @@ import ScrollToTop from './hooks/scrollToTop';
 import App from './App';
 import './index.css';
 
-const queryClient = new QueryClient();
+export const queryClient = new QueryClient();
 
 ReactDOM.render(
   <QueryClientProvider client={queryClient}>

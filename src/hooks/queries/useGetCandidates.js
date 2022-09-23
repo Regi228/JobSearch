@@ -1,0 +1,21 @@
+import { useQuery } from '@tanstack/react-query';
+import { queryClient } from '../..';
+import { getCandidatesFull } from '../../services/API';
+
+export const prefetchCandidates = async ({filtersArr, count, page}) => {
+  await queryClient.prefetchQuery(getCandidatesKey({filtersArr, count, page}), () => getCandidatesFull(filtersArr, count, page));
+}
+
+export const useGetCandidates = ({ count, page, filtersArr, enabled = true }) => {
+  const { data, error, isLoading } = useQuery(
+    getCandidatesKey({filtersArr, count, page}),
+    () => getCandidatesFull(filtersArr, count, page),
+    { enabled }
+  );
+
+  return { candidates: data?.candidates, total: data?.total || 0, error, isLoading };
+}
+
+const getCandidatesKey = ({filtersArr, count, page}) => {
+  return ['candidates', {filtersArr, count, page}];
+}
