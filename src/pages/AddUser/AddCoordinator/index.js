@@ -88,12 +88,12 @@ export default function AddCoordinator() {
   let invalidInputStyles = inputStyles + 'border-rose-500 ';
   const labelStyles = 'opacity-70 text-xs';
   const addInputStyles = ' w-full';
-  const inputContainer = 'w-100 vw-900:w-6/12 vw-900:pr-8 flex flex-col mb-12';
+  const inputContainer = 'w-full vw-900:w-6/12 vw-900:pr-8 flex flex-col mb-12';
   const buttonStyles = 'w-100 text-md bg-royalBlue font-semibold text-white rounded-2xl px-6 py-8 font-spaceGrotesk';
   const buttonString = 'Create Coordinator';
   return (
     <form
-      className='flex flex-row flex-wrap items-center w-full vw-1280:max-w-400 vw-900:px-15 py-8 3vw-1280:ml-10'
+      className='flex flex-row flex-wrap items-center w-full vw-900:px-15 py-8 3vw-1280:ml-10'
       onSubmit={handleSubmit}
     >
       <div className={inputContainer}>
@@ -135,7 +135,7 @@ export default function AddCoordinator() {
         />
         <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.email }</p>
       </div>
-      <div className={inputContainer}></div>
+      <div className={inputContainer + ' hidden vw-900:flex'}></div>
       <div className={inputContainer}>
         {/* Password */}
         <label className={labelStyles}>Password</label>
@@ -164,7 +164,7 @@ export default function AddCoordinator() {
       </div>
       {/* Add Button / Loading Spinner */}
       <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk mt-12'>{ submissionObject.errors.submit }</p>
-      <div className='flex flex-col vw-900:flex-row vw-900:mt-8'>
+      <div className='flex flex-col mx-auto vw-900:mx-0 vw-900:flex-row vw-900:mt-8'>
         { renderButtonOrLoading( submissionObject, buttonString, buttonStyles ) }
         <button className='w-50 text-md text-royalBlue border border-royalBlue rounded-2xl px-2 py-8 mt-8 vw-900:mt-0 mx-auto vw-900:ml-12'>Cancel</button>
       </div>
