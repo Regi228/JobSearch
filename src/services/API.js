@@ -5,7 +5,7 @@ import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
 
 const API = axios.create({
-  baseURL: 'https://intulsadev.com:5000'
+  baseURL: 'http://localhost:5001',
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -150,12 +150,12 @@ export async function getJobs(filtersArr, count, operator, page) {
 }
 
 export async function getJobsFull(filtersArr, count, operator, page) {
-  const validFilters = filtersArr.filter(filter => {
-    return !!filter.value;
-  })
+  const formattedFilters = formatFilters(filtersArr, {
+    'expertise' : 'type'
+  });
 
   const { data } = await API.post(ROUTES.APIjobs, {
-    'filters': validFilters,
+    'filters': formattedFilters,
     'count': count || 5,
     'page': page || null,
     'operator': operator || 'AND'
@@ -349,6 +349,21 @@ function formatCandidateFilters(filtersArr) {
     key: 'status',
     value: 'Active'
   });
+  return formattedFilters;
+}
+
+function formatFilters(filters, translatedKeys = {}) {
+  const formattedFilters = {...filters}
+
+  Object.keys(formattedFilters).forEach(key => {
+    if (formattedFilters[key] == null || formattedFilters[key] === '') {
+      delete formattedFilters[key];
+    }else if(translatedKeys[key]){
+      formattedFilters[translatedKeys[key]] = formattedFilters[key];
+      delete formattedFilters[key];
+    }
+  });
+
   return formattedFilters;
 }
 

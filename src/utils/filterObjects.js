@@ -128,6 +128,25 @@ export function buildSearchFilters(filterObject) {
   return searchFilters
 }
 
+export function buildSearchFiltersObj(filterObject) {
+  const anyValues = ['Any', 'Any Expertise', 'Any Work Setting'];
+  const searchFilters = {};
+  Object.keys(filterObject).forEach(key => {
+    if ( !anyValues.includes(filterObject[key]) ) {
+      let filterKey = key.toLowerCase();
+      if ( key === 'remote' ) {
+        filterKey = 'onSite';
+      }
+      if ( key === 'expertise' ) {
+        filterObject[key] = findCategoryIdByValue(filterObject[key]);
+      }
+      searchFilters[filterKey] = filterObject[key];
+    }
+  });
+  return searchFilters
+}
+
+
 function findCategoryIdByValue(value) {
   if ( typeof value === 'number' ) { // If value is a number, it's an ID already
     return value;
