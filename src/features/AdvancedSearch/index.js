@@ -139,6 +139,11 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
           filterProps={filterProps}
         />
       </div>
+      <ResultsHeader
+        total={totalResults}
+        type={activeTab}
+        loading={isLoading}
+      />
       <ResultContainer 
         key={activeResults}
         results={activeResults}
@@ -170,4 +175,19 @@ function FilterLayout({ activeTab, filterProps }) {
 FilterLayout.propTypes = {
   activeTab: PropTypes.string.isRequired,
   filterProps: PropTypes.object.isRequired
+}
+
+function ResultsHeader({ total, type, loading }) {
+  if ( loading ) {
+    return null;
+  }
+  return (
+    <h4 className='mt-22 text-h4 text-charcoal font-semibold font-spaceGrotesk'>{`Search ${total} ${type}`}</h4>
+  );
+}
+
+ResultsHeader.propTypes = {
+  total: PropTypes.number.isRequired,
+  type: PropTypes.string.isRequired,
+  loading: PropTypes.bool.isRequired
 }
