@@ -3,7 +3,10 @@ import PropTypes from 'prop-types';
 import ResultContainer from '../../features/ResultContainer';
 import TabContainer from '../../components/TabContainer';
 import CandidateFilterLayout from './CandidateFilterLayout';
-import { getCompanies, getJobs, getCandidates } from '../../services/API';
+import { useGetJobs, prefetchJobs } from '../../hooks/queries/useGetJobs';
+import { useGetCompanies, prefetchCompanies } from '../../hooks/queries/useGetCompanies';
+import { useGetCandidates, prefetchCandidates } from '../../hooks/queries/useGetCandidates';
+import { usePaginatedControls } from '../../hooks/usePaginatedControls'; 
 import {
   candidateFilterObject,
   jobFilterObject,
@@ -13,6 +16,7 @@ import {
 } from '../../utils/filterObjects';
 import createPersistedState from 'use-persisted-state';
 const useActiveTabState = createPersistedState('activeTab');
+const ITEMS_PER_PAGE = 5;
 
 const availableTabChoicesByUserType = {
   coordinator: ['candidates', 'jobs', 'companies'],
@@ -21,22 +25,14 @@ const availableTabChoicesByUserType = {
 }
 
 export default function AdvancedSearch({ userType, isTabsDisabled }) {
-  /* STATE */
-  // ActiveTabState is used to persist the active tab when revisiting the page
   const [activeTab, setActiveTab] = useActiveTabState( userType === 'candidate' ? 'jobs' : 'candidates' );
-  const [dataObj, setDataObj] = useState({ // TODO: Enhancement: Memoize this state
-    jobs: [],
-    companies: [],
-    candidates: [],
-    loading: true
-  });
   const initialFilterState = activeTab === 'jobs' ? defaultJobFilterState : {...defaultCandidateFilterState, title: ''};
   const [filterObject, setFilterObject] = useState(initialFilterState);
+  const [page, setPage] = useState(1);
 
   /* FILTER RESULTS BY SEARCH TERM ON TAB OR SEARCH TERM CHANGE */
-  useEffect(async () => {
-    // Set dataObj based on activeTab
-    if ( activeTab === 'candidates' ) {
+  const getFiltersByTab = (tab) => {
+    if ( tab === 'candidates' ) {
       const modifiedFilterObject = {
         ...filterObject,
         firstname: filterObject.title
@@ -44,37 +40,25 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
       delete modifiedFilterObject.title;
       
       const searchFilters = buildSearchFilters(modifiedFilterObject);
-      const candidatesFromAPI = await getCandidates(searchFilters);
+      return { filtersArr: searchFilters };
 
-      setDataObj({
-        ...dataObj,
-        candidates: candidatesFromAPI || [],
-        loading: false
-      });
-
-    } else if ( activeTab === 'jobs' ) {
+    } else if ( tab === 'jobs' ) {
       const searchFilters = buildSearchFilters(filterObject);
-      const jobsFromAPI = await getJobs(searchFilters);
-      setDataObj({
-        ...dataObj,
-        jobs: jobsFromAPI || [],
-        loading: false
-      })
-
+      return { filtersArr: searchFilters };
     } else {
-      const companiesFromAPI = await getCompanies(filterObject.title);
-      setDataObj({
-        ...dataObj,
-        companies: companiesFromAPI || [],
-        loading: false
-      })
+      return { filterKey: 'name', filterValue: filterObject.title }
     }
-  }, [dataObj.loading, activeTab]);
+  };
+
+
+  const { jobs, total: totalJobs, isLoading: isLoadingJobs} = useGetJobs({ ...getFiltersByTab('jobs'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'jobs' });
+  const { companies, total: totalCompanies, isLoadingCompanies} = useGetCompanies({ ...getFiltersByTab('companies'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'companies' });
+  const { candidates, total: totalCandidates, isLoadingCandidates} = useGetCandidates({ ...getFiltersByTab('candidates'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'candidates' });
   
   /* CLEAR SEARCH TERM ON TAB SWITCH */
   useEffect(() => {
     setFilterObject({...filterObject, title: ''});
-    setDataObj({...dataObj, loading: true});
+    setPage(1);
   }, [activeTab]);
 
   function handleFilterChange(filterType, choice) {
@@ -82,15 +66,14 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
       ...filterObject,
       [filterType]: choice
     });
-    setDataObj({ ...dataObj, loading: true });
+    setPage(1);
   }
 
   function handleSearchChange(searchTerm) {
     setFilterObject({...filterObject, title: searchTerm});
   }
-
   function handleSearchClick() {
-    setDataObj({ ...dataObj, loading: true });
+    setPage(1);
   }
 
   function handleTabChange(tabChoice) {
@@ -100,6 +83,7 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
       setFilterObject(defaultCandidateFilterState);
     }
     setActiveTab(tabChoice);
+    setPage(1);
   }
 
   function clearFilters() {
@@ -107,10 +91,27 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
   }
   
   let filterTemplate = {};
+  let activeResults;
+  let totalResults;
+  let isLoading;
+  let prefetchFunc;
   if ( activeTab === 'jobs' ) {
     filterTemplate = jobFilterObject;
+    activeResults = jobs;
+    totalResults = totalJobs;
+    isLoading = isLoadingJobs;
+    prefetchFunc = (page) => prefetchJobs({ ...getFiltersByTab('jobs'), count: ITEMS_PER_PAGE, page });
   } else if ( activeTab === 'candidates' ) {
     filterTemplate = candidateFilterObject;
+    activeResults = candidates;
+    totalResults = totalCandidates;
+    isLoading = isLoadingCandidates;
+    prefetchFunc = (page) => prefetchCandidates({ ...getFiltersByTab('candidates'), count: ITEMS_PER_PAGE, page });
+  }else{
+    activeResults = companies;
+    totalResults = totalCompanies;
+    isLoading = isLoadingCompanies;
+    prefetchFunc = (page) => prefetchCompanies({ ...getFiltersByTab('companies'), count: ITEMS_PER_PAGE, page });
   }
 
   const filterProps = {
@@ -122,6 +123,8 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
     handleSearchClick: handleSearchClick,
     clearFilters: clearFilters
   };
+  const { PaginatedControls } = usePaginatedControls({ page, setPage, total: totalResults, itemsPerPage: ITEMS_PER_PAGE, prefetchFunc });
+
   return (
     <div className='w-full pt-14'>
       <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28 px-xxl-4 pb-xxl'>
@@ -137,10 +140,11 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
         />
       </div>
       <ResultContainer 
-        key={dataObj}
-        results={dataObj[activeTab]}
+        key={activeResults}
+        results={activeResults}
         type={activeTab}
-        loading={dataObj.loading} />
+        loading={isLoading} />
+      <PaginatedControls />
     </div>
   )
 }
