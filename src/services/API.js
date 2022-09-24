@@ -145,12 +145,12 @@ export async function getSavedCompanies(id) {
  *  ...
  * ] 
  */
-export async function getJobs(filtersArr, count, operator, page) {
-  return (await getJobsFull(filtersArr, count, operator, page)).jobs;
+export async function getJobs(filters, count, operator, page) {
+  return (await getJobsFull(filters, count, operator, page)).jobs;
 }
 
-export async function getJobsFull(filtersArr, count, operator, page) {
-  const formattedFilters = formatFilters(filtersArr, {
+export async function getJobsFull(filters, count, operator, page) {
+  const formattedFilters = formatFilters(filters, {
     'expertise' : 'type'
   });
 
