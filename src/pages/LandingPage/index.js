@@ -1,25 +1,15 @@
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ExploreSearch from '../../components/ExploreSearch';
 import ExpertiseLinks from '../../components/ExpertiseLinks';
 import * as ROUTES from '../../routes';
-import { getLandingPageStats } from '../../services/API';
 import { MdLocationOn } from 'react-icons/md';
+import { useGetLandingPageStats } from '../../hooks/queries/useGetLandingPageStats';
 
 // Styles
 const heroStyles = 'relative flex flex-col items-center h-100 vw-480:h-110 vw-768:h-120 vw-1024:h-180 vw-1280:h-280 relative -mt-18 z-10 bg-cover bg-center bg-explore-tulsa ';
 
 export default function LandingPage() {
-  const [statsObject, setStatsObject] = useState({
-    totalJobsCount: 0,
-    totalCompaniesCount: 0,
-    loading: true,
-  });
-
-  useEffect(async () => {
-    const response = await getLandingPageStats();
-    setStatsObject({ ...response });
-  }, []);
+  const { totalCompaniesCount, totalJobsCount, isLoading } = useGetLandingPageStats({});
 
   return (
     <main className='bg-white'>
@@ -50,9 +40,9 @@ export default function LandingPage() {
         </div>
         {/* Explore Search Form */}
         <ExploreSearch 
-          totalJobs={statsObject.totalJobsCount}
-          totalCompanies={statsObject.totalCompaniesCount}
-          loading={statsObject.loading}
+          totalJobs={totalJobsCount}
+          totalCompanies={totalCompaniesCount}
+          loading={isLoading}
         />
       </section>
       {/* Browse Opportunities by Expertise */}
