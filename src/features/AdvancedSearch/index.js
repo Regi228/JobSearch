@@ -94,6 +94,7 @@ export default function AdvancedSearch({ disabledTabs }) {
 
   function handleSearchChange(searchTerm) {
     setFilterObject({...filterObject, title: searchTerm});
+    setPage(1);
   }
   function handleSearchClick() {
     setPage(1);
@@ -111,32 +112,35 @@ export default function AdvancedSearch({ disabledTabs }) {
 
   function clearFilters() {
     setFilterObject(initialFilterState);
-  }
-  
-  let filterTemplate = {};
-  let activeResults;
-  let totalResults;
-  let isLoading;
-  let prefetchFunc;
-  if ( activeTab === 'jobs' ) {
-    filterTemplate = jobFilterObject;
-    activeResults = jobs;
-    totalResults = totalJobs;
-    isLoading = isLoadingJobs;
-    prefetchFunc = (page) => prefetchJobs({ ...getFiltersByTab('jobs'), count: ITEMS_PER_PAGE, page });
-  } else if ( activeTab === 'candidates' ) {
-    filterTemplate = candidateFilterObject;
-    activeResults = candidates;
-    totalResults = totalCandidates;
-    isLoading = isLoadingCandidates;
-    prefetchFunc = (page) => prefetchCandidates({ ...getFiltersByTab('candidates'), count: ITEMS_PER_PAGE, page });
-  }else{
-    activeResults = companies;
-    totalResults = totalCompanies;
-    isLoading = isLoadingCompanies;
-    prefetchFunc = (page) => prefetchCompanies({ ...getFiltersByTab('companies'), count: ITEMS_PER_PAGE, page });
+    setPage(1);
   }
 
+  const propsByTab = {
+    jobs: {
+      filterTemplate: jobFilterObject,
+      activeResults: jobs,
+      totalResults: totalJobs,
+      isLoading: isLoadingJobs,
+      prefetchFunc: (page) => prefetchJobs({ ...getFiltersByTab('jobs'), count: ITEMS_PER_PAGE, page })
+    },
+    candidates: {
+      filterTemplate: candidateFilterObject,
+      activeResults: candidates,
+      totalResults: totalCandidates,
+      isLoading: isLoadingCandidates,
+      prefetchFunc: (page) => prefetchCandidates({ ...getFiltersByTab('candidates'), count: ITEMS_PER_PAGE, page })
+    },
+    companies: {
+      filterTemplate: {},
+      activeResults: companies,
+      totalResults: totalCompanies,
+      isLoading: isLoadingCompanies,
+      prefetchFunc: (page) => prefetchCompanies({ ...getFiltersByTab('companies'), count: ITEMS_PER_PAGE, page })
+    }
+  }
+
+  const { filterTemplate, activeResults, totalResults, isLoading, prefetchFunc } = propsByTab[activeTab];
+  
   const filterProps = {
     handleFilterChange: handleFilterChange,
     defaultFilterObject: filterTemplate,
