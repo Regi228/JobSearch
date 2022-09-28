@@ -36,6 +36,11 @@ export const jobFilterObject = {
   ]
 };
 
+export const ACTIVE_STATUSES = [
+  'Active',
+  'Open'
+]
+
 // Create default filter state based on filterObject
 const convertedJobFilters = {};
 Object.keys(jobFilterObject).forEach(key => {
@@ -44,7 +49,7 @@ Object.keys(jobFilterObject).forEach(key => {
 
 export const defaultJobFilterState = {
   title: '',
-  status: 'Active',
+  status: ACTIVE_STATUSES,
   ...convertedJobFilters
 };
 

@@ -3,9 +3,10 @@ import AuthService from './auth';
 import fixStringNulls from '../utils/fixStringNulls';
 import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
+import { ACTIVE_STATUSES } from '../utils/filterObjects';
 
 const API = axios.create({
-  baseURL: 'http://localhost:5001',
+  baseURL: 'https://intulsadev.com:5000',
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -150,7 +151,7 @@ export async function getJobs(filters, count, operator, page) {
 }
 
 export async function getJobsFull(filters, count, operator, page) {
-  const formattedFilters = formatFilters(filters, {
+  const formattedFilters = formatFilters(filtersArrToObj(filters), {
     'expertise' : 'type'
   });
 
@@ -290,6 +291,7 @@ function formatCandidateFilters(filtersArr) {
   const truthyFilters = filtersArr.filter(filter => {
     return !!filter.value;
   });
+  
   // Format filters
   const formattedFilters = truthyFilters.map(filter => {
     switch ( filter.key ) {
@@ -340,16 +342,33 @@ function formatCandidateFilters(filtersArr) {
           value: filter.value
         }
       }
+      case 'employment type': {
+        return {
+          key: 'employeeType',
+          value: filter.value
+        }
+      }
       default:
         return filter;
     }
   });
-  // Add status filter before sending request
-  formattedFilters.push({
-    key: 'status',
-    value: 'Active'
-  });
+
+  // Add status filter before sending request if not already present
+  if( !formattedFilters.some(filter => filter.key === 'status') ) {
+    formattedFilters.push({
+      key: 'status',
+      value: ACTIVE_STATUSES
+    });
+  }
   return formattedFilters;
+}
+
+function filtersArrToObj(filtersArr) {
+  const filtersObj = {};
+  filtersArr.forEach(filter => {
+    filtersObj[filter.key] = filter.value;
+  });
+  return filtersObj;
 }
 
 function formatFilters(filters, translatedKeys = {}) {
