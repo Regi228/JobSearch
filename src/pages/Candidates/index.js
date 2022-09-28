@@ -17,7 +17,7 @@ export default function Candidates() {
         headerText='Candidates List'
         icon={headerIcon}
       />
-      <AdvancedSearch isTabsDisabled={true} />
+      <AdvancedSearch disabledTabs />
     </section>
   )
 }

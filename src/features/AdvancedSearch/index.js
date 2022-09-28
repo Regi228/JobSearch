@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import ResultContainer from '../../features/ResultContainer';
 import TabContainer from '../../components/TabContainer';
 import CandidateFilterLayout from './CandidateFilterLayout';
+import CompanyFilterLayout from './CompanyFilterLayout';
 import { useGetJobs, prefetchJobs } from '../../hooks/queries/useGetJobs';
 import { useGetCompanies, prefetchCompanies } from '../../hooks/queries/useGetCompanies';
 import { useGetCandidates, prefetchCandidates } from '../../hooks/queries/useGetCandidates';
@@ -27,7 +28,7 @@ const availableTabChoicesByUserType = {
   guest: ['jobs', 'companies'],
 }
 
-export default function AdvancedSearch({ isTabsDisabled }) {
+export default function AdvancedSearch({ disabledTabs }) {
   const userType = AuthService.getUserRole();
   const [activeTab, setActiveTab] = useActiveTabState( userType === 'candidate' ? 'jobs' : 'candidates' );
   const initialFilterState = activeTab === 'jobs' ? defaultJobFilterState : {...defaultCandidateFilterState, title: ''};
@@ -136,7 +137,7 @@ export default function AdvancedSearch({ isTabsDisabled }) {
           tabChoices={ availableTabChoicesByUserType[userType] }
           activeTab={activeTab}
           setActiveTab={handleTabChange}
-          isLocked={!!isTabsDisabled}
+          isLocked={!!disabledTabs}
         />
         <FilterLayout
           activeTab={activeTab}
@@ -159,7 +160,7 @@ export default function AdvancedSearch({ isTabsDisabled }) {
 }
 
 AdvancedSearch.propTypes = {
-  isTabsDisabled: PropTypes.bool
+  disabledTabs: PropTypes.bool
 }
 
 function FilterLayout({ activeTab, filterProps }) {
@@ -168,8 +169,8 @@ function FilterLayout({ activeTab, filterProps }) {
       return <CandidateFilterLayout {...filterProps} />
     // case 'jobs':
     //   return <JobFilterLayout {...filterProps} />
-    // case 'companies':
-    //   return <CompanyFilterLayout {...filterProps} />
+    case 'companies':
+      return <CompanyFilterLayout {...filterProps} />
     default:
       return null;
   }
