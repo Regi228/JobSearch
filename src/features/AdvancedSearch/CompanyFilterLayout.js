@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import FilterSearch from '../../components/FilterSearch';
 
-export default function CandidateFilterLayout(props) {
+export default function CompanyFilterLayout(props) {
   const {
     searchTerm,
     setSearchTerm,
@@ -30,7 +30,7 @@ export default function CandidateFilterLayout(props) {
   );
 }
 
-CandidateFilterLayout.propTypes = {
+CompanyFilterLayout.propTypes = {
   searchTerm: PropTypes.string,
   setSearchTerm: PropTypes.func,
   handleSearchClick: PropTypes.func,
