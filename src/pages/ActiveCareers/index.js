@@ -1,59 +1,57 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState } from 'react';
 import PageHeader from '../../components/PageHeader';
+import { useLocation } from 'react-router-dom';
 import SearchBar from '../../components/SearchBar';
 import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
-import { CareerContext } from '../../services/CareerContext';
-
-const filterObject = {
-  'Job Status': [
-    'Any',
-    'Open',
-    'Closed'
-  ],
-  'Filter 1': [
-    'Any',
-    'Option 1',
-    'Option 2'
-  ],
-  'Filter 2': [
-    'Any',
-    'Option 1',
-    'Option 2'
-  ],
-  'Filter 3': [
-    'Any',
-    'Option 1',
-    'Option 2'
-  ],
-}
+import { prefetchJobs, useGetJobs } from '../../hooks/queries/useGetJobs';
+import { usePaginatedControls } from '../../hooks/usePaginatedControls';
+import { 
+  jobFilterObject,
+  defaultJobFilterState,
+  buildSearchFilters
+} from '../../utils/filterObjects';
 
 const PLACE_HOLDER = 'Search Active Careers...';
 const RESULT_CONTAINER_TYPE = 'job';
+const ITEMS_PER_PAGE = 5;
 
 export default function ActiveCareers() {
-  const [filteredCareers, setfilteredCareers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const { careers } = useContext(CareerContext);
+  // Get location state and add any existing filters to the initial filter state
+  const { state } = useLocation();
+  const initialState = (state && Object.keys(state).length > 0) ? { ...defaultJobFilterState, ...state} : defaultJobFilterState;
+  const [page, setPage] = useState(1);
+  const [filterObject, setFilterObject] = useState(initialState);
 
-  useEffect(() => {
-    console.log('API call to get company\'s active careers'); // TODO: API: get active careers
-    const careersByCompany = careers.filter(career => career.company === 'Kum N Go');
-    setfilteredCareers(careersByCompany);
-    setLoading(false);
-  }, []);
-
-  function handleSearchChange(searchTerm) {
-    console.log(searchTerm)
+  /* EVENT HANDLERS */
+  function handleSearchChange( searchTerm ) {
+    setFilterObject({
+      ...filterObject,
+      title: searchTerm
+    })
+    setPage(1);
   }
 
-  function handleFilterChange() {
-    console.log('BARK'); // TODO: API: filter by correct properties
+  const filtersArr = buildSearchFilters(filterObject)
+
+  const { jobs, total, isLoading }= useGetJobs({ filtersArr, count: ITEMS_PER_PAGE, page});
+
+  const prefetchFunc = (page) => {
+    prefetchJobs({ filtersArr, count: ITEMS_PER_PAGE, page })
   }
 
-  if (loading) {
-    return <div>Loading...</div>
+  const { PaginatedControls } = usePaginatedControls({ total, page, setPage, itemsPerPage: ITEMS_PER_PAGE, isLoading, prefetchFunc });
+
+  function handleFilterChange(filterType, choice) {
+    filterType = filterType.replace(' ', '');
+    filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
+    setFilterObject({
+      ...filterObject,
+      [filterType]: choice
+    });
+    setPage(1);
   }
+
   return (
     <section>
       <PageHeader headerText='Active Careers' />
@@ -65,11 +63,14 @@ export default function ActiveCareers() {
       </div>
       <Filters
         handleFilterChange={handleFilterChange}
-        defaultFilterObject={filterObject} />
+        filterObject={filterObject}
+        defaultFilterObject={jobFilterObject} />
       <ResultContainer
-        results={filteredCareers}
+        results={jobs}
+        loading={isLoading}
         type={ RESULT_CONTAINER_TYPE }
       />
+      <PaginatedControls />
     </section>
   )
 }
