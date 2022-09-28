@@ -10,7 +10,7 @@ export const useGetJobs = ({ count, page, filters, operator, enabled = true }) =
   const { data, error, isLoading } = useQuery(
     getJobsKey({filters, count, operator, page}),
     () => getJobsFull(filters, count, operator, page),
-    { enabled }``
+    { enabled }
   );
 
   return { jobs: data?.jobs, total: data?.total || 0, error, isLoading };
