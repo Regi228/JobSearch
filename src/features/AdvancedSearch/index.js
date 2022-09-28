@@ -15,16 +15,20 @@ import {
   buildSearchFilters
 } from '../../utils/filterObjects';
 import createPersistedState from 'use-persisted-state';
+import AuthService from '../../services/auth';
+
 const useActiveTabState = createPersistedState('activeTab');
 const ITEMS_PER_PAGE = 5;
 
 const availableTabChoicesByUserType = {
   coordinator: ['candidates', 'jobs', 'companies'],
+  company: ['candidates', 'jobs'],
   candidate: ['jobs', 'companies'],
-  company: ['candidates', 'jobs']
+  guest: ['jobs', 'companies'],
 }
 
-export default function AdvancedSearch({ userType, isTabsDisabled }) {
+export default function AdvancedSearch({ isTabsDisabled }) {
+  const userType = AuthService.getUserRole();
   const [activeTab, setActiveTab] = useActiveTabState( userType === 'candidate' ? 'jobs' : 'candidates' );
   const initialFilterState = activeTab === 'jobs' ? defaultJobFilterState : {...defaultCandidateFilterState, title: ''};
   const [filterObject, setFilterObject] = useState(initialFilterState);
@@ -155,7 +159,6 @@ export default function AdvancedSearch({ userType, isTabsDisabled }) {
 }
 
 AdvancedSearch.propTypes = {
-  userType: PropTypes.string.isRequired,
   isTabsDisabled: PropTypes.bool
 }
 
