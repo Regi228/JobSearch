@@ -12,14 +12,15 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
     }
   }
   
-  let inputStyles = 'h-full border-midGrey border-solid border-y-2 border-l-2 rounded-l-2xl pl-5 vw-768:pl-10 text-midGrey text-md tracking-wide ';
+  let containerStyles = 'flex items-center rounded-2xl h-[56px] ';
+  let inputStyles = 'h-full w-full border-midGrey border-solid border-y-2 border-l-2 rounded-l-2xl pl-5 vw-768:pl-10 text-midGrey text-md tracking-wide ';
   if (width) {
-    inputStyles += width;
+    containerStyles += width;
   }
   const placeholderString = placeholder || 'Keywords';
   return (
     <div 
-      className='flex items-center rounded-2xl h-26 mb-12 '
+      className={ containerStyles }
       onKeyDown={handleKeydown}
     >
       <input

@@ -8,9 +8,9 @@ import { jobFilterObject } from '../../utils/filterObjects';
 import * as ROUTES from '../../routes';
 
 function adjustJobFilterObject() {
-  const adjustedJobFilterObject = { ...jobFilterObject }
+  const adjustedJobFilterObject = { ...jobFilterObject };
 
-  adjustedJobFilterObject.remote[0] = 'Any Work Setting';
+  adjustedJobFilterObject['On-Site/Remote'][0] = 'Any Work Setting';
   adjustedJobFilterObject.expertise[0] = 'Any Expertise';
   
   return adjustedJobFilterObject;
@@ -21,7 +21,7 @@ export default function ExploreSearch({ totalJobs, totalCompanies, loading }) {
   const filterObject = adjustJobFilterObject();
   const [filterState, setFilterState] = useState({
     title: '',
-    remote: 'Any Work Setting',
+    'On-Site/Remote': 'Any Work Setting',
     expertise: 'Any Expertise',
   });
 
@@ -30,8 +30,8 @@ export default function ExploreSearch({ totalJobs, totalCompanies, loading }) {
     if (filterState.title) {
       params.title = filterState.title;
     }
-    if (filterState.remote !== 'Any Work Setting') {
-      params.remote = filterState.remote;
+    if (filterState['On-Site/Remote'] !== 'Any Work Setting') {
+      params['On-Site/Remote'] = filterState['On-Site/Remote'];
     }
     if (filterState.expertise !== 'Any Expertise') {
       params.expertise = filterState.expertise;
@@ -69,14 +69,14 @@ export default function ExploreSearch({ totalJobs, totalCompanies, loading }) {
         setSearchTerm={ handleSearchChange }
         handleSearchClick={ handleSearchClick }
         placeholder='Job title or keywords'
-        width='w-140'
+        width='w-[523px]'
       />
-      <div className='flex items-center mt-10'>
+      <div className='flex items-center mt-22'>
         <AccessibleDropdown
           type='single-select'
           name='remote'
-          choices={filterObject.remote}
-          currentChosen={filterState.remote}
+          choices={filterObject['On-Site/Remote']}
+          currentChosen={filterState['On-Site/Remote']}
           onChange={handleFilterChange}
           stylesObject={{
             baseStyles: 'bg-white text-midGrey tracking-wide border-midGrey border-2 border-solid rounded-l-2xl pl-10 pr-6 ',

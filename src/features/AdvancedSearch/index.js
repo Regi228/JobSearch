@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
 import TabContainer from '../../components/TabContainer';
+import CandidateFilterLayout from './CandidateFilterLayout';
+import CompanyFilterLayout from './CompanyFilterLayout';
+import CareerFilterLayout from './CareerFilterLayout';
 import { useGetJobs, prefetchJobs } from '../../hooks/queries/useGetJobs';
 import { useGetCompanies, prefetchCompanies } from '../../hooks/queries/useGetCompanies';
 import { useGetCandidates, prefetchCandidates } from '../../hooks/queries/useGetCandidates';
@@ -15,17 +17,38 @@ import {
   buildSearchFilters
 } from '../../utils/filterObjects';
 import createPersistedState from 'use-persisted-state';
+import AuthService from '../../services/auth';
+import { useLocation } from 'react-router-dom';
+
 const useActiveTabState = createPersistedState('activeTab');
 const ITEMS_PER_PAGE = 5;
 
-const availableChoicesByUserType = {
+const availableTabChoicesByUserType = {
   coordinator: ['candidates', 'jobs', 'companies'],
+  company: ['candidates', 'jobs'],
   candidate: ['jobs', 'companies'],
-  company: ['candidates', 'jobs']
+  guest: ['jobs', 'companies'],
 }
 
-export default function AdvancedSearch({ userType }) {
-  const [activeTab, setActiveTab] = useActiveTabState( userType === 'candidate' ? 'jobs' : 'candidates' );
+function useTabState(disabledTabs, userType, pathname) {
+  if ( disabledTabs ) {
+    switch (pathname) {
+      case '/candidates':
+        return useState('candidates');
+      case '/companies':
+        return useState('companies');
+      case '/careers':
+      default:
+        return useState('jobs');
+    }
+  }
+  return useActiveTabState( userType === 'candidate' ? 'jobs' : 'candidates' );
+}
+
+export default function AdvancedSearch({ disabledTabs }) {
+  const userType = AuthService.getUserRole();
+  const { pathname } = useLocation();
+  const [activeTab, setActiveTab] = useTabState( disabledTabs, userType, pathname );
   const initialFilterState = activeTab === 'jobs' ? defaultJobFilterState : {...defaultCandidateFilterState, title: ''};
   const [filterObject, setFilterObject] = useState(initialFilterState);
   const [page, setPage] = useState(1);
@@ -62,8 +85,6 @@ export default function AdvancedSearch({ userType }) {
   }, [activeTab]);
 
   function handleFilterChange(filterType, choice) {
-    filterType = filterType.replace(' ', '');
-    filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
     setFilterObject({
       ...filterObject,
       [filterType]: choice
@@ -74,6 +95,9 @@ export default function AdvancedSearch({ userType }) {
   function handleSearchChange(searchTerm) {
     setFilterObject({...filterObject, title: searchTerm});
   }
+  function handleSearchClick() {
+    setPage(1);
+  }
 
   function handleTabChange(tabChoice) {
     if ( tabChoice === 'jobs' ) {
@@ -83,6 +107,10 @@ export default function AdvancedSearch({ userType }) {
     }
     setActiveTab(tabChoice);
     setPage(1);
+  }
+
+  function clearFilters() {
+    setFilterObject(initialFilterState);
   }
   
   let filterTemplate = {};
@@ -109,25 +137,36 @@ export default function AdvancedSearch({ userType }) {
     prefetchFunc = (page) => prefetchCompanies({ ...getFiltersByTab('companies'), count: ITEMS_PER_PAGE, page });
   }
 
+  const filterProps = {
+    handleFilterChange: handleFilterChange,
+    defaultFilterObject: filterTemplate,
+    filterObject: filterObject,
+    searchTerm: filterObject.title,
+    setSearchTerm: handleSearchChange,
+    handleSearchClick: handleSearchClick,
+    clearFilters: clearFilters
+  };
   const { PaginatedControls } = usePaginatedControls({ page, setPage, total: totalResults, itemsPerPage: ITEMS_PER_PAGE, prefetchFunc });
 
   return (
     <div className='w-full pt-14'>
-      <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28'>
+      <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28 px-xxl-4 pb-xxl'>
         <TabContainer
-          tabChoices={ availableChoicesByUserType[userType] }
+          tabChoices={ availableTabChoicesByUserType[userType] }
           activeTab={activeTab}
           setActiveTab={handleTabChange}
+          isLocked={!!disabledTabs}
         />
-        <Filters 
-          handleFilterChange={handleFilterChange}
-          marginBottom='10'
-          defaultFilterObject={filterTemplate}
-          filterObject={filterObject}
-          searchTerm={filterObject.title}
-          setSearchTerm={handleSearchChange}
+        <FilterLayout
+          activeTab={activeTab}
+          filterProps={filterProps}
         />
       </div>
+      <ResultsHeader
+        total={totalResults}
+        type={activeTab}
+        loading={isLoading}
+      />
       <ResultContainer 
         key={activeResults}
         results={activeResults}
@@ -139,5 +178,38 @@ export default function AdvancedSearch({ userType }) {
 }
 
 AdvancedSearch.propTypes = {
-  userType: PropTypes.string.isRequired
+  disabledTabs: PropTypes.bool
+}
+
+function FilterLayout({ activeTab, filterProps }) {
+  switch (activeTab) {
+    case 'candidates':
+      return <CandidateFilterLayout {...filterProps} />
+    case 'jobs':
+      return <CareerFilterLayout {...filterProps} />
+    case 'companies':
+      return <CompanyFilterLayout {...filterProps} />
+    default:
+      return null;
+  }
+}
+
+FilterLayout.propTypes = {
+  activeTab: PropTypes.string.isRequired,
+  filterProps: PropTypes.object.isRequired
+}
+
+function ResultsHeader({ total, type, loading }) {
+  if ( loading ) {
+    return null;
+  }
+  return (
+    <h4 className='mt-22 text-h4 text-charcoal font-semibold font-spaceGrotesk'>{`Search ${total} ${type}`}</h4>
+  );
+}
+
+ResultsHeader.propTypes = {
+  total: PropTypes.number.isRequired,
+  type: PropTypes.string.isRequired,
+  loading: PropTypes.bool.isRequired
 }

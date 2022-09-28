@@ -7,7 +7,8 @@ import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../../components/FilterDropdown';
 
 export default function Filter({ filterType, choices, chosen, handleFilterChange }) {
-  const initialValue = chosen && chosen !== 'Any' ? chosen : startCase(filterType);
+  const formattedFilterType = filterType === 'On-Site/Remote' ? filterType : startCase(filterType);
+  const initialValue = chosen && chosen !== 'Any' ? chosen : formattedFilterType;
   const [showDropdown, setShowDropdown] = useState(false);
   const [selected, setSelected] = useState(initialValue);
   const [listening, setListening] = useState(false);
@@ -23,18 +24,23 @@ export default function Filter({ filterType, choices, chosen, handleFilterChange
     handleFilterChange(filterType, choice);
   }
 
+  useEffect(() => {
+    const value = chosen && chosen !== 'Any' ? chosen : formattedFilterType;
+    setSelected(value);
+  }, [chosen]);
+
   // Used to close dropdown when clicking outside of it
   useEffect(() => {
     listenForOutsideClicks(listening, setListening, menuRef, setShowDropdown);
   }, [showDropdown]);
 
   const dropdownBorder = showDropdown ? ' border-2 rounded-t-lg' : ' border-2 rounded-lg';
-  const filterStyles = 'flex justify-between items-center pl-10 pr-3 h-18 border-midGrey bg-white cursor-pointer w-88 ' + dropdownBorder;
+  const filterStyles = 'flex justify-between items-center pl-[18px] pr-s py-[9px] border-lightGrey bg-white cursor-pointer w-full ' + dropdownBorder;
 
   return (
     <div
       ref={menuRef}
-      className='relative mb-4 mr-18'>
+      className='relative grow flex-[1_1_30%]'>
       <div
         id='title-wrapper'
         onClick={handleContainerClick}
@@ -46,7 +52,7 @@ export default function Filter({ filterType, choices, chosen, handleFilterChange
           />}
         <p
           id='title'
-          className='text-md text-midGrey'>{ selected }</p>
+          className='text-md text-black70%'>{ selected }</p>
         <img
           src={downChevron}
           alt='open'

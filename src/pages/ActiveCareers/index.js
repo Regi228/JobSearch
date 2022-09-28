@@ -1,6 +1,6 @@
 import { useState } from 'react';
+import PageHeader from '../../components/PageHeader';
 import { useLocation } from 'react-router-dom';
-import DashboardHeader from '../../components/DashboardHeader';
 import SearchBar from '../../components/SearchBar';
 import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
@@ -54,7 +54,7 @@ export default function ActiveCareers() {
 
   return (
     <section>
-      <DashboardHeader headerText='Active Careers' />
+      <PageHeader headerText='Active Careers' />
       <div className='flex mt-16'>
         <SearchBar 
           handleSearchChange={handleSearchChange}

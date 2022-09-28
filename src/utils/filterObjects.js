@@ -5,14 +5,34 @@ const experienceValues = Object.values(experienceMap).filter(val => val !== null
 
 /* JOB FILTER UTILS */
 export const jobFilterObject = {
-  remote: [
-    'Any',
-    'On-Site',
-    'Remote'
-  ],
-  expertise: [
+  'Expertise': [
     'Any',
     ...expertises
+  ],
+  'On-Site/Remote': [
+    'Any',
+    'On-Site',
+    'Remote',
+    'Hybrid',
+    'Off-Site',
+  ],
+  'Years Experience': [
+    'Any',
+    ...experienceValues
+  ],
+  'Status': [
+    'Any',
+    'Filled',
+    'Open',
+    'Closed',
+    'Passive',
+    'Placed',
+    'Hold',
+    'Active',
+    'Hired',
+    'Advertising Only',
+    'Waiting for inTake',
+    'On-Deck',
   ]
 };
 
@@ -28,14 +48,6 @@ export const defaultJobFilterState = {
   ...convertedJobFilters
 };
 
-export const jobStatusFilter = {
-  'Job Status': [
-    'Any',
-    'Open',
-    'Closed'
-  ]
-}
-
 /* CANDIDATE FILTER UTILS */
 export const candidateFilterObject = {
   'Category': [
@@ -46,16 +58,23 @@ export const candidateFilterObject = {
     'Any',
     ...experienceValues
   ],
-  'Relocation': [
+  'Willing to Relocate': [
     'Any',
     'Yes',
     'No'
   ],
-  'Remote Pref': [
+  'Remote Availability': [
     'Any',
     'Remote',
     'On Site',
     'Hybrid'
+  ],
+  'Employment Type': [
+    'Any',
+    'Full Time',
+    'Part Time',
+    'Contract',
+    'Contract to Hire',
   ],
   'US Authorized': [
     'Any',
@@ -65,6 +84,14 @@ export const candidateFilterObject = {
   'Degree': [
     'Any',
     ...educationChoices
+  ],
+  'Status': [
+    'Any',
+    'Active',
+    'New Lead',
+    'Warm Lead',
+    'Passive',
+    'Hired',
   ]
 };
 
@@ -86,7 +113,7 @@ export function buildSearchFilters(filterObject) {
   Object.keys(filterObject).forEach(key => {
     if ( !anyValues.includes(filterObject[key]) ) {
       let filterKey = key.toLowerCase();
-      if ( key === 'remote' ) {
+      if ( key === 'On-Site/Remote' ) {
         filterKey = 'onSite';
       }
       if ( key === 'expertise' ) {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import DashboardHeader from '../../components/DashboardHeader';
+import PageHeader from '../../components/PageHeader';
 import ResultContainer from '../../features/ResultContainer';
 import { getSavedCompanies } from '../../services/API';
 import AuthService from '../../services/auth';
@@ -17,7 +17,7 @@ export default function SavedCompanies() {
 
   return (
     <section className='mr-20'>
-      <DashboardHeader headerText='Your Saved Companies' />
+      <PageHeader headerText='Your Saved Companies' />
       <ResultContainer
         results={companies}
         type='company'

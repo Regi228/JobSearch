@@ -129,7 +129,6 @@ class AuthService {
   }
 
   getSavedCandidateIDs() {
-    console.log(localStorage.getItem('savedCandidates'));
     return JSON.parse(localStorage.getItem('savedCandidates')) || [];
   }
 }
