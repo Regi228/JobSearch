@@ -54,24 +54,7 @@ export default function CareerPage() {
     <div className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
       { renderDetailsHeader(activeData) }
       <BackButton />
-      <Notification
-        title='Need to update this posting?'
-        content='Please contact your inTulsa coordinator to provide status updates or if you notive anything incorrect.'
-        text='Write to talentnetwork@intulsa.com'
-        email='talentnetwork@intulsa.com'
-        company={careerData.clientCorporation}
-        id={careerData.title}
-        add='update request'
-      />
-      <Notification
-        title='Did this platform help you fill the role below?'
-        content='Please let us know by sending a message'
-        text='Notify Talent inTulsa by Email'
-        email='talentnetwork@intulsa.com'
-        company={careerData.clientCorporation}
-        id={careerData.title}
-        add='filled'
-      />
+      { renderNotification(activeData, careerData) }
       {
         isMobile ?
           <MobileLayout data={data} /> :
@@ -97,6 +80,32 @@ function renderDetailsHeader(activeData) {
   return(
     <DetailsHeader type='career' />
   )
+}
+
+function renderNotification(activeData, careerData) {
+  if( activeData ) {
+    return (<>
+      <Notification
+        title='Need to update this posting?'
+        content='Please contact your inTulsa coordinator to provide status updates or if you notive anything incorrect.'
+        text='Write to talentnetwork@intulsa.com'
+        email='talentnetwork@intulsa.com'
+        company={careerData.clientCorporation}
+        id={careerData.title}
+        add='update request'
+      />
+      <Notification
+        title='Did this platform help you fill the role below?'
+        content='Please let us know by sending a message'
+        text='Notify Talent inTulsa by Email'
+        email='talentnetwork@intulsa.com'
+        company={careerData.clientCorporation}
+        id={careerData.title}
+        add='filled'
+      />
+    </>)
+  }
+  return null
 }
 
 function Notification({title, content, text, email, company, id, add}) {
