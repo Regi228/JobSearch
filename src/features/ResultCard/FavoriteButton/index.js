@@ -8,7 +8,7 @@ import useWindowDimensions from '../../../hooks/windowDimensions';
 
 const VALID_TYPES = ['job', 'company', 'candidate'];
 
-export default function FavoriteButton({ type, data }) {
+export default function FavoriteButton({ type, data, addClass }) {
   const role = AuthService.getUserRole();
   if ( !AuthService.loggedIn() || role === 'coordinator' ) {
     return null;
@@ -43,7 +43,7 @@ export default function FavoriteButton({ type, data }) {
   return (
     <img
       src={ isFavorite ? favoriteIconFilled : favoriteIconOutline }
-      className={styles}
+      className={addClass ? styles + addClass : styles}
       onClick={handleFavoriteClick}
     />
   )
@@ -51,6 +51,7 @@ export default function FavoriteButton({ type, data }) {
 
 FavoriteButton.propTypes = {
   type: PropTypes.string.isRequired,
+  addClass: PropTypes.string,
   data: PropTypes.shape({
     id: PropTypes.string,
     bh_id: PropTypes.string,

@@ -10,7 +10,6 @@ import postingAgeIcon from '../../assets/icons/calendar.svg';
 import salaryIcon from '../../assets/icons/salary.svg';
 import ApplyModal from '../../components/ApplyModal';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
-import favoriteIconOutline from '../../assets/icons/Favorite-outline.svg';
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-xl text-charcoal mb-4 ';
 const hrStyles = 'mb-10 border-midGrey ';
@@ -33,9 +32,10 @@ export default function MobileLayout(props) {
       {/* Header */}
       <div className='flex flex-col items-start'>
         { renderLogo(careerData.company_logo) }
-        <img
-          src={ favoriteIconOutline }
-          className='w-20 absolute right-4 top-8'
+        <FavoriteButton
+          type='job'
+          data={careerData}
+          addClass=' right-6 top-0'
         />
         <p className='text-xxs text-zinc-700 font-roboto mt-6'>{ careerData.clientCorporation }</p>
         <div className='w-full'>
@@ -88,10 +88,6 @@ export default function MobileLayout(props) {
           </div>
         </div>
       </div>
-      <FavoriteButton
-        type='job'
-        data={careerData}
-      />
       <hr className={hrStyles} />
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Job Description</h4>
