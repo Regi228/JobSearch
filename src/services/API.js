@@ -12,7 +12,7 @@ const API = axios.create({
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
 API.interceptors.request.use(
   function(config) {
-    const token = localStorage.getItem('id_token'); 
+    const token = localStorage.getItem('id_token');
     if (token) {
       config.headers['Authorization'] = 'Bearer ' + token;
     }
@@ -108,7 +108,6 @@ export async function getCompaniesFull(filterValue, filterKey, count, page) {
 }
 
 export async function getCompanyById(id) {
-  // const key = id.slice(0, 3) === 'bl-' ? 'bh_id' : 'id';
   const companies = await getCompanies(id, 'id', 1);
   return normalizeData(companies[0]);
 }
@@ -144,7 +143,7 @@ export async function getSavedCompanies(id) {
  *   value: 'Software'
  *  },
  *  ...
- * ] 
+ * ]
  */
 export async function getJobs(filters, count, operator, page) {
   return (await getJobsFull(filters, count, operator, page)).jobs;
@@ -291,7 +290,7 @@ function formatCandidateFilters(filtersArr) {
   const truthyFilters = filtersArr.filter(filter => {
     return !!filter.value;
   });
-  
+
   // Format filters
   const formattedFilters = truthyFilters.map(filter => {
     switch ( filter.key ) {

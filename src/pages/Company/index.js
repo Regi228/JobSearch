@@ -41,7 +41,7 @@ export default function Company() {
   companyData.description = companyData.getro_description ? companyData.getro_description : companyData.bh_description;
 
   if (loading) { return <LoadingSpinner /> }
-
+  console.log(companyData);
   return (
     <div className='vw-1280:pr-12 mx-[5%]'>
       <div className='bg-white p-16 border-2 border-midGrey border-solid rounded-3xl relative'>
