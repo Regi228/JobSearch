@@ -20,7 +20,7 @@ export default function FavoriteButton({ type, data }) {
     return null;
   }
 
-  const item_id = getIdByType(type, data); // data.bh_id ? data.bh_id : data.id;
+  const item_id = getIdByType(type, data);
   const savedItems = getItemsByType(type);
   const isSaved = savedItems.includes(item_id);
   const { user_id } = AuthService.getProfile();
@@ -53,7 +53,6 @@ FavoriteButton.propTypes = {
   type: PropTypes.string.isRequired,
   data: PropTypes.shape({
     id: PropTypes.string,
-    bh_id: PropTypes.string,
     candidate: PropTypes.string,
     status: PropTypes.string,
   }).isRequired
@@ -62,9 +61,9 @@ FavoriteButton.propTypes = {
 function getIdByType(type, data) {
   switch (type) {
     case 'job':
-      return data.bh_id ? data.bh_id : data.id;
+      return data.id;
     case 'company':
-      return data.bh_id ? data.bh_id : data.id;
+      return data.id;
     case 'candidate':
       return data.candidate;
     default:
