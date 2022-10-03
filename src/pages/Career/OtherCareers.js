@@ -50,8 +50,8 @@ export default function OtherCareers({ careerData }) {
           />
         })
       }
-  </div>
-  <PaginatedControls />
+    </div>
+    <PaginatedControls />
   </>)
 }
 
