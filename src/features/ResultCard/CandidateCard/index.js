@@ -59,12 +59,9 @@ export default function CandidateCard({ data }) {
               <img 
                 src={linkedinIcon}
                 className='h-8 mr-5' />
-              <a
-                href='#'
-                className='text-charcoal underline'
-              >
+              <span className='text-charcoal'>
                 LinkedIn
-              </a>
+              </span>
             </div>
             {/* Location */}
             <div className='w-1/3 flex items-center'>
@@ -106,7 +103,7 @@ CandidateCard.propTypes = {
     city: PropTypes.string,
     companyName: PropTypes.string,
     experienceYears: PropTypes.string,
-    experience: PropTypes.string,
+    experience: PropTypes.number,
     expertise: PropTypes.string,
     firstName: PropTypes.string,
     lastName: PropTypes.string,
@@ -116,8 +113,7 @@ CandidateCard.propTypes = {
     status: PropTypes.string,
     userDateAdded: PropTypes.string,
     workspace: PropTypes.string,
-    workAuthorized: PropTypes.string,
-    willRelocate: PropTypes.string,
+    willRelocate: PropTypes.bool,
   }).isRequired,
   index: PropTypes.number,
 }
@@ -191,7 +187,7 @@ function InfoLabel({ label, value }) {
 
 InfoLabel.propTypes = {
   label: PropTypes.string.isRequired,
-  value: PropTypes.string.isRequired,
+  value: PropTypes.bool.isRequired,
 }
 
 
