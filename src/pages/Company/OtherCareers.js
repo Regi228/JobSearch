@@ -41,7 +41,6 @@ export default function OtherCareers({ companyData }) {
   if(isLoading) {
     return (<LoadingSpinner />);
   }
-  console.log(jobs);
 
   return (<>
     <div className='mt-24'>

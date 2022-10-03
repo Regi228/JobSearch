@@ -10,7 +10,6 @@ import postingAgeIcon from '../../assets/icons/calendar.svg';
 import salaryIcon from '../../assets/icons/salary.svg';
 import ApplyModal from '../../components/ApplyModal';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
-import favoriteIconOutline from '../../assets/icons/Favorite-outline.svg';
 
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-h4 text-charcoal mb-m ';
@@ -39,12 +38,13 @@ export default function DesktopLayout(props) {
         </div>
         <div className='relative grow'>
           {/* Title */}
-          <div className='flex gap-xl items-center test'>
+          <div className='flex gap-xl items-center'>
             <h4 className='text-xl text-charcoal font-spaceGrotesk font-semibold leading-none'>{careerData.title}</h4>
             { renderFeaturedIcon(true) /* TODO: Switch to pass in careerData.isFeatured when back-end supports it */ }
-            <img
-              src={ favoriteIconOutline }
-              className='w-20 absolute right-2 top-0'
+            <FavoriteButton
+              type='job'
+              data={careerData}
+              addClass='vw-900:top-[-20px] vw-900:right-[-10px]'
             />
           </div>
           {/* Expertise */}
@@ -94,10 +94,6 @@ export default function DesktopLayout(props) {
           </div>
         </div>
       </div>
-      <FavoriteButton
-        type='job'
-        data={careerData}
-      />
     </section>
     <section className='bg-white p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
       {/* Job Description */}
