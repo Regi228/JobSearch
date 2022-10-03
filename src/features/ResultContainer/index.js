@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-// import ResultCard from '../../features/ResultCard';
 import CandidateCard from '../ResultCard/CandidateCard';
 import CareerCard from '../ResultCard/CareerCard';
 import CompanyCard from '../ResultCard/CompanyCard';
