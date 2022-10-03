@@ -38,7 +38,8 @@ export const jobFilterObject = {
 
 export const ACTIVE_STATUSES = [
   'Active',
-  'Open'
+  'Open',
+  'Passive'
 ]
 
 // Create default filter state based on filterObject
@@ -121,7 +122,7 @@ export function buildSearchFilters(filterObject) {
       if ( key === 'On-Site/Remote' ) {
         filterKey = 'onSite';
       }
-      if ( key === 'expertise' ) {
+      if ( key === 'Expertise' ) {
         filterObject[key] = findCategoryIdByValue(filterObject[key]);
       }
       searchFilters.push({
@@ -142,7 +143,7 @@ export function buildSearchFiltersObj(filterObject) {
       if ( key === 'remote' ) {
         filterKey = 'onSite';
       }
-      if ( key === 'expertise' ) {
+      if ( key === 'Expertise' ) {
         filterObject[key] = findCategoryIdByValue(filterObject[key]);
       }
       searchFilters[filterKey] = filterObject[key];
