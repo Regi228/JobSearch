@@ -12,7 +12,7 @@ import * as ROUTES from '../../routes';
 
 export default function SideNav({ userType }) {
   const { pathname } = useLocation();
-  const hiddenPages = [ ROUTES.login, ROUTES.signup, ROUTES.landingPage ];
+  const hiddenPages = [ ROUTES.login, ROUTES.signup, ROUTES.landingPage, ROUTES.resetPassword ];
   if ( hiddenPages.includes(pathname) ) {
     return null;
   }
