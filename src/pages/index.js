@@ -16,3 +16,4 @@ export {default as SavedCandidates} from './SavedCandidates';
 export {default as SavedCareers} from './SavedCareers';
 export {default as SavedCompanies} from './SavedCompanies';
 export {default as SignUp} from './SignUp';
+export {default as ResetPassword} from './ResetPassword';
