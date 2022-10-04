@@ -38,12 +38,13 @@ export async function getCandidates(filtersArr, count, page) {
   return (await getCandidatesFull(filtersArr, count, page)).candidates;
 }
 
-export async function getCandidatesFull(filtersArr, count, page) {
+export async function getCandidatesFull(filtersArr, count, page, fields = null) {
   const formattedFilters = formatCandidateFilters(filtersArr);
   const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': formattedFilters,
-    'count': count || 5,
-    'page': page || null
+    'count': count,
+    'page': page || null,
+    'fields': fields || null
   });
   return {
     candidates: normalizeData(data.candidates),
@@ -381,6 +382,14 @@ function formatCandidateFilters(filtersArr) {
     });
   }
   return formattedFilters;
+}
+
+export const sendJobsToCandidates = async ({candidateIds, jobIds}) => {
+  const response = await API.post(ROUTES.APIsendJobsToCandidates, {candidateIds, jobIds});
+  if(response.result === false){
+    throw new Error(response.error);
+  }
+  return response.data;
 }
 
 function filtersArrToObj(filtersArr) {
