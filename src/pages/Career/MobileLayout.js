@@ -112,7 +112,7 @@ export default function MobileLayout(props) {
     <OtherCareers
       companyId={careerData.companyId}
       companyName={careerData.clientCorporation}
-      careerId={careerData.id}
+      currentCareerId={careerData.externalId}
     />
   </>)
 }

@@ -29,14 +29,16 @@ export default function OtherCareers({ companyId, companyName, currentCareerId }
 
   const companyNameString = companyName || '{companyName}';
 
+  const matchingCareerFound = (jobs && jobs.length > 0) && jobs.some(job => job.externalId === currentCareerId);
+  const adjustedTotal = matchingCareerFound ? total - 1 : total;
   return (<>
-    <h4 className='text-h4 font-spaceGrotesk text-charcoal font-semibold mb-xxl-2'>{total} Other Careers open at {companyNameString}</h4>
+    <h4 className='text-h4 font-spaceGrotesk text-charcoal font-semibold mb-xxl-2'>{adjustedTotal} Other Careers open at {companyNameString}</h4>
     {
       isLoading ?
         <LoadingSpinner />
         :
         jobs.map((career, index) => {
-          if (career.id === currentCareerId) { // Don't show the current career
+          if (career.externalId === currentCareerId) { // Don't show the current career
             return null;
           }
           return <CareerCard
