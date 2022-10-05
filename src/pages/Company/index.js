@@ -6,7 +6,7 @@ import Header from './Header';
 import { getCompanyById } from '../../services/API';
 import { buildCandidateAddress } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
-import OtherCareers from './OtherCareers';
+import OtherCareers from '../../features/OtherCareers';
 
 export default function Company() {
   const { id } = useParams();
@@ -57,7 +57,10 @@ export default function Company() {
           { renderCompanyDescription(companyData.companyDescription, 'text-md mb-10 leading-[32px]') }
         </div>
       </div>
-      <OtherCareers companyData={companyData} />
+      <OtherCareers
+        companyId={companyData.id}
+        companyName={companyData.name}
+      />
     </div>
   )
 }

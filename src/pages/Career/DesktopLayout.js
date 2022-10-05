@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
-import OtherCareers from './OtherCareers';
+import OtherCareers from '../../features/OtherCareers';
 import featuredIcon from '../../assets/icons/pyramid.svg';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdOutlineLaptopMac as LaptopIcon } from 'react-icons/md';
@@ -10,7 +10,6 @@ import postingAgeIcon from '../../assets/icons/calendar.svg';
 import salaryIcon from '../../assets/icons/salary.svg';
 import ApplyModal from '../../components/ApplyModal';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
-import favoriteIconOutline from '../../assets/icons/Favorite-outline.svg';
 
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-h4 text-charcoal mb-m ';
@@ -42,9 +41,10 @@ export default function DesktopLayout(props) {
           <div className='flex gap-xl items-center test'>
             <h4 className='text-xl text-charcoal font-spaceGrotesk font-semibold leading-none'>{careerData.title}</h4>
             { renderFeaturedIcon(true) /* TODO: Switch to pass in careerData.isFeatured when back-end supports it */ }
-            <img
-              src={ favoriteIconOutline }
-              className='w-20 absolute right-2 top-0'
+            <FavoriteButton
+              type='job'
+              data={careerData}
+              addClass=' right-[-12px] top-[-20px]'
             />
           </div>
           {/* Expertise */}
@@ -94,10 +94,6 @@ export default function DesktopLayout(props) {
           </div>
         </div>
       </div>
-      <FavoriteButton
-        type='job'
-        data={careerData}
-      />
     </section>
     <section className='bg-white p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
       {/* Job Description */}
@@ -114,7 +110,11 @@ export default function DesktopLayout(props) {
       </div>
       { renderApplyModal(modalOpen, setModalOpen, careerData.id) }
     </section>
-    <OtherCareers careerData={careerData} />
+    <OtherCareers
+      companyId={careerData.companyId}
+      companyName={careerData.clientCorporation}
+      currentCareerId={careerData.externalId}
+    />
   </>)
 }
 
