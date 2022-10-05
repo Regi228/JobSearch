@@ -17,7 +17,7 @@ class AuthService {
     return role;
   }
 
-  loggedIn() {    
+  loggedIn() {
     // Checks if there is a saved token and it's still valid
     const token = this.getToken();
     return !!token && !this.isTokenExpired(token); // handwaiving here
@@ -68,7 +68,7 @@ class AuthService {
       const { user_id } = this.getProfile();
       const [jobs = [], companies = []] = await Promise.all([getSavedJobs(user_id), getSavedCompanies(user_id)]);
       const jobIDs = jobs.map(job => job.id);
-      const companyIDs = companies.map(company => company.bh_id);
+      const companyIDs = companies.map(company => company.id);
       localStorage.setItem('savedJobs', JSON.stringify(jobIDs));
       localStorage.setItem('savedCompanies', JSON.stringify(companyIDs));
     } catch(e) {

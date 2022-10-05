@@ -20,7 +20,7 @@ export default function FavoriteButton({ type, data, addClass }) {
     return null;
   }
 
-  const item_id = getIdByType(type, data); // data.bh_id ? data.bh_id : data.id;
+  const item_id = getIdByType(type, data);
   const savedItems = getItemsByType(type);
   const isSaved = savedItems.includes(item_id);
   const { user_id } = AuthService.getProfile();
@@ -39,7 +39,8 @@ export default function FavoriteButton({ type, data, addClass }) {
   }
 
   let styles = 'absolute flex justify-center items-center cursor-pointer ';
-  styles += isMobile ? 'h-8 w-8 top-4 right-4 ' : 'h-20 w-20 top-10 right-12 ';
+  styles += addClass + ' ';
+  styles += isMobile ? 'h-8 w-8 top-4 right-4 ' : 'h-12 w-12 top-6 right-6 ';
   return (
     <img
       src={ isFavorite ? favoriteIconFilled : favoriteIconOutline }
@@ -54,18 +55,17 @@ FavoriteButton.propTypes = {
   addClass: PropTypes.string,
   data: PropTypes.shape({
     id: PropTypes.string,
-    bh_id: PropTypes.string,
     candidate: PropTypes.string,
     status: PropTypes.string,
-  }).isRequired
+  }).isRequired,
 }
 
 function getIdByType(type, data) {
   switch (type) {
     case 'job':
-      return data.bh_id ? data.bh_id : data.id;
+      return data.id;
     case 'company':
-      return data.bh_id ? data.bh_id : data.id;
+      return data.id;
     case 'candidate':
       return data.candidate;
     default:

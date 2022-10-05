@@ -38,13 +38,13 @@ export default function DesktopLayout(props) {
         </div>
         <div className='relative grow'>
           {/* Title */}
-          <div className='flex gap-xl items-center test'>
+          <div className='flex gap-xl items-center'>
             <h4 className='text-xl text-charcoal font-spaceGrotesk font-semibold leading-none'>{careerData.title}</h4>
             { renderFeaturedIcon(true) /* TODO: Switch to pass in careerData.isFeatured when back-end supports it */ }
             <FavoriteButton
               type='job'
               data={careerData}
-              addClass=' right-[-12px] top-[-20px]'
+              addClass='vw-900:top-[-20px] vw-900:right-[-10px]'
             />
           </div>
           {/* Expertise */}

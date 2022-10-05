@@ -98,7 +98,7 @@ function HeaderContent({ companyData }) {
 
 HeaderContent.propTypes = {
   companyData: PropTypes.shape({
-    bh_id: PropTypes.string.isRequired,
+    id: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
     logo: PropTypes.string,
     businessSectorList: PropTypes.string,
@@ -110,8 +110,7 @@ HeaderContent.propTypes = {
     city: PropTypes.string,
     state: PropTypes.string,
     numEmployees: PropTypes.number,
-  }),
-  setEditMode: PropTypes.func.isRequired
+  })
 }
 
 export default function Header({ companyData }) {
@@ -194,11 +193,11 @@ function FillerIcon () {
 function renderAddress( city, state ) {
   if( !city && !state ) {
     return (
-      <p>Tulsa, OK</p>
+      <span>Tulsa, OK</span>
     )
   } else {
     return (
-      <p>{city}, {state}</p>
+      <span>{city}, {state}</span>
     )
   }
 }

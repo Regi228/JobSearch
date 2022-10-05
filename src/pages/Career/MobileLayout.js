@@ -35,7 +35,6 @@ export default function MobileLayout(props) {
         <FavoriteButton
           type='job'
           data={careerData}
-          addClass=' right-6 top-0'
         />
         <p className='text-xxs text-zinc-700 font-roboto mt-6'>{ careerData.clientCorporation }</p>
         <div className='w-full'>
