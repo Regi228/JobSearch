@@ -75,8 +75,8 @@ export default function AdvancedSearch({ disabledTabs }) {
 
 
   const { jobs, total: totalJobs, isLoading: isLoadingJobs} = useGetJobs({ ...getFiltersByTab('jobs'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'jobs' });
-  const { companies, total: totalCompanies, isLoadingCompanies} = useGetCompanies({ ...getFiltersByTab('companies'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'companies' });
-  const { candidates, total: totalCandidates, isLoadingCandidates} = useGetCandidates({ ...getFiltersByTab('candidates'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'candidates' });
+  const { companies, total: totalCompanies, isLoading: isLoadingCompanies} = useGetCompanies({ ...getFiltersByTab('companies'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'companies' });
+  const { candidates, total: totalCandidates, isLoading: isLoadingCandidates} = useGetCandidates({ ...getFiltersByTab('candidates'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'candidates' });
   
   /* CLEAR SEARCH TERM ON TAB SWITCH */
   useEffect(() => {
@@ -204,7 +204,7 @@ FilterLayout.propTypes = {
 }
 
 function ResultsHeader({ total, type, loading }) {
-  if ( loading ) {
+  if ( loading || loading === undefined ) { // loading === undefined is for the initial render
     return null;
   }
   return (
@@ -215,5 +215,5 @@ function ResultsHeader({ total, type, loading }) {
 ResultsHeader.propTypes = {
   total: PropTypes.number.isRequired,
   type: PropTypes.string.isRequired,
-  loading: PropTypes.bool.isRequired
+  loading: PropTypes.bool
 }

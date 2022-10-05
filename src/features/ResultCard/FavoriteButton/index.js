@@ -44,7 +44,7 @@ export default function FavoriteButton({ type, data, addClass }) {
   return (
     <img
       src={ isFavorite ? favoriteIconFilled : favoriteIconOutline }
-      className={styles}
+      className={addClass ? styles + addClass : styles}
       onClick={handleFavoriteClick}
     />
   )
@@ -52,12 +52,12 @@ export default function FavoriteButton({ type, data, addClass }) {
 
 FavoriteButton.propTypes = {
   type: PropTypes.string.isRequired,
+  addClass: PropTypes.string,
   data: PropTypes.shape({
     id: PropTypes.string,
     candidate: PropTypes.string,
     status: PropTypes.string,
   }).isRequired,
-  addClass: PropTypes.string
 }
 
 function getIdByType(type, data) {

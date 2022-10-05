@@ -15,7 +15,7 @@ import useWindowDimensions from '../../../hooks/windowDimensions';
 import ApplyModal from '../../../components/ApplyModal';
 import AuthService from '../../../services/auth';
 
-export default function CareerCard({ data }) {
+export default function CareerCard({ data, active }) {
   const categoryString = data.category?.name.toUpperCase() || 'CATEGORY N/A';
   const salaryString = buildSalaryString(data.salary, data.salaryUnit)
   const postingAge = calculatePostingAge(data.createdAt);
@@ -40,9 +40,15 @@ export default function CareerCard({ data }) {
     >
       {
         width > 768 ?
-          <DesktopCard dataObj={dataObj} />
+          <DesktopCard
+            dataObj={dataObj}
+            active={active}
+          />
           :
-          <MobileCard dataObj={dataObj} />
+          <MobileCard
+            dataObj={dataObj}
+            active={active}
+          />
       }
       <FavoriteButton
         type={'company'}
@@ -70,9 +76,10 @@ CareerCard.propTypes = {
     })
   }).isRequired,
   index: PropTypes.number,
+  active: PropTypes.bool,
 }
 
-function DesktopCard({ dataObj }) {
+function DesktopCard({ dataObj, active }) {
   const { data, categoryString, addressString, salaryString, postingAge, role } = dataObj;
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -83,6 +90,7 @@ function DesktopCard({ dataObj }) {
       to={`${ROUTES.careers}/${data.id}`}
       className='w-full flex mb-10 px-16 pt-16 pb-14 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
       tabIndex='0'
+      state={ active ? true : false }
     >
       {/* Card Image */}
       <div className='flex flex-col'>
@@ -173,19 +181,23 @@ DesktopCard.propTypes = {
     postingAge: PropTypes.string,
     role: PropTypes.string,
   }).isRequired,
+  active: PropTypes.bool,
 }
 
-function MobileCard({ dataObj }) {
+function MobileCard({ dataObj, active }) {
   const { data, salaryString, postingAge, role } = dataObj;
 
   const [modalOpen, setModalOpen] = useState(false);
 
   const mobile = true;
+
+
   return (
     <Link
       to={`${ROUTES.careers}/${data.id}`}
       className='w-full flex mb-10 pl-4 pt-9 pr-8 pb-8 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
       tabIndex='0'
+      state={ active ? true : false }
     >
       {/* Card Image */}
       <div className='flex flex-col'>
@@ -263,6 +275,7 @@ MobileCard.propTypes = {
     postingAge: PropTypes.string,
     role: PropTypes.string,
   }).isRequired,
+  active: PropTypes.bool
 }
 
 function renderCardImage(data) {

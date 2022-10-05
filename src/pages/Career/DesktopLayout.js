@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
-import OtherCareers from './OtherCareers';
+import OtherCareers from '../../features/OtherCareers';
 import featuredIcon from '../../assets/icons/pyramid.svg';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdOutlineLaptopMac as LaptopIcon } from 'react-icons/md';
@@ -110,7 +110,11 @@ export default function DesktopLayout(props) {
       </div>
       { renderApplyModal(modalOpen, setModalOpen, careerData.id) }
     </section>
-    <OtherCareers careerData={careerData} />
+    <OtherCareers
+      companyId={careerData.companyId}
+      companyName={careerData.clientCorporation}
+      currentCareerId={careerData.externalId}
+    />
   </>)
 }
 

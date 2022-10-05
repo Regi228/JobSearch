@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import OtherCareers from './OtherCareers';
+import OtherCareers from '../../features/OtherCareers';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdOutlineLaptopMac as LaptopIcon } from 'react-icons/md';
 import locationIcon from '../../assets/icons/placepin.svg';
@@ -108,7 +108,11 @@ export default function MobileLayout(props) {
       </div>
       { renderApplyModal(modalOpen, setModalOpen, careerData.id) }
     </section>
-    <OtherCareers careerData={careerData} />
+    <OtherCareers
+      companyId={careerData.companyId}
+      companyName={careerData.clientCorporation}
+      currentCareerId={careerData.externalId}
+    />
   </>)
 }
 
