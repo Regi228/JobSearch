@@ -2,21 +2,28 @@ import PropTypes from 'prop-types';
 import Filter from './Filter';
 import FilterSearch from '../../components/FilterSearch';
 
-export default function Filters({ handleFilterChange, defaultFilterObject, filterObject, searchTerm, setSearchTerm, handleSearchClick, marginBottom }) {
-  
-  let filterContainerStyles = 'pt-10 vw-768:px-14 ';
+export default function Filters(props) {
+  const {
+    handleFilterChange,
+    defaultFilterObject,
+    filterObject,
+    searchLabel,
+    searchTerm,
+    setSearchTerm,
+    handleSearchClick,
+    marginBottom
+  } = props;
+
+  let filterContainerStyles = 'flex flex-col justify-between gap-xxl-4 pb-9 vw-768:px-14 ';
   if ( marginBottom ) {
     filterContainerStyles += `mb-${marginBottom} `;
   }
-  if ( filterObject && Object.keys(filterObject).length > 0 ) {
-    filterContainerStyles += 'pb-6 ';
-  }
   return (
     <div className={ filterContainerStyles }>
-      { renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) }
-      <div className='flex flex-wrap'>
-        { renderFilters(defaultFilterObject, filterObject, handleFilterChange) }
+      <div className='flex flex-wrap gap-xxl-4'>
+        { renderDropdownFilters(defaultFilterObject, filterObject, handleFilterChange) }
       </div>
+      { renderSearchBarRow(searchLabel, searchTerm, setSearchTerm, handleSearchClick) }
     </div>
   )
 }
@@ -26,29 +33,34 @@ Filters.propTypes = {
   marginBottom: PropTypes.string,
   defaultFilterObject: PropTypes.object, // Shape changes significantly
   filterObject: PropTypes.object, // Shape changes significantly
+  searchLabel: PropTypes.string,
   searchTerm: PropTypes.string,
   setSearchTerm: PropTypes.func,
   handleSearchClick: PropTypes.func,
 }
 
-function renderSearchBar(searchTerm, setSearchTerm, handleSearchClick) {
+export function renderSearchBarRow(searchLabel, searchTerm, setSearchTerm, handleSearchClick) {
   if ( setSearchTerm ) { // if provided a function, render search bar
     return (
       <FilterSearch
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
         handleSearchClick={handleSearchClick}
+        placeholder={searchLabel}
       />
     )
   }
 }
 
-function renderFilters(defaultFilterObject, filterObject, handleFilterChange) {
+export function renderDropdownFilters(defaultFilterObject, filterObject, handleFilterChange) {
   if ( !filterObject && !defaultFilterObject ) {
     return null;
   }
   
   return Object.entries(defaultFilterObject).map(([key, value]) => {
+    if ( !filterObject[key] ) {
+      return null;
+    }
     const filterType = key;
     const choices = value;
     const chosen = filterObject ? filterObject[filterType] : null;
@@ -60,6 +72,34 @@ function renderFilters(defaultFilterObject, filterObject, handleFilterChange) {
         chosen={chosen}
         handleFilterChange={handleFilterChange}
       />
+    )
+  })
+}
+
+export function renderCheckboxFilters(defaultFilterObject, filterObject, handleFilterChange) {
+  if ( !filterObject && !defaultFilterObject ) {
+    return null;
+  }
+  
+  return Object.entries(defaultFilterObject).map(([key, value]) => {
+    if ( !filterObject[key] ) {
+      return null;
+    }
+    const filterType = key;
+    return (
+      <label
+        key={filterType}
+        className='grow flex items-center gap-m'
+      >
+        <input
+          type='checkbox'
+          name={filterType}
+          value={value}
+          onChange={handleFilterChange}
+          className='w-12 h-12'
+        />
+        <span className='text-md'>{filterType}</span>
+      </label>
     )
   })
 }

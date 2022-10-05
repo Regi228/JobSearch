@@ -3,15 +3,16 @@ import AuthService from './auth';
 import fixStringNulls from '../utils/fixStringNulls';
 import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
+import { ACTIVE_STATUSES } from '../utils/filterObjects';
 
 const API = axios.create({
-  baseURL: 'https://intulsadev.com:5000'
+  baseURL: 'https://intulsadev.com:5000',
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
 API.interceptors.request.use(
   function(config) {
-    const token = localStorage.getItem('id_token'); 
+    const token = localStorage.getItem('id_token');
     if (token) {
       config.headers['Authorization'] = 'Bearer ' + token;
     }
@@ -107,7 +108,6 @@ export async function getCompaniesFull(filterValue, filterKey, count, page) {
 }
 
 export async function getCompanyById(id) {
-  // const key = id.slice(0, 3) === 'bl-' ? 'bh_id' : 'id';
   const companies = await getCompanies(id, 'id', 1);
   return normalizeData(companies[0]);
 }
@@ -143,19 +143,19 @@ export async function getSavedCompanies(id) {
  *   value: 'Software'
  *  },
  *  ...
- * ] 
+ * ]
  */
-export async function getJobs(filtersArr, count, operator, page) {
-  return (await getJobsFull(filtersArr, count, operator, page)).jobs;
+export async function getJobs(filters, count, operator, page) {
+  return (await getJobsFull(filters, count, operator, page)).jobs;
 }
 
-export async function getJobsFull(filtersArr, count, operator, page) {
-  const validFilters = filtersArr.filter(filter => {
-    return !!filter.value;
-  })
+export async function getJobsFull(filters, count, operator, page) {
+  const formattedFilters = formatFilters(filtersArrToObj(filters), {
+    'expertise' : 'type'
+  });
 
   const { data } = await API.post(ROUTES.APIjobs, {
-    'filters': validFilters,
+    'filters': formattedFilters,
     'count': count || 5,
     'page': page || null,
     'operator': operator || 'AND'
@@ -290,6 +290,7 @@ function formatCandidateFilters(filtersArr) {
   const truthyFilters = filtersArr.filter(filter => {
     return !!filter.value;
   });
+
   // Format filters
   const formattedFilters = truthyFilters.map(filter => {
     switch ( filter.key ) {
@@ -340,15 +341,47 @@ function formatCandidateFilters(filtersArr) {
           value: filter.value
         }
       }
+      case 'employment type': {
+        return {
+          key: 'employeeType',
+          value: filter.value
+        }
+      }
       default:
         return filter;
     }
   });
-  // Add status filter before sending request
-  formattedFilters.push({
-    key: 'status',
-    value: 'Active'
+
+  // Add status filter before sending request if not already present
+  if( !formattedFilters.some(filter => filter.key === 'status') ) {
+    formattedFilters.push({
+      key: 'status',
+      value: ACTIVE_STATUSES
+    });
+  }
+  return formattedFilters;
+}
+
+function filtersArrToObj(filtersArr) {
+  const filtersObj = {};
+  filtersArr.forEach(filter => {
+    filtersObj[filter.key] = filter.value;
   });
+  return filtersObj;
+}
+
+function formatFilters(filters, translatedKeys = {}) {
+  const formattedFilters = {...filters}
+
+  Object.keys(formattedFilters).forEach(key => {
+    if (formattedFilters[key] == null || formattedFilters[key] === '') {
+      delete formattedFilters[key];
+    }else if(translatedKeys[key]){
+      formattedFilters[translatedKeys[key]] = formattedFilters[key];
+      delete formattedFilters[key];
+    }
+  });
+
   return formattedFilters;
 }
 

@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import DashboardHeader from '../../components/DashboardHeader';
+import PageHeader from '../../components/PageHeader';
 import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
 import { getAppliedJobs } from '../../services/API';
-import { jobStatusFilter } from '../../utils/filterObjects';
+import { jobFilterObject } from '../../utils/filterObjects';
 import { openJobStatuses } from '../../utils/constants';
 
 export default function Applications() {
@@ -43,10 +43,10 @@ export default function Applications() {
 
   return (
     <section>
-      <DashboardHeader headerText='Your Applications' />
+      <PageHeader headerText='Your Applications' />
       <Filters
         handleFilterChange={handleFilterChange}
-        defaultFilterObject={jobStatusFilter} />
+        defaultFilterObject={jobFilterObject} />
       <ResultContainer
         results={appliedJobsObject.filteredJobs}
         loading={appliedJobsObject.loading}

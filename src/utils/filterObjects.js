@@ -5,16 +5,42 @@ const experienceValues = Object.values(experienceMap).filter(val => val !== null
 
 /* JOB FILTER UTILS */
 export const jobFilterObject = {
-  remote: [
-    'Any',
-    'On-Site',
-    'Remote'
-  ],
-  expertise: [
+  'Expertise': [
     'Any',
     ...expertises
+  ],
+  'On-Site/Remote': [
+    'Any',
+    'On-Site',
+    'Remote',
+    'Hybrid',
+    'Off-Site',
+  ],
+  'Years Experience': [
+    'Any',
+    ...experienceValues
+  ],
+  'Status': [
+    'Any',
+    'Filled',
+    'Open',
+    'Closed',
+    'Passive',
+    'Placed',
+    'Hold',
+    'Active',
+    'Hired',
+    'Advertising Only',
+    'Waiting for inTake',
+    'On-Deck',
   ]
 };
+
+export const ACTIVE_STATUSES = [
+  'Active',
+  'Open',
+  'Passive'
+]
 
 // Create default filter state based on filterObject
 const convertedJobFilters = {};
@@ -24,17 +50,9 @@ Object.keys(jobFilterObject).forEach(key => {
 
 export const defaultJobFilterState = {
   title: '',
-  status: 'Active',
+  status: ACTIVE_STATUSES,
   ...convertedJobFilters
 };
-
-export const jobStatusFilter = {
-  'Job Status': [
-    'Any',
-    'Open',
-    'Closed'
-  ]
-}
 
 /* CANDIDATE FILTER UTILS */
 export const candidateFilterObject = {
@@ -46,16 +64,23 @@ export const candidateFilterObject = {
     'Any',
     ...experienceValues
   ],
-  'Relocation': [
+  'Willing to Relocate': [
     'Any',
     'Yes',
     'No'
   ],
-  'Remote Pref': [
+  'Remote Availability': [
     'Any',
     'Remote',
     'On Site',
     'Hybrid'
+  ],
+  'Employment Type': [
+    'Any',
+    'Full Time',
+    'Part Time',
+    'Contract',
+    'Contract to Hire',
   ],
   'US Authorized': [
     'Any',
@@ -65,6 +90,14 @@ export const candidateFilterObject = {
   'Degree': [
     'Any',
     ...educationChoices
+  ],
+  'Status': [
+    'Any',
+    'Active',
+    'New Lead',
+    'Warm Lead',
+    'Passive',
+    'Hired',
   ]
 };
 
@@ -86,10 +119,10 @@ export function buildSearchFilters(filterObject) {
   Object.keys(filterObject).forEach(key => {
     if ( !anyValues.includes(filterObject[key]) ) {
       let filterKey = key.toLowerCase();
-      if ( key === 'remote' ) {
+      if ( key === 'On-Site/Remote' ) {
         filterKey = 'onSite';
       }
-      if ( key === 'expertise' ) {
+      if ( key === 'Expertise' ) {
         filterObject[key] = findCategoryIdByValue(filterObject[key]);
       }
       searchFilters.push({
@@ -100,6 +133,25 @@ export function buildSearchFilters(filterObject) {
   });
   return searchFilters
 }
+
+export function buildSearchFiltersObj(filterObject) {
+  const anyValues = ['Any', 'Any Expertise', 'Any Work Setting'];
+  const searchFilters = {};
+  Object.keys(filterObject).forEach(key => {
+    if ( !anyValues.includes(filterObject[key]) ) {
+      let filterKey = key.toLowerCase();
+      if ( key === 'remote' ) {
+        filterKey = 'onSite';
+      }
+      if ( key === 'Expertise' ) {
+        filterObject[key] = findCategoryIdByValue(filterObject[key]);
+      }
+      searchFilters[filterKey] = filterObject[key];
+    }
+  });
+  return searchFilters
+}
+
 
 function findCategoryIdByValue(value) {
   if ( typeof value === 'number' ) { // If value is a number, it's an ID already

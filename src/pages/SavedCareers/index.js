@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import DashboardHeader from '../../components/DashboardHeader';
+import PageHeader from '../../components/PageHeader';
 import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
 import { getSavedJobs } from '../../services/API';
 import AuthService from '../../services/auth';
-import { jobStatusFilter } from '../../utils/filterObjects';
+import { jobFilterObject } from '../../utils/filterObjects';
 import { openJobStatuses } from '../../utils/constants';
 
 export default function SavedCareers() {
@@ -44,10 +44,10 @@ export default function SavedCareers() {
 
   return (
     <section className='mr-20'>
-      <DashboardHeader headerText='Your Saved Careers' />
+      <PageHeader headerText='Your Saved Careers' />
       <Filters
         handleFilterChange={handleFilterChange}
-        defaultFilterObject={jobStatusFilter} />
+        defaultFilterObject={jobFilterObject} />
       <ResultContainer
         results={dataObject.filteredCareers}
         type='job'
