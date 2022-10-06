@@ -17,7 +17,7 @@ class AuthService {
     return role;
   }
 
-  loggedIn() {    
+  loggedIn() {
     // Checks if there is a saved token and it's still valid
     const token = this.getToken();
     return !!token && !this.isTokenExpired(token); // handwaiving here
@@ -53,6 +53,12 @@ class AuthService {
   logout() {
     this.clearStorage();
     window.location.assign('/landing-page');
+  }
+
+  async resetPassword(email) {
+    
+    console.log(email);
+
   }
 
   clearStorage() {

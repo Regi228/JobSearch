@@ -11,10 +11,9 @@ export default function ResetPassword() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const { email, password } = event.target;
+    const { email } = event.target;
     const res = await API.post(ROUTES.APIlogin, {
-      email: email.value,
-      password: password.value,
+      email: email.value
     });
 
     if ( res.data.result ) {
@@ -47,7 +46,7 @@ export default function ResetPassword() {
           className='w-[84%] vw-640:w-250 rounded-3xl border border-midGrey border-solid bg-white mt-22 px-16 vw-1280:px-24'
           onSubmit={(e) => handleSubmit(e)}
         >
-          <h4 className='w-full text-xl vw-640:text-h4 text-charcoal font-spaceGrotesk font-semibold mt-14 text-center'>Welcome back!</h4>
+          <h4 className='w-full text-xl vw-640:text-h4 text-charcoal font-spaceGrotesk font-semibold mt-14 text-center'>Reset Your Password</h4>
           <div className='flex vw-640:justify-center items-center mb-12 mt-12'>
             <span className='text-sm vw-640:text-ml text-charcoal vw-640:mx-3'>Need an Account?</span>
             <Link
@@ -63,35 +62,25 @@ export default function ResetPassword() {
             name='email'
             label='Login Email'
           />
-          <FormInput
-            type='password'
-            name='password'
-            label='Password'
-          />
           <div className='flex justify-between items-center vw-640:items-end mb-22'>
             <button
-              className='h-20 vw-640:h-24 bg-royalBlue text-center text-white text-xl tracking-wide px-14 rounded-lg'
+              className='h-20 bg-royalBlue text-center text-white text-md tracking-wide px-12 rounded-lg'
               type='submit'
             >
-              Login
+              Get New Password
             </button>
-            <Link
-              to={ROUTES.recovery}
-              className='text-royalBlue text-sm vw-640:text-ml underline'>
-              Forgot Password?
-            </Link>
           </div>
         </form>
-        {/* Assistance call-to-action */}
-        <div className='text-sm vw-640:text-ml leading-relaxed mt-8'>
-          <span>Need Help? Just ask </span>
-          <a
-            href='mailto:help@intulsa.com'
-            className='text-sm vw-640:text-ml text-royalBlue underline'
-          >
-            help@intulsa.com
-          </a>
-        </div>
+      </div>
+      {/* Assistance call-to-action */}
+      <div className='text-sm vw-640:text-ml leading-relaxed mt-8'>
+        <span>Need Help? Just ask </span>
+        <a
+          href='mailto:help@intulsa.com'
+          className='text-sm vw-640:text-ml text-royalBlue underline'
+        >
+          help@intulsa.com
+        </a>
       </div>
     </section>
   )

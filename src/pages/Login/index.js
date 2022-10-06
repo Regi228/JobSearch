@@ -43,8 +43,8 @@ export default function Login() {
           <h1 className='font-spaceGrotesk text-white text-xl vw-768:text-h5 vw-1280:text-h2'>InTulsa Talent Network</h1>
         </div>
         {/* Login Form */}
-        <form 
-          className='w-[84%] vw-640:w-250 rounded-3xl border border-midGrey border-solid bg-white mt-22 px-16 vw-1280:px-24' 
+        <form
+          className='w-[84%] vw-640:w-250 rounded-3xl border border-midGrey border-solid bg-white mt-22 px-16 vw-1280:px-24'
           onSubmit={(e) => handleSubmit(e)}
         >
           <h4 className='w-full text-xl vw-640:text-h4 text-charcoal font-spaceGrotesk font-semibold mt-14 text-center'>Welcome back!</h4>
@@ -58,25 +58,25 @@ export default function Login() {
             </Link>
           </div>
           { renderError() }
-          <FormInput 
+          <FormInput
             type='text'
             name='email'
             label='Login Email'
           />
-          <FormInput 
+          <FormInput
             type='password'
             name='password'
             label='Password'
           />
           <div className='flex justify-between items-center vw-640:items-end mb-22'>
-            <button 
+            <button
               className='h-20 vw-640:h-24 bg-royalBlue text-center text-white text-xl tracking-wide px-14 rounded-lg'
               type='submit'
             >
               Login
             </button>
-            <Link 
-              to={ROUTES.recovery} 
+            <Link
+              to={ROUTES.resetPassword}
               className='text-royalBlue text-sm vw-640:text-ml underline'>
               Forgot Password?
             </Link>
