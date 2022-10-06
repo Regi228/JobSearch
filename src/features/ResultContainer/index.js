@@ -6,7 +6,7 @@ import ViewAllLink from '../../components/ViewAllLink';
 import { pluralizedTypes } from '../../utils/constants';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
-export default function ResultContainer({results, loading, type, limit, header}) {
+export default function ResultContainer({results, loading, type, limit, header, active}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
   const resultsContainerStyles = 'flex flex-col items-center justify-center w-full max-w-400 py-5 ';
 
@@ -14,7 +14,7 @@ export default function ResultContainer({results, loading, type, limit, header})
     if ( !header ) {
       return null;
     }
-    
+
     return <h5 className={resultsHeaderStyles}>{header}</h5>;
   }
 
@@ -22,7 +22,7 @@ export default function ResultContainer({results, loading, type, limit, header})
     if ( !limit ) {
       return null;
     }
-    
+
     let pluralizedType = pluralizedTypes[type];
     const capitalizedType = pluralizedType.charAt(0).toUpperCase() + pluralizedType.slice(1);
 
@@ -37,7 +37,7 @@ export default function ResultContainer({results, loading, type, limit, header})
       { renderHeader() }
       <div
         className={resultsContainerStyles}>
-        { renderResults(results, loading, type) }
+        { renderResults(results, loading, type, active) }
       </div>
       { renderFooter() }
     </div>
@@ -53,10 +53,11 @@ ResultContainer.propTypes = {
   loading: PropTypes.bool.isRequired,
   type: PropTypes.string.isRequired,
   limit: PropTypes.number,
+  active: PropTypes.bool,
   header: PropTypes.string
 }
 
-function renderResults(results, loading, type) {
+function renderResults(results, loading, type, active) {
   if ( loading ) {
     return <div className='h-200'>
       <LoadingSpinner />
@@ -69,31 +70,32 @@ function renderResults(results, loading, type) {
 
   switch (type) {
     case 'candidates':
-      return results.map((result, index) => 
+      return results.map((result, index) =>
         <CandidateCard
           key={result.id}
           type={type}
-          data={result} 
+          data={result}
           index={index}
         />
       )
     case 'companies':
-      return results.map((result, index) => 
+      return results.map((result, index) =>
         <CompanyCard
           key={result.id}
           type={type}
-          data={result} 
+          data={result}
           index={index}
         />
       )
     case 'jobs':
     default:
-      return results.map((result, index) => 
+      return results.map((result, index) =>
         <CareerCard
           key={result.id}
           type={type}
-          data={result} 
+          data={result}
           index={index}
+          active={active}
         />
       )
   }

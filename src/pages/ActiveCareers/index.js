@@ -6,7 +6,7 @@ import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
 import { prefetchJobs, useGetJobs } from '../../hooks/queries/useGetJobs';
 import { usePaginatedControls } from '../../hooks/usePaginatedControls';
-import { 
+import {
   jobFilterObject,
   defaultJobFilterState,
   buildSearchFilters
@@ -56,7 +56,7 @@ export default function ActiveCareers() {
     <section>
       <PageHeader headerText='Active Careers' />
       <div className='flex mt-16'>
-        <SearchBar 
+        <SearchBar
           handleSearchChange={handleSearchChange}
           placeholder={ PLACE_HOLDER }
           additionalStyles='mr-14 mt-2' />
@@ -69,6 +69,7 @@ export default function ActiveCareers() {
         results={jobs}
         loading={isLoading}
         type={ RESULT_CONTAINER_TYPE }
+        active={true}
       />
       <PaginatedControls />
     </section>

@@ -94,13 +94,13 @@ HeaderContent.propTypes = {
 }
 function renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) {
   if (editMode) {
-    return <EditHeaderForm 
+    return <EditHeaderForm
       candidateData={candidateData}
-      handleCandidateUpdate={handleCandidateUpdate} 
+      handleCandidateUpdate={handleCandidateUpdate}
       setEditMode={setEditMode}
       iconStyles={iconStyles} />
   }
-  return <HeaderContent 
+  return <HeaderContent
     candidateData={candidateData}
     setEditMode={setEditMode} />
 }
@@ -111,7 +111,7 @@ function renderBullHornIcon() {
     return null;
   }
   return (
-    <img 
+    <img
       src={ bullhornIcon }
       className='h-20 w-30'
       alt="bullhorn"
@@ -128,7 +128,7 @@ function renderEditIcon(candidateData, setEditMode) {
   if ( !isProfileOwner && !isCoordinator ) {
     return null;
   }
-  return <FiEdit 
+  return <FiEdit
     className='h-20 w-20 ml-4 stroke-royalBlue cursor-pointer'
     onClick={handleClick} />
 }

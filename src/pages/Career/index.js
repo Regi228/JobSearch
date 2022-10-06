@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { getJobById } from '../../services/API';
+import PropTypes from 'prop-types';
+import { useLocation } from 'react-router-dom';
 import MobileLayout from './MobileLayout';
 import DesktopLayout from './DesktopLayout';
 import LoadingSpinner from '../../components/LoadingSpinner';
@@ -10,8 +12,13 @@ import { buildCareerAddress, calculatePostingAge, buildSalaryString } from '../.
 import BackButton from '../../components/BackButton';
 import DetailsHeader from '../../components/DetailsHeader';
 import useWindowDimensions from '../../hooks/windowDimensions';
+import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
+import Flag from '../../assets/icons/flag.svg';
 
 export default function CareerPage() {
+  const location = useLocation();
+  const activeData = location.state;
+
   const { width } = useWindowDimensions();
   const isMobile = width < 768;
   const role = AuthService.getUserRole();
@@ -45,8 +52,9 @@ export default function CareerPage() {
 
   return (
     <div className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
-      <DetailsHeader type='career' />
+      { renderDetailsHeader(activeData) }
       <BackButton />
+      { renderNotification(activeData, careerData) }
       {
         isMobile ?
           <MobileLayout data={data} /> :
@@ -54,4 +62,100 @@ export default function CareerPage() {
       }
     </div>
   )
+}
+CareerPage.propTypes = {
+  active: PropTypes.bool
+}
+
+function renderDetailsHeader(activeData) {
+
+  if( activeData ) {
+    return(
+      <div className='flex gap-xl items-center'>
+        <CareerIcon className='h-18 w-auto fill-royalBlue' />
+        <h1 className='text-xl vw-900:text-h4 vw-480:text-h2 text-royalBlue font-spaceGrotesk font-bold'>Active Career Details</h1>
+      </div>
+    )
+  }
+  return(
+    <DetailsHeader type='career' />
+  )
+}
+
+function renderNotification(activeData, careerData) {
+  if( activeData ) {
+    return (<>
+      <Notification
+        title='Need to update this posting?'
+        content='Please contact your inTulsa coordinator to provide status updates or if you notive anything incorrect.'
+        text='Write to talentnetwork@intulsa.com'
+        email='talentnetwork@intulsa.com'
+        company={careerData.clientCorporation}
+        id={careerData.title}
+        add='update request'
+      />
+      <Notification
+        title='Did this platform help you fill the role below?'
+        content='Please let us know by sending a message'
+        text='Notify Talent inTulsa by Email'
+        email='talentnetwork@intulsa.com'
+        company={careerData.clientCorporation}
+        id={careerData.title}
+        add='filled'
+      />
+    </>)
+  }
+  return null
+}
+
+function Notification({title, content, text, email, company, id, add}) {
+
+  return (
+    <div className='rounded-2xl bg-sky-100 p-8 border border-neutral-300 mb-8'>
+      <div className="flex items-center">
+        <img
+          src={Flag}
+          className='w-12 h-12'
+        />
+        <h3 className='font-spaceGrotesk text-royalBlue ml-4 text-lg'>{title}</h3>
+      </div>
+      <p className='vw-900:w-3/4 mt-6 font-spaceGrotesk'>{content}</p>
+      <MailButton
+        text={text}
+        email={email}
+        company={company}
+        id={id}
+        add={add}
+      />
+    </div>
+  )
+}
+Notification.propTypes = {
+  title: PropTypes.string,
+  content: PropTypes.string,
+  text: PropTypes.string,
+  email: PropTypes.string,
+  company: PropTypes.string,
+  id: PropTypes.string,
+  add: PropTypes.string
+}
+
+function MailButton({ text, email, company, id, add }) {
+  const mail = 'mailto:' + email + '?subject=';
+  const subject = company + ' role ' + id + ' ' + add;
+  const href = mail + subject;
+  return (<>
+    <a
+      href={href}
+      className='rounded-xl bg-white border border-royalBlue p-4 mt-6 text-royalBlue inline-block'>
+      {text}
+    </a>
+  </>)
+}
+MailButton.propTypes = {
+  text: PropTypes.string,
+  email: PropTypes.string,
+  company: PropTypes.string,
+  id: PropTypes.string,
+  add: PropTypes.string
 }
