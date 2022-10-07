@@ -6,8 +6,8 @@ import FormInput from '../../components/FormInput';
 import API from '../../services/API';
 
 export default function AccountRecovery() {
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  const [response, setResponse] = useState('');
+  const [condition, setCondition] = useState('');
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -17,22 +17,24 @@ export default function AccountRecovery() {
     });
 
     if ( res.data.result ) {
-      setSuccess('Please check your email for instructions');
+      setType('Please check your email for instructions', true);
     } else {
-      setError(res.data.error);
+      setType(res.data.error, false);
     }
   };
+  function setType(response, condition) {
+    setCondition(condition);
+    setResponse(response);
+  }
 
-  const renderError = () => {
-    if ( error ) {
-      return ( <div className='text-error mb-4'>{error}</div> )
+  function renderResponse () {
+    const successStyle = 'mb-4 text-success';
+    const errorStyle = 'mb-4 text-error';
+    if( response ) {
+      return ( <div className={condition ? successStyle : errorStyle}>{response}</div> )
     }
   }
-  const renderSuccess = () => {
-    if ( success ) {
-      return ( <div className='text-lime-400 mb-4'>{success}</div> )
-    }
-  }
+
 
   return (
     <section className='-mt-18 flex flex-col items-center pb-14 bg-login-page-hero bg-no-repeat bg-top bg-[length:auto_34rem] vw-640:bg-[length:auto_48rem] vw-900:bg-[length:100%_auto]'>
@@ -61,8 +63,7 @@ export default function AccountRecovery() {
               Sign-up here
             </Link>
           </div>
-          { renderSuccess() }
-          { renderError() }
+          { renderResponse() }
           <FormInput
             type='text'
             name='email'
