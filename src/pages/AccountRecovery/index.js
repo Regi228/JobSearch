@@ -7,6 +7,7 @@ import API from '../../services/API';
 
 export default function AccountRecovery() {
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -16,7 +17,7 @@ export default function AccountRecovery() {
     });
 
     if ( res.data.result ) {
-      setError('Please check your email for instructions');
+      setSuccess('Please check your email for instructions');
     } else {
       setError(res.data.error);
     }
@@ -25,6 +26,11 @@ export default function AccountRecovery() {
   const renderError = () => {
     if ( error ) {
       return ( <div className='text-error mb-4'>{error}</div> )
+    }
+  }
+  const renderSuccess = () => {
+    if ( success ) {
+      return ( <div className='text-lime-400 mb-4'>{success}</div> )
     }
   }
 
@@ -55,6 +61,7 @@ export default function AccountRecovery() {
               Sign-up here
             </Link>
           </div>
+          { renderSuccess() }
           { renderError() }
           <FormInput
             type='text'
