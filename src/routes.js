@@ -53,6 +53,7 @@ export const APIlogin = '/login';
 export const APIregister = '/register';
 export const APIupload = '/api/upload';
 export const APIaccountRecovery = '/account-recovery';
+export const APIResetPassword = '/reset-password';
 // Candidates
 const APIcandidateBase = '/api/candidate';
 export const APIcandidates = APIcandidateBase + '/search';

@@ -1,33 +1,84 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as ROUTES from '../../routes';
-import FormInput from '../../components/FormInput';
+// import FormInput from '../../components/FormInput';
 
 import API from '../../services/API';
-import AuthService from '../../services/auth';
+
 
 export default function ResetPassword() {
   const [error, setError] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [match, setMatch] = useState('');
+  const [success, setSuccess] = useState('');
+
+  const queryParams = new URLSearchParams(window.location.search);
+  const token = queryParams.get('token');
+
+  const handlePassword = (event) => {
+    setPassword(event.target.value);
+  }
+  const handleConfirmPassword = (event) => {
+    setConfirmPassword(event.target.value);
+  }
+
+
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const { email } = event.target;
-    const res = await API.post(ROUTES.APIlogin, {
-      email: email.value
-    });
 
-    if ( res.data.result ) {
-      AuthService.login(res.data.token);
-    } else {
-      setError(res.data.error);
+    if( password !== confirmPassword ) {
+      setMatch(false);
+    }
+
+    if( password === confirmPassword ) {
+      setMatch(true);
+      const { password } = event.target;
+      const res = await API.post(ROUTES.APIResetPassword, {
+        new_password: password.value,
+        token: token
+      });
+
+      if ( res.data.result ) {
+        setSuccess(true);
+      } else {
+        setError(res.data.error);
+      }
     }
   };
+
+  const renderSuccess = () => {
+    if( success ) {
+      return (
+        <div className='mb-4 text-center'>
+          <span className='text-success'>Reset Password Successful.</span>&nbsp;
+          <Link
+            to={ROUTES.login}
+            className='underline block my-4 text-royalBlue'
+          >
+            Login to your account
+          </Link>
+        </div>
+      )
+    }
+  }
 
   const renderError = () => {
     if ( error ) {
       return ( <div className='text-error mb-4'>{error}</div> )
     }
   }
+
+
+  const renderMatch = () => {
+    if( match === false ) {
+      return ( <div className='text-error mb-4'>Passwords don&apos;t match</div> )
+    }
+  }
+
+  const inputStyle = 'placeholder-textBlack text-md text-textBlack bg-lightGrey w-full py-2 pl-2 pr-10 vw-640:pl-6 mb-16 border border-solid rounded-xl border-midGrey h-18 vw-640:h-24 ';
+  const labelStyle = 'block text-charcoal text-xs vw-640:text-base ml-xxs mb-xs';
 
   return (
     <section className='-mt-18 flex flex-col items-center pb-14 bg-login-page-hero bg-no-repeat bg-top bg-[length:auto_34rem] vw-640:bg-[length:auto_48rem] vw-900:bg-[length:100%_auto]'>
@@ -56,11 +107,24 @@ export default function ResetPassword() {
               Sign-up here
             </Link>
           </div>
+          { renderMatch() }
+          { renderSuccess() }
           { renderError() }
-          <FormInput
-            type='text'
-            name='email'
-            label='Login Email'
+          <label className={labelStyle}>Set Password</label>
+          <input
+            className={inputStyle}
+            id='password'
+            type='password'
+            name='password'
+            onChange={handlePassword}
+          />
+          <label className={labelStyle}>Confirm Password</label>
+          <input
+            className={inputStyle}
+            id='confirmPassword'
+            type='password'
+            name='confirmPassword'
+            onChange={handleConfirmPassword}
           />
           <div className='flex justify-between items-center vw-640:items-end mb-22'>
             <button
