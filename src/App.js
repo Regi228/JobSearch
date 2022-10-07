@@ -9,6 +9,7 @@ import {
   Careers,
   Company,
   Companies,
+  AccountRecovery,
   ResetPassword
 } from './pages';
 import { NavBar, Footer, SideNav } from './components';
@@ -45,6 +46,9 @@ function App() {
             <Route
               path={`${ROUTES.companies}/:id`}
               element={<Company />} />
+            <Route
+              path={ROUTES.accountRecovery}
+              element={<AccountRecovery />} />
             <Route
               path={ROUTES.resetPassword}
               element={<ResetPassword />} />
