@@ -59,12 +59,6 @@ class AuthService {
     window.location.assign('/landing-page');
   }
 
-  async resetPassword(email) {
-
-    console.log(email);
-
-  }
-
   clearStorage() {
     // Clear user token and profile data from localStorage
     localStorage.removeItem('id_token');
