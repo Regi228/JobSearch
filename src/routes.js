@@ -9,7 +9,8 @@ export const profile = '/profile';
 export const favorites = '/favorites';
 export const signup = '/signup';
 export const settings = '/settings';
-export const recovery = '/account-recovery';
+export const accountRecovery = '/account-recovery';
+export const resetPassword = '/reset-password';
 
 // Dashboard routes
 export const dashboard = '/';
@@ -51,6 +52,8 @@ export const search = '/search';
 export const APIlogin = '/login';
 export const APIregister = '/register';
 export const APIupload = '/api/upload';
+export const APIaccountRecovery = '/account-recovery';
+export const APIResetPassword = '/reset-password';
 // Candidates
 const APIcandidateBase = '/api/candidate';
 export const APIcandidates = APIcandidateBase + '/search';

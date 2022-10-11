@@ -8,7 +8,9 @@ import {
   Career,
   Careers,
   Company,
-  Companies
+  Companies,
+  AccountRecovery,
+  ResetPassword
 } from './pages';
 import { NavBar, Footer, SideNav } from './components';
 import AuthService from './services/auth';
@@ -45,6 +47,12 @@ function App() {
               path={`${ROUTES.companies}/:id`}
               element={<Company />} />
             <Route
+              path={ROUTES.accountRecovery}
+              element={<AccountRecovery />} />
+            <Route
+              path={ROUTES.resetPassword}
+              element={<ResetPassword />} />
+            <Route
               path={ROUTES.root + '*'}
               element={<Auth />} />
             <Route
@@ -52,7 +60,7 @@ function App() {
               element={<Navigate to={ROUTES.landingPage} />}
             />
           </Routes>
-        </div>  
+        </div>
       </main>
       <Footer />
     </div>

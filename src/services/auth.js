@@ -50,6 +50,10 @@ class AuthService {
     window.location.assign('/');
   }
 
+  accountRecovery(email) {
+    return email;
+  }
+
   logout() {
     this.clearStorage();
     window.location.assign('/landing-page');
