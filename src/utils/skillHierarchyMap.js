@@ -3,7 +3,7 @@ export const expertises = [
   'Marketing',
   'Operations',
   'Other',
-  'Software and Engineering',
+  'Software & Engineering',
   'Sales & Biz Dev',
 ];
 
@@ -44,7 +44,7 @@ export const roles = {
     'Misc. Science',
     'Other'
   ],
-  'Software and Engineering': [
+  'Software & Engineering': [
     'AI Machine Learning',
     'Backend Engineer',
     'Frontend Engineer',

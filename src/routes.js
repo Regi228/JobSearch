@@ -51,6 +51,7 @@ export const search = '/search';
 // Auth
 export const APIlogin = '/login';
 export const APIregister = '/register';
+export const APIaddUser = '/add-user';
 export const APIupload = '/api/upload';
 export const APIaccountRecovery = '/account-recovery';
 export const APIResetPassword = '/reset-password';
