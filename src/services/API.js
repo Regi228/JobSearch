@@ -248,9 +248,21 @@ export async function getCategories(filterArr) {
 }
 
 //* USERS
+// No-auth route for signup page
 export async function registerUser(userObject) {
   try {
     const { data } = await API.post(ROUTES.APIregister, userObject);
+    return normalizeData(data);
+  } catch(err) {
+    console.log(err);
+    return err;
+  }
+}
+
+// COORDINATOR AUTH REQUIRED (handled on back-end), can be used to add any user type
+export async function addUser(userObject) {
+  try {
+    const { data } = await API.post(ROUTES.APIaddUser, userObject);
     return normalizeData(data);
   } catch(err) {
     console.log(err);
@@ -265,10 +277,10 @@ export async function uploadFile(folderType, file) {
     const formData = new FormData();
     formData.append('type', folderType);
     formData.append('file', file);
-    const { data } = await API.post(ROUTES.APIupload, formData);
-    return normalizeData(data.file);
+    const data = await API.post(ROUTES.APIupload, formData);
+    return normalizeData(data.data.file);
   } catch(err) {
-    console.log(err);
+    console.log('Resume Upload Error: ', err);
     return err;
   }
 }

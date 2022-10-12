@@ -50,6 +50,7 @@ export const search = '/search';
 // Auth
 export const APIlogin = '/login';
 export const APIregister = '/register';
+export const APIaddUser = '/add-user';
 export const APIupload = '/api/upload';
 // Candidates
 const APIcandidateBase = '/api/candidate';

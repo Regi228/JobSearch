@@ -166,7 +166,6 @@ export default function AddCoordinator() {
       <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk mt-12'>{ submissionObject.errors.submit }</p>
       <div className='flex flex-col mx-auto vw-900:mx-0 vw-900:flex-row vw-900:mt-8'>
         { renderButtonOrLoading( submissionObject, buttonString, buttonStyles ) }
-        <button className='w-50 text-md text-royalBlue border border-royalBlue rounded-2xl px-2 py-8 mt-8 vw-900:mt-0 mx-auto vw-900:ml-12'>Cancel</button>
       </div>
     </form>
   )
