@@ -17,60 +17,34 @@ export function updateCandidateIfNeeded( applicationObject, originalObject ) {
 }
 
 export async function formatApplicationObject( applicationObject, useExistingResume ) {
-  const formattedObject = { ...applicationObject };
+  const formattedObject = {};
   delete formattedObject.loading;
   // Adjust relocation property to correct format
-  if ( formattedObject.willRelocate === 'Yes' ) {
-    formattedObject.willRelocate = 'true';
+  if ( applicationObject.willRelocate === 'Yes' ) {
+    formattedObject.willRelocate = true;
   } else {
-    formattedObject.willRelocate = 'false';
-  }
-  // Adjust locatedInUS property to correct format and name
-  if ( formattedObject.locatedInUS === 'Yes' ) {
-    formattedObject.customInt6 = 'true';
-  } else {
-    formattedObject.customInt6 = 'false';
+    formattedObject.willRelocate = false;
   }
   // Adjust workAuthorized property to correct format
-  if ( formattedObject.workAuthorized === 'Yes' ) {
-    formattedObject.workAuthorized = 'true';
+  if ( applicationObject.workAuthorized === 'Yes' ) {
+    formattedObject.workAuthorized = true;
   } else {
-    formattedObject.workAuthorized = 'false';
+    formattedObject.workAuthorized = false;
   }
+
   // Get correct ID for race/ethnicity
-  for(let [key, value] of Object.entries(ethnicityMap)) {
-    if ( formattedObject.ethnicity === value ) {
-      formattedObject.ethnicity = ethnicityMap[key];
-    }
-  }
+  formattedObject.ethnicity = Object.keys(ethnicityMap).find(key => ethnicityMap[key] === applicationObject.ethnicity);
   // Get correct ID for gender
-  for(let [key, value] of Object.entries(genderMap)) {
-    if ( formattedObject.gender === value ) {
-      formattedObject.gender = genderMap[key];
-    }
-  }
-  // Get correct ID for gender
-  for(let [key, value] of Object.entries(genderMap)) {
-    if ( formattedObject.gender === value ) {
-      formattedObject.gender = genderMap[key];
-    }
-  }
+  formattedObject.gender = Object.keys(genderMap).find(key => genderMap[key] === applicationObject.gender);
   // Get correct ID for veteran
-  for(let [key, value] of Object.entries(veteranStatusMap)) {
-    if ( formattedObject.veteran === value ) {
-      formattedObject.veteran = veteranStatusMap[key];
-    }
-  }
+  formattedObject.veteran = Object.keys(veteranStatusMap).find(key => veteranStatusMap[key] === applicationObject.veteran);
   // Get correct ID for disability
-  for(let [key, value] of Object.entries(disabilityMap)) {
-    if ( formattedObject.disability === value ) {
-      formattedObject.disability = disabilityMap[key];
-    }
-  }
+  formattedObject.disability = Object.keys(disabilityMap).find(key => disabilityMap[key] === applicationObject.disability);
+  // Upload new resume if useExistingResume is false
   if ( !useExistingResume ) {
-    const newResumePath = await uploadFile('resumes', formattedObject.newResume);
+    const newResumePath = await uploadFile('resumes', applicationObject.newResume);
     formattedObject.resume = newResumePath;
   }
-  delete formattedObject.newResume;
-  return formattedObject;
+  delete applicationObject.newResume;
+  return { ...applicationObject, ...formattedObject };
 }
