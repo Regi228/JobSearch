@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import inTulsaLogoText from '../../assets/images/intulsa-talent-careers.svg';
@@ -7,6 +7,7 @@ import NavSearch from '../NavSearch';
 import * as ROUTES from '../../routes';
 import AuthService from '../../services/auth';
 import useWindowDimensions from '../../hooks/windowDimensions';
+import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import {
   candidateChoices,
   companyChoices,
@@ -75,7 +76,17 @@ function DesktopNavBarLayout() {
 function DropdownMenu() {
   const [ isOpen, setIsOpen ] = useState(false);
   const [ firstRender, setFirstRender ] = useState(true);
+  const [listening, setListening] = useState(false);
   const profile = AuthService.getProfile();
+  const menuRef = useRef(null)
+
+  const closeDropdown = () => {
+    setIsOpen(false);
+  }
+
+  useEffect(() => {
+    listenForOutsideClicks(listening, setListening, menuRef, closeDropdown);
+  }, [closeDropdown]);
 
   function handleClick() {
     setIsOpen(isOpen => !isOpen);
@@ -91,7 +102,10 @@ function DropdownMenu() {
     chevronStyles += 'animate-spin-reverse';
   }
   return (
-    <div className='relative'>
+    <div
+      className='relative'
+      ref={menuRef}
+    >
       <div
         className='flex items-center bg-royalBlue-bg rounded-md cursor-pointer bg-sky-100 pr-3 pl-5 py-4 rounded-lg'
         onClick={handleClick}
