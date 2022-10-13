@@ -38,34 +38,28 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
       try {
         const { user_id } = AuthService.getProfile();
         const profileFromAPI = await getCandidateById(user_id);
-        const mockExtendedCandidateData = {
-          ethnicity: 'White/Caucasian',
-          workAuthorized: 'Yes',
-          disabilities: ''
-        }
-        if ( mockExtendedCandidateData.willRelocate === 'true' ) {
-          mockExtendedCandidateData.willRelocate = 'Yes';
+        if ( profileFromAPI.willRelocate === true ) {
+          profileFromAPI.willRelocate = 'Yes';
         } else {
-          mockExtendedCandidateData.willRelocate = 'No';
+          profileFromAPI.willRelocate = 'No';
         }
-        if ( profileFromAPI.customInt6 === 'true' ) {
-          mockExtendedCandidateData.locatedInUS = 'Yes';
+        if ( profileFromAPI.workAuthorized === true ) {
+          profileFromAPI.workAuthorized = 'Yes';
         } else {
-          mockExtendedCandidateData.locatedInUS = 'No';
+          profileFromAPI.workAuthorized = 'No';
         }
         // Turn API IDs into appropriate values
-        profileFromAPI.ethnicity = ethnicityMap[profileFromAPI.ethnicity];
-        profileFromAPI.gender = genderMap[profileFromAPI.gender];
-        profileFromAPI.disability = disabilityMap[profileFromAPI.disability];
-        profileFromAPI.veteran = veteranStatusMap[profileFromAPI.veteran];
+        profileFromAPI.ethnicity = ethnicityMap[profileFromAPI.ethnicity || 'U']; // 'U' is default ("Prefer not to say")
+        profileFromAPI.gender = genderMap[profileFromAPI.gender || 'U']; // 'U' is default ("Prefer not to say")
+        profileFromAPI.disability = disabilityMap[profileFromAPI.disability || 'U']; // 'U' is default ("Prefer not to say")
+        profileFromAPI.veteran = veteranStatusMap[profileFromAPI.veteran || 'U']; // 'U' is default ("Prefer not to say")
         // If resume exists, select "Use Existing Resume" checkbox by default
         if ( profileFromAPI.resume ) {
           setUseExistingResume(true);
         }
         const stateObject = { 
           ...applicationObject,
-          ...profileFromAPI, 
-          ...mockExtendedCandidateData,
+          ...profileFromAPI,
         };
   
         setOriginalObject(stateObject);
@@ -272,16 +266,6 @@ export default function ApplyModal({ isOpen, setIsOpen, jobId }) {
                           inputStyles={ inputStyles }
                         />
                       </label>
-                      <label htmlFor='locatedInUS'>
-                        <p className={labelStyles}>Located in U.S.</p>
-                        <Dropdown
-                          name='locatedInUS'
-                          choices={ [ 'Yes', 'No' ] }
-                          currentChosen={ applicationObject.locatedInUS }
-                          handleChange={ handleInputChange }
-                          inputStyles={ inputStyles }
-                        />
-                      </label>
                       <label htmlFor='veteran'>
                         <p className={labelStyles}>U.S. Veteran</p>
                         <Dropdown
@@ -338,7 +322,6 @@ const defaultState = {
   newResume: {},
   ethnicity: '',
   gender: '',
-  locatedInUS: '',
   workAuthorized: '',
   disability: '',
   veteran: '',
