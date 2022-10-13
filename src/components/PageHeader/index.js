@@ -1,18 +1,18 @@
 import PropTypes from 'prop-types';
 
 // Only the headerText will render if no icon is passed
-export default function PageHeader({ headerText, icon, IconComponent }) {
+export default function PageHeader({ headerText, icon, IconComponent, classOverride }) {
   return (
-    <div className='flex gap-8 items-center mb-5 vw-720:mb-10'>
+    <div className='flex gap-6 vw-768:gap-8 items-center mb-5 vw-720:mb-10'>
       { icon && (
         <img
           src={ icon }
           alt='header icon'
-          className='h-16'
+          className={ classOverride ? classOverride : 'h-16' }
         />
       )}
       { IconComponent && (
-        <IconComponent className='h-16 w-16 fill-royalBlue' />
+        <IconComponent className={ classOverride ? classOverride : 'h-16 w-16 fill-royalBlue'} />
       )}
       <h1 className='font-spaceGrotesk font-medium text-h2 text-royalBlue'>
         { headerText }
@@ -25,4 +25,5 @@ PageHeader.propTypes = {
   headerText: PropTypes.string.isRequired,
   icon: PropTypes.string,
   IconComponent: PropTypes.elementType,
+  classOverride: PropTypes.string
 }
