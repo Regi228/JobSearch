@@ -117,15 +117,15 @@ function DropdownMenu() {
           className={chevronStyles}
         />
       </div>
-      <DropdownContent isOpen={isOpen} />
+      <DropdownContent
+        isOpen={isOpen}
+        handleClick={closeDropdown}
+      />
     </div>
   )
 }
-DropdownContent.propTypes = {
-  isOpen: PropTypes.bool.isRequired
-}
 
-function DropdownContent({ isOpen }) {
+function DropdownContent({ isOpen, handleClick }) {
   let userType = AuthService.getUserRole();
 
   if ( !isOpen ) {
@@ -134,16 +134,17 @@ function DropdownContent({ isOpen }) {
 
   return (
     <div className='absolute top-full right-0 top-30 bg-white border-2 border-neutral-500 w-90 rounded-xl '>
-      { renderChoices(userType) }
+      { renderChoices(userType, handleClick) }
     </div>
   )
 }
 
 DropdownContent.propTypes = {
-  isOpen: PropTypes.bool.isRequired
+  isOpen: PropTypes.bool.isRequired,
+  handleClick: PropTypes.func.isRequired
 }
 
-function renderChoices(userType) {
+function renderChoices(userType, handleClick) {
   let choicesToRender;
   if ( userType === 'coordinator' ) {
     choicesToRender = coordinatorChoices;
@@ -162,11 +163,11 @@ function renderChoices(userType) {
   const selected = findSelectedFromPath();
 
   return (<>
-    {choicesToRender.map((choice, index) => renderChoice(choice, selected, index, choicesLength))}
+    {choicesToRender.map((choice, index) => renderChoice(choice, selected, index, choicesLength, handleClick))}
   </>)
 }
 
-function renderChoice(choice, selected, index, choicesLength) {
+function renderChoice(choice, selected, index, choicesLength, handleClick) {
   let baseChoiceStyles = 'w-full h-20 flex items-center cursor-pointer hover:bg-sky-100 transition ease-in-out ';
   const selectedChoice = choice.label === selected;
   let selectedClass = ' bg-royalBlue text-white ';
@@ -193,6 +194,7 @@ function renderChoice(choice, selected, index, choicesLength) {
       to={choice.link}
       className={choiceStyles}
       key={choice.label}
+      onClick={handleClick}
     >
       <Icon
         className={iconStyles} />
