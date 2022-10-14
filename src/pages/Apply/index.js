@@ -19,7 +19,7 @@ export default function Apply() {
     />
     <form
       onSubmit={handleSubmit}
-      className='w-300 h-70% bg-white overflow-y-hidden border-lightGrey border-2 border-solid rounded-2xl absolute relative top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 '
+      className='w-80% mx-auto bg-white border-lightGrey border-2 border-solid rounded-2xl pt-28 pb-24 px-16'
     >
     </form>
   </>)

@@ -9,11 +9,10 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
 import { buildCareerAddress, calculatePostingAge, buildSalaryString } from '../../utils/formatFunctions';
-import BackButton from '../../components/BackButton';
-import DetailsHeader from '../../components/DetailsHeader';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import Flag from '../../assets/icons/flag.svg';
+import PageHeader from '../../components/PageHeader';
 
 export default function CareerPage() {
   const location = useLocation();
@@ -50,10 +49,13 @@ export default function CareerPage() {
     role
   }
 
-  return (
+  return (<>
+    <PageHeader
+      headerText='Career Details'
+      IconComponent={CareerIcon}
+      backButton
+    />
     <div className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
-      { renderDetailsHeader(activeData) }
-      <BackButton />
       { renderNotification(activeData, careerData) }
       {
         isMobile ?
@@ -61,25 +63,10 @@ export default function CareerPage() {
           <DesktopLayout data={data} />
       }
     </div>
-  )
+  </>)
 }
 CareerPage.propTypes = {
   active: PropTypes.bool
-}
-
-function renderDetailsHeader(activeData) {
-
-  if( activeData ) {
-    return(
-      <div className='flex gap-xl items-center'>
-        <CareerIcon className='h-18 w-auto fill-royalBlue' />
-        <h1 className='text-xl vw-900:text-h4 vw-480:text-h2 text-royalBlue font-spaceGrotesk font-bold'>Active Career Details</h1>
-      </div>
-    )
-  }
-  return(
-    <DetailsHeader type='career' />
-  )
 }
 
 function renderNotification(activeData, careerData) {

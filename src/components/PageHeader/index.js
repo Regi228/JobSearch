@@ -7,7 +7,7 @@ import useWindowDimensions from '../../hooks/windowDimensions';
 export default function PageHeader(props) {
   const { width } = useWindowDimensions();
 
-  if ( width < 768 ) {
+  if ( width < 1280 ) {
     return <MobileHeader {...props} />
   } else {
     return <DesktopHeader {...props} />
@@ -19,5 +19,6 @@ PageHeader.propTypes = {
   icon: PropTypes.string,
   IconComponent: PropTypes.elementType,
   classOverride: PropTypes.string,
-  colorizeStroke: PropTypes.bool
+  colorizeStroke: PropTypes.bool,
+  backButton: PropTypes.bool
 }
