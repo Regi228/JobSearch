@@ -20,6 +20,7 @@ import {
   formatApplicationObject,
   updateCandidateIfNeeded
 } from './utils';
+import LoadingSpinner from '../../components/LoadingSpinner';
 
 export default function Apply() {
   const { jobId } = useParams();
@@ -122,6 +123,9 @@ export default function Apply() {
   const labelStyles = 'text-lg font-semibold font-spaceGrotesk mt-4 ';
   const inputStyles = 'block w-90 h-16 text-md border-2 border-solid border-lightGrey rounded-2xl px-4 py-2 mt-2 cursor-pointer disabled:bg-lightGrey disabled:cursor-not-allowed ';
 
+  if ( career.loading || applicationObject.loading ) {
+    return <LoadingSpinner viewportCentered />
+  }
   return (<>
     <PageHeader
       headerText='Application Form'
