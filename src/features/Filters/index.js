@@ -15,15 +15,15 @@ export default function Filters(props) {
   } = props;
 
   let filterContainerStyles = 'flex flex-col justify-between gap-xxl-4 pb-9 vw-768:px-14 ';
-  if ( marginBottom ) {
+  if (marginBottom) {
     filterContainerStyles += `mb-${marginBottom} `;
   }
   return (
-    <div className={ filterContainerStyles }>
+    <div className={filterContainerStyles}>
       <div className='flex flex-wrap gap-xxl-4'>
-        { renderDropdownFilters(defaultFilterObject, filterObject, handleFilterChange) }
+        {renderDropdownFilters(defaultFilterObject, filterObject, handleFilterChange)}
       </div>
-      { renderSearchBarRow(searchLabel, searchTerm, setSearchTerm, handleSearchClick) }
+      {renderSearchBarRow(searchLabel, searchTerm, setSearchTerm, handleSearchClick)}
     </div>
   )
 }
@@ -40,7 +40,7 @@ Filters.propTypes = {
 }
 
 export function renderSearchBarRow(searchLabel, searchTerm, setSearchTerm, handleSearchClick) {
-  if ( setSearchTerm ) { // if provided a function, render search bar
+  if (setSearchTerm) { // if provided a function, render search bar
     return (
       <FilterSearch
         searchTerm={searchTerm}
@@ -53,12 +53,12 @@ export function renderSearchBarRow(searchLabel, searchTerm, setSearchTerm, handl
 }
 
 export function renderDropdownFilters(defaultFilterObject, filterObject, handleFilterChange) {
-  if ( !filterObject && !defaultFilterObject ) {
+  if (!filterObject && !defaultFilterObject) {
     return null;
   }
-  
+
   return Object.entries(defaultFilterObject).map(([key, value]) => {
-    if ( !filterObject[key] ) {
+    if (!filterObject[key]) {
       return null;
     }
     const filterType = key;
@@ -77,13 +77,16 @@ export function renderDropdownFilters(defaultFilterObject, filterObject, handleF
 }
 
 export function renderCheckboxFilters(defaultFilterObject, filterObject, handleFilterChange) {
-  if ( !filterObject && !defaultFilterObject ) {
+  if (!filterObject && !defaultFilterObject) {
     return null;
   }
-  
-  return Object.entries(defaultFilterObject).map(([key, value]) => {
-    if ( !filterObject[key] ) {
+
+  return Object.entries(defaultFilterObject).map(([key]) => {
+    if (!filterObject[key]) {
       return null;
+    }
+    const onFilterChange = (e) => {
+      handleFilterChange(key, e.target.checked ? 'Yes' : 'No')
     }
     const filterType = key;
     return (
@@ -94,8 +97,8 @@ export function renderCheckboxFilters(defaultFilterObject, filterObject, handleF
         <input
           type='checkbox'
           name={filterType}
-          value={value}
-          onChange={handleFilterChange}
+          checked={filterObject[key] === 'Yes'}
+          onChange={onFilterChange}
           className='w-12 h-12'
         />
         <span className='text-md'>{filterType}</span>

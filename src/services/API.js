@@ -1,7 +1,6 @@
 import axios from 'axios';
 import AuthService from './auth';
 import fixStringNulls from '../utils/fixStringNulls';
-import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
 import { ACTIVE_STATUSES } from '../utils/filterObjects';
 
@@ -316,21 +315,17 @@ function formatCandidateFilters(filtersArr) {
   const formattedFilters = truthyFilters.map(filter => {
     switch ( filter.key ) {
       case 'experience': {
-        const experienceId = getKeyByValue(experienceMap, filter.value);
-        return {
-          key: filter.key,
-          value: experienceId
-        }
+        return filter
       }
-      case 'relocation': {
-        const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
+      case 'willing to relocate': {
+        const choiceBoolean = filter.value === 'No' ? false : true;
         return {
           key: 'willRelocate',
           value: choiceBoolean
         }
       }
-      case 'usauthorized': {
-        const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
+      case 'us authorized': {
+        const choiceBoolean = filter.value === 'No' ? false : true;
         return {
           key: 'workAuthorized',
           value: choiceBoolean
@@ -338,9 +333,9 @@ function formatCandidateFilters(filtersArr) {
       }
       case 'category': {
         const categories = JSON.parse(localStorage.getItem('categories'));
-        const categoryId = categories.find(category => category.name === filter.value).id;
+        const categoryId = categories.find(category => category.name === filter.value).externalID;
         return {
-          key: 'category',
+          key: 'categoryId',
           value: categoryId
         }
       }
@@ -350,10 +345,12 @@ function formatCandidateFilters(filtersArr) {
           value: filter.value
         }
       }
-      case 'remotepref': {
+      case 'Remote Availability': {
         return {
-          key: 'workspace',
-          value: filter.value
+          key: 'employeeType',
+          value: {
+            hasSome: filter.value
+          }
         }
       }
       case 'firstname': {
@@ -364,8 +361,10 @@ function formatCandidateFilters(filtersArr) {
       }
       case 'employment type': {
         return {
-          key: 'employeeType',
-          value: filter.value
+          key: 'employmentPreference',
+          value: {
+            hasSome: filter.value
+          }
         }
       }
       default:
@@ -412,8 +411,4 @@ function normalizeData(data) {
   } else {
     return fixStringNulls(data);
   }
-}
-
-function getKeyByValue(object, value) {
-  return Object.keys(object).find(key => object[key] === value);
 }
