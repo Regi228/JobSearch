@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import OtherCareers from '../../features/OtherCareers';
 import featuredIcon from '../../assets/icons/pyramid.svg';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
@@ -8,9 +8,8 @@ import locationIcon from '../../assets/icons/placepin.svg';
 import clockIcon from '../../assets/icons/clock.svg';
 import postingAgeIcon from '../../assets/icons/calendar.svg';
 import salaryIcon from '../../assets/icons/salary.svg';
-import ApplyModal from '../../components/ApplyModal';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
-
+import { apply as applyRoute } from '../../routes';
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-h4 text-charcoal mb-m ';
 const hrStyles = 'mb-10 border-smokeGray ';
@@ -22,9 +21,9 @@ export default function DesktopLayout(props) {
     addressString,
     salaryString,
     postingAge,
-    role
   } = props.data;
-  const [modalOpen, setModalOpen] = useState(false);
+  const navigate = useNavigate();
+
   const companyName = careerData.clientCorporation || '{companyName}';
   const skillList = careerData.skillList;
 
@@ -90,7 +89,12 @@ export default function DesktopLayout(props) {
             </div>
           </div>
           <div className='flex align-end justify-end'>
-            { renderApplyIcon(role, setModalOpen) }
+            <Link
+              to={`${applyRoute}/${careerData.id}`}
+              className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-12 py-5 rounded-lg'
+            >
+              Apply
+            </Link>
           </div>
         </div>
       </div>
@@ -106,9 +110,19 @@ export default function DesktopLayout(props) {
       { renderAboutCompanySection(careerData, companyName) }
       {/* Apply */}
       <div className='flex mt-xxl-4'>
-        { renderApplyIcon(role, setModalOpen) }
+        <Link
+          to={`${applyRoute}/${careerData.id}`}
+          className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg'
+        >
+          Apply
+        </Link>
+        <button
+          className='text-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg ml-10'
+          onClick={() => navigate(-1)}
+        >
+          Back
+        </button>
       </div>
-      { renderApplyModal(modalOpen, setModalOpen, careerData.id) }
     </section>
     <OtherCareers
       companyId={careerData.companyId}
@@ -182,32 +196,6 @@ function SkillsList({items}) {
 }
 SkillsList.propTypes = {
   items: PropTypes.array
-}
-function renderApplyIcon(role, setModalOpen) {
-  function openModal() {
-    setModalOpen(true);
-  }
-
-  if (role !== 'coordinator' && role !== 'company') {
-    return (
-      <button
-        className='px-[24.5px] py-[7.5px] bg-royalBlue rounded-lg mt-8'
-        onClick={openModal}
-      >
-        <span className='text-white text-lg'>Apply Now</span>
-      </button>
-    )
-  } else {
-    return null;
-  }
-}
-
-function renderApplyModal(modalOpen, setModalOpen, id) {
-  return <ApplyModal
-    isOpen={modalOpen}
-    setIsOpen={setModalOpen}
-    jobId={id}
-  />
 }
 
 function renderFeaturedIcon(isFeatured) {
