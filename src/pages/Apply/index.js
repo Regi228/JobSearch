@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader';
 import PhoneInput from 'react-phone-number-input/input'
 import Dropdown from '../../components/UniversalDropdown';
 import { HiOutlineClipboardCheck } from 'react-icons/hi';
-import { getCandidateById, applyToJob } from '../../services/API';
+import { getCandidateById, getJobById, applyToJob } from '../../services/API';
 import AuthService from '../../services/auth';
 import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../utils/dbFieldMapping';
 import {
@@ -14,6 +14,7 @@ import {
   disabilityChoices,
   jobReferralChoices,
   defaultState,
+  defaultCareerState,
   renderUseExistingResumeCheckbox,
   renderButtonOrLoading,
   formatApplicationObject,
@@ -24,6 +25,7 @@ export default function Apply() {
   const { jobId } = useParams();
   const isLoggedIn = AuthService.loggedIn();
   // State
+  const [career, setCareer] = useState(defaultCareerState);
   const [originalObject, setOriginalObject] = useState({});
   const [applicationObject, setApplicationObject] = useState(defaultState);
   const [useExistingResume, setUseExistingResume] = useState(false);
@@ -34,43 +36,49 @@ export default function Apply() {
 
   useEffect(async () => {
     if ( !isLoggedIn ) {
+      const careerData = await getJobById(jobId);
+      setCareer(careerData);
       setOriginalObject(defaultState);
       setApplicationObject({ ...defaultState, loading: false });
       return;
     }
     try {
       const { user_id } = AuthService.getProfile();
-      const profileFromAPI = await getCandidateById(user_id);
-      if ( profileFromAPI.willRelocate === true ) {
-        profileFromAPI.willRelocate = 'Yes';
+      const [careerData, candidateData] = await Promise.all([
+        getJobById(jobId),
+        getCandidateById(user_id),
+      ]);
+      if ( candidateData.willRelocate === true ) {
+        candidateData.willRelocate = 'Yes';
       } else {
-        profileFromAPI.willRelocate = 'No';
+        candidateData.willRelocate = 'No';
       }
-      if ( profileFromAPI.workAuthorized === true ) {
-        profileFromAPI.workAuthorized = 'Yes';
+      if ( candidateData.workAuthorized === true ) {
+        candidateData.workAuthorized = 'Yes';
       } else {
-        profileFromAPI.workAuthorized = 'No';
+        candidateData.workAuthorized = 'No';
       }
       // Turn API IDs into appropriate values
-      profileFromAPI.ethnicity = ethnicityMap[profileFromAPI.ethnicity || 'U']; // 'U' is default ("Prefer not to say")
-      profileFromAPI.gender = genderMap[profileFromAPI.gender || 'U']; // 'U' is default ("Prefer not to say")
-      profileFromAPI.disability = disabilityMap[profileFromAPI.disability || 'U']; // 'U' is default ("Prefer not to say")
-      profileFromAPI.veteran = veteranStatusMap[profileFromAPI.veteran || 'U']; // 'U' is default ("Prefer not to say")
+      candidateData.ethnicity = ethnicityMap[candidateData.ethnicity || 'U']; // 'U' is default ("Prefer not to say")
+      candidateData.gender = genderMap[candidateData.gender || 'U']; // 'U' is default ("Prefer not to say")
+      candidateData.disability = disabilityMap[candidateData.disability || 'U']; // 'U' is default ("Prefer not to say")
+      candidateData.veteran = veteranStatusMap[candidateData.veteran || 'U']; // 'U' is default ("Prefer not to say")
       // If resume exists, select "Use Existing Resume" checkbox by default
-      if ( profileFromAPI.resume ) {
+      if ( candidateData.resume ) {
         setUseExistingResume(true);
       }
       const stateObject = { 
         ...applicationObject,
-        ...profileFromAPI,
+        ...candidateData,
       };
 
+      setCareer({ ...careerData, loading: false });
       setOriginalObject(stateObject);
       setApplicationObject({ ...stateObject, loading: false });
     } catch(e) {
       console.log('error', e);
     }
-  }, [jobId]);
+  }, []);
 
   useEffect(async () => {
     if ( submissionObject.loading ) {
@@ -126,6 +134,7 @@ export default function Apply() {
       onSubmit={handleSubmit}
       className='w-80% mx-auto bg-white border-lightGrey border-2 border-solid rounded-2xl pt-28 pb-24 px-16'
     >
+      <p>Apply for {career.title}</p>
       <div className='vw-1280:flex justify-around w-full pb-20'>
         <div>
           <p className='text-h6 text-royalBlue font-semibold mt-6'>Personal</p>

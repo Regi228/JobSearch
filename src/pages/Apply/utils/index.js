@@ -15,6 +15,11 @@ export const jobReferralChoices = [
   'Other',
 ];
 
+export const defaultCareerState = {
+  title: '',
+  loading: true,
+}
+
 export const defaultState = {
   firstname: '',
   lastname: '',
