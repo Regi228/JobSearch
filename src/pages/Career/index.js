@@ -9,11 +9,11 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 import AuthService from '../../services/auth';
 import urlDecode from '../../utils/urlDecode';
 import { buildCareerAddress, calculatePostingAge, buildSalaryString } from '../../utils/formatFunctions';
-import BackButton from '../../components/BackButton';
 import DetailsHeader from '../../components/DetailsHeader';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import Flag from '../../assets/icons/flag.svg';
+import SourceIdentifier from '../../components/SourceIdentifier';
 
 export default function CareerPage() {
   const location = useLocation();
@@ -49,11 +49,10 @@ export default function CareerPage() {
     postingAge,
     role
   }
-
+  const source = data.careerData.datasource;
   return (
     <div className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
-      { renderDetailsHeader(activeData) }
-      <BackButton />
+      { renderDetailsHeader(activeData, source) }
       { renderNotification(activeData, careerData) }
       {
         isMobile ?
@@ -67,19 +66,30 @@ CareerPage.propTypes = {
   active: PropTypes.bool
 }
 
-function renderDetailsHeader(activeData) {
-
+function renderDetailsHeader(activeData, source) {
   if( activeData ) {
     return(
       <div className='flex gap-xl items-center'>
         <CareerIcon className='h-18 w-auto fill-royalBlue' />
-        <h1 className='text-xl vw-900:text-h4 vw-480:text-h2 text-royalBlue font-spaceGrotesk font-bold'>Active Career Details</h1>
+        <h1 className='text-xl vw-900:text-h4 vw-480:text-h2 text-royalBlue font-spaceGrotesk font-bold'>
+          Active Career Details
+          { renderBullHorn(source) }
+        </h1>
       </div>
     )
   }
   return(
-    <DetailsHeader type='career' />
+    <DetailsHeader
+      type='career'
+      source={source}
+    />
   )
+}
+function renderBullHorn(type) {
+
+  return(<>
+    <SourceIdentifier type={type} />
+  </>)
 }
 
 function renderNotification(activeData, careerData) {
