@@ -1,5 +1,72 @@
 import { updateCandidate, uploadFile } from '../../../services/API';
 import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../../utils/dbFieldMapping';
+import { MdCheckCircle } from 'react-icons/md';
+import LoadingSpinner from '../../../components/LoadingSpinner';
+
+export const ethnicityChoices = Object.values(ethnicityMap);
+export const genderChoices = Object.values(genderMap);
+export const veteranStatusChoices = Object.values(veteranStatusMap);
+export const disabilityChoices = Object.values(disabilityMap);
+export const jobReferralChoices = [
+  'LinkedIn',
+  'Indeed',
+  'Google',
+  'Friend',
+  'Other',
+];
+
+export const defaultState = {
+  firstname: '',
+  lastname: '',
+  phone: '',
+  willRelocate: 'Yes',
+  referral: '',
+  resume: '',
+  newResume: {},
+  ethnicity: '',
+  gender: '',
+  workAuthorized: '',
+  disability: '',
+  veteran: '',
+  loading: true
+}
+
+export function renderUseExistingResumeCheckbox(useExistingResume, setUseExistingResume) {
+  function handleChange(e) {
+    setUseExistingResume(e.target.checked);
+  }
+  return (
+    <label 
+      htmlFor='useExistingResume'
+      className='mt-4 mb-5 flex items-center'
+    >
+      <input
+        type='checkbox'
+        name='useExistingResume'
+        className='h-8 w-8 ml-2'
+        checked={ useExistingResume }
+        onChange={ handleChange }
+      />
+      <p className='text-md ml-2'>Use existing resume</p>
+    </label>
+  )
+}
+
+export function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
+  if ( submissionObject.loading ) {
+    return <LoadingSpinner />
+  }
+  if ( submissionObject.success ) {
+    return <MdCheckCircle className='w-30 h-30 fill-emerald-500' />
+  }
+  return (
+    <button 
+      className={buttonStyles}
+      type='submit'>
+      {buttonString}
+    </button>
+  )
+}
 
 export function updateCandidateIfNeeded( applicationObject, originalObject ) {
   const valuesToUpdate = {};

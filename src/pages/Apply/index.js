@@ -1,13 +1,118 @@
+import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader';
+import PhoneInput from 'react-phone-number-input/input'
+import Dropdown from '../../components/UniversalDropdown';
 import { HiOutlineClipboardCheck } from 'react-icons/hi';
+import { getCandidateById, applyToJob } from '../../services/API';
+import AuthService from '../../services/auth';
+import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../utils/dbFieldMapping';
+import {
+  ethnicityChoices,
+  genderChoices,
+  veteranStatusChoices,
+  disabilityChoices,
+  jobReferralChoices,
+  defaultState,
+  renderUseExistingResumeCheckbox,
+  renderButtonOrLoading,
+  formatApplicationObject,
+  updateCandidateIfNeeded
+} from './utils';
 
 export default function Apply() {
-  const { id } = useParams();
+  const { jobId } = useParams();
+  const isLoggedIn = AuthService.loggedIn();
+  // State
+  const [originalObject, setOriginalObject] = useState({});
+  const [applicationObject, setApplicationObject] = useState(defaultState);
+  const [useExistingResume, setUseExistingResume] = useState(false);
+  const [submissionObject, setSubmissionObject] = useState({
+    loading: false,
+    success: false,
+  });
 
-  function handleSubmit() {
-    console.log(`Submitting application for job id: ${id}`);
+  useEffect(async () => {
+    if ( !isLoggedIn ) {
+      setOriginalObject(defaultState);
+      setApplicationObject({ ...defaultState, loading: false });
+      return;
+    }
+    try {
+      const { user_id } = AuthService.getProfile();
+      const profileFromAPI = await getCandidateById(user_id);
+      if ( profileFromAPI.willRelocate === true ) {
+        profileFromAPI.willRelocate = 'Yes';
+      } else {
+        profileFromAPI.willRelocate = 'No';
+      }
+      if ( profileFromAPI.workAuthorized === true ) {
+        profileFromAPI.workAuthorized = 'Yes';
+      } else {
+        profileFromAPI.workAuthorized = 'No';
+      }
+      // Turn API IDs into appropriate values
+      profileFromAPI.ethnicity = ethnicityMap[profileFromAPI.ethnicity || 'U']; // 'U' is default ("Prefer not to say")
+      profileFromAPI.gender = genderMap[profileFromAPI.gender || 'U']; // 'U' is default ("Prefer not to say")
+      profileFromAPI.disability = disabilityMap[profileFromAPI.disability || 'U']; // 'U' is default ("Prefer not to say")
+      profileFromAPI.veteran = veteranStatusMap[profileFromAPI.veteran || 'U']; // 'U' is default ("Prefer not to say")
+      // If resume exists, select "Use Existing Resume" checkbox by default
+      if ( profileFromAPI.resume ) {
+        setUseExistingResume(true);
+      }
+      const stateObject = { 
+        ...applicationObject,
+        ...profileFromAPI,
+      };
+
+      setOriginalObject(stateObject);
+      setApplicationObject({ ...stateObject, loading: false });
+    } catch(e) {
+      console.log('error', e);
+    }
+  }, [jobId]);
+
+  useEffect(async () => {
+    if ( submissionObject.loading ) {
+      const result = await submitData();
+      setSubmissionObject({
+        loading: false,
+        success: result,
+      });
+    }
+  }, [submissionObject.loading]);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setSubmissionObject({ loading: true });
   }
+
+  async function submitData() {
+    // Format object for API
+    const formattedObject = await formatApplicationObject(applicationObject, useExistingResume);
+    // Check if any values have changed, update user with new values if so
+    updateCandidateIfNeeded(formattedObject, originalObject);
+
+    const result = await applyToJob(jobId, formattedObject.id);
+    return result
+  }
+
+  function handleInputChange(e) {
+    const { name, value } = e.target;
+    setApplicationObject({ ...applicationObject, [name]: value });
+  }
+
+  function handlePhoneInputChange(value) {
+    setApplicationObject({ ...applicationObject, phone: value });
+  }
+
+  function handleFileInputChange(e) {
+    const { name, files } = e.target;
+    setApplicationObject({ ...applicationObject, [name]: files[0] });
+  }
+
+  const labelStyles = 'text-lg font-semibold font-spaceGrotesk mt-4 ';
+  const inputStyles = 'block w-90 h-16 text-md border-2 border-solid border-lightGrey rounded-2xl px-4 py-2 mt-2 cursor-pointer disabled:bg-lightGrey disabled:cursor-not-allowed ';
 
   return (<>
     <PageHeader
@@ -21,6 +126,137 @@ export default function Apply() {
       onSubmit={handleSubmit}
       className='w-80% mx-auto bg-white border-lightGrey border-2 border-solid rounded-2xl pt-28 pb-24 px-16'
     >
+      <div className='vw-1280:flex justify-around w-full pb-20'>
+        <div>
+          <p className='text-h6 text-royalBlue font-semibold mt-6'>Personal</p>
+          <p className='text-h6 text-royalBlue font-semibold mb-2'>Info</p>
+          <label htmlFor='firstname'>
+            <p className={labelStyles}>First Name</p>
+            <input
+              type='text'
+              name='firstname'
+              id='firstname'
+              placeholder='First Name'
+              value={applicationObject.firstname}
+              onChange={handleInputChange}
+              className={inputStyles}
+              required
+            />
+          </label>
+          <label htmlFor='lastname'>
+            <p className={labelStyles}>Last Name</p>
+            <input
+              type='text'
+              name='lastname'
+              id='lastname'
+              placeholder='Last Name'
+              value={applicationObject.lastname}
+              onChange={handleInputChange}
+              className={inputStyles}
+              required
+            />
+          </label>
+          <label htmlFor='phone'>
+            <p className={labelStyles}>Phone</p>
+            <PhoneInput
+              country="US"
+              name='phone'
+              international
+              withCountryCallingCode
+              className={inputStyles}
+              value={applicationObject.phone}
+              onChange={handlePhoneInputChange}
+              required/>
+          </label>
+          <label htmlFor='willRelocate'>
+            <p className={labelStyles}>Willing to Relocate?</p>
+            <Dropdown
+              name='willRelocate'
+              choices={['Yes', 'No']}
+              currentChosen={applicationObject.willRelocate}
+              handleChange={ handleInputChange }
+              inputStyles={ inputStyles }
+            />
+          </label>
+          <label htmlFor='referral'>
+            <p className={labelStyles}>Referred By</p>
+            <Dropdown
+              name='referral'
+              choices={jobReferralChoices}
+              currentChosen={applicationObject.referral}
+              handleChange={ handleInputChange }
+              inputStyles={ inputStyles }
+            />
+          </label>
+          <label htmlFor='newResume'>
+            <p className={labelStyles}>Resume</p>
+            { renderUseExistingResumeCheckbox( useExistingResume, setUseExistingResume) }
+            <input
+              type='file'
+              name='newResume'
+              placeholder='Resume'
+              className={inputStyles}
+              onChange={ handleFileInputChange }
+              disabled={ useExistingResume }
+            />
+          </label>
+        </div>
+        <div>
+          <p className='text-h6 text-royalBlue font-semibold mt-6'>Voluntary</p>
+          <p className='text-h6 text-royalBlue font-semibold mb-3'>Self-Identification</p>
+          <label htmlFor='ethnicity'>
+            <p className={labelStyles}>Race / Ethnicity</p>
+            <Dropdown
+              name='ethnicity'
+              choices={ ethnicityChoices }
+              currentChosen={ applicationObject.ethnicity }
+              handleChange={ handleInputChange }
+              inputStyles={ inputStyles }
+            />
+          </label>
+          <label htmlFor='gender'>
+            <p className={labelStyles}>Gender</p>
+            <Dropdown
+              name='gender'
+              choices={ genderChoices }
+              currentChosen={ applicationObject.gender }
+              handleChange={ handleInputChange }
+              inputStyles={ inputStyles }
+            />
+          </label>
+          <label htmlFor='workAuthorized'>
+            <p className={labelStyles}>Authorized to work in U.S.</p>
+            <Dropdown
+              name='workAuthorized'
+              choices={ [ 'Yes', 'No' ] }
+              currentChosen={ applicationObject.workAuthorized }
+              handleChange={ handleInputChange }
+              inputStyles={ inputStyles }
+            />
+          </label>
+          <label htmlFor='veteran'>
+            <p className={labelStyles}>U.S. Veteran</p>
+            <Dropdown
+              name='veteran'
+              choices={ veteranStatusChoices }
+              currentChosen={ applicationObject.veteran }
+              handleChange={ handleInputChange }
+              inputStyles={ inputStyles }
+            />
+          </label>
+          <label htmlFor='disability'>
+            <p className={labelStyles}>Disabilities</p>
+            <Dropdown
+              name='disability'
+              choices={ disabilityChoices }
+              currentChosen={ applicationObject.disability }
+              handleChange={ handleInputChange }
+              inputStyles={ inputStyles }
+            />
+          </label>
+        </div>
+      </div>
+      { renderButtonOrLoading(submissionObject, 'Send', 'w-80 text-lg bg-royalBlue font-semibold text-white rounded-2xl px-4 py-4 mt-2 font-spaceGrotesk') }
     </form>
   </>)
 }

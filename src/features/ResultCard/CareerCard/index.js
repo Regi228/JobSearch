@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as ROUTES from '../../../routes';
 import PropTypes from 'prop-types';
@@ -12,7 +11,6 @@ import featuredIcon from '../../../assets/icons/pyramid.svg';
 import locationIcon from '../../../assets/icons/placepin.svg';
 import { buildCareerAddress, buildSalaryString, calculatePostingAge } from '../../../utils/formatFunctions';
 import useWindowDimensions from '../../../hooks/windowDimensions';
-import ApplyModal from '../../../components/ApplyModal';
 import AuthService from '../../../services/auth';
 
 export default function CareerCard({ data, active }) {
@@ -80,11 +78,7 @@ CareerCard.propTypes = {
 }
 
 function DesktopCard({ dataObj, active }) {
-  const { data, categoryString, addressString, salaryString, postingAge, role } = dataObj;
-
-  const [modalOpen, setModalOpen] = useState(false);
-
-  const mobile = false;
+  const { data, categoryString, addressString, salaryString, postingAge } = dataObj;
   return (
     <Link
       to={`${ROUTES.careers}/${data.id}`}
@@ -147,10 +141,6 @@ function DesktopCard({ dataObj, active }) {
             <p className='text-textBlack'>{salaryString}</p>
           </div>
         </div>
-        <div className='flex align-end justify-end'>
-          { renderApplyIcon(role, setModalOpen, mobile) }
-        </div>
-        { renderApplyModal(modalOpen, setModalOpen, data.id) }
       </div>
     </Link>
   )
@@ -185,13 +175,7 @@ DesktopCard.propTypes = {
 }
 
 function MobileCard({ dataObj, active }) {
-  const { data, salaryString, postingAge, role } = dataObj;
-
-  const [modalOpen, setModalOpen] = useState(false);
-
-  const mobile = true;
-
-
+  const { data, salaryString, postingAge } = dataObj;
   return (
     <Link
       to={`${ROUTES.careers}/${data.id}`}
@@ -243,10 +227,6 @@ function MobileCard({ dataObj, active }) {
             <p className='text-textBlack text-xxs'>{salaryString}</p>
           </div>
         </div>
-        <div className='flex align-end justify-end'>
-          { renderApplyIcon(role, setModalOpen, mobile) }
-        </div>
-        { renderApplyModal(modalOpen, setModalOpen, data.id) }
       </div>
     </Link>
   )
@@ -287,38 +267,6 @@ function renderCardImage(data) {
       src={data.company_logo}
     />
   }
-}
-
-function renderApplyIcon(role, setModalOpen, mobile) {
-  function openModal() {
-    setModalOpen(true);
-  }
-
-  let textClass = 'text-white ';
-  if( mobile ) {
-    textClass += 'text-xs';
-  }
-
-  if (role !== 'coordinator' && role !== 'company') {
-    return (
-      <button
-        className='px-[20.5px] py-[5.5px] bg-royalBlue rounded-lg mt-8'
-        onClick={openModal}
-      >
-        <span className={ textClass }>Apply Now</span>
-      </button>
-    )
-  } else {
-    return null;
-  }
-}
-
-function renderApplyModal(modalOpen, setModalOpen, id) {
-  return <ApplyModal
-    isOpen={modalOpen}
-    setIsOpen={setModalOpen}
-    jobId={id}
-  />
 }
 
 function renderFeaturedIcon(isFeatured) {
