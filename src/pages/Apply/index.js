@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader';
 import PhoneInput from 'react-phone-number-input/input'
 import Dropdown from '../../components/UniversalDropdown';
 import { HiOutlineClipboardCheck } from 'react-icons/hi';
+import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { getCandidateById, getJobById, applyToJob } from '../../services/API';
 import AuthService from '../../services/auth';
 import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../utils/dbFieldMapping';
@@ -138,7 +139,22 @@ export default function Apply() {
       onSubmit={handleSubmit}
       className='w-80% mx-auto bg-white border-lightGrey border-2 border-solid rounded-2xl pt-28 pb-24 px-16'
     >
-      <p>Apply for {career.title}</p>
+      <div className='flex'>
+        {career.company.logo ?
+          <img
+            src={career.company.logo}
+            alt={`${career.company.name} logo`}
+            className='w-14 h-14 mt-4'
+          />
+          :
+          <CareerIcon className='w-14 h-14 mt-4 fill-royalBlue' />
+        }
+        <div>
+          <p>Apply at {career.company.name}</p>
+          <p>{career.title}</p>
+        </div>
+      </div>
+      <hr />
       <div className='vw-1280:flex justify-around w-full pb-20'>
         <div>
           <p className='text-h6 text-royalBlue font-semibold mt-6'>Personal</p>
