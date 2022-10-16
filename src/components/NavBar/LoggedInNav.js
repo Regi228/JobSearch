@@ -76,6 +76,7 @@ function DropdownMenu() {
   const [ isOpen, setIsOpen ] = useState(false);
   const [ firstRender, setFirstRender ] = useState(true);
   const profile = AuthService.getProfile();
+  const firstname = profile ? profile.firstname : '';
 
   function handleClick() {
     setIsOpen(isOpen => !isOpen);
@@ -96,7 +97,7 @@ function DropdownMenu() {
         className='flex items-center bg-royalBlue-bg rounded-md cursor-pointer bg-sky-100 pr-3 pl-5 py-4 rounded-lg'
         onClick={handleClick}
       >
-        <span className='text-sm text-royalBlue'>{ profile.firstname || 'Firstname' /* Remove conditional when backend returns firstname in JWT */ }</span>
+        <span className='text-sm text-royalBlue'>{ firstname }</span>
         <img
           src={chevronDownBlue}
           alt='chevron'
