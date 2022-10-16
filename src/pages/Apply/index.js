@@ -121,8 +121,9 @@ export default function Apply() {
     setApplicationObject({ ...applicationObject, [name]: files[0] });
   }
 
-  const labelStyles = 'text-lg font-semibold font-spaceGrotesk mt-4 ';
-  const inputStyles = 'block w-90 h-16 text-md border-2 border-solid border-lightGrey rounded-2xl px-4 py-2 mt-2 cursor-pointer disabled:bg-lightGrey disabled:cursor-not-allowed ';
+  const labelStyles = 'w-full';
+  const labelTextStyles = 'text-xs text-charcoal leading-8 mt-8 ';
+  const inputStyles = 'block w-full bg-lightGrey text-sm border border-solid border-charcoal rounded-2xl px-4 py-s mt-2 cursor-pointer disabled:bg-lightGrey disabled:cursor-not-allowed ';
 
   if ( career.loading || applicationObject.loading ) {
     return <LoadingSpinner viewportCentered />
@@ -137,30 +138,36 @@ export default function Apply() {
     />
     <form
       onSubmit={handleSubmit}
-      className='w-80% mx-auto bg-white border-lightGrey border-2 border-solid rounded-2xl pt-28 pb-24 px-16'
+      className='w-80% mx-auto bg-white border-lightGrey border-2 border-solid rounded-2xl pt-24 pb-24 px-l'
     >
-      <div className='flex'>
-        {career.company.logo ?
-          <img
-            src={career.company.logo}
-            alt={`${career.company.name} logo`}
-            className='w-14 h-14 mt-4'
-          />
-          :
-          <CareerIcon className='w-14 h-14 mt-4 fill-royalBlue' />
-        }
+      {/* Form Header */}
+      <div className='flex items-center mb-4'>
+        <div className='w-34 h-34 mr-6'>
+          {career.company.logo ?
+            <img
+              src={career.company.logo}
+              alt={`${career.company.name} logo`}
+              className=''
+            />
+            :
+            <CareerIcon className='w-auto h-full fill-royalBlue' />
+          }
+        </div>
         <div>
-          <p>Apply at {career.company.name}</p>
-          <p>{career.title}</p>
+          <p className='text-ml font-semibold font-spaceGrotesk text-charcoal'>Apply to</p>
+          <p className='text-md font-semibold font-spaceGrotesk text-charcoal'>{career.company.name}</p>
+          <p className='text-sm text-charcoal'>{career.title}</p>
         </div>
       </div>
-      <hr />
-      <div className='vw-1280:flex justify-around w-full pb-20'>
+      <hr className='mb-18' />
+      {/* Form Inputs */}
+      <div className='vw-1280:flex justify-around w-full pb-20 px-l'>
         <div>
-          <p className='text-h6 text-royalBlue font-semibold mt-6'>Personal</p>
-          <p className='text-h6 text-royalBlue font-semibold mb-2'>Info</p>
-          <label htmlFor='firstname'>
-            <p className={labelStyles}>First Name</p>
+          <label
+            htmlFor='firstname'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>First Name</p>
             <input
               type='text'
               name='firstname'
@@ -172,8 +179,11 @@ export default function Apply() {
               required
             />
           </label>
-          <label htmlFor='lastname'>
-            <p className={labelStyles}>Last Name</p>
+          <label
+            htmlFor='lastname'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>Last Name</p>
             <input
               type='text'
               name='lastname'
@@ -185,8 +195,11 @@ export default function Apply() {
               required
             />
           </label>
-          <label htmlFor='phone'>
-            <p className={labelStyles}>Phone</p>
+          <label
+            htmlFor='phone'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>Phone</p>
             <PhoneInput
               country="US"
               name='phone'
@@ -197,8 +210,11 @@ export default function Apply() {
               onChange={handlePhoneInputChange}
               required/>
           </label>
-          <label htmlFor='willRelocate'>
-            <p className={labelStyles}>Willing to Relocate?</p>
+          <label
+            htmlFor='willRelocate'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>Willing to Relocate?</p>
             <Dropdown
               name='willRelocate'
               choices={['Yes', 'No']}
@@ -207,8 +223,11 @@ export default function Apply() {
               inputStyles={ inputStyles }
             />
           </label>
-          <label htmlFor='referral'>
-            <p className={labelStyles}>Referred By</p>
+          <label
+            htmlFor='referral'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>Referred By</p>
             <Dropdown
               name='referral'
               choices={jobReferralChoices}
@@ -217,8 +236,11 @@ export default function Apply() {
               inputStyles={ inputStyles }
             />
           </label>
-          <label htmlFor='newResume'>
-            <p className={labelStyles}>Resume</p>
+          <label
+            htmlFor='newResume'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>Resume</p>
             { renderUseExistingResumeCheckbox( useExistingResume, setUseExistingResume) }
             <input
               type='file'
@@ -233,8 +255,11 @@ export default function Apply() {
         <div>
           <p className='text-h6 text-royalBlue font-semibold mt-6'>Voluntary</p>
           <p className='text-h6 text-royalBlue font-semibold mb-3'>Self-Identification</p>
-          <label htmlFor='ethnicity'>
-            <p className={labelStyles}>Race / Ethnicity</p>
+          <label
+            htmlFor='ethnicity'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>Race / Ethnicity</p>
             <Dropdown
               name='ethnicity'
               choices={ ethnicityChoices }
@@ -243,8 +268,11 @@ export default function Apply() {
               inputStyles={ inputStyles }
             />
           </label>
-          <label htmlFor='gender'>
-            <p className={labelStyles}>Gender</p>
+          <label
+            htmlFor='gender'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>Gender</p>
             <Dropdown
               name='gender'
               choices={ genderChoices }
@@ -253,8 +281,11 @@ export default function Apply() {
               inputStyles={ inputStyles }
             />
           </label>
-          <label htmlFor='workAuthorized'>
-            <p className={labelStyles}>Authorized to work in U.S.</p>
+          <label
+            htmlFor='workAuthorized'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>Authorized to work in U.S.</p>
             <Dropdown
               name='workAuthorized'
               choices={ [ 'Yes', 'No' ] }
@@ -263,8 +294,11 @@ export default function Apply() {
               inputStyles={ inputStyles }
             />
           </label>
-          <label htmlFor='veteran'>
-            <p className={labelStyles}>U.S. Veteran</p>
+          <label
+            htmlFor='veteran'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>U.S. Veteran</p>
             <Dropdown
               name='veteran'
               choices={ veteranStatusChoices }
@@ -273,8 +307,11 @@ export default function Apply() {
               inputStyles={ inputStyles }
             />
           </label>
-          <label htmlFor='disability'>
-            <p className={labelStyles}>Disabilities</p>
+          <label
+            htmlFor='disability'
+            className={labelStyles}
+          >
+            <p className={labelTextStyles}>Disabilities</p>
             <Dropdown
               name='disability'
               choices={ disabilityChoices }
