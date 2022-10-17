@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import inTulsaLogoText from '../../assets/images/intulsa-talent-careers.svg';
 import chevronDownBlue from '../../assets/images/down-chevron-blue.svg';
 import NavSearch from '../NavSearch';
@@ -75,7 +75,11 @@ function DesktopNavBarLayout() {
 function DropdownMenu() {
   const [ isOpen, setIsOpen ] = useState(false);
   const [ firstRender, setFirstRender ] = useState(true);
+  const navigate = useNavigate();
   const profile = AuthService.getProfile();
+  if ( !profile ) {
+    navigate(ROUTES.login);
+  }
   const firstname = profile ? profile.firstname : '';
 
   function handleClick() {

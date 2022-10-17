@@ -257,7 +257,7 @@ export default function Apply() {
                 onChange={ handleFileInputChange }
                 disabled={ useExistingResume }
               />
-              { renderUseExistingResumeCheckbox( useExistingResume, setUseExistingResume) }
+              { originalObject.resume && renderUseExistingResumeCheckbox( useExistingResume, setUseExistingResume) }
             </label>
           </div>
         </div>
