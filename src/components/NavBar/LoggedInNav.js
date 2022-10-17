@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { Link, useNavigate } from 'react-router-dom';
 import inTulsaLogoText from '../../assets/images/intulsa-talent-careers.svg';
@@ -7,6 +7,7 @@ import NavSearch from '../NavSearch';
 import * as ROUTES from '../../routes';
 import AuthService from '../../services/auth';
 import useWindowDimensions from '../../hooks/windowDimensions';
+import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import {
   candidateChoices,
   companyChoices,
@@ -76,11 +77,22 @@ function DropdownMenu() {
   const [ isOpen, setIsOpen ] = useState(false);
   const [ firstRender, setFirstRender ] = useState(true);
   const navigate = useNavigate();
+  const [listening, setListening] = useState(false);
+  const menuRef = useRef(null);
+  
   const profile = AuthService.getProfile();
   if ( !profile ) {
     navigate(ROUTES.login);
   }
   const firstname = profile ? profile.firstname : '';
+
+  const closeDropdown = () => {
+    setIsOpen(false);
+  }
+
+  useEffect(() => {
+    listenForOutsideClicks(listening, setListening, menuRef, closeDropdown);
+  }, [closeDropdown]);
 
   function handleClick() {
     setIsOpen(isOpen => !isOpen);
@@ -96,7 +108,10 @@ function DropdownMenu() {
     chevronStyles += 'animate-spin-reverse';
   }
   return (
-    <div className='relative'>
+    <div
+      className='relative'
+      ref={menuRef}
+    >
       <div
         className='flex items-center bg-royalBlue-bg rounded-md cursor-pointer bg-sky-100 pr-3 pl-5 py-4 rounded-lg'
         onClick={handleClick}
@@ -108,15 +123,15 @@ function DropdownMenu() {
           className={chevronStyles}
         />
       </div>
-      <DropdownContent isOpen={isOpen} />
+      <DropdownContent
+        isOpen={isOpen}
+        handleClick={closeDropdown}
+      />
     </div>
   )
 }
-DropdownContent.propTypes = {
-  isOpen: PropTypes.bool.isRequired
-}
 
-function DropdownContent({ isOpen }) {
+function DropdownContent({ isOpen, handleClick }) {
   let userType = AuthService.getUserRole();
 
   if ( !isOpen ) {
@@ -125,16 +140,17 @@ function DropdownContent({ isOpen }) {
 
   return (
     <div className='absolute top-full right-0 top-30 bg-white border-2 border-neutral-500 w-90 rounded-xl '>
-      { renderChoices(userType) }
+      { renderChoices(userType, handleClick) }
     </div>
   )
 }
 
 DropdownContent.propTypes = {
-  isOpen: PropTypes.bool.isRequired
+  isOpen: PropTypes.bool.isRequired,
+  handleClick: PropTypes.func.isRequired
 }
 
-function renderChoices(userType) {
+function renderChoices(userType, handleClick) {
   let choicesToRender;
   if ( userType === 'coordinator' ) {
     choicesToRender = coordinatorChoices;
@@ -153,11 +169,11 @@ function renderChoices(userType) {
   const selected = findSelectedFromPath();
 
   return (<>
-    {choicesToRender.map((choice, index) => renderChoice(choice, selected, index, choicesLength))}
+    {choicesToRender.map((choice, index) => renderChoice(choice, selected, index, choicesLength, handleClick))}
   </>)
 }
 
-function renderChoice(choice, selected, index, choicesLength) {
+function renderChoice(choice, selected, index, choicesLength, handleClick) {
   let baseChoiceStyles = 'w-full h-20 flex items-center cursor-pointer hover:bg-sky-100 transition ease-in-out ';
   const selectedChoice = choice.label === selected;
   let selectedClass = ' bg-royalBlue text-white ';
@@ -184,6 +200,7 @@ function renderChoice(choice, selected, index, choicesLength) {
       to={choice.link}
       className={choiceStyles}
       key={choice.label}
+      onClick={handleClick}
     >
       <Icon
         className={iconStyles} />

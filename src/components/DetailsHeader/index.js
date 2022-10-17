@@ -2,8 +2,10 @@ import PropTypes from 'prop-types';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { BsBuilding as CompanyIcon } from 'react-icons/bs';
 import { RiFolderUserLine as CandidatesIcon } from 'react-icons/ri';
+import SourceIdentifier from '../SourceIdentifier';
+import BackButton from '../BackButton';
 
-export default function DetailsHeader({ type }) {
+export default function DetailsHeader({ type, source }) {
   let Icon = undefined;
   switch(type) {
     case 'candidate':
@@ -17,17 +19,35 @@ export default function DetailsHeader({ type }) {
       Icon = CareerIcon;
       break;
   }
-
   const titleCasedType = type.charAt(0).toUpperCase() + type.slice(1);
   const headerText = `${titleCasedType} Details`
-  return (
-    <div className='flex gap-xl items-center'>
+  return (<>
+    <div className='flex gap-[12px] items-center'>
       <Icon className='h-18 w-auto fill-royalBlue' />
-      <h1 className='text-h4 vw-480:text-h2 text-royalBlue font-spaceGrotesk font-bold'>{headerText}</h1>
+      <h1 className='text-lg vw-480:text-h2 text-royalBlue font-spaceGrotesk font-bold flex items-center'>
+        {headerText}
+        { renderSourceIdentifier(source) }
+      </h1>
     </div>
-  )
+    <BackButton />
+  </>)
 }
 
 DetailsHeader.propTypes = {
-  type: PropTypes.string.isRequired
+  type: PropTypes.string.isRequired,
+  source: PropTypes.string
+}
+
+function renderSourceIdentifier(source) {
+  if( source === 'bullhorn' ) {
+    return(
+      <SourceIdentifier type={source} />
+    )
+  }
+  if( source === 'getro' ) {
+    return (
+      <SourceIdentifier />
+    )
+  }
+  return null;
 }

@@ -49,10 +49,12 @@ export default function CareerPage() {
     role
   }
 
+  const source = data.careerData.datasource;
   return (<>
     <PageHeader
       headerText='Career Details'
       IconComponent={CareerIcon}
+      dataSource={source}
       backButton
     />
     <div className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
