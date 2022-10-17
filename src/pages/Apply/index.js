@@ -23,6 +23,14 @@ import {
 } from './utils';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
+const renderError = (error) => {
+  if ( error ) {
+    return ( <div className='text-error mb-4'>{error}</div> )
+  } else {
+    return null;
+  }
+}
+
 export default function Apply() {
   const { jobId } = useParams();
   const navigate = useNavigate();
@@ -35,6 +43,8 @@ export default function Apply() {
   const [submissionObject, setSubmissionObject] = useState({
     loading: false,
     success: false,
+    error: false,
+    errorMessage: ''
   });
 
   useEffect(async () => {
@@ -85,11 +95,19 @@ export default function Apply() {
 
   useEffect(async () => {
     if ( submissionObject.loading ) {
-      const result = await submitData();
-      setSubmissionObject({
-        loading: false,
-        success: result,
-      });
+      const response = await submitData();
+      if ( response.result === true ) {
+        setSubmissionObject({
+          loading: false,
+          success: true,
+        });
+      } else {
+        setSubmissionObject({
+          loading: false,
+          error: true,
+          errorMessage: response.message
+        });
+      }
     }
   }, [submissionObject.loading]);
 
@@ -101,11 +119,13 @@ export default function Apply() {
   async function submitData() {
     // Format object for API
     const formattedObject = await formatApplicationObject(applicationObject, useExistingResume);
-    // Check if any values have changed, update user with new values if so
-    updateCandidateIfNeeded(formattedObject, originalObject);
+    if ( isLoggedIn ) {
+      // Check if any values have changed, update user with new values if so
+      updateCandidateIfNeeded(formattedObject, originalObject);
+    }
 
-    const result = await applyToJob(jobId, formattedObject.id);
-    return result
+    const response = await applyToJob(jobId, formattedObject.id);
+    return response
   }
 
   function handleInputChange(e) {
@@ -338,7 +358,7 @@ export default function Apply() {
             </label>
           </div>
         </div>
-        <div className='mt-20 flex flex-col vw-1280:flex-row items-start gap-8'>
+        <div className='mt-20 flex flex-col vw-1280:flex-row items-center gap-8'>
           { renderButtonOrLoading(submissionObject, 'Submit Application', 'w-full vw-1280:w-90 text-lg bg-royalBlue text-white rounded-xl px-4 py-xs') }
           <button
             className='px-xl py-xs border-2 border-royalBlue text-royalBlue rounded-xl text-md'
@@ -346,6 +366,7 @@ export default function Apply() {
           >
           Back
           </button>
+          { renderError( submissionObject.errorMessage ) }
         </div>
       </div>
     </form>
