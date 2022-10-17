@@ -123,8 +123,8 @@ export default function Apply() {
   }
 
   const labelStyles = 'w-full';
-  const labelTextStyles = 'text-xs text-charcoal leading-8 mt-8 ';
-  const inputStyles = 'block w-full bg-lightGrey text-sm border border-solid border-charcoal rounded-xl px-4 py-s mt-2 cursor-pointer disabled:bg-lightGrey disabled:cursor-not-allowed ';
+  const labelTextStyles = 'text-xs vw-768:text-base text-charcoal leading-8 mt-8 ';
+  const inputStyles = 'block w-full bg-lightGrey text-sm vw-768:text-base border border-solid border-charcoal rounded-xl px-4 py-s mt-2 cursor-pointer disabled:bg-lightGrey disabled:cursor-not-allowed ';
 
   if ( career.loading || applicationObject.loading ) {
     return <LoadingSpinner viewportCentered />
@@ -143,7 +143,7 @@ export default function Apply() {
     >
       {/* Form Header */}
       <div className='flex items-center mb-4'>
-        <div className='w-34 h-34 mr-6'>
+        <div className='w-34 h-34 mr-6 vw-768:w-40 vw-768:h-40'>
           {career.company.logo ?
             <img
               src={career.company.logo}
@@ -155,9 +155,9 @@ export default function Apply() {
           }
         </div>
         <div>
-          <p className='text-ml font-semibold font-spaceGrotesk text-charcoal'>Apply to</p>
-          <p className='text-md font-semibold font-spaceGrotesk text-charcoal'>{career.company.name}</p>
-          <p className='text-sm text-charcoal'>{career.title}</p>
+          <p className='text-ml vw-768:text-lg font-semibold font-spaceGrotesk text-charcoal'>Apply to</p>
+          <p className='text-md vw-768:text-ml font-semibold font-spaceGrotesk text-charcoal'>{career.company.name}</p>
+          <p className='text-sm vw-768:text-base text-charcoal'>{career.title}</p>
         </div>
       </div>
       <hr className='mb-18' />
