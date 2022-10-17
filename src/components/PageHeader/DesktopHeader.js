@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { useNavigate } from 'react-router-dom';
+import SourceIdentifier from '../SourceIdentifier';
 
 export default function DesktopHeader(props) {
   const {
@@ -8,6 +9,7 @@ export default function DesktopHeader(props) {
     IconComponent,
     classOverride,
     colorizeStroke,
+    dataSource,
     backButton
   } = props;
   const navigate = useNavigate();
@@ -30,7 +32,10 @@ export default function DesktopHeader(props) {
         )}
         <h1 className='font-spaceGrotesk font-medium text-h2 text-royalBlue'>
           { headerText }
-        </h1> 
+        </h1>
+        { dataSource && (
+          <SourceIdentifier type={dataSource} />
+        )}
       </div>
       { backButton && (
         <button
@@ -50,5 +55,6 @@ DesktopHeader.propTypes = {
   IconComponent: PropTypes.elementType,
   classOverride: PropTypes.string,
   colorizeStroke: PropTypes.bool,
+  dataSource: PropTypes.string,
   backButton: PropTypes.bool
 }

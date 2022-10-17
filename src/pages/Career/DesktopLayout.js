@@ -21,6 +21,7 @@ export default function DesktopLayout(props) {
     addressString,
     salaryString,
     postingAge,
+    role,
   } = props.data;
   const navigate = useNavigate();
 
@@ -39,7 +40,7 @@ export default function DesktopLayout(props) {
           {/* Title */}
           <div className='flex gap-xl items-center'>
             <h4 className='text-xl text-charcoal font-spaceGrotesk font-semibold leading-none'>{careerData.title}</h4>
-            { renderFeaturedIcon(true) /* TODO: Switch to pass in careerData.isFeatured when back-end supports it */ }
+            { renderFeaturedIcon(role ,true) /* TODO: Switch to pass in careerData.isFeatured when back-end supports it */ }
             <FavoriteButton
               type='job'
               data={careerData}
@@ -88,14 +89,16 @@ export default function DesktopLayout(props) {
               <p className='text-textBlack'>{salaryString}</p>
             </div>
           </div>
-          <div className='flex align-end justify-end'>
-            <Link
-              to={`${applyRoute}/${careerData.id}`}
-              className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-12 py-5 rounded-lg'
-            >
+          { role === 'candidate' && (
+            <div className='flex align-end justify-end'>
+              <Link
+                to={`${applyRoute}/${careerData.id}`}
+                className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-12 py-5 rounded-lg'
+              >
               Apply
-            </Link>
-          </div>
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -109,20 +112,22 @@ export default function DesktopLayout(props) {
       { renderSkillsSection(skillList) }
       { renderAboutCompanySection(careerData, companyName) }
       {/* Apply */}
-      <div className='flex mt-xxl-4'>
-        <Link
-          to={`${applyRoute}/${careerData.id}`}
-          className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg'
-        >
+      { role === 'candidate' && (
+        <div className='flex mt-xxl-4'>
+          <Link
+            to={`${applyRoute}/${careerData.id}`}
+            className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg'
+          >
           Apply
-        </Link>
-        <button
-          className='text-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg ml-10'
-          onClick={() => navigate(-1)}
-        >
+          </Link>
+          <button
+            className='text-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg ml-10'
+            onClick={() => navigate(-1)}
+          >
           Back
-        </button>
-      </div>
+          </button>
+        </div>
+      )}
     </section>
     <OtherCareers
       companyId={careerData.companyId}
@@ -198,8 +203,8 @@ SkillsList.propTypes = {
   items: PropTypes.array
 }
 
-function renderFeaturedIcon(isFeatured) {
-  if (!isFeatured) {
+function renderFeaturedIcon(role, isFeatured) {
+  if (!isFeatured || role !== 'coordinator') {
     return null;
   } else {
     return (
