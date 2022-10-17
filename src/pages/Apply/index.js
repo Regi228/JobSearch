@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader';
 import PhoneInput from 'react-phone-number-input/input'
 import Dropdown from '../../components/UniversalDropdown';
@@ -25,6 +25,7 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 
 export default function Apply() {
   const { jobId } = useParams();
+  const navigate = useNavigate();
   const isLoggedIn = AuthService.loggedIn();
   // State
   const [career, setCareer] = useState(defaultCareerState);
@@ -123,7 +124,7 @@ export default function Apply() {
 
   const labelStyles = 'w-full';
   const labelTextStyles = 'text-xs text-charcoal leading-8 mt-8 ';
-  const inputStyles = 'block w-full bg-lightGrey text-sm border border-solid border-charcoal rounded-2xl px-4 py-s mt-2 cursor-pointer disabled:bg-lightGrey disabled:cursor-not-allowed ';
+  const inputStyles = 'block w-full bg-lightGrey text-sm border border-solid border-charcoal rounded-xl px-4 py-s mt-2 cursor-pointer disabled:bg-lightGrey disabled:cursor-not-allowed ';
 
   if ( career.loading || applicationObject.loading ) {
     return <LoadingSpinner viewportCentered />
@@ -138,7 +139,7 @@ export default function Apply() {
     />
     <form
       onSubmit={handleSubmit}
-      className='w-80% mx-auto bg-white border-lightGrey border-2 border-solid rounded-2xl pt-24 pb-24 px-l'
+      className='w-80% mx-auto bg-white border-lightGrey border-2 border-solid rounded-xl pt-24 pb-24 px-l'
     >
       {/* Form Header */}
       <div className='flex items-center mb-4'>
@@ -147,10 +148,10 @@ export default function Apply() {
             <img
               src={career.company.logo}
               alt={`${career.company.name} logo`}
-              className=''
+              className='object-contain w-full h-full'
             />
             :
-            <CareerIcon className='w-auto h-full fill-royalBlue' />
+            <CareerIcon className='object-contain w-full h-full fill-royalBlue' />
           }
         </div>
         <div>
@@ -161,7 +162,7 @@ export default function Apply() {
       </div>
       <hr className='mb-18' />
       {/* Form Inputs */}
-      <div className='vw-1280:flex justify-around w-full pb-20 px-l'>
+      <div className='vw-1280:flex justify-around w-full px-l'>
         <div>
           <label
             htmlFor='firstname'
@@ -253,8 +254,8 @@ export default function Apply() {
           </label>
         </div>
         <div>
-          <p className='text-h6 text-royalBlue font-semibold mt-6'>Voluntary</p>
-          <p className='text-h6 text-royalBlue font-semibold mb-3'>Self-Identification</p>
+          <p className='text-lg vw-1280:text-h6 text-royalBlue font-semibold mt-6'>Voluntary</p>
+          <p className='text-lg vw-1280:text-h6 text-royalBlue font-semibold mb-3'>Self-Identification</p>
           <label
             htmlFor='ethnicity'
             className={labelStyles}
@@ -321,8 +322,14 @@ export default function Apply() {
             />
           </label>
         </div>
+        { renderButtonOrLoading(submissionObject, 'Send Application', 'w-full text-lg bg-royalBlue text-white rounded-xl px-4 py-xs mt-20') }
+        <button
+          className='px-xl py-xs border-2 border-royalBlue text-royalBlue rounded-xl text-md mt-8'
+          onClick={ () => navigate(-1) }
+        >
+          Back
+        </button>
       </div>
-      { renderButtonOrLoading(submissionObject, 'Send', 'w-80 text-lg bg-royalBlue font-semibold text-white rounded-2xl px-4 py-4 mt-2 font-spaceGrotesk') }
     </form>
   </>)
 }
