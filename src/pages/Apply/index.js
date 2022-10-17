@@ -124,7 +124,7 @@ export default function Apply() {
 
   const labelStyles = 'w-full';
   const labelTextStyles = 'text-xs vw-768:text-base text-charcoal leading-8 mt-8 ';
-  const inputStyles = 'block w-full bg-lightGrey text-sm vw-768:text-base border border-solid border-charcoal rounded-xl px-4 py-s mt-2 cursor-pointer disabled:bg-lightGrey disabled:cursor-not-allowed ';
+  const inputStyles = 'block w-full bg-lightGrey leading-8 text-sm vw-768:text-base border border-solid border-charcoal rounded-xl px-4 py-s mt-2 cursor-pointer disabled:bg-midGrey disabled:cursor-not-allowed ';
 
   if ( career.loading || applicationObject.loading ) {
     return <LoadingSpinner viewportCentered />
@@ -139,11 +139,12 @@ export default function Apply() {
     />
     <form
       onSubmit={handleSubmit}
-      className='w-80% mx-auto bg-white border-lightGrey border-2 border-solid rounded-xl pt-24 pb-24 px-l'
+      className='w-80% mx-auto bg-white border-lightGrey border-2 border-solid rounded-xl pt-24 pb-24 px-l vw-1280:w-90% vw-1280:mx-0 vw-1280:px-xxl-3 vw-1280:pt-xxl vw-1280:pb-xxl-4'
     >
       {/* Form Header */}
-      <div className='flex items-center mb-4'>
-        <div className='w-34 h-34 mr-6 vw-768:w-40 vw-768:h-40'>
+      <div className='flex items-center mb-4 vw-1280:mb-xxl-4'>
+        {/* Company Logo */}
+        <div className='w-34 h-34 mr-6 vw-768:w-40 vw-768:h-40 vw-1280:w-48 vw-1280:h-48 vw-1280:mr-xl'>
           {career.company.logo ?
             <img
               src={career.company.logo}
@@ -154,181 +155,198 @@ export default function Apply() {
             <CareerIcon className='object-contain w-full h-full fill-royalBlue' />
           }
         </div>
+        {/* Apply to {companyName} for {careerTitle} */}
         <div>
-          <p className='text-ml vw-768:text-lg font-semibold font-spaceGrotesk text-charcoal'>Apply to</p>
-          <p className='text-md vw-768:text-ml font-semibold font-spaceGrotesk text-charcoal'>{career.company.name}</p>
-          <p className='text-sm vw-768:text-base text-charcoal'>{career.title}</p>
+          <p className='text-ml font-semibold font-spaceGrotesk text-charcoal vw-768:text-lg vw-1280:text-royalBlue vw-1280:uppercase vw-1280:text-md'>Apply to</p>
+          <p className='text-md font-semibold font-spaceGrotesk text-charcoal vw-768:text-ml vw-1280:text-xl vw-1280:mt-2'>{career.company.name}</p>
+          <p className='text-sm vw-768:text-base text-charcoal vw-1280:mt-2'>{career.title}</p>
         </div>
       </div>
       <hr className='mb-18' />
       {/* Form Inputs */}
-      <div className='vw-1280:flex justify-around w-full px-l'>
-        <div>
-          <label
-            htmlFor='firstname'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>First Name</p>
-            <input
-              type='text'
-              name='firstname'
-              id='firstname'
-              placeholder='First Name'
-              value={applicationObject.firstname}
-              onChange={handleInputChange}
-              className={inputStyles}
-              required
-            />
-          </label>
-          <label
-            htmlFor='lastname'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>Last Name</p>
-            <input
-              type='text'
-              name='lastname'
-              id='lastname'
-              placeholder='Last Name'
-              value={applicationObject.lastname}
-              onChange={handleInputChange}
-              className={inputStyles}
-              required
-            />
-          </label>
-          <label
-            htmlFor='phone'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>Phone</p>
-            <PhoneInput
-              country="US"
-              name='phone'
-              international
-              withCountryCallingCode
-              className={inputStyles}
-              value={applicationObject.phone}
-              onChange={handlePhoneInputChange}
-              required/>
-          </label>
-          <label
-            htmlFor='willRelocate'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>Willing to Relocate?</p>
-            <Dropdown
-              name='willRelocate'
-              choices={['Yes', 'No']}
-              currentChosen={applicationObject.willRelocate}
-              handleChange={ handleInputChange }
-              inputStyles={ inputStyles }
-            />
-          </label>
-          <label
-            htmlFor='referral'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>Referred By</p>
-            <Dropdown
-              name='referral'
-              choices={jobReferralChoices}
-              currentChosen={applicationObject.referral}
-              handleChange={ handleInputChange }
-              inputStyles={ inputStyles }
-            />
-          </label>
-          <label
-            htmlFor='newResume'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>Resume</p>
-            { renderUseExistingResumeCheckbox( useExistingResume, setUseExistingResume) }
-            <input
-              type='file'
-              name='newResume'
-              placeholder='Resume'
-              className={inputStyles}
-              onChange={ handleFileInputChange }
-              disabled={ useExistingResume }
-            />
-          </label>
+      <div className='w-full px-l'>
+        <div className='vw-1280:flex flex-col'>
+          <div className='vw-1280:flex gap-12'>
+            <label
+              htmlFor='firstname'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>First Name</p>
+              <input
+                type='text'
+                name='firstname'
+                id='firstname'
+                placeholder='First Name'
+                value={applicationObject.firstname}
+                onChange={handleInputChange}
+                className={inputStyles}
+                required
+              />
+            </label>
+            <label
+              htmlFor='lastname'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Last Name</p>
+              <input
+                type='text'
+                name='lastname'
+                id='lastname'
+                placeholder='Last Name'
+                value={applicationObject.lastname}
+                onChange={handleInputChange}
+                className={inputStyles}
+                required
+              />
+            </label>
+          </div>
+          <div className='vw-1280:flex gap-12'>
+            <label
+              htmlFor='phone'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Phone</p>
+              <PhoneInput
+                country="US"
+                name='phone'
+                international
+                withCountryCallingCode
+                className={inputStyles}
+                value={applicationObject.phone}
+                onChange={handlePhoneInputChange}
+                required/>
+            </label>
+            <label
+              htmlFor='willRelocate'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Willing to Relocate?</p>
+              <Dropdown
+                name='willRelocate'
+                choices={['Yes', 'No']}
+                currentChosen={applicationObject.willRelocate}
+                handleChange={ handleInputChange }
+                inputStyles={ inputStyles }
+              />
+            </label>
+          </div>
+          <div className='vw-1280:flex gap-12'>
+            <label
+              htmlFor='referral'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Referred By</p>
+              <Dropdown
+                name='referral'
+                choices={jobReferralChoices}
+                currentChosen={applicationObject.referral}
+                handleChange={ handleInputChange }
+                inputStyles={ inputStyles }
+              />
+            </label>
+            <label
+              htmlFor='newResume'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Resume</p>
+              <input
+                type='file'
+                name='newResume'
+                placeholder='Resume'
+                className={inputStyles}
+                onChange={ handleFileInputChange }
+                disabled={ useExistingResume }
+              />
+              { renderUseExistingResumeCheckbox( useExistingResume, setUseExistingResume) }
+            </label>
+          </div>
         </div>
-        <div>
-          <p className='text-lg vw-1280:text-h6 text-royalBlue font-semibold mt-6'>Voluntary</p>
-          <p className='text-lg vw-1280:text-h6 text-royalBlue font-semibold mb-3'>Self-Identification</p>
-          <label
-            htmlFor='ethnicity'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>Race / Ethnicity</p>
-            <Dropdown
-              name='ethnicity'
-              choices={ ethnicityChoices }
-              currentChosen={ applicationObject.ethnicity }
-              handleChange={ handleInputChange }
-              inputStyles={ inputStyles }
-            />
-          </label>
-          <label
-            htmlFor='gender'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>Gender</p>
-            <Dropdown
-              name='gender'
-              choices={ genderChoices }
-              currentChosen={ applicationObject.gender }
-              handleChange={ handleInputChange }
-              inputStyles={ inputStyles }
-            />
-          </label>
-          <label
-            htmlFor='workAuthorized'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>Authorized to work in U.S.</p>
-            <Dropdown
-              name='workAuthorized'
-              choices={ [ 'Yes', 'No' ] }
-              currentChosen={ applicationObject.workAuthorized }
-              handleChange={ handleInputChange }
-              inputStyles={ inputStyles }
-            />
-          </label>
-          <label
-            htmlFor='veteran'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>U.S. Veteran</p>
-            <Dropdown
-              name='veteran'
-              choices={ veteranStatusChoices }
-              currentChosen={ applicationObject.veteran }
-              handleChange={ handleInputChange }
-              inputStyles={ inputStyles }
-            />
-          </label>
-          <label
-            htmlFor='disability'
-            className={labelStyles}
-          >
-            <p className={labelTextStyles}>Disabilities</p>
-            <Dropdown
-              name='disability'
-              choices={ disabilityChoices }
-              currentChosen={ applicationObject.disability }
-              handleChange={ handleInputChange }
-              inputStyles={ inputStyles }
-            />
-          </label>
+        <div className='flex flex-wrap items-center mt-16 mb-1'>
+          <span className='text-lg vw-1280:text-h6 text-royalBlue font-semibold mr-2'>Voluntary</span>
+          <span className='text-lg vw-1280:text-h6 text-royalBlue font-semibold'>Self-Identification</span>
         </div>
-        { renderButtonOrLoading(submissionObject, 'Send Application', 'w-full text-lg bg-royalBlue text-white rounded-xl px-4 py-xs mt-20') }
-        <button
-          className='px-xl py-xs border-2 border-royalBlue text-royalBlue rounded-xl text-md mt-8'
-          onClick={ () => navigate(-1) }
-        >
+        <div className='vw-1280:flex flex-col'>
+          <div className='vw-1280:flex gap-12'>
+            <label
+              htmlFor='ethnicity'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Race / Ethnicity</p>
+              <Dropdown
+                name='ethnicity'
+                choices={ ethnicityChoices }
+                currentChosen={ applicationObject.ethnicity }
+                handleChange={ handleInputChange }
+                inputStyles={ inputStyles }
+              />
+            </label>
+            <label
+              htmlFor='gender'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Gender</p>
+              <Dropdown
+                name='gender'
+                choices={ genderChoices }
+                currentChosen={ applicationObject.gender }
+                handleChange={ handleInputChange }
+                inputStyles={ inputStyles }
+              />
+            </label>
+          </div>
+          <div className='vw-1280:flex gap-12'>
+            <label
+              htmlFor='workAuthorized'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Authorized to work in U.S.</p>
+              <Dropdown
+                name='workAuthorized'
+                choices={ [ 'Yes', 'No' ] }
+                currentChosen={ applicationObject.workAuthorized }
+                handleChange={ handleInputChange }
+                inputStyles={ inputStyles }
+              />
+            </label>
+            <label
+              htmlFor='veteran'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>U.S. Veteran</p>
+              <Dropdown
+                name='veteran'
+                choices={ veteranStatusChoices }
+                currentChosen={ applicationObject.veteran }
+                handleChange={ handleInputChange }
+                inputStyles={ inputStyles }
+              />
+            </label>
+          </div>
+          <div className='vw-1280:flex gap-12'>
+            <label
+              htmlFor='disability'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Disabilities</p>
+              <Dropdown
+                name='disability'
+                choices={ disabilityChoices }
+                currentChosen={ applicationObject.disability }
+                handleChange={ handleInputChange }
+                inputStyles={ inputStyles }
+              />
+            </label>
+          </div>
+        </div>
+        <div className='mt-20 flex flex-col vw-1280:flex-row items-start gap-8'>
+          { renderButtonOrLoading(submissionObject, 'Submit Application', 'w-full vw-1280:w-90 text-lg bg-royalBlue text-white rounded-xl px-4 py-xs') }
+          <button
+            className='px-xl py-xs border-2 border-royalBlue text-royalBlue rounded-xl text-md'
+            onClick={ () => navigate(-1) }
+          >
           Back
-        </button>
+          </button>
+        </div>
       </div>
     </form>
   </>)
