@@ -51,7 +51,7 @@ export default function CareerCard({ data, active }) {
           />
       }
       <FavoriteButton
-        type={'company'}
+        type={'job'}
         data={data} />
     </div>
   )
