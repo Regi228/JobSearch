@@ -10,7 +10,8 @@ import {
   Company,
   Companies,
   AccountRecovery,
-  ResetPassword
+  ResetPassword,
+  Apply
 } from './pages';
 import { NavBar, Footer, SideNav } from './components';
 import AuthService from './services/auth';
@@ -23,7 +24,7 @@ function App() {
       <NavBar />
       <main className='bg-lightGrey pt-30 vw-1280:pt-44 vw-1280:flex'>
         <SideNav userType={userRole} />
-        <div className='grow min-h-280 py-18'>
+        <div className='grow min-h-280 pb-18'>
           <Routes>
             <Route
               path={ROUTES.signup}
@@ -43,6 +44,9 @@ function App() {
             <Route
               path={`${ROUTES.careers}/:id`}
               element={<Career />} />
+            <Route
+              path={`${ROUTES.apply}/:id`}
+              element={<Apply />} />
             <Route
               path={`${ROUTES.companies}/:id`}
               element={<Company />} />

@@ -1,28 +1,24 @@
 import PropTypes from 'prop-types';
+import MobileHeader from './MobileHeader';
+import DesktopHeader from './DesktopHeader';
+import useWindowDimensions from '../../hooks/windowDimensions';
 
 // Only the headerText will render if no icon is passed
-export default function PageHeader({ headerText, icon, IconComponent }) {
-  return (
-    <div className='flex gap-8 items-center mb-5 vw-720:mb-10'>
-      { icon && (
-        <img
-          src={ icon }
-          alt='header icon'
-          className='h-16'
-        />
-      )}
-      { IconComponent && (
-        <IconComponent className='h-16 w-16 fill-royalBlue' />
-      )}
-      <h1 className='font-spaceGrotesk font-medium text-h2 text-royalBlue'>
-        { headerText }
-      </h1> 
-    </div>
-  )
+export default function PageHeader(props) {
+  const { width } = useWindowDimensions();
+
+  if ( width < 1280 ) {
+    return <MobileHeader {...props} />
+  } else {
+    return <DesktopHeader {...props} />
+  }
 }
 
 PageHeader.propTypes = {
   headerText: PropTypes.string.isRequired,
   icon: PropTypes.string,
   IconComponent: PropTypes.elementType,
+  classOverride: PropTypes.string,
+  colorizeStroke: PropTypes.bool,
+  backButton: PropTypes.bool
 }
