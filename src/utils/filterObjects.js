@@ -122,9 +122,6 @@ export function buildSearchFilters(filterObject) {
       if ( key === 'On-Site/Remote' ) {
         filterKey = 'onSite';
       }
-      if ( key === 'Expertise' ) {
-        filterObject[key] = findCategoryIdByValue(filterObject[key]);
-      }
       searchFilters.push({
         key: filterKey,
         value: filterObject[key],
