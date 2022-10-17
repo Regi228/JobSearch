@@ -7,6 +7,7 @@ import { getCompanyById } from '../../services/API';
 import { buildCandidateAddress } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
 import OtherCareers from '../../features/OtherCareers';
+import DetailsHeader from '../../components/DetailsHeader';
 
 export default function Company() {
   const { id } = useParams();
@@ -43,7 +44,8 @@ export default function Company() {
   if (loading) { return <LoadingSpinner /> }
   return (
     <div className='vw-1280:pr-12 mx-[5%]'>
-      <div className='bg-white p-16 border-2 border-midGrey border-solid rounded-3xl relative'>
+      <DetailsHeader type='company' />
+      <div className='bg-white p-16 mt-8 border-2 border-midGrey border-solid rounded-3xl relative'>
         {/* Header */}
         <Header
           companyData={companyData}
