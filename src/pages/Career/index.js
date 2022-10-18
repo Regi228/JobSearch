@@ -13,6 +13,7 @@ import useWindowDimensions from '../../hooks/windowDimensions';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import Flag from '../../assets/icons/flag.svg';
 import PageHeader from '../../components/PageHeader';
+import InviteCandidates from './InviteCandidates';
 
 export default function CareerPage() {
   const location = useLocation();
@@ -64,6 +65,7 @@ export default function CareerPage() {
           <MobileLayout data={data} /> :
           <DesktopLayout data={data} />
       }
+      <InviteCandidates job={ careerData } />
     </div>
   </>)
 }
