@@ -65,7 +65,10 @@ export default function CareerPage() {
           <MobileLayout data={data} /> :
           <DesktopLayout data={data} />
       }
-      <InviteCandidates job={ careerData } />
+      {
+        role === 'coordinator' &&
+        <InviteCandidates job={ careerData } />
+      }
     </div>
   </>)
 }
