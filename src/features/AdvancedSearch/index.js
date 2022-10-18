@@ -51,7 +51,7 @@ export default function AdvancedSearch({ disabledTabs }) {
   const [activeTab, setActiveTab] = useTabState(disabledTabs, userType, pathname);
 
   const initialFilterState = activeTab === 'jobs' ? defaultJobFilterState : { ...defaultCandidateFilterState, title: '' };
-  if (state.expertise) {
+  if (state && state.expertise) {
     initialFilterState.Expertise = state.expertise
   }
 
