@@ -1,7 +1,6 @@
 import axios from 'axios';
 import AuthService from './auth';
 import fixStringNulls from '../utils/fixStringNulls';
-import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
 import { ACTIVE_STATUSES } from '../utils/filterObjects';
 
@@ -12,14 +11,14 @@ const API = axios.create({
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
 API.interceptors.request.use(
-  function(config) {
-    const token = localStorage.getItem('id_token'); 
+  function (config) {
+    const token = localStorage.getItem('id_token');
     if (token) {
       config.headers['Authorization'] = 'Bearer ' + token;
     }
     return config;
   },
-  function(error) {
+  function (error) {
     return Promise.reject(error);
   }
 );
@@ -27,7 +26,7 @@ API.interceptors.request.use(
 export default API;
 
 export function appendPathToBaseUrl(path) {
-  if ( path.slice(0, 4) === 'http' ) {
+  if (path.slice(0, 4) === 'http') {
     return path; // It's already a full URL
   }
   return API.defaults.baseURL + path;
@@ -79,7 +78,7 @@ export async function saveCandidate(userId, candidateId) {
     'candidate': candidateId,
   });
 
-  if ( data.messsage === 'saved candidate' ) {
+  if (data.messsage === 'saved candidate') {
     AuthService.toggleSavedCandidate(candidateId, 'save');
   } else {
     AuthService.toggleSavedCandidate(candidateId, 'unsave');
@@ -121,7 +120,7 @@ export async function getCompaniesFull(filterValue, filterKey, count, page) {
       }
     ],
     'count': count || 5,
-    'page' : page || null
+    'page': page || null
   });
   return {
     companies: normalizeData(data.companies),
@@ -141,7 +140,7 @@ export async function saveCompany(candidateId, companyId) {
     'candidate': candidateId,
   });
 
-  if ( data.messsage === 'saved company' ) {
+  if (data.messsage === 'saved company') {
     AuthService.toggleSavedCompany(companyId, 'save');
   } else {
     AuthService.toggleSavedCompany(companyId, 'unsave');
@@ -173,8 +172,16 @@ export async function getJobs(filters, count, operator, page) {
 }
 
 export async function getJobsFull(filters, count, operator, page) {
-  const formattedFilters = formatFilters(filtersArrToObj(filters), {
-    'expertise' : 'type'
+  const filtersObj = filtersArrToObj(filters)
+
+  if (filtersObj.expertise) {
+    const categories = JSON.parse(localStorage.getItem('categories'));
+    const categoryId = categories.find(category => category.name === filtersObj.expertise).externalID;
+    filtersObj.expertise = categoryId
+  }
+
+  const formattedFilters = formatFilters(filtersObj, {
+    'expertise': 'categoryId'
   });
 
   const { data } = await API.post(ROUTES.APIjobs, {
@@ -225,7 +232,7 @@ export async function saveJob(candidateId, jobId) {
     }
   });
 
-  if ( data.messsage === 'saved job' ) {
+  if (data.messsage === 'saved job') {
     AuthService.toggleSavedJob(jobId, 'save');
   } else {
     AuthService.toggleSavedJob(jobId, 'unsave');
@@ -275,10 +282,30 @@ export async function registerUser(userObject) {
   try {
     const { data } = await API.post(ROUTES.APIregister, userObject);
     return normalizeData(data);
-  } catch(err) {
+  } catch (err) {
     console.log(err);
     return err;
   }
+}
+
+// COORDINATOR AUTH REQUIRED (handled on back-end), can be used to add any user type
+export async function addUser(userObject) {
+  try {
+    const { data } = await API.post(ROUTES.APIaddUser, userObject);
+    return normalizeData(data);
+  } catch (err) {
+    console.log(err);
+    return err;
+  }
+}
+
+export async function updateJob({ id, status, featured}) {
+  const { data } = await API.patch(ROUTES.APIjobBase, {
+    id,
+    status,
+    featured
+  });
+  return normalizeData(data);
 }
 
 //* UPLOAD RESUME/AVATAR
@@ -288,10 +315,11 @@ export async function uploadFile(folderType, file) {
     const formData = new FormData();
     formData.append('type', folderType);
     formData.append('file', file);
-    const { data } = await API.post(ROUTES.APIupload, formData);
-    return normalizeData(data.file);
-  } catch(err) {
-    console.log(err);
+
+    const data = await API.post(ROUTES.APIupload, formData);
+    return normalizeData(data.data.file);
+  } catch (err) {
+    console.log('Resume Upload Error: ', err);
     return err;
   }
 }
@@ -301,7 +329,7 @@ export async function getLandingPageStats() {
   try {
     const { data } = await API.get(ROUTES.APIlandingPageStats);
     return normalizeData(data);
-  } catch(err) {
+  } catch (err) {
     console.log(err);
     return err;
   }
@@ -316,23 +344,19 @@ function formatCandidateFilters(filtersArr) {
   
   // Format filters
   const formattedFilters = truthyFilters.map(filter => {
-    switch ( filter.key ) {
+    switch (filter.key) {
       case 'experience': {
-        const experienceId = getKeyByValue(experienceMap, filter.value);
-        return {
-          key: filter.key,
-          value: experienceId
-        }
+        return filter
       }
-      case 'relocation': {
-        const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
+      case 'willing to relocate': {
+        const choiceBoolean = filter.value === 'No' ? false : true;
         return {
           key: 'willRelocate',
           value: choiceBoolean
         }
       }
-      case 'usauthorized': {
-        const choiceBoolean = filter.value === 'No' ? 'false' : 'true';
+      case 'us authorized': {
+        const choiceBoolean = filter.value === 'No' ? false : true;
         return {
           key: 'workAuthorized',
           value: choiceBoolean
@@ -340,9 +364,9 @@ function formatCandidateFilters(filtersArr) {
       }
       case 'category': {
         const categories = JSON.parse(localStorage.getItem('categories'));
-        const categoryId = categories.find(category => category.name === filter.value).id;
+        const categoryId = categories.find(category => category.name === filter.value).externalID;
         return {
-          key: 'category',
+          key: 'categoryId',
           value: categoryId
         }
       }
@@ -352,10 +376,12 @@ function formatCandidateFilters(filtersArr) {
           value: filter.value
         }
       }
-      case 'remotepref': {
+      case 'Remote Availability': {
         return {
-          key: 'workspace',
-          value: filter.value
+          key: 'employeeType',
+          value: {
+            hasSome: filter.value
+          }
         }
       }
       case 'firstname': {
@@ -366,8 +392,10 @@ function formatCandidateFilters(filtersArr) {
       }
       case 'employment type': {
         return {
-          key: 'employeeType',
-          value: filter.value
+          key: 'employmentPreference',
+          value: {
+            hasSome: filter.value
+          }
         }
       }
       default:
@@ -376,7 +404,7 @@ function formatCandidateFilters(filtersArr) {
   });
 
   // Add status filter before sending request if not already present
-  if( !formattedFilters.some(filter => filter.key === 'status') ) {
+  if (!formattedFilters.some(filter => filter.key === 'status')) {
     formattedFilters.push({
       key: 'status',
       value: ACTIVE_STATUSES
@@ -410,12 +438,12 @@ function filtersArrToObj(filtersArr) {
 }
 
 function formatFilters(filters, translatedKeys = {}) {
-  const formattedFilters = {...filters}
+  const formattedFilters = { ...filters }
 
   Object.keys(formattedFilters).forEach(key => {
     if (formattedFilters[key] == null || formattedFilters[key] === '') {
       delete formattedFilters[key];
-    }else if(translatedKeys[key]){
+    } else if (translatedKeys[key]) {
       formattedFilters[translatedKeys[key]] = formattedFilters[key];
       delete formattedFilters[key];
     }

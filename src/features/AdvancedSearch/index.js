@@ -8,7 +8,7 @@ import CareerFilterLayout from './CareerFilterLayout';
 import { useGetJobs, prefetchJobs } from '../../hooks/queries/useGetJobs';
 import { useGetCompanies, prefetchCompanies } from '../../hooks/queries/useGetCompanies';
 import { useGetCandidates, prefetchCandidates } from '../../hooks/queries/useGetCandidates';
-import { usePaginatedControls } from '../../hooks/usePaginatedControls'; 
+import { usePaginatedControls } from '../../hooks/usePaginatedControls';
 import {
   candidateFilterObject,
   jobFilterObject,
@@ -31,7 +31,7 @@ const availableTabChoicesByUserType = {
 }
 
 function useTabState(disabledTabs, userType, pathname) {
-  if ( disabledTabs ) {
+  if (disabledTabs) {
     switch (pathname) {
       case '/candidates':
         return useState('candidates');
@@ -42,30 +42,36 @@ function useTabState(disabledTabs, userType, pathname) {
         return useState('jobs');
     }
   }
-  return useActiveTabState( userType === 'candidate' ? 'jobs' : 'candidates' );
+  return useActiveTabState(userType === 'candidate' ? 'jobs' : 'candidates');
 }
 
 export default function AdvancedSearch({ disabledTabs }) {
   const userType = AuthService.getUserRole();
-  const { pathname } = useLocation();
-  const [activeTab, setActiveTab] = useTabState( disabledTabs, userType, pathname );
-  const initialFilterState = activeTab === 'jobs' ? defaultJobFilterState : {...defaultCandidateFilterState, title: ''};
+  const { pathname, state } = useLocation();
+  const [activeTab, setActiveTab] = useTabState(disabledTabs, userType, pathname);
+
+  const initialFilterState = activeTab === 'jobs' ? defaultJobFilterState : { ...defaultCandidateFilterState, title: '' };
+  if (state && state.expertise) {
+    initialFilterState.Expertise = state.expertise
+  }
+
   const [filterObject, setFilterObject] = useState(initialFilterState);
   const [page, setPage] = useState(1);
 
+
   /* FILTER RESULTS BY SEARCH TERM ON TAB OR SEARCH TERM CHANGE */
   const getFiltersByTab = (tab) => {
-    if ( tab === 'candidates' ) {
+    if (tab === 'candidates') {
       const modifiedFilterObject = {
         ...filterObject,
         firstname: filterObject.title
       }
       delete modifiedFilterObject.title;
-      
+
       const searchFilters = buildSearchFilters(modifiedFilterObject);
       return { filtersArr: searchFilters };
 
-    } else if ( tab === 'jobs' ) {
+    } else if (tab === 'jobs') {
       const searchFilters = buildSearchFilters(filterObject);
       return { filtersArr: searchFilters };
     } else {
@@ -74,13 +80,13 @@ export default function AdvancedSearch({ disabledTabs }) {
   };
 
 
-  const { jobs, total: totalJobs, isLoading: isLoadingJobs} = useGetJobs({ ...getFiltersByTab('jobs'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'jobs' });
-  const { companies, total: totalCompanies, isLoading: isLoadingCompanies} = useGetCompanies({ ...getFiltersByTab('companies'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'companies' });
-  const { candidates, total: totalCandidates, isLoading: isLoadingCandidates} = useGetCandidates({ ...getFiltersByTab('candidates'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'candidates' });
-  
+  const { jobs, total: totalJobs, isLoading: isLoadingJobs } = useGetJobs({ ...getFiltersByTab('jobs'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'jobs' });
+  const { companies, total: totalCompanies, isLoading: isLoadingCompanies } = useGetCompanies({ ...getFiltersByTab('companies'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'companies' });
+  const { candidates, total: totalCandidates, isLoading: isLoadingCandidates } = useGetCandidates({ ...getFiltersByTab('candidates'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'candidates' });
+
   /* CLEAR SEARCH TERM ON TAB SWITCH */
   useEffect(() => {
-    setFilterObject({...filterObject, title: ''});
+    setFilterObject({ ...filterObject, title: '' });
     setPage(1);
   }, [activeTab]);
 
@@ -93,7 +99,7 @@ export default function AdvancedSearch({ disabledTabs }) {
   }
 
   function handleSearchChange(searchTerm) {
-    setFilterObject({...filterObject, title: searchTerm});
+    setFilterObject({ ...filterObject, title: searchTerm });
     setPage(1);
   }
   function handleSearchClick() {
@@ -101,9 +107,9 @@ export default function AdvancedSearch({ disabledTabs }) {
   }
 
   function handleTabChange(tabChoice) {
-    if ( tabChoice === 'jobs' ) {
+    if (tabChoice === 'jobs') {
       setFilterObject(defaultJobFilterState);
-    } else if ( tabChoice === 'candidates' ) {
+    } else if (tabChoice === 'candidates') {
       setFilterObject(defaultCandidateFilterState);
     }
     setActiveTab(tabChoice);
@@ -140,7 +146,7 @@ export default function AdvancedSearch({ disabledTabs }) {
   }
 
   const { filterTemplate, activeResults, totalResults, isLoading, prefetchFunc } = propsByTab[activeTab];
-  
+
   const filterProps = {
     handleFilterChange: handleFilterChange,
     defaultFilterObject: filterTemplate,
@@ -156,7 +162,7 @@ export default function AdvancedSearch({ disabledTabs }) {
     <div className='w-full pt-14'>
       <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28 px-xxl-4 pb-xxl'>
         <TabContainer
-          tabChoices={ availableTabChoicesByUserType[userType] }
+          tabChoices={availableTabChoicesByUserType[userType]}
           activeTab={activeTab}
           setActiveTab={handleTabChange}
           isLocked={!!disabledTabs}
@@ -171,7 +177,7 @@ export default function AdvancedSearch({ disabledTabs }) {
         type={activeTab}
         loading={isLoading}
       />
-      <ResultContainer 
+      <ResultContainer
         key={activeResults}
         results={activeResults}
         type={activeTab}
@@ -204,7 +210,7 @@ FilterLayout.propTypes = {
 }
 
 function ResultsHeader({ total, type, loading }) {
-  if ( loading || loading === undefined ) { // loading === undefined is for the initial render
+  if (loading || loading === undefined) { // loading === undefined is for the initial render
     return null;
   }
   return (

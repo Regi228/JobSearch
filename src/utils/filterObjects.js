@@ -77,8 +77,8 @@ export const candidateFilterObject = {
   ],
   'Employment Type': [
     'Any',
-    'Full Time',
-    'Part Time',
+    'Full-Time',
+    'Part-Time',
     'Contract',
     'Contract to Hire',
   ],
@@ -121,9 +121,6 @@ export function buildSearchFilters(filterObject) {
       let filterKey = key.toLowerCase();
       if ( key === 'On-Site/Remote' ) {
         filterKey = 'onSite';
-      }
-      if ( key === 'Expertise' ) {
-        filterObject[key] = findCategoryIdByValue(filterObject[key]);
       }
       searchFilters.push({
         key: filterKey,
