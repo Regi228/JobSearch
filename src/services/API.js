@@ -12,7 +12,7 @@ const API = axios.create({
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
 API.interceptors.request.use(
   function(config) {
-    const token = localStorage.getItem('id_token');
+    const token = localStorage.getItem('id_token'); 
     if (token) {
       config.headers['Authorization'] = 'Bearer ' + token;
     }
@@ -38,12 +38,13 @@ export async function getCandidates(filtersArr, count, page) {
   return (await getCandidatesFull(filtersArr, count, page)).candidates;
 }
 
-export async function getCandidatesFull(filtersArr, count, page) {
+export async function getCandidatesFull(filtersArr, count, page, fields = null) {
   const formattedFilters = formatCandidateFilters(filtersArr);
   const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': formattedFilters,
-    'count': count || 5,
-    'page': page || null
+    'count': count,
+    'page': page || null,
+    'fields': fields || null
   });
   return {
     candidates: normalizeData(data.candidates),
@@ -108,6 +109,7 @@ export async function getCompaniesFull(filterValue, filterKey, count, page) {
 }
 
 export async function getCompanyById(id) {
+  // const key = id.slice(0, 3) === 'bl-' ? 'bh_id' : 'id';
   const companies = await getCompanies(id, 'id', 1);
   return normalizeData(companies[0]);
 }
@@ -143,7 +145,7 @@ export async function getSavedCompanies(id) {
  *   value: 'Software'
  *  },
  *  ...
- * ]
+ * ] 
  */
 export async function getJobs(filters, count, operator, page) {
   return (await getJobsFull(filters, count, operator, page)).jobs;
@@ -191,7 +193,7 @@ export async function applyToJob(jobId, candidateId) {
       candidate: candidateId
     }
   });
-  return normalizeData(data);
+  return normalizeData(data.result);
 }
 
 export async function saveJob(candidateId, jobId) {
@@ -248,7 +250,6 @@ export async function getCategories(filterArr) {
 }
 
 //* USERS
-// No-auth route for signup page
 export async function registerUser(userObject) {
   try {
     const { data } = await API.post(ROUTES.APIregister, userObject);
@@ -259,26 +260,6 @@ export async function registerUser(userObject) {
   }
 }
 
-// COORDINATOR AUTH REQUIRED (handled on back-end), can be used to add any user type
-export async function addUser(userObject) {
-  try {
-    const { data } = await API.post(ROUTES.APIaddUser, userObject);
-    return normalizeData(data);
-  } catch(err) {
-    console.log(err);
-    return err;
-  }
-}
-
-export async function updateJob({ id, status, featured}) {
-  const { data } = await API.patch(ROUTES.APIjobBase, {
-    id,
-    status,
-    featured
-  });
-  return normalizeData(data);
-}
-
 //* UPLOAD RESUME/AVATAR
 export async function uploadFile(folderType, file) {
   console.log(`Uploading ${folderType}...`);
@@ -286,10 +267,10 @@ export async function uploadFile(folderType, file) {
     const formData = new FormData();
     formData.append('type', folderType);
     formData.append('file', file);
-    const data = await API.post(ROUTES.APIupload, formData);
-    return normalizeData(data.data.file);
+    const { data } = await API.post(ROUTES.APIupload, formData);
+    return normalizeData(data.file);
   } catch(err) {
-    console.log('Resume Upload Error: ', err);
+    console.log(err);
     return err;
   }
 }
@@ -311,7 +292,7 @@ function formatCandidateFilters(filtersArr) {
   const truthyFilters = filtersArr.filter(filter => {
     return !!filter.value;
   });
-
+  
   // Format filters
   const formattedFilters = truthyFilters.map(filter => {
     switch ( filter.key ) {
@@ -381,6 +362,14 @@ function formatCandidateFilters(filtersArr) {
     });
   }
   return formattedFilters;
+}
+
+export const sendJobsToCandidates = async ({candidateIds, jobIds}) => {
+  const response = await API.post(ROUTES.APIsendJobsToCandidates, {candidateIds, jobIds});
+  if(response.result === false){
+    throw new Error(response.error);
+  }
+  return response.data;
 }
 
 function filtersArrToObj(filtersArr) {
