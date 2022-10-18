@@ -54,7 +54,6 @@ export default function Applications() {
 }
 
 function renderFilters(jobs, handleFilterChange, jobFilterObject) {
-  console.log(jobs);
   if( jobs.length === 0 ) {
     return null;
   }
