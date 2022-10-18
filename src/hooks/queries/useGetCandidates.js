@@ -44,7 +44,4 @@ function formatFilters(filtersArr) {
     }
     return;
   });
-
-const getCandidatesKey = ({filtersArr, count, page, fields}) => {
-  return ['candidates', {filtersArr, fields, count, page}];
 }

@@ -287,27 +287,6 @@ export async function registerUser(userObject) {
     return err;
   }
 }
-
-// COORDINATOR AUTH REQUIRED (handled on back-end), can be used to add any user type
-export async function addUser(userObject) {
-  try {
-    const { data } = await API.post(ROUTES.APIaddUser, userObject);
-    return normalizeData(data);
-  } catch (err) {
-    console.log(err);
-    return err;
-  }
-}
-
-export async function updateJob({ id, status, featured}) {
-  const { data } = await API.patch(ROUTES.APIjobBase, {
-    id,
-    status,
-    featured
-  });
-  return normalizeData(data);
-}
-
 //* UPLOAD RESUME/AVATAR
 export async function uploadFile(folderType, file) {
   console.log(`Uploading ${folderType}...`);
@@ -458,8 +437,4 @@ function normalizeData(data) {
   } else {
     return fixStringNulls(data);
   }
-}
-
-function getKeyByValue(object, value) {
-  return Object.keys(object).find(key => object[key] === value);
 }
