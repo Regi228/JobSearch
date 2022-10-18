@@ -7,7 +7,7 @@ import { ACTIVE_STATUSES } from '../utils/filterObjects';
 
 // 'https://intulsadev.com:5000'
 const API = axios.create({
-  baseURL: 'http://localhost:5001',
+  baseURL: 'https://intulsadev.com:5000',
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
