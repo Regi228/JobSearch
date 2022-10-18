@@ -9,6 +9,8 @@ import postingAgeIcon from '../../assets/icons/calendar.svg';
 import salaryIcon from '../../assets/icons/salary.svg';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
 import { apply as applyRoute } from '../../routes';
+import { UpdateJobStatus } from './UpdateJobStatus';
+import { UpdateJobFeatured } from './UpdateJobFeatured';
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-xl text-charcoal mb-4 ';
 const hrStyles = 'mb-10 border-midGrey ';
@@ -84,6 +86,16 @@ export default function MobileLayout(props) {
             </div>
           </div>
         </div>
+
+        {/* Coordinator Status */}
+        {
+          role === 'coordinator' && (
+            <div className='flex flex-col space-y-8'>
+              <UpdateJobStatus job={careerData} />
+              <UpdateJobFeatured job={careerData} />
+            </div>
+          )
+        }
       </div>
       <hr className={hrStyles} />
       {/* Job Description */}

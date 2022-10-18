@@ -10,7 +10,8 @@ import postingAgeIcon from '../../assets/icons/calendar.svg';
 import salaryIcon from '../../assets/icons/salary.svg';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
 import { apply as applyRoute } from '../../routes';
-import { UpdateJob } from './UpdateJob';
+import { UpdateJobStatus } from './UpdateJobStatus';
+import { UpdateJobFeatured } from './UpdateJobFeatured';
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-h4 text-charcoal mb-m ';
 const hrStyles = 'mb-10 border-smokeGray ';
@@ -41,7 +42,7 @@ export default function DesktopLayout(props) {
           {/* Title */}
           <div className='flex gap-xl items-center'>
             <h4 className='text-xl text-charcoal font-spaceGrotesk font-semibold leading-none'>{careerData.title}</h4>
-            { renderFeaturedIcon(role ,true) /* TODO: Switch to pass in careerData.isFeatured when back-end supports it */ }
+            { renderFeaturedIcon(role ,careerData?.featured) /* TODO: Switch to pass in careerData.isFeatured when back-end supports it */ }
             <FavoriteButton
               type='job'
               data={careerData}
@@ -106,9 +107,11 @@ export default function DesktopLayout(props) {
       {/* Coordinator Status */}
       {
         role === 'coordinator' && (
-          <UpdateJob job={careerData} />
+          <div className='flex flex-col space-y-8'>
+            <UpdateJobStatus job={careerData} />
+            <UpdateJobFeatured job={careerData} />
+          </div>
         )
-
       }
     </section>
     <section className='bg-white p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>

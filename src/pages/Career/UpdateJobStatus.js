@@ -6,7 +6,7 @@ import Dropdown from '../../components/UniversalDropdown/index';
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-h4 text-charcoal mb-m ';
 const hrStyles = 'mb-10 border-smokeGray ';
 
-export const UpdateJob = ({ job }) => {
+export const UpdateJobStatus = ({ job }) => {
   const { saveJob, isLoading, isSuccess } = useUpdateJob()
 
   return (
@@ -44,6 +44,6 @@ export const UpdateJob = ({ job }) => {
   )
 }
 
-UpdateJob.propTypes = {
+UpdateJobStatus.propTypes = {
   job: PropTypes.object.isRequired
 }
