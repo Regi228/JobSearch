@@ -86,6 +86,26 @@ export async function saveCandidate(userId, candidateId) {
   return normalizeData(data);
 }
 
+// COORDINATOR AUTH REQUIRED (handled on back-end), can be used to add any user type
+export async function addUser(userObject) {
+  try {
+    const { data } = await API.post(ROUTES.APIaddUser, userObject);
+    return normalizeData(data);
+  } catch(err) {
+    console.log(err);
+    return err;
+  }
+}
+
+export async function updateJob({ id, status, featured}) {
+  const { data } = await API.patch(ROUTES.APIjobBase, {
+    id,
+    status,
+    featured
+  });
+  return normalizeData(data);
+}
+
 //* COMPANIES
 export async function getCompanies(filterValue, filterKey, count, page) {
   return (await getCompaniesFull(filterValue, filterKey, count, page)).companies;
