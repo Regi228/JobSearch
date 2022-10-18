@@ -132,7 +132,7 @@ function getTagLine({ candidate }) {
 }
 
 function Initials({ name }) {
-  const initials = name.split(' ').map(name => name[0]).join('');
+  const initials = name?.split(' ').map(name => name[0]).join('');
   return (
     <div className="flex items-center justify-center w-20 h-20 bg-midGrey text-white text-2xl rounded-md">
       {initials}
@@ -145,5 +145,5 @@ InviteCandidates.propTypes = {
 }
 
 Initials.propTypes = {
-  name: PropTypes.string.isRequired
+  name: PropTypes.string
 }

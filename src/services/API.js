@@ -6,7 +6,7 @@ import * as ROUTES from '../routes';
 import { ACTIVE_STATUSES } from '../utils/filterObjects';
 
 const API = axios.create({
-  baseURL: 'http://localhost:5001',
+  baseURL: 'https://intulsadev.com:5000',
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -38,13 +38,12 @@ export async function getCandidates(filtersArr, count, page) {
   return (await getCandidatesFull(filtersArr, count, page)).candidates;
 }
 
-export async function getCandidatesFull(filtersArr, count, page, fields = null) {
+export async function getCandidatesFull(filtersArr, count, page) {
   const formattedFilters = formatCandidateFilters(filtersArr);
   const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': formattedFilters,
-    'count': count,
-    'page': page || null,
-    'fields': fields || null
+    'count': count || 5,
+    'page': page || null
   });
   return {
     candidates: normalizeData(data.candidates),
@@ -382,14 +381,6 @@ function formatCandidateFilters(filtersArr) {
     });
   }
   return formattedFilters;
-}
-
-export const sendJobsToCandidates = async ({candidateIds, jobIds}) => {
-  const response = await API.post(ROUTES.APIsendJobsToCandidates, {candidateIds, jobIds});
-  if(response.result === false){
-    throw new Error(response.error);
-  }
-  return response.data;
 }
 
 function filtersArrToObj(filtersArr) {
