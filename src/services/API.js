@@ -270,6 +270,15 @@ export async function addUser(userObject) {
   }
 }
 
+export async function updateJob({ id, status, featured}) {
+  const { data } = await API.patch(ROUTES.APIjobBase, {
+    id,
+    status,
+    featured
+  });
+  return normalizeData(data);
+}
+
 //* UPLOAD RESUME/AVATAR
 export async function uploadFile(folderType, file) {
   console.log(`Uploading ${folderType}...`);
