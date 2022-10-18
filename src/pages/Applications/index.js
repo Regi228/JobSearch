@@ -25,7 +25,7 @@ export default function Applications() {
   function handleFilterChange( _, choice ) {
     if ( choice === 'Any' ) {
       setAppliedJobsObject({
-        ...appliedJobsObject, 
+        ...appliedJobsObject,
         filteredJobs: appliedJobsObject.jobs
       });
     } else if ( choice === 'Closed' ) {
@@ -35,22 +35,32 @@ export default function Applications() {
       });
     } else {
       setAppliedJobsObject({
-        ...appliedJobsObject, 
+        ...appliedJobsObject,
         filteredJobs: appliedJobsObject.jobs.filter(job => openJobStatuses.includes(job.status))
       });
     }
   }
-
+  const jobs = appliedJobsObject['filteredJobs'];
   return (
     <section>
       <PageHeader headerText='Your Applications' />
-      <Filters
-        handleFilterChange={handleFilterChange}
-        defaultFilterObject={jobFilterObject} />
+      { renderFilters(jobs, handleFilterChange, jobFilterObject) }
       <ResultContainer
         results={appliedJobsObject.filteredJobs}
         loading={appliedJobsObject.loading}
         type='job' />
     </section>
   )
+}
+
+function renderFilters(jobs, handleFilterChange, jobFilterObject) {
+  console.log(jobs);
+  if( jobs.length === 0 ) {
+    return null;
+  }
+  return (<>
+    <Filters
+      handleFilterChange={handleFilterChange}
+      defaultFilterObject={jobFilterObject} />
+  </>)
 }
