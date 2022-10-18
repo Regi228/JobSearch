@@ -1,49 +1,39 @@
 import { Link } from 'react-router-dom';
 import ExploreSearch from '../../components/ExploreSearch';
+import ExploreSearchMobile from '../../components/ExploreSearch';
 import ExpertiseLinks from '../../components/ExpertiseLinks';
+import ColorShapes from '../../components/ColorShapes';
 import * as ROUTES from '../../routes';
 import { MdLocationOn } from 'react-icons/md';
 import { useGetLandingPageStats } from '../../hooks/queries/useGetLandingPageStats';
+import useWindowDimensions from '../../hooks/windowDimensions';
 
 // Styles
-const heroStyles = 'relative flex flex-col items-center h-100 vw-480:h-110 vw-768:h-120 vw-1024:h-180 vw-1280:h-280 relative -mt-18 z-10 bg-cover bg-center bg-explore-tulsa ';
+const heroStyles = 'relative flex flex-col items-center h-screen vw-480:h-110 vw-768:h-120 vw-1024:h-180 vw-1280:h-280 relative -mt-18 z-10 bg-cover bg-center bg-explore-tulsa ';
 
 export default function LandingPage() {
-  const { totalCompaniesCount, totalJobsCount, isLoading } = useGetLandingPageStats({});
+  const { width } = useWindowDimensions();
+
+  let linkStyle = 'flex items-center justify-center h-24 bg-buttonLightBlue mt-12 px-16 rounded-lg';
+  let linkStyleMobile = 'flex items-center justify-center h-24 bg-buttonLightBlue mt-44 px-16 rounded-lg';
 
   return (
     <main className='bg-white'>
       {/* Hero */}
       <section className={heroStyles}>
-        {/* Fancy Schmancy Colorful Shapes */}
-        {/* <div className='absolute top-0 left-5% h-44 w-80'>
-          <div className='bg-orangeCircle absolute -top-22 left-0 w-50 h-50 rounded-full' />
-          <div className='bg-blueSquare absolute bottom-0 right-0 w-16 h-16' />
-        </div>
-        <div className='absolute bottom-0 left-5% h-44 w-80'>
-          <div className='bg-orangeCircle absolute -top-22 left-0 w-50 h-50 rounded-full' />
-          <div className='bg-blueSquare absolute bottom-0 right-0 w-16 h-16' />
-        </div> */}
         {/* Header */}
         <div className=' mt-60 flex flex-col items-center'>
-          <div className='flex items-center'>
-            <MdLocationOn className='fill-white h-11 w-10 mr-1' />
-            <span className='text-white text-lg tracking-wide'>Tulsa, OK</span>
-          </div>
-          <p className='text-white font-spaceGrotesk font-semibold text-[72px]'>{'Find a Career You\'ll Love'}</p>
+          { renderLocation() }
+          <p className='text-white font-spaceGrotesk font-semibold text-[52px] vw-990:text-[72px] text-center'>{'Find a Career You\'ll Love'}</p>
+          { renderColorShapes() }
           <Link
             to={ROUTES.signup}
-            className='flex items-center justify-center h-24 bg-buttonLightBlue mt-8 px-16 rounded-lg'
+            className={width >= 990 ? linkStyle : linkStyleMobile}
           >
             <span className='text-white text-ml'>Join the InTulsa Talent Network</span>
           </Link>
         </div>
-        {/* Explore Search Form */}
-        <ExploreSearch 
-          totalJobs={totalJobsCount}
-          totalCompanies={totalCompaniesCount}
-          loading={isLoading}
-        />
+        { renderSearch() }
       </section>
       {/* Browse Opportunities by Expertise */}
       <ExpertiseLinks />
@@ -88,4 +78,51 @@ export default function LandingPage() {
       </section>
     </main>
   )
+}
+
+function renderSearch() {
+  const { width } = useWindowDimensions();
+  const { totalCompaniesCount, totalJobsCount, isLoading } = useGetLandingPageStats({});
+
+  if( width <= 990 ) {
+    return (<>
+      <ExploreSearchMobile
+        totalJobs={totalJobsCount}
+        totalCompanies={totalCompaniesCount}
+        loading={isLoading}
+      />
+    </>)
+  }
+  return (
+    <ExploreSearch
+      totalJobs={totalJobsCount}
+      totalCompanies={totalCompaniesCount}
+      loading={isLoading}
+    />
+  )
+}
+
+function renderLocation() {
+  const { width } = useWindowDimensions();
+
+  if( width >= 990 ) {
+    return (
+      <div className='flex items-center'>
+        <MdLocationOn className='fill-white h-11 w-10 mr-1' />
+        <span className='text-white text-lg tracking-wide'>Tulsa, OK</span>
+      </div>
+    )
+  }
+}
+
+function renderColorShapes()  {
+  const { width } = useWindowDimensions();
+
+  if( width < 990 ) {
+    return (
+      <div className='w-full'>
+        <ColorShapes />
+      </div>
+    )
+  }
 }
