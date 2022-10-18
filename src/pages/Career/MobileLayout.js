@@ -96,12 +96,14 @@ export default function MobileLayout(props) {
       { renderAboutCompanySection(careerData, role) }
       {/* Apply */}
       <div className='flex mt-6'>
+        { role === 'candidate' && 
         <Link
           to={`${applyRoute}/${careerData.id}`}
           className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg ml-10'
         >
           Apply
         </Link>
+        }
         <button
           className='text-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg ml-10'
           onClick={() => navigate(-1)}
