@@ -5,8 +5,9 @@ import { experienceMap } from '../utils/dbFieldMapping';
 import * as ROUTES from '../routes';
 import { ACTIVE_STATUSES } from '../utils/filterObjects';
 
+// 'https://intulsadev.com:5000'
 const API = axios.create({
-  baseURL: 'https://intulsadev.com:5000',
+  baseURL: 'http://localhost:5001',
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -386,6 +387,14 @@ function formatCandidateFilters(filtersArr) {
 
 export const sendJobsToCandidates = async ({candidateIds, jobIds}) => {
   const response = await API.post(ROUTES.APIsendJobsToCandidates, {candidateIds, jobIds});
+  if(response.result === false){
+    throw new Error(response.error);
+  }
+  return response.data;
+}
+
+export const sendCandidatesToCompanies = async({candidateIds, companyIds}) => {
+  const response = await API.post(ROUTES.APIsendCandidatesToCompanies, {candidateIds, companyIds});
   if(response.result === false){
     throw new Error(response.error);
   }
