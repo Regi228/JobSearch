@@ -10,6 +10,7 @@ import postingAgeIcon from '../../assets/icons/calendar.svg';
 import salaryIcon from '../../assets/icons/salary.svg';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
 import { apply as applyRoute } from '../../routes';
+import { UpdateJob } from './UpdateJob';
 
 const sectionHeaderStyles = 'font-spaceGrotesk font-semibold text-h4 text-charcoal mb-m ';
 const hrStyles = 'mb-10 border-smokeGray ';
@@ -101,6 +102,14 @@ export default function DesktopLayout(props) {
           )}
         </div>
       </div>
+
+      {/* Coordinator Status */}
+      {
+        role === 'coordinator' && (
+          <UpdateJob job={careerData} />
+        )
+
+      }
     </section>
     <section className='bg-white p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
       {/* Job Description */}

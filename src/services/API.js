@@ -6,7 +6,7 @@ import * as ROUTES from '../routes';
 import { ACTIVE_STATUSES } from '../utils/filterObjects';
 
 const API = axios.create({
-  baseURL: 'https://intulsadev.com:5000',
+  baseURL: 'http://localhost:5001',
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -268,6 +268,15 @@ export async function addUser(userObject) {
     console.log(err);
     return err;
   }
+}
+
+export async function updateJob({ id, status, featured}) {
+  const { data } = await API.patch(ROUTES.APIjobBase, {
+    id,
+    status,
+    featured
+  });
+  return normalizeData(data);
 }
 
 //* UPLOAD RESUME/AVATAR
