@@ -68,6 +68,7 @@ const APIcompanyBase = '/api/company';
 export const APIcompanies = APIcompanyBase + '/search';
 export const APItoggleSaveCompany = APIcompanyBase + '/save';
 export const APIsavedCompanies = APIcompanyBase + '/saved';
+export const APIsendCandidatesToCompanies = APIcompanyBase + '/sendCandidates';
 // Careers/Jobs
 export const APIjobBase = '/api/job';
 export const APIjobs = APIjobBase + '/search';

@@ -8,6 +8,7 @@ import { buildCandidateAddress } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
 import OtherCareers from '../../features/OtherCareers';
 import DetailsHeader from '../../components/DetailsHeader';
+import InviteCandidates from './InviteCandidates'
 
 export default function Company() {
   const { id } = useParams();
@@ -62,6 +63,8 @@ export default function Company() {
         companyId={companyData.id}
         companyName={companyData.name}
       />
+
+      <InviteCandidates company={companyData} />
     </div>
   )
 }
