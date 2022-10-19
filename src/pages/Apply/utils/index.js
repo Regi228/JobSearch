@@ -45,7 +45,7 @@ export function renderUseExistingResumeCheckbox(useExistingResume, setUseExistin
     setUseExistingResume(e.target.checked);
   }
   return (
-    <label 
+    <label
       htmlFor='useExistingResume'
       className='mt-4 mb-5 flex items-center'
     >
@@ -69,7 +69,7 @@ export function renderButtonOrLoading(submissionObject, buttonString, buttonStyl
     return <MdCheckCircle className='w-30 h-30 fill-emerald-500' />
   }
   return (
-    <button 
+    <button
       className={buttonStyles}
       type='submit'>
       {buttonString}

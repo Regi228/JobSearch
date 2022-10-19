@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader';
-import PhoneInput from 'react-phone-number-input/input'
+// import PhoneInput from 'react-phone-number-input/input'
 import Dropdown from '../../components/UniversalDropdown';
 import { HiOutlineClipboardCheck } from 'react-icons/hi';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
@@ -80,7 +80,11 @@ export default function Apply() {
       if ( candidateData.resume ) {
         setUseExistingResume(true);
       }
-      const stateObject = { 
+      // Adding default as profile doesn't have ethnicity to default to
+      if( candidateData.ethnicity === undefined ) {
+        candidateData.ethnicity = 'Prefer not to say';
+      }
+      const stateObject = {
         ...applicationObject,
         ...candidateData,
       };
@@ -92,7 +96,6 @@ export default function Apply() {
       console.log('error', e);
     }
   }, []);
-
   useEffect(async () => {
     if ( submissionObject.loading ) {
       const response = await submitData();
@@ -113,6 +116,7 @@ export default function Apply() {
 
   function handleSubmit(e) {
     e.preventDefault();
+    console.log(submissionObject);
     setSubmissionObject({ loading: true });
   }
 
@@ -149,6 +153,8 @@ export default function Apply() {
   if ( career.loading || applicationObject.loading ) {
     return <LoadingSpinner viewportCentered />
   }
+
+
   return (<>
     <PageHeader
       headerText='Application Form'
@@ -226,15 +232,15 @@ export default function Apply() {
               className={labelStyles}
             >
               <p className={labelTextStyles}>Phone</p>
-              <PhoneInput
-                country="US"
+              <input
+                type='phone'
                 name='phone'
-                international
-                withCountryCallingCode
-                className={inputStyles}
+                id='phone'
                 value={applicationObject.phone}
                 onChange={handlePhoneInputChange}
-                required/>
+                className={inputStyles}
+                required
+              />
             </label>
             <label
               htmlFor='willRelocate'
@@ -299,6 +305,7 @@ export default function Apply() {
                 handleChange={ handleInputChange }
                 inputStyles={ inputStyles }
               />
+              {/* Bugged */}
             </label>
             <label
               htmlFor='gender'

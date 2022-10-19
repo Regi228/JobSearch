@@ -5,8 +5,10 @@ import ResultContainer from '../../features/ResultContainer';
 import { getAppliedJobs } from '../../services/API';
 import { jobFilterObject } from '../../utils/filterObjects';
 import { openJobStatuses } from '../../utils/constants';
+import AuthService from '../../services/auth';
 
 export default function Applications() {
+  const profile = AuthService.getProfile();
   const [appliedJobsObject, setAppliedJobsObject] = useState({
     jobs: [],
     filteredJobs: [],
@@ -14,7 +16,7 @@ export default function Applications() {
   });
 
   useEffect( async () => {
-    const appliedJobs = await getAppliedJobs();
+    const appliedJobs = await getAppliedJobs(profile.user_id);
     setAppliedJobsObject({
       jobs: appliedJobs,
       filteredJobs: appliedJobs,
