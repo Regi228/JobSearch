@@ -32,7 +32,8 @@ const renderError = (error) => {
 }
 
 export default function Apply() {
-  const { jobId } = useParams();
+  const params = useParams();
+  const jobId = params?.id
   const navigate = useNavigate();
   const isLoggedIn = AuthService.loggedIn();
   // State
@@ -80,7 +81,11 @@ export default function Apply() {
       if ( candidateData.resume ) {
         setUseExistingResume(true);
       }
-      const stateObject = { 
+      // Adding default as profile doesn't have ethnicity to default to
+      if( candidateData.ethnicity === undefined ) {
+        candidateData.ethnicity = 'Prefer not to say';
+      }
+      const stateObject = {
         ...applicationObject,
         ...candidateData,
       };
@@ -92,7 +97,6 @@ export default function Apply() {
       console.log('error', e);
     }
   }, []);
-
   useEffect(async () => {
     if ( submissionObject.loading ) {
       const response = await submitData();
@@ -149,6 +153,8 @@ export default function Apply() {
   if ( career.loading || applicationObject.loading ) {
     return <LoadingSpinner viewportCentered />
   }
+
+
   return (<>
     <PageHeader
       headerText='Application Form'
@@ -227,7 +233,6 @@ export default function Apply() {
             >
               <p className={labelTextStyles}>Phone</p>
               <PhoneInput
-                country="US"
                 name='phone'
                 international
                 withCountryCallingCode
@@ -299,6 +304,7 @@ export default function Apply() {
                 handleChange={ handleInputChange }
                 inputStyles={ inputStyles }
               />
+              {/* Bugged */}
             </label>
             <label
               htmlFor='gender'
