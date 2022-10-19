@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader';
-// import PhoneInput from 'react-phone-number-input/input'
+import PhoneInput from 'react-phone-number-input/input'
 import Dropdown from '../../components/UniversalDropdown';
 import { HiOutlineClipboardCheck } from 'react-icons/hi';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
@@ -116,7 +116,6 @@ export default function Apply() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    console.log(submissionObject);
     setSubmissionObject({ loading: true });
   }
 
@@ -232,15 +231,14 @@ export default function Apply() {
               className={labelStyles}
             >
               <p className={labelTextStyles}>Phone</p>
-              <input
-                type='phone'
+              <PhoneInput
                 name='phone'
-                id='phone'
+                international
+                withCountryCallingCode
+                className={inputStyles}
                 value={applicationObject.phone}
                 onChange={handlePhoneInputChange}
-                className={inputStyles}
-                required
-              />
+                required/>
             </label>
             <label
               htmlFor='willRelocate'
