@@ -56,3 +56,26 @@ export const educationChoices = [
   'Some College',
   'Technical College'
 ];
+
+export const referralChoices = [
+  'Web Search',
+  'Social Media',
+  'Career Fair',
+  'Event',
+  'Media and Advertising',
+  'Make my Move',
+  'Community Partner',
+  'Other'
+]
+
+export const communityChoices = [
+  'Atento Capital',
+  'Tulsa Remote',
+  'Teach for America',
+  'Bootup',
+  'Tulsa Tomorrow',
+  'Holberton',
+  'Campus Tulsa',
+  'Tulsa Service Year',
+  'NU'
+]
