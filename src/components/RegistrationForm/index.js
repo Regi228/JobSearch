@@ -4,6 +4,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import FormInput from '../FormInput';
 import ChoiceTag from '../ChoiceTag';
+// import Dropdown from '../../components/UniversalDropdown';
+import { referralChoices, communityChoices } from '../../utils/dbFieldMapping';
 import {
   roles as roleChoices,
   skills as skillChoices,
@@ -35,11 +37,17 @@ const defaultState = {
   verifyPassword: '',
   terms: false
 };
+
+const defaultCommunity = {
+  community: ''
+}
 export default function RegistrationForm() {
   const {categories} = useContext(CategoryContext);
   const [formObj, setFormObj] = useState(defaultState);
   const [errors, setErrors] = useState([]);
   const [errorBlock, setErrorBlock] = useState('');
+  const [referralChoice, setReferralChoice] = useState(false);
+  const [commObj, setCommObj] = useState(defaultCommunity);
   const [submissionObject, setSubmissionObject] = useState({
     loading: false,
     success: false,
@@ -136,6 +144,7 @@ export default function RegistrationForm() {
       loading: true,
       success: false,
     });
+    console.log(formObj);
   }
 
   function handleChange(name, value) {
@@ -144,6 +153,29 @@ export default function RegistrationForm() {
       [name]: value,
     });
   }
+
+  function handleReferralChoice(name, value) {
+    if( value === 'Community Partner') {
+      setReferralChoice(true);
+    }
+    if( value !== 'Community Partner' ) {
+      setReferralChoice(false);
+      setCommObj({
+        ...commObj,
+        community: ''
+      });
+    }
+    handleChange(name, value);
+  }
+
+  function handleCommunityChoice(name, value) {
+    setFormObj({
+      ...formObj,
+      referredBy: value
+    })
+    setReferralChoice(false);
+  }
+
 
   // Alter header and pronoun based on who is registering the new user
   const pronoun = addType === 'candidate' ? 'you' : 'they';
@@ -157,9 +189,11 @@ export default function RegistrationForm() {
   const flexWidth = addType === 'candidate' ? 'w-full' : 'vw-900:w-1/3';
   const buttonBaseStyles = 'text-md bg-royalBlue font-semibold text-white rounded-2xl px-6 py-8 font-spaceGrotesk ';
   const buttonStyles = buttonBaseStyles + (addType === 'candidate' ? 'w-full max-w-100 ' : 'w-100 ');
+  const inputStyles = 'block w-full bg-lightGrey leading-8 text-sm vw-768:text-base border border-solid border-charcoal rounded-xl px-4 py-s mb-8 mt-2 cursor-pointer disabled:bg-midGrey disabled:cursor-not-allowed ';
 
   const hrStyles = 'mb-15 border-medGray border border-solid';
 
+  console.log(formObj);
   return (
     <form
       className={containerStyles}
@@ -257,6 +291,8 @@ export default function RegistrationForm() {
           <FormInput
             type='text'
             name='linkedin'
+            value={formObj.linkedin}
+            onChange={handleChange}
             label='LinkedIn Profile link with https:// prefix'
             error={errors.includes('linkedin')}
           />
@@ -289,6 +325,7 @@ export default function RegistrationForm() {
             label='Upload Resume (2mb max / Format: pdf,doc,docx,rtf)'
             placeholder='Select file...'
             value={formObj.resume}
+            required={true}
             onChange={handleChange}
             error={errors.includes('resume')}
           />
@@ -313,13 +350,16 @@ export default function RegistrationForm() {
           />
           <hr className={hrStyles} />
           <FormInput
-            type='text'
+            type='single-select'
             name='referredBy'
             label={`How did ${pronoun} hear about us?`}
             value={formObj.referredBy}
-            onChange={handleChange}
+            onChange={handleReferralChoice}
+            required={true}
+            choices={referralChoices}
             error={errors.includes('referredBy')}
           />
+          { renderCommunity(referralChoice, commObj, handleCommunityChoice, communityChoices) }
           {/* Terms and Conditions */}
           <div className={`flex items-center mb-6 ${errors.includes('terms') ? 'border-rose-500 border-solid border rounded-md p-2' : ''}`}>
             <input
@@ -352,4 +392,21 @@ export default function RegistrationForm() {
 
 RegistrationForm.propTypes = {
   header: PropTypes.string,
+}
+
+function renderCommunity (referralChoice, commObj, handleCommunityChoice, communityChoices) {
+
+  if( referralChoice ) {
+    return (<>
+      <FormInput
+        type='single-select'
+        name='community'
+        label='Which Community Partner?'
+        value={commObj.community}
+        onChange={handleCommunityChoice}
+        choices={communityChoices}
+      />
+    </>)
+  }
+  return
 }

@@ -15,7 +15,7 @@ export function renderButtonOrLoading(submissionObject, buttonString, buttonStyl
     return <MdCheckCircle className='w-30 h-30 fill-emerald-500' />
   }
   return (
-    <button 
+    <button
       className={buttonStyles}
       type='submit'>
       {buttonString}
@@ -24,7 +24,7 @@ export function renderButtonOrLoading(submissionObject, buttonString, buttonStyl
 }
 
 export function renderErrorBlock(errorBlock) {
-  
+
   if (errorBlock) {
     return (
       <div className='flex flex-col items-center justify-center w-full'>
@@ -48,7 +48,7 @@ export function renderHeader(addType) {
           <span className='text-ml text-darkGray leading-loose mx-4'>
             Already have an account?
           </span>
-          <Link 
+          <Link
             to={ROUTES.login}
             className='text-ml text-royalBlue leading-loose underline mx-4'
           >
@@ -63,12 +63,11 @@ export function renderHeader(addType) {
 
 export function inputValidation(formObj) {
   // Remove non-required properties
-  delete formObj.referredBy;
 
   let newErrors = [];
 
   // Check each property for falsy values
-  const valuesToSkip = ['referredBy', 'phone'];
+  const valuesToSkip = ['phone'];
   Object.entries(formObj).forEach(([key, value]) => {
     if ( !valuesToSkip.includes(key) ) {
       // If value is empty string or empty array, add to errors
@@ -91,7 +90,7 @@ export function inputValidation(formObj) {
     newErrors.push('skills');
   }
 
-  // Only need LinkedIn OR resume, not both. 
+  // Only need LinkedIn OR resume, not both.
   // If one is missing but the other is present, remove either from errors array.
   if ( newErrors.includes('linkedin') && !newErrors.includes('resume') ) {
     newErrors = newErrors.filter(error => error !== 'linkedin');
