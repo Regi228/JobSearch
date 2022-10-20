@@ -193,6 +193,7 @@ export default function RegistrationForm() {
 
   const hrStyles = 'mb-15 border-medGray border border-solid';
 
+  console.log(formObj);
   return (
     <form
       className={containerStyles}
@@ -290,6 +291,8 @@ export default function RegistrationForm() {
           <FormInput
             type='text'
             name='linkedin'
+            value={formObj.linkedin}
+            onChange={handleChange}
             label='LinkedIn Profile link with https:// prefix'
             error={errors.includes('linkedin')}
           />
