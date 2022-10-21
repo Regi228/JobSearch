@@ -50,7 +50,7 @@ export default function AddUser() {
 function renderFormByType(formType) {
   switch (formType) {
     case 'Candidate':
-      return <AddCandidate />
+      return <AddCandidate loggedIn={true} />
     case 'Company':
       return <AddCompanyUser />
     case 'Coordinator':
