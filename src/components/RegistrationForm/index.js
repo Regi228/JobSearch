@@ -41,7 +41,7 @@ const defaultState = {
 const defaultCommunity = {
   community: ''
 }
-export default function RegistrationForm() {
+export default function RegistrationForm(loggedIn) {
   const {categories} = useContext(CategoryContext);
   const [formObj, setFormObj] = useState(defaultState);
   const [errors, setErrors] = useState([]);
@@ -185,15 +185,15 @@ export default function RegistrationForm() {
   const userRegisterStyles = 'flex flex-col items-center w-3/4 vw-768:w-70% max-w-208 font-spaceGrotesk vw-768:py-16 vw-1024:py-24'
   const addCandidateStyles = 'flex flex-col items-center w-full font-spaceGrotesk'
   const containerStyles = addType === 'candidate' ? userRegisterStyles : addCandidateStyles;
-  const midpointFlex = addType === 'candidate' ? 'w-full' : 'vw-900:flex justify-evenly';
+  const midpointFlex = addType === 'candidate' ? 'w-full' : 'vw-900:flex justify-evenly w-full';
   const flexWidth = addType === 'candidate' ? 'w-full' : 'vw-900:w-1/3';
   const buttonBaseStyles = 'text-md bg-royalBlue font-semibold text-white rounded-2xl px-6 py-8 font-spaceGrotesk ';
   const buttonStyles = buttonBaseStyles + (addType === 'candidate' ? 'w-full max-w-100 ' : 'w-100 ');
   const inputStyles = 'block w-full bg-lightGrey leading-8 text-sm vw-768:text-base border border-solid border-charcoal rounded-xl px-4 py-s mb-8 mt-2 cursor-pointer disabled:bg-midGrey disabled:cursor-not-allowed ';
-
   const hrStyles = 'mb-15 border-medGray border border-solid';
 
   console.log(formObj);
+
   return (
     <form
       className={containerStyles}
@@ -392,6 +392,7 @@ export default function RegistrationForm() {
 
 RegistrationForm.propTypes = {
   header: PropTypes.string,
+  loggedIn: PropTypes.bool
 }
 
 function renderCommunity (referralChoice, commObj, handleCommunityChoice, communityChoices) {
