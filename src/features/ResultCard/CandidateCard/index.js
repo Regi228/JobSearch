@@ -22,11 +22,11 @@ export default function CandidateCard({ data }) {
   const occupationString = buildOccupationString(data.occupation, data.companyName);
 
   return (
-    <div 
+    <div
       className='relative w-full'
       key={data.id}
     >
-      <Link 
+      <Link
         to={`${ROUTES.candidates}/${data.id}`}
         className='w-full flex mb-xl px-xxl-2 py-xxl-3 cursor-pointer bg-white border border-disabled border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
@@ -56,7 +56,7 @@ export default function CandidateCard({ data }) {
           <div className='w-full flex flex-wrap justify-between items-center mt-l'>
             {/* Linkedin */}
             <div className='w-1/3 flex items-center'>
-              <img 
+              <img
                 src={linkedinIcon}
                 className='h-8 mr-5' />
               <span className='text-charcoal'>
@@ -65,14 +65,14 @@ export default function CandidateCard({ data }) {
             </div>
             {/* Location */}
             <div className='w-1/3 flex items-center'>
-              <img 
+              <img
                 src={locationIcon}
                 className='h-8 mr-5' />
               <p className='text-charcoal'>{addressString}</p>
             </div>
             {/* Years Experience */}
             <div className='w-1/3 flex items-center'>
-              <img 
+              <img
                 src={experienceIcon}
                 className='h-8 mr-5' />
               <p className='text-charcoal'>{experienceString}</p>
@@ -157,9 +157,9 @@ function renderSkills(skillsString) {
   }
   const skills = skillsString.split(',');
   return skills.map((skill, index) => {
-    return <SkillTag 
-      skill={skill} 
-      key={index} 
+    return <SkillTag
+      skill={skill}
+      key={index}
     />
   })
 }

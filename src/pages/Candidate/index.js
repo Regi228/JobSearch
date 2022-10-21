@@ -109,11 +109,11 @@ export default function Candidate() {
   
   if (loading) { return <LoadingSpinner /> }
   return (<div className='pr-20'>
-    <Header 
+    <Header
       candidateData={candidateData}
       handleCandidateUpdate={handleCandidateUpdate} />
     <hr className={hrStyles} />
-    <History 
+    <History
       historyArr={candidateData.history}
       id={id}
       headerStyles={headerStyles}

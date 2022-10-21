@@ -25,6 +25,12 @@ import { experienceMap } from '../../utils/dbFieldMapping';
 const defaultState = {
   phone: '',
   expertise: '',
+  address: '',
+  city: '',
+  state: '',
+  zip: '',
+  country: '',
+  willingToRelocate: false,
   roles: [],
   skills: [],
   experience: '',
@@ -48,6 +54,7 @@ export default function RegistrationForm(loggedIn) {
   const [errorBlock, setErrorBlock] = useState('');
   const [referralChoice, setReferralChoice] = useState(false);
   const [commObj, setCommObj] = useState(defaultCommunity);
+  const [relocate, setRelocate] = useState(false);
   const [submissionObject, setSubmissionObject] = useState({
     loading: false,
     success: false,
@@ -136,6 +143,7 @@ export default function RegistrationForm(loggedIn) {
       firstName: firstName.value,
       lastName: lastName.value,
       email: email.value,
+      willingToRelocate: relocate,
       linkedin: linkedin.value,
       password: password.value,
       verifyPassword: verifyPassword.value,
@@ -191,8 +199,7 @@ export default function RegistrationForm(loggedIn) {
   const buttonStyles = buttonBaseStyles + (addType === 'candidate' ? 'w-full max-w-100 ' : 'w-100 ');
   const inputStyles = 'block w-full bg-lightGrey leading-8 text-sm vw-768:text-base border border-solid border-charcoal rounded-xl px-4 py-s mb-8 mt-2 cursor-pointer disabled:bg-midGrey disabled:cursor-not-allowed ';
   const hrStyles = 'mb-15 border-medGray border border-solid';
-
-  console.log(formObj);
+  const relocateClass = ' transform translate-x-5';
 
   return (
     <form
@@ -231,6 +238,72 @@ export default function RegistrationForm(loggedIn) {
             error={errors.includes('phone')}
           />
           <hr className={hrStyles} />
+          <FormInput
+            type='text'
+            name='address'
+            label='Address'
+            required={true}
+            value={formObj.address}
+            onChange={handleChange}
+            error={errors.includes('address')}
+          />
+          <FormInput
+            type='text'
+            name='city'
+            label='City'
+            required={true}
+            value={formObj.city}
+            onChange={handleChange}
+            error={errors.includes('city')}
+          />
+          <FormInput
+            type='text'
+            name='state'
+            label='State (Abbreviated)'
+            required={true}
+            value={formObj.state}
+            onChange={handleChange}
+            error={errors.includes('state')}
+          />
+          <FormInput
+            type='text'
+            name='zip'
+            label='Zip / Postal Code'
+            required={true}
+            value={formObj.zip}
+            onChange={handleChange}
+            error={errors.includes('zip')}
+          />
+          <FormInput
+            type='text'
+            name='country'
+            label='Country'
+            required={true}
+            value={formObj.country}
+            onChange={handleChange}
+            error={errors.includes('country')}
+          />
+          <hr className={hrStyles} />
+          {/* Willing to relocate */}
+          <div className='my-8'>
+            <label className='block text-textBlack mb-2.5'>Willing to relocate?
+            </label>
+            <div
+              className="md:w-18 md:h-9 w-12 h-8 mt-4 flex items-center bg-lightGrey rounded-full p-1 cursor-pointer border border-solid border-midGrey"
+              onClick={() => {
+                setRelocate(!relocate);
+              }}
+            >
+              {/* Switch */}
+              <div
+                className={
+                  'bg-royalBlue md:w-6 md:h-6 h-5 w-5 rounded-full shadow-md transform duration-300 ease-in-out' +
+                  (relocate ? relocateClass : null )
+                }
+              ></div>
+            </div>
+          </div>
+          {/* Experience */}
           <FormInput
             type='single-select'
             name='experience'
