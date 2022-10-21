@@ -240,10 +240,12 @@ export async function saveJob(candidateId, jobId) {
   return normalizeData(data);
 }
 
-export async function getSavedJobs(id) {
+export async function getSavedJobs(id, count = undefined, page = undefined) {
   const { data } = await API.get(ROUTES.APIsavedJobs, {
     params: {
-      candidate: id
+      candidate: id,
+      count,
+      page
     }
   });
   return normalizeData(data.jobs);

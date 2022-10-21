@@ -1,12 +1,13 @@
 import PropTypes from 'prop-types';
 import CandidateCard from '../ResultCard/CandidateCard';
+import CompactCareerCard from '../ResultCard/CompactCareerCard';
 import CareerCard from '../ResultCard/CareerCard';
 import CompanyCard from '../ResultCard/CompanyCard';
 import ViewAllLink from '../../components/ViewAllLink';
 import { pluralizedTypes } from '../../utils/constants';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
-export default function ResultContainer({results, loading, type, limit, header, active}) {
+export default function ResultContainer({results, loading, type, limit, header, active, compact = false}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
   const resultsContainerStyles = 'flex flex-col items-center justify-center w-full max-w-400 py-5 ';
 
@@ -37,7 +38,7 @@ export default function ResultContainer({results, loading, type, limit, header, 
       { renderHeader() }
       <div
         className={resultsContainerStyles}>
-        { renderResults(results, loading, type, active) }
+        { renderResults(results, loading, type, active, compact) }
       </div>
       { renderFooter() }
     </div>
@@ -54,10 +55,11 @@ ResultContainer.propTypes = {
   type: PropTypes.string.isRequired,
   limit: PropTypes.number,
   active: PropTypes.bool,
-  header: PropTypes.string
+  header: PropTypes.string,
+  compact: PropTypes.bool
 }
 
-function renderResults(results, loading, type, active) {
+function renderResults(results, loading, type, active, compact = false) {
   if ( loading ) {
     return <div className='h-200'>
       <LoadingSpinner />
@@ -89,14 +91,24 @@ function renderResults(results, loading, type, active) {
       )
     case 'jobs':
     default:
-      return results.map((result, index) =>
-        <CareerCard
-          key={result.id}
-          type={type}
-          data={result}
-          index={index}
-          active={active}
-        />
+      return results.map((result, index) => {
+        return compact ?      
+          <CompactCareerCard
+            key={result.id}
+            type={type}
+            data={result}
+            index={index}
+            active={active}
+            agoDate={result.createdAt}
+          /> : 
+          <CareerCard
+            key={result.id}
+            type={type}
+            data={result}
+            index={index}
+            active={active}
+          />
+      }
       )
   }
 }
