@@ -1,11 +1,8 @@
 import { useState, useEffect } from 'react';
 import PageHeader from '../../components/PageHeader';
-import Filters from '../../features/Filters';
 import ResultContainer from '../../features/ResultContainer';
 import { getSavedJobs } from '../../services/API';
 import AuthService from '../../services/auth';
-import { jobFilterObject } from '../../utils/filterObjects';
-import { openJobStatuses } from '../../utils/constants';
 
 export default function SavedCareers() {
   const { user_id } = AuthService.getProfile();
@@ -16,6 +13,7 @@ export default function SavedCareers() {
   });
   useEffect(async () => {
     const savedCareersFromAPI = await getSavedJobs(user_id);
+    console.log({ savedCareersFromAPI });
     setDataObject({
       careers: savedCareersFromAPI,
       filteredCareers: savedCareersFromAPI,
@@ -23,31 +21,31 @@ export default function SavedCareers() {
     });
   }, []);
 
-  function handleFilterChange( _, choice ) {
-    if ( choice === 'Any' ) {
-      setDataObject({
-        ...dataObject, 
-        filteredCareers: dataObject.careers
-      });
-    } else if ( choice === 'Closed' ) {
-      setDataObject({
-        ...dataObject,
-        filteredCareers: dataObject.careers.filter(job => !openJobStatuses.includes(job.status))
-      });
-    } else {
-      setDataObject({
-        ...dataObject, 
-        filteredCareers: dataObject.careers.filter(job => openJobStatuses.includes(job.status))
-      });
-    }
-  }
+  // function handleFilterChange( _, choice ) {
+  //   if ( choice === 'Any' ) {
+  //     setDataObject({
+  //       ...dataObject, 
+  //       filteredCareers: dataObject.careers
+  //     });
+  //   } else if ( choice === 'Closed' ) {
+  //     setDataObject({
+  //       ...dataObject,
+  //       filteredCareers: dataObject.careers.filter(job => !openJobStatuses.includes(job.status))
+  //     });
+  //   } else {
+  //     setDataObject({
+  //       ...dataObject, 
+  //       filteredCareers: dataObject.careers.filter(job => openJobStatuses.includes(job.status))
+  //     });
+  //   }
+  // }
 
   return (
     <section className='mr-20'>
       <PageHeader headerText='Your Saved Careers' />
-      <Filters
+      {/* <Filters
         handleFilterChange={handleFilterChange}
-        defaultFilterObject={jobFilterObject} />
+        defaultFilterObject={jobFilterObject} /> */}
       <ResultContainer
         results={dataObject.filteredCareers}
         type='job'

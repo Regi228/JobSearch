@@ -1,0 +1,112 @@
+import { Link } from 'react-router-dom';
+import * as ROUTES from '../../../routes';
+import PropTypes from 'prop-types';
+import FavoriteButton from '../FavoriteButton';
+import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
+import featuredIcon from '../../../assets/icons/pyramid.svg';
+import { buildCareerAddress, buildSalaryString, calculatePostingAge } from '../../../utils/formatFunctions';
+import AuthService from '../../../services/auth';
+
+export default function CompactCareerCard({ data, active, agoDate }) {
+  const categoryString = data.category?.name.toUpperCase() || 'CATEGORY N/A';
+  const salaryString = buildSalaryString(data.salary, data.salaryUnit)
+  const postingAge = calculatePostingAge(agoDate);
+  const addressString = buildCareerAddress(data.city, data.state);
+  const role = AuthService.getUserRole();
+
+
+  const dataObj = {
+    data,
+    categoryString,
+    addressString,
+    salaryString,
+    postingAge,
+    role
+  };
+
+  return (
+    <div
+      className='relative w-150'
+      key={data.id}
+    >
+      <Link
+        to={`${ROUTES.careers}/${data.id}`}
+        className='flex mb-10 px-16 pt-16 pb-14 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        tabIndex='0'
+        state={ Boolean(active) }
+      >
+        {/* Card Image */}
+        <div className='flex flex-col space-y-4'>
+          <div className='h-62 w-62 p-4 mr-18 flex justify-center items-center border border-solid border-smokeGray'>
+            { renderCardImage(data) }
+          </div>
+          <p className='text-sm text-zinc-700 font-roboto mt-8'>{ data.clientCorporation }</p>
+
+          {/* Title */}
+          <div className='flex'>
+            <h6 className='text-xl font-spaceGrotesk font-semibold text-royalBlue leading-none'>{data.title}</h6>
+            { renderFeaturedIcon(dataObj?.data?.featured) }
+          </div>
+
+          {/* Posting age */}
+          <div className='border-1 border-t border-gray-300 py-4 mt-4'>
+            <p className='text-grey-700 opacity-50'>Posted {postingAge}</p>
+          </div>
+        </div>
+      </Link>
+      <FavoriteButton
+        type={'job'}
+        data={data} />
+    </div>
+  )
+}
+
+CompactCareerCard.propTypes = {
+  data: PropTypes.shape({
+    id: PropTypes.string,
+    city: PropTypes.string,
+    state: PropTypes.string,
+    clientCorporation: PropTypes.string,
+    company_logo: PropTypes.string,
+    role: PropTypes.string,
+    title: PropTypes.string,
+    employmentType: PropTypes.string,
+    onSite: PropTypes.string,
+    salary: PropTypes.string,
+    salaryUnit: PropTypes.string,
+    createdAt: PropTypes.string,
+    category: PropTypes.shape({
+      id: PropTypes.number,
+      name: PropTypes.string
+    })
+  }).isRequired,
+  index: PropTypes.number,
+  active: PropTypes.bool,
+  agoDate: PropTypes.string
+}
+
+function renderCardImage(data) {
+  if ( !data.company_logo ) {
+    return <CareerIcon className='h-28 w-full fill-royalBlue' />
+  } else {
+    return <img
+      className=''
+      src={data.company_logo}
+    />
+  }
+}
+
+function renderFeaturedIcon(isFeatured) {
+  if (!isFeatured) {
+    return null;
+  } else {
+    return (
+      <div className='flex gap-[10px] items-center px-m py-xxs bg-searchGreen rounded-full ml-8'>
+        <img
+          src={featuredIcon}
+          alt='intulsa' />
+        <p className='text-sm font-bold text-white'>InTulsa Featured</p>
+      </div>
+    )
+  }
+}
