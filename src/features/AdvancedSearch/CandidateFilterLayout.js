@@ -11,6 +11,7 @@ const dropdownFilters = [
 const checkboxFilters = [
   'Willing to Relocate',
   'US Authorized',
+  'Actively Looking',
 ];
 
 export default function CandidateFilterLayout(props) {
@@ -23,7 +24,7 @@ export default function CandidateFilterLayout(props) {
     handleSearchClick,
     clearFilters,
   } = props;
-  
+
   const dropdownFilterObject = {};
   const checkboxFilterObject = {};
   dropdownFilters.forEach(filter => {
@@ -55,13 +56,6 @@ export default function CandidateFilterLayout(props) {
         >
           Clear All
         </button>
-        {
-          renderDropdownFilters(
-            defaultFilterObject,
-            { 'Status': filterObject['Status'] },
-            handleFilterChange
-          )
-        }
       </div>
     </div>
   );
