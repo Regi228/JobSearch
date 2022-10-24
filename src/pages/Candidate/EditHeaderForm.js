@@ -48,7 +48,9 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
         <img
           className='w-100 h-100'
           src={avatarUrl}
-          alt='Candidate Avatar' />
+          alt='Candidate Avatar' 
+          title={`${formData.firstname} ${formData.lastname}`}  
+        />
         <div className='mt-4'>
           <input 
             className={inputStyles + 'w-100 py-2'}
