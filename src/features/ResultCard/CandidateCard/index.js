@@ -15,7 +15,7 @@ import {
 
 export default function CandidateCard({ data }) {
   const avatarUrl = formatAvatarUrl(data.avatar, data.firstName, data.lastName);
-  const nameString = data.firstName + ' ' + data.lastName;
+  const nameString = data.user ? `${data.user.firstname} ${data.user.lastname}` : data.firstName + ' ' + data.lastName;
   const experienceString = formatYearsExperience(data.experienceYears, data.experience);
   const addressString = buildCandidateAddress(data);
   const expertiseString = data.expertise ? data.expertise : 'No expertise listed';
@@ -26,8 +26,8 @@ export default function CandidateCard({ data }) {
       className='relative w-full'
       key={data.id}
     >
-      <Link
-        to={`${ROUTES.candidates}/${data.id}`}
+      <Link 
+        to={data.user ? `${ROUTES.candidates}/${data.user.id}` : ''}
         className='w-full flex mb-xl px-xxl-2 py-xxl-3 cursor-pointer bg-white border border-disabled border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
@@ -114,6 +114,7 @@ CandidateCard.propTypes = {
     userDateAdded: PropTypes.string,
     workspace: PropTypes.string,
     willRelocate: PropTypes.bool,
+    user: PropTypes.object,
   }).isRequired,
   index: PropTypes.number,
 }
