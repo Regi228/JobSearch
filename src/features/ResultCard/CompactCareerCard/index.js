@@ -26,25 +26,25 @@ export default function CompactCareerCard({ data, active, agoDate }) {
 
   return (
     <div
-      className='relative w-150'
+      className='w-150 h-[300px]'
       key={data.id}
     >
       <Link
         to={`${ROUTES.careers}/${data.id}`}
-        className='flex mb-10 px-16 pt-16 pb-14 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='flex px-16 pt-16 pb-10 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
         state={ Boolean(active) }
       >
         {/* Card Image */}
         <div className='flex flex-col space-y-4'>
-          <div className='h-62 w-62 p-4 mr-18 flex justify-center items-center border border-solid border-smokeGray'>
+          <div className='h-48 w-48 p-4 mr-18 flex justify-center items-center border border-solid border-smokeGray'>
             { renderCardImage(data) }
           </div>
           <p className='text-sm text-zinc-700 font-roboto mt-8'>{ data.clientCorporation }</p>
 
           {/* Title */}
           <div className='flex'>
-            <h6 className='text-xl font-spaceGrotesk font-semibold text-royalBlue leading-none'>{data.title}</h6>
+            <h6 className='text-xl overflow-hidden font-spaceGrotesk font-semibold text-royalBlue leading-none'>{data.title}</h6>
             { renderFeaturedIcon(dataObj?.data?.featured) }
           </div>
 

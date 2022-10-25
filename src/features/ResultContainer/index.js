@@ -7,10 +7,12 @@ import ViewAllLink from '../../components/ViewAllLink';
 import { pluralizedTypes } from '../../utils/constants';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
-export default function ResultContainer({results, loading, type, limit, header, active, compact = false}) {
+export default function ResultContainer({results, loading, type, limit, header, active, compact = false, containerClass = undefined}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
-  const resultsContainerStyles = 'flex flex-col items-center justify-center w-full max-w-400 py-5 ';
+  const baseStyles = "w-full max-w-400 py-5"
+  const resultsContainerStyles = containerClass || 'flex flex-col items-center justify-center ';
 
+  console.log({ resultsContainerStyles })
   function renderHeader() {
     if ( !header ) {
       return null;
@@ -37,7 +39,7 @@ export default function ResultContainer({results, loading, type, limit, header, 
     <div className='w-full'>
       { renderHeader() }
       <div
-        className={resultsContainerStyles}>
+        className={`${baseStyles} flex space-x-8`}>
         { renderResults(results, loading, type, active, compact) }
       </div>
       { renderFooter() }
@@ -56,7 +58,8 @@ ResultContainer.propTypes = {
   limit: PropTypes.number,
   active: PropTypes.bool,
   header: PropTypes.string,
-  compact: PropTypes.bool
+  compact: PropTypes.bool,
+  containerClass: PropTypes.string
 }
 
 function renderResults(results, loading, type, active, compact = false) {
