@@ -143,12 +143,6 @@ export default function Candidate() {
       handleContentUpdate={handleCandidateUpdate}
       headerStyles={headerStyles} />
     <hr className={hrStyles} />
-    {/* Refer Jobs */}
-    <section className='mb-14'>
-      <h4 className={headerStyles}>{'Refer Job(s)'}</h4>{/* Needs to be a string in brackets, otherwise parentheses cause an error */}
-      <ReferralSearch />
-    </section>
-    <hr className={hrStyles} />
     {/* Expertise */}
     <EditableSection
       entityID={id}
