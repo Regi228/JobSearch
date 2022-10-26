@@ -3,11 +3,18 @@ import { useLocation, Navigate } from 'react-router-dom';
 import Header from './Header';
 import EditableSection from '../../components/EditableSection';
 import History from '../../components/History';
-import ReferralSearch from '../../components/ReferralSearch';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { getCandidateById, updateCandidate } from '../../services/API';
 import AuthService from '../../services/auth';
 import { formatCandidateData, formatPhoneNumber } from '../../utils/formatFunctions';
+import { PreferenceItem } from './PreferenceItem';
+
+const PREFERENCE_ITEMS = {
+  activeLooking: 'I’m actively looking for a job',
+  openToGetIntro: "I'm open to getting introductions from companies",
+  willRelocate: "I’m willing to relocate to Tulsa OK",
+  willReceiveNotification: "Receive emails about relevant opportunities based on your profile"
+}
 
 // Mock date generator
 const dateArr = [];
@@ -75,7 +82,7 @@ export default function Candidate() {
 
   useEffect(async () => {
     const candidate = await getCandidateById(id);
-    const formattedCandidate = formatCandidateData({id, ...candidate, ...mockExtendedCandidateData});
+    const formattedCandidate = formatCandidateData({ id, ...candidate, ...mockExtendedCandidateData });
     setCandidateData(formattedCandidate);
     setLoading(false);
   }, []);
@@ -93,7 +100,7 @@ export default function Candidate() {
     const formatUserObjectForRender = formatCandidateData({ ...candidateData, ...updateObject });
     setCandidateData(formatUserObjectForRender);
     const response = await updateCandidate(formattedUpdateObject, candidateData.id);
-    if ( response.result === false ) {
+    if (response.result === false) {
       console.log('Error updating candidate: ', response.error);
     }
   }
@@ -106,57 +113,77 @@ export default function Candidate() {
     phone: formatPhoneNumber(candidateData.phone),
     email: candidateData.email,
   };
-  
+
   if (loading) { return <LoadingSpinner /> }
-  return (<div className='pr-20'>
-    <Header
-      candidateData={candidateData}
-      handleCandidateUpdate={handleCandidateUpdate} />
-    <hr className={hrStyles} />
-    <History
-      historyArr={candidateData.history}
-      id={id}
-      headerStyles={headerStyles}
-      hrStyles={hrStyles}
-    />
-    {/* Comments */}
-    <EditableSection
-      entityID={id}
-      header='Comments'
-      contentObjectProp={ { comments: candidateData.comments } }
-      handleContentUpdate={handleCandidateUpdate}
-      headerStyles={headerStyles} />
-    <hr className={hrStyles} />
-    {/* Contact Info */}
-    <EditableSection
-      entityID={id}
-      header='Contact Info'
-      contentObjectProp={contactInfoObj}
-      handleContentUpdate={handleCandidateUpdate}
-      headerStyles={headerStyles} />
-    <hr className={hrStyles} />
-    {/* Skills */}
-    <EditableSection
-      entityID={id}
-      header='Skills'
-      contentObjectProp={ { primarySkills: candidateData.primarySkills } }
-      handleContentUpdate={handleCandidateUpdate}
-      headerStyles={headerStyles} />
-    <hr className={hrStyles} />
-    {/* Expertise */}
-    <EditableSection
-      entityID={id}
-      header='Expertise'
-      contentObjectProp={ { expertise: candidateData.expertise } }
-      handleContentUpdate={handleCandidateUpdate}
-      headerStyles={headerStyles} />
-    <hr className={hrStyles} />
-    {/* Resume */}
-    {/* <EditableSection
-      entityID={id}
-      header='Resume'
-      contentObjectProp={ { resume: candidateData.resume } }
-      handleContentUpdate={handleCandidateUpdate}
-      headerStyles={headerStyles} /> */}
-  </div>)
+  return (
+    <div>
+      {isProfilePage &&
+        <div className='mb-9 border rounded-xl bg-white p-12'>
+          <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>My Preferences</h3>
+          <PreferenceItem
+            toggled={candidateData.willRelocate}
+            fieldName='willRelocate'
+            label={PREFERENCE_ITEMS.willRelocate}
+            onUpdate={handleCandidateUpdate} />
+          <PreferenceItem
+            toggled={candidateData.willReceiveNotification}
+            fieldName='willReceiveNotification'
+            label={PREFERENCE_ITEMS.willReceiveNotification}
+            onUpdate={handleCandidateUpdate} />
+        </div>
+      }
+      <div className='border rounded-xl bg-white p-15'>
+        <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>Carrer Profile Info</h3>
+        <Header
+          candidateData={candidateData}
+          handleCandidateUpdate={handleCandidateUpdate} />
+        <hr className={hrStyles} />
+        <History
+          historyArr={candidateData.history}
+          id={id}
+          headerStyles={headerStyles}
+          hrStyles={hrStyles}
+        />
+        {/* Comments */}
+        <EditableSection
+          entityID={id}
+          header='Comments'
+          contentObjectProp={{ comments: candidateData.comments }}
+          handleContentUpdate={handleCandidateUpdate}
+          headerStyles={headerStyles} />
+        <hr className={hrStyles} />
+        {/* Contact Info */}
+        <EditableSection
+          entityID={id}
+          header='Contact Info'
+          contentObjectProp={contactInfoObj}
+          handleContentUpdate={handleCandidateUpdate}
+          headerStyles={headerStyles} />
+        <hr className={hrStyles} />
+        {/* Skills */}
+        <EditableSection
+          entityID={id}
+          header='Skills'
+          contentObjectProp={isProfilePage ? { skills: candidateData.skills } : { primarySkills: candidateData.primarySkills }}
+          handleContentUpdate={handleCandidateUpdate}
+          headerStyles={headerStyles} />
+        <hr className={hrStyles} />
+        {/* Expertise */}
+        <EditableSection
+          entityID={id}
+          header='Expertise'
+          contentObjectProp={{ expertise: candidateData.expertise }}
+          handleContentUpdate={handleCandidateUpdate}
+          headerStyles={headerStyles} />
+        <hr className={hrStyles} />
+        {/* Resume */}
+        {/* <EditableSection
+        entityID={id}
+        header='Resume'
+        contentObjectProp={ { resume: candidateData.resume } }
+        handleContentUpdate={handleCandidateUpdate}
+        headerStyles={headerStyles} /> */}
+      </div>
+    </div>
+  )
 }

@@ -24,7 +24,7 @@ function App() {
       <NavBar />
       <main className='bg-lightGrey pt-30 vw-1280:pt-44 vw-1280:flex'>
         <SideNav userType={userRole} />
-        <div className='grow min-h-280 pb-18'>
+        <div className='grow min-h-280 pb-18 mt-12'>
           <Routes>
             <Route
               path={ROUTES.signup}
