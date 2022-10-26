@@ -1,12 +1,25 @@
 import PropTypes from 'prop-types';
 import { renderDropdownFilters, renderCheckboxFilters } from '../Filters';
 import FilterSearch from '../../components/FilterSearch';
+import AuthService from '../../services/auth';
+
+const dropdownFiltersCoord = [
+  'Category',
+  'Experience',
+  'Remote Availability',
+  'Employment Type',
+  'Status'
+];
 
 const dropdownFilters = [
   'Category',
   'Experience',
   'Remote Availability',
   'Employment Type',
+];
+const checkboxFiltersCoord = [
+  'Willing to Relocate',
+  'US Authorized',
 ];
 const checkboxFilters = [
   'Willing to Relocate',
@@ -24,15 +37,26 @@ export default function CandidateFilterLayout(props) {
     handleSearchClick,
     clearFilters,
   } = props;
+  let userRole = AuthService.getUserRole();
 
   const dropdownFilterObject = {};
   const checkboxFilterObject = {};
-  dropdownFilters.forEach(filter => {
-    dropdownFilterObject[filter] = filterObject[filter];
-  });
-  checkboxFilters.forEach(filter => {
-    checkboxFilterObject[filter] = filterObject[filter];
-  });
+  if( userRole === 'coordinator' ) {
+    dropdownFiltersCoord.forEach(filter => {
+      dropdownFilterObject[filter] = filterObject[filter];
+    });
+    checkboxFiltersCoord.forEach(filter => {
+      checkboxFilterObject[filter] = filterObject[filter];
+    });
+  } else {
+    dropdownFilters.forEach(filter => {
+      dropdownFilterObject[filter] = filterObject[filter];
+    });
+    checkboxFilters.forEach(filter => {
+      checkboxFilterObject[filter] = filterObject[filter];
+    });
+  }
+
 
   return (
     <div className='flex flex-col gap-xxl-4'>

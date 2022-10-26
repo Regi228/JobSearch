@@ -21,7 +21,6 @@ export default function CandidateCard({ data }) {
   const expertiseString = data.expertise ? data.expertise : 'No expertise listed';
   const occupationString = buildOccupationString(data.occupation, data.companyName);
 
-  console.log(data);
   return (
     <div
       className='relative w-full'
