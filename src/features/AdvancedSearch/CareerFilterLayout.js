@@ -19,7 +19,7 @@ export default function CareerFilterLayout(props) {
     handleSearchClick,
     clearFilters,
   } = props;
-  
+
   const dropdownFilterObject = {};
   dropdownFilters.forEach(filter => {
     dropdownFilterObject[filter] = filterObject[filter];
