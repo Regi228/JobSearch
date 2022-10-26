@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import TimeframeFilter from '../../components/TimeframeFilter';
 import { BsArrowUpSquare, BsArrowDownSquare } from 'react-icons/bs';
-import { mockCandidateStats, mockCoordinatorStats } from '../../temp/mockStats';
+import { mockCandidateStats, mockCoordinatorStats, mockCompanyStats } from '../../temp/mockStats';
 
 const statFilterChoices = [
   'Today',
@@ -15,12 +15,22 @@ const statFilterChoices = [
 export default function Stats({ userType }) {
   const [timeframe, setTimeframe] = useState(statFilterChoices[3]);
   const [stats, setStats] = useState({});
-  
+
   function handleFilterChange(choice) {
     setTimeframe(choice);
   }
 
   useEffect(() => {
+    if( userType === 'company' ) {
+      setStats({
+        'Active Careers Posts': { ...mockCompanyStats['Active Career Posts'][timeframe] },
+        'Recommended Candidates': { ...mockCompanyStats['Recommended Candidates'][timeframe] },
+        'Introductions Requests': { ...mockCompanyStats['Introductions Requests'][timeframe] },
+        'Company Favorites': { ...mockCompanyStats['Company Favorites'][timeframe] },
+        'Active Career Post Favorites': { ...mockCompanyStats['Active Career Post Favorites'][timeframe] },
+        'Application Invitations Sent': { ...mockCompanyStats['Application Invitations Sent'][timeframe] }                
+      })
+    }
     if (userType === 'candidate') {
       setStats({
         'Applications': { ...mockCandidateStats.Applications[timeframe] },
@@ -28,7 +38,8 @@ export default function Stats({ userType }) {
         'Jobs Saved': { ...mockCandidateStats['Jobs Saved'][timeframe] },
         'Companies Saved': { ...mockCandidateStats['Companies Saved'][timeframe] },
       })
-    } else {
+    }
+    if( userType === 'coordinator' ) {
       setStats({
         'New Companies': { ...mockCoordinatorStats['New Companies'][timeframe] },
         'New Users': { ...mockCoordinatorStats['New Users'][timeframe] },
@@ -43,11 +54,11 @@ export default function Stats({ userType }) {
     <div className='mb-20 vw-640:mb-30 w-full bg-aquaBlue rounded-3xl border border-disabledGrey pt-14 px-12 pb-11'>
       <div className='flex flex-wrap justify-between items-center mb-16'>
         <h5 className='text-lightGrey text-h5 mr-10'> Quick Stats</h5>
-        <div 
+        <div
           id='dropdown-container'
           className='relative'
         >
-          <TimeframeFilter 
+          <TimeframeFilter
             choices={statFilterChoices}
             timeframe={timeframe}
             handleFilterChange={handleFilterChange}
@@ -56,9 +67,9 @@ export default function Stats({ userType }) {
       </div>
       <div className='flex flex-wrap'>
         {Object.entries(stats).map(([stat, value]) => {
-          return <StatCard 
-            stat={stat} 
-            value={value} 
+          return <StatCard
+            stat={stat}
+            value={value}
             key={stat} />;
         })}
       </div>
@@ -86,8 +97,8 @@ function StatCard({ stat, value }) {
     numberStyles += ' text-error';
   }
   return (
-    <div 
-      key={stat} 
+    <div
+      key={stat}
       className='flex flex-[1_1_31%] flex-col justify-between mr-5 mb-5 bg-white rounded-xl pl-4 vw-400:pl-8 pb-4 pt-8'
     >
       <div className='font-spaceGrotesk'>

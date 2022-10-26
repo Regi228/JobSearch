@@ -6,6 +6,7 @@ import AuthService from '../../services/auth';
 
 export default function Dashboard() {
   let userType = AuthService.getUserRole();
+
   return (
     <main>
       <DashboardType userType={userType} />
@@ -14,11 +15,11 @@ export default function Dashboard() {
 }
 
 function DashboardType({ userType }) {
-  if (userType === 'candidate') { 
+  if (userType === 'candidate') {
     return <CandidateDashboard userType={userType} />
-  } else if (userType === 'company') { 
+  } else if (userType === 'company') {
     return <CompanyDashboard userType={userType} />
-  } else if (userType === 'coordinator') { 
+  } else if (userType === 'coordinator') {
     return <CoordinatorDashboard userType={userType} />
   }
 }
