@@ -12,7 +12,8 @@ export default function Careers() {
     <section className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
       <PageHeader
         headerText={userType === 'coordinator' ? 'Careers List' : 'Search Results'}
-        IconComponent={userType === 'coordinator' ? CareerIcon : SearchIcon }
+        IconComponent={userType === 'coordinator' ? CareerIcon : SearchIcon}
+        backButton={true}
       />
       <AdvancedSearch disabledTabs />
     </section>
