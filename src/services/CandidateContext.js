@@ -1,5 +1,8 @@
-import { createContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
+
+import AuthService from './auth';
+import { getCandidateById } from './API';
 
 const mockCandidateData = [
   {
@@ -95,9 +98,19 @@ const mockCandidateData = [
 ];
 
 export const CandidateContext = createContext();
+export const useCandidateContext = () => useContext(CandidateContext)
 
 const CandidateProvider = ({children}) => {
   const [candidates, setCandidates] = useState(mockCandidateData);
+  const [currentUser, setCurrentUser] = useState(AuthService.getProfile());
+
+  useEffect(() => {
+    if (currentUser?.user_id) {
+      getCandidateById(currentUser.user_id).then(user => {
+        setCurrentUser(user);
+      })
+    }
+  }, []);
 
   const handleCandidatesChange = (value) => {
     setCandidates(value);
@@ -112,7 +125,7 @@ const CandidateProvider = ({children}) => {
   }
 
   return (
-    <CandidateContext.Provider value={{ candidates, handleCandidatesChange, handleCandidateUpdate }}>
+    <CandidateContext.Provider value={{ candidates, currentUser, setCurrentUser, handleCandidatesChange, handleCandidateUpdate }}>
       {children}
     </CandidateContext.Provider>
   )
