@@ -15,6 +15,7 @@ import {
   guestChoices,
   findSelectedFromPath
 } from '../SideNav/utils';
+import { useCandidateContext } from '../../services/CandidateContext';
 
 export default function NavBar() {
   const { width } = useWindowDimensions();
@@ -51,7 +52,7 @@ function NavBarLayout() {
   )
 }
 
-function DesktopNavBarLayout() {
+const DesktopNavBarLayout = () => {
   return (
     <nav className='h-44 pl-14 pr-10 flex justify-between items-center shadow-md bg-white fixed top-0 left-0 right-0 z-50 test '>
       {/* Logo */}
@@ -73,18 +74,19 @@ function DesktopNavBarLayout() {
   )
 }
 
-function DropdownMenu() {
+const DropdownMenu = () => {
   const [ isOpen, setIsOpen ] = useState(false);
   const [ firstRender, setFirstRender ] = useState(true);
   const navigate = useNavigate();
   const [listening, setListening] = useState(false);
+  const { currentUser } = useCandidateContext()
   const menuRef = useRef(null);
-  
   const profile = AuthService.getProfile();
   if ( !profile ) {
     navigate(ROUTES.login);
   }
-  const firstname = profile ? profile.firstname : '';
+
+  const firstname = currentUser?.firstname || '';
 
   const closeDropdown = () => {
     setIsOpen(false);
@@ -94,7 +96,7 @@ function DropdownMenu() {
     listenForOutsideClicks(listening, setListening, menuRef, closeDropdown);
   }, [closeDropdown]);
 
-  function handleClick() {
+  const handleClick = () => {
     setIsOpen(isOpen => !isOpen);
     if ( firstRender ) {
       setFirstRender(false);

@@ -8,6 +8,7 @@ import { getCandidateById, updateCandidate } from '../../services/API';
 import AuthService from '../../services/auth';
 import { formatCandidateData, formatPhoneNumber } from '../../utils/formatFunctions';
 import { PreferenceItem } from './PreferenceItem';
+import { useCandidateContext } from '../../services/CandidateContext';
 
 const PREFERENCE_ITEMS = {
   activeLooking: 'I’m actively looking for a job',
@@ -70,6 +71,7 @@ const mockExtendedCandidateData = {
 export default function Candidate() {
   // Redirect if userRole is 'candidate' unless it's their profile, candidates should not be able to see other candidates
   const { role } = AuthService.getProfile();
+  const { setCurrentUser } = useCandidateContext()
   const path = useLocation().pathname;
   const isProfilePage = path === '/profile';
   if (role === 'candidate' && !isProfilePage) {
@@ -100,6 +102,9 @@ export default function Candidate() {
     const formatUserObjectForRender = formatCandidateData({ ...candidateData, ...updateObject });
     setCandidateData(formatUserObjectForRender);
     const response = await updateCandidate(formattedUpdateObject, candidateData.id);
+    if (isProfilePage) {
+      setCurrentUser({...response.data})
+    }
     if (response.result === false) {
       console.log('Error updating candidate: ', response.error);
     }
