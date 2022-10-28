@@ -1,5 +1,3 @@
-
-
 import AuthService from '../../services/auth';
 import PageHeader from '../../components/PageHeader';
 import { useGetSavedJobs } from '../../hooks/queries/useGetSavedJobs';
@@ -15,7 +13,7 @@ export default function Favorites() {
       <PageHeader headerText='Your Favorites' />
 
       <ResultContainer
-        containerClass={'grid grid-cols-3 gap-8'}
+        containerClass={'grid grid-cols-3 gap-16'}
         results={savedJobs}
         loading={isLoading}
         type='jobs'

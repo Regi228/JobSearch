@@ -39,7 +39,7 @@ export default function ResultContainer({results, loading, type, limit, header, 
     <div className='w-full'>
       { renderHeader() }
       <div
-        className={`${baseStyles} flex space-x-8`}>
+        className={`${baseStyles} ${resultsContainerStyles}`}>
         { renderResults(results, loading, type, active, compact) }
       </div>
       { renderFooter() }

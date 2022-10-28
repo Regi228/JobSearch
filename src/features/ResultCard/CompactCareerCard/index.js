@@ -3,7 +3,7 @@ import * as ROUTES from '../../../routes';
 import PropTypes from 'prop-types';
 import FavoriteButton from '../FavoriteButton';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
-import featuredIcon from '../../../assets/icons/pyramid.svg';
+// import featuredIcon from '../../../assets/icons/pyramid.svg';
 import { buildCareerAddress, buildSalaryString, calculatePostingAge } from '../../../utils/formatFunctions';
 import AuthService from '../../../services/auth';
 
@@ -24,14 +24,16 @@ export default function CompactCareerCard({ data, active, agoDate }) {
     role
   };
 
+  console.log(dataObj);
+
   return (
     <div
-      className='w-150 h-[300px]'
+      className='relative'
       key={data.id}
     >
       <Link
         to={`${ROUTES.careers}/${data.id}`}
-        className='flex px-16 pt-16 pb-10 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='flex px-16 pt-16 h-130 w-130 pb-10 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
         state={ Boolean(active) }
       >
@@ -45,12 +47,11 @@ export default function CompactCareerCard({ data, active, agoDate }) {
           {/* Title */}
           <div className='flex'>
             <h6 className='text-xl overflow-hidden font-spaceGrotesk font-semibold text-royalBlue leading-none'>{data.title}</h6>
-            { renderFeaturedIcon(dataObj?.data?.featured) }
           </div>
 
           {/* Posting age */}
           <div className='border-1 border-t border-gray-300 py-4 mt-4'>
-            <p className='text-grey-700 opacity-50'>Posted {postingAge}</p>
+            <p className='text-grey-700 opacity-50'>Saved {postingAge}</p>
           </div>
         </div>
       </Link>
@@ -96,17 +97,17 @@ function renderCardImage(data) {
   }
 }
 
-function renderFeaturedIcon(isFeatured) {
-  if (!isFeatured) {
-    return null;
-  } else {
-    return (
-      <div className='flex gap-[10px] items-center px-m py-xxs bg-searchGreen rounded-full ml-8'>
-        <img
-          src={featuredIcon}
-          alt='intulsa' />
-        <p className='text-sm font-bold text-white'>InTulsa Featured</p>
-      </div>
-    )
-  }
-}
+// function renderFeaturedIcon(isFeatured) {
+//   if (!isFeatured) {
+//     return null;
+//   } else {
+//     return (
+//       <div className='flex justify-center gap-[10px] items-center w-48 px-m py-xxs bg-searchGreen rounded-full ml-8'>
+//         <img
+//           src={featuredIcon}
+//           alt='intulsa' />
+//         <p className='text-sm font-bold text-white'>InTulsa Featured</p>
+//       </div>
+//     )
+//   }
+// }
