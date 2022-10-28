@@ -55,7 +55,7 @@ export const choices = {
   myFavorites: {
     label: 'My Favorites',
     icon: FavoritesIcon,
-    link: ROUTES.savedCareers,
+    link: ROUTES.favorites,
   },
   addUser: {
     label: 'Add User',

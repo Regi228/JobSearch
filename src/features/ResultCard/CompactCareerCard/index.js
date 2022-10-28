@@ -3,11 +3,11 @@ import * as ROUTES from '../../../routes';
 import PropTypes from 'prop-types';
 import FavoriteButton from '../FavoriteButton';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
-import featuredIcon from '../../../assets/icons/pyramid.svg';
+// import featuredIcon from '../../../assets/icons/pyramid.svg';
 import { buildCareerAddress, buildSalaryString, calculatePostingAge } from '../../../utils/formatFunctions';
 import AuthService from '../../../services/auth';
 
-export default function CompactCareerCard({ data, active, agoDate }) {
+export default function CompactCareerCard({ data, active, agoDate, isFavoriteOverride = null }) {
   const categoryString = data.category?.name.toUpperCase() || 'CATEGORY N/A';
   const salaryString = buildSalaryString(data.salary, data.salaryUnit)
   const postingAge = calculatePostingAge(agoDate);
@@ -24,39 +24,41 @@ export default function CompactCareerCard({ data, active, agoDate }) {
     role
   };
 
+  console.log(dataObj);
+
   return (
     <div
-      className='relative w-150'
+      className='relative'
       key={data.id}
     >
       <Link
         to={`${ROUTES.careers}/${data.id}`}
-        className='flex mb-10 px-16 pt-16 pb-14 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='flex px-16 pt-16 h-full w-130 pb-10 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
         state={ Boolean(active) }
       >
         {/* Card Image */}
-        <div className='flex flex-col space-y-4'>
-          <div className='h-62 w-62 p-4 mr-18 flex justify-center items-center border border-solid border-smokeGray'>
+        <div className='flex flex-col space-y-4 h-full'>
+          <div className='h-48 w-48 p-4 mr-18 flex justify-center items-center border border-solid border-smokeGray'>
             { renderCardImage(data) }
           </div>
           <p className='text-sm text-zinc-700 font-roboto mt-8'>{ data.clientCorporation }</p>
 
           {/* Title */}
           <div className='flex'>
-            <h6 className='text-xl font-spaceGrotesk font-semibold text-royalBlue leading-none'>{data.title}</h6>
-            { renderFeaturedIcon(dataObj?.data?.featured) }
+            <h6 className='text-lg overflow-hidden line-clamp-3 font-spaceGrotesk font-semibold text-royalBlue leading-none'>{data.title}</h6>
           </div>
 
           {/* Posting age */}
-          <div className='border-1 border-t border-gray-300 py-4 mt-4'>
-            <p className='text-grey-700 opacity-50'>Posted {postingAge}</p>
+          <div className='border-1 border-t border-gray-300 py-4 mt-4 justify-self-end'>
+            <p className='text-grey-700 opacity-50'>Saved {postingAge}</p>
           </div>
         </div>
       </Link>
       <FavoriteButton
         type={'job'}
-        data={data} />
+        data={data}
+        isFavoriteOverride={isFavoriteOverride} />
     </div>
   )
 }
@@ -82,7 +84,8 @@ CompactCareerCard.propTypes = {
   }).isRequired,
   index: PropTypes.number,
   active: PropTypes.bool,
-  agoDate: PropTypes.string
+  agoDate: PropTypes.string,
+  isFavoriteOverride: PropTypes.bool
 }
 
 function renderCardImage(data) {
@@ -96,17 +99,17 @@ function renderCardImage(data) {
   }
 }
 
-function renderFeaturedIcon(isFeatured) {
-  if (!isFeatured) {
-    return null;
-  } else {
-    return (
-      <div className='flex gap-[10px] items-center px-m py-xxs bg-searchGreen rounded-full ml-8'>
-        <img
-          src={featuredIcon}
-          alt='intulsa' />
-        <p className='text-sm font-bold text-white'>InTulsa Featured</p>
-      </div>
-    )
-  }
-}
+// function renderFeaturedIcon(isFeatured) {
+//   if (!isFeatured) {
+//     return null;
+//   } else {
+//     return (
+//       <div className='flex justify-center gap-[10px] items-center w-48 px-m py-xxs bg-searchGreen rounded-full ml-8'>
+//         <img
+//           src={featuredIcon}
+//           alt='intulsa' />
+//         <p className='text-sm font-bold text-white'>InTulsa Featured</p>
+//       </div>
+//     )
+//   }
+// }

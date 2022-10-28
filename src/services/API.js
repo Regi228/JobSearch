@@ -148,10 +148,14 @@ export async function saveCompany(candidateId, companyId) {
   return normalizeData(data);
 }
 
-export async function getSavedCompanies(id) {
+export async function getSavedCompanies(id, count = null, page = null) {
   const params = id ? { candidate: id } : {}; // If no id is passed, will default to logged in user
   const { data } = await API.get(ROUTES.APIsavedCompanies, {
-    params
+    params: {
+      count,
+      page,
+      ...params
+    }
   });
   return normalizeData(data.companies);
 }
