@@ -6,7 +6,7 @@ import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 // import featuredIcon from '../../../assets/icons/pyramid.svg';
 import {  calculatePostingAge } from '../../../utils/formatFunctions';
 
-export default function CompactCompanyCard({ data, active, agoDate, isFavoriteOverride = null }) {
+export default function CompactCompanyCard({ data, active, agoDate, isFavoriteOverride = null, agoText = 'Saved' }) {
   const postingAge = calculatePostingAge(agoDate);
 
   console.log(data);
@@ -35,7 +35,7 @@ export default function CompactCompanyCard({ data, active, agoDate, isFavoriteOv
 
           {/* Posting age */}
           <div className='border-1 border-t border-gray-300 py-4 mt-4 justify-self-end'>
-            <p className='text-grey-700 opacity-50'>Saved {postingAge}</p>
+            <p className='text-grey-700 opacity-50'>{agoText} {postingAge}</p>
           </div>
         </div>
       </Link>
@@ -57,7 +57,8 @@ CompactCompanyCard.propTypes = {
   index: PropTypes.number,
   active: PropTypes.bool,
   agoDate: PropTypes.string,
-  isFavoriteOverride: PropTypes.bool
+  isFavoriteOverride: PropTypes.bool,
+  agoText: PropTypes.string
 }
 
 function renderCardImage(data) {

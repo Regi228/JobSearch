@@ -7,7 +7,7 @@ import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { buildCareerAddress, buildSalaryString, calculatePostingAge } from '../../../utils/formatFunctions';
 import AuthService from '../../../services/auth';
 
-export default function CompactCareerCard({ data, active, agoDate, isFavoriteOverride = null }) {
+export default function CompactCareerCard({ data, active, agoDate, isFavoriteOverride = null, agoText = 'Saved' }) {
   const categoryString = data.category?.name.toUpperCase() || 'CATEGORY N/A';
   const salaryString = buildSalaryString(data.salary, data.salaryUnit)
   const postingAge = calculatePostingAge(agoDate);
@@ -51,7 +51,7 @@ export default function CompactCareerCard({ data, active, agoDate, isFavoriteOve
 
           {/* Posting age */}
           <div className='border-1 border-t border-gray-300 py-4 mt-4 justify-self-end'>
-            <p className='text-grey-700 opacity-50'>Saved {postingAge}</p>
+            <p className='text-grey-700 opacity-50'>{agoText} {postingAge}</p>
           </div>
         </div>
       </Link>
@@ -85,7 +85,8 @@ CompactCareerCard.propTypes = {
   index: PropTypes.number,
   active: PropTypes.bool,
   agoDate: PropTypes.string,
-  isFavoriteOverride: PropTypes.bool
+  isFavoriteOverride: PropTypes.bool,
+  agoText: PropTypes.string
 }
 
 function renderCardImage(data) {

@@ -8,7 +8,7 @@ import { pluralizedTypes } from '../../utils/constants';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import CompactCompanyCard from '../ResultCard/CompactCompanyCard';
 
-export default function ResultContainer({results, loading, type, limit, header, active, compact = false, isFavoriteOverride = null, containerClass = undefined}) {
+export default function ResultContainer({results, loading, type, limit, header, active, compact = false, isFavoriteOverride = null, agoText = null, containerClass = undefined}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
   const baseStyles = 'w-full max-w-400 py-5'
   const resultsContainerStyles = containerClass || 'flex flex-col items-center justify-center ';
@@ -41,7 +41,7 @@ export default function ResultContainer({results, loading, type, limit, header, 
       { renderHeader() }
       <div
         className={`${baseStyles} ${resultsContainerStyles}`}>
-        { renderResults(results, loading, type, active, compact, isFavoriteOverride) }
+        { renderResults(results, loading, type, active, compact, isFavoriteOverride, agoText) }
       </div>
       { renderFooter() }
     </div>
@@ -61,10 +61,11 @@ ResultContainer.propTypes = {
   header: PropTypes.string,
   compact: PropTypes.bool,
   containerClass: PropTypes.string,
-  isFavoriteOverride: PropTypes.bool
+  isFavoriteOverride: PropTypes.bool,
+  agoText: PropTypes.string
 }
 
-function renderResults(results, loading, type, active, compact = false, isFavoriteOverride = null) {
+function renderResults(results, loading, type, active, compact = false, isFavoriteOverride = null, agoText = null) {
   if ( loading ) {
     return <div className='h-200'>
       <LoadingSpinner />
@@ -96,6 +97,7 @@ function renderResults(results, loading, type, active, compact = false, isFavori
             agoDate={result.agoDate}
             active={active}
             isFavoriteOverride={isFavoriteOverride}
+            agoText={agoText}
           /> :
           <CompanyCard
             key={result.id}
@@ -118,6 +120,7 @@ function renderResults(results, loading, type, active, compact = false, isFavori
             active={active}
             agoDate={result.createdAt}
             isFavoriteOverride={isFavoriteOverride}
+            agoText={agoText}
           /> : 
           <CareerCard
             key={result.id}
