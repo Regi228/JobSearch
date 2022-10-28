@@ -58,7 +58,6 @@ export default function AdvancedSearch({ disabledTabs }) {
   const [filterObject, setFilterObject] = useState(initialFilterState);
   const [page, setPage] = useState(1);
 
-
   /* FILTER RESULTS BY SEARCH TERM ON TAB OR SEARCH TERM CHANGE */
   const getFiltersByTab = (tab) => {
     if (tab === 'candidates') {
@@ -158,9 +157,12 @@ export default function AdvancedSearch({ disabledTabs }) {
   };
   const { PaginatedControls } = usePaginatedControls({ page, setPage, total: totalResults, itemsPerPage: ITEMS_PER_PAGE, prefetchFunc });
 
+  const containerStyles = 'relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28 px-xxl-4 pb-xxl';
+  const containerStylesCandidate = 'relative w-full max-w-400 bg-sky-600 text-white rounded-2xl border border-disabledGrey pt-28 px-xxl-4 pb-xxl';
+
   return (
     <div className='w-full pt-14'>
-      <div className='relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28 px-xxl-4 pb-xxl'>
+      <div className={userType === 'candidate' && location.pathname === '/careers' ? containerStylesCandidate : containerStyles }>
         <TabContainer
           tabChoices={availableTabChoicesByUserType[userType]}
           activeTab={activeTab}

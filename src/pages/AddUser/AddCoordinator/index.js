@@ -4,7 +4,7 @@ import { registerUser } from '../../../services/API';
 import { validateInput } from '../utils';
 
 export default function AddCoordinator() {
-  const [formObject, setFormObject] = useState( defaultState );
+  const [formObject, setFormObject] = useState(defaultState);
   const [submissionObject, setSubmissionObject] = useState({
     loading: false,
     success: false,
@@ -13,11 +13,11 @@ export default function AddCoordinator() {
 
   // Submit form data when submissionObject.loading is set to true
   useEffect(async () => {
-    if ( submissionObject.loading ) {
+    if (submissionObject.loading) {
       const formObjectCopy = { ...formObject };
       delete formObjectCopy.verifyPassword;
-      const data = await registerUser(formObject);
-      if ( data.result === true ) {
+      const data = await registerUser(formObjectCopy);
+      if (data.result === true) {
         setSubmissionObject({
           loading: false,
           success: true,
@@ -36,9 +36,9 @@ export default function AddCoordinator() {
 
   // Clear form and success icon after 2 seconds
   useEffect(() => {
-    if ( submissionObject.success ) {
+    if (submissionObject.success) {
       setTimeout(() => {
-        setFormObject( defaultState );
+        setFormObject(defaultState);
         setSubmissionObject({
           loading: false,
           success: false,
@@ -60,7 +60,7 @@ export default function AddCoordinator() {
     );
 
     // Add errors to state if there are any
-    if ( Object.keys(newErrors).length > 0 ) {
+    if (Object.keys(newErrors).length > 0) {
       setSubmissionObject({
         ...submissionObject,
         errors: newErrors,
@@ -75,7 +75,7 @@ export default function AddCoordinator() {
 
     // Check errors and set state appropriately
     const errors = validateObject(formObject);
-    if ( Object.keys(errors).length > 0 ) {
+    if (Object.keys(errors).length > 0) {
       setSubmissionObject({ ...submissionObject, errors: errors });
       return;
     } else {
@@ -101,39 +101,39 @@ export default function AddCoordinator() {
         <label className={labelStyles}>First Name</label>
         <input
           type='text'
-          className={ submissionObject.errors.firstname ? invalidInputStyles : validInputStyles += addInputStyles }
+          className={submissionObject.errors.firstname ? invalidInputStyles : validInputStyles += addInputStyles}
           name='firstname'
           placeholder='First Name'
           value={formObject.firstname}
           onChange={handleInputChange}
         />
-        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.firstname }</p>
+        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{submissionObject.errors.firstname}</p>
       </div>
       <div className={inputContainer}>
         {/* Last Name */}
         <label className={labelStyles}>Last Name</label>
         <input
           type='text'
-          className={ submissionObject.errors.lastname ? invalidInputStyles : validInputStyles += addInputStyles }
+          className={submissionObject.errors.lastname ? invalidInputStyles : validInputStyles += addInputStyles}
           name='lastname'
           placeholder='Last Name'
           value={formObject.lastname}
           onChange={handleInputChange}
         />
-        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.lastname }</p>
+        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{submissionObject.errors.lastname}</p>
       </div>
       <div className={inputContainer}>
         {/* Email */}
         <label className={labelStyles}>Email</label>
         <input
           type='text'
-          className={ submissionObject.errors.email ? invalidInputStyles : validInputStyles }
+          className={submissionObject.errors.email ? invalidInputStyles : validInputStyles}
           name='email'
           placeholder='Email'
           value={formObject.email}
           onChange={handleInputChange}
         />
-        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.email }</p>
+        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{submissionObject.errors.email}</p>
       </div>
       <div className={inputContainer + ' hidden vw-900:flex'}></div>
       <div className={inputContainer}>
@@ -141,31 +141,31 @@ export default function AddCoordinator() {
         <label className={labelStyles}>Password</label>
         <input
           type='password'
-          className={ submissionObject.errors.password ? invalidInputStyles : validInputStyles }
+          className={submissionObject.errors.password ? invalidInputStyles : validInputStyles}
           name='password'
           placeholder='Password'
           value={formObject.password}
           onChange={handleInputChange}
         />
-        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.password }</p>
+        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{submissionObject.errors.password}</p>
       </div>
       <div className={inputContainer}>
         {/* Verify Password */}
         <label className={labelStyles}>Verify Password</label>
         <input
           type='password'
-          className={ submissionObject.errors.verifyPassword ? invalidInputStyles : validInputStyles }
+          className={submissionObject.errors.verifyPassword ? invalidInputStyles : validInputStyles}
           name='verifyPassword'
           placeholder='Verify Password'
           value={formObject.verifyPassword}
           onChange={handleInputChange}
         />
-        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{ submissionObject.errors.verifyPassword }</p>
+        <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk'>{submissionObject.errors.verifyPassword}</p>
       </div>
       {/* Add Button / Loading Spinner */}
-      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk mt-12'>{ submissionObject.errors.submit }</p>
+      <p className='text-red-500 text-xs vw-768:text-sm font-spaceGrotesk mt-12 w-full'>{JSON.stringify(submissionObject.errors.submit)}</p>
       <div className='flex flex-col mx-auto vw-900:mx-0 vw-900:flex-row vw-900:mt-8'>
-        { renderButtonOrLoading( submissionObject, buttonString, buttonStyles ) }
+        {renderButtonOrLoading(submissionObject, buttonString, buttonStyles)}
       </div>
     </form>
   )
@@ -182,22 +182,22 @@ const defaultState = {
 
 function validateObject(formObject) {
   const errors = {};
-  if ( !formObject.firstname ) {
+  if (!formObject.firstname) {
     errors.firstname = 'First Name is required';
   }
-  if ( !formObject.lastname ) {
+  if (!formObject.lastname) {
     errors.lastname = 'Last Name is required';
   }
-  if ( !formObject.email ) {
+  if (!formObject.email) {
     errors.email = 'Email is required';
   }
-  if ( !formObject.password ) {
+  if (!formObject.password) {
     errors.password = 'Password is required';
   }
-  if ( !formObject.verifyPassword ) {
+  if (!formObject.verifyPassword) {
     errors.verifyPassword = 'Please verify password';
   }
-  if ( formObject.password !== formObject.verifyPassword ) {
+  if (formObject.password !== formObject.verifyPassword) {
     errors.password = 'Passwords do not match';
     errors.verifyPassword = 'Passwords do not match';
   }

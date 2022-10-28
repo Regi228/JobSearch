@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { renderDropdownFilters } from '../Filters';
 import FilterSearch from '../../components/FilterSearch';
+import AuthService from '../../services/auth';
 
 const dropdownFilters = [
   'Expertise',
@@ -9,7 +10,15 @@ const dropdownFilters = [
   'Status',
 ];
 
+const dropDownFiltersCandidate = [
+  'Expertise',
+  'On-Site/Remote',
+  'Years Experience'
+]
+
 export default function CareerFilterLayout(props) {
+  let userType = AuthService.getUserRole();
+
   const {
     defaultFilterObject,
     filterObject,
@@ -19,12 +28,20 @@ export default function CareerFilterLayout(props) {
     handleSearchClick,
     clearFilters,
   } = props;
-  
-  const dropdownFilterObject = {};
-  dropdownFilters.forEach(filter => {
-    dropdownFilterObject[filter] = filterObject[filter];
-  });
 
+  const dropdownFilterObject = {};
+  if( userType === 'candidate' ) {
+    dropDownFiltersCandidate.forEach(filter => {
+      dropdownFilterObject[filter] = filterObject[filter];
+    });
+  } else {
+    dropdownFilters.forEach(filter => {
+      dropdownFilterObject[filter] = filterObject[filter];
+    });
+  }
+
+  const buttonStyles = 'text-royalBlue text-sm whitespace-nowrap';
+  const buttonStylesCareer = 'text-white text-sm whitespace-nowrap';
   return (
     <div className='flex flex-col gap-xxl-4'>
       <div className='flex flex-wrap gap-xxl-4'>
@@ -39,7 +56,7 @@ export default function CareerFilterLayout(props) {
           width='w-1/2'
         />
         <button
-          className='text-royalBlue text-sm whitespace-nowrap'
+          className={userType === 'candidate' && location.pathname === '/careers' ? buttonStylesCareer : buttonStyles }
           onClick={clearFilters}
         >
           Clear All

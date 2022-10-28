@@ -87,6 +87,11 @@ export const candidateFilterObject = {
     'Yes',
     'No'
   ],
+  'Actively Looking': [
+    'Any',
+    'Yes',
+    'No'
+  ],
   'Degree': [
     'Any',
     ...educationChoices

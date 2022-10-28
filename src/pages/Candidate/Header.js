@@ -36,10 +36,12 @@ function HeaderContent({ candidateData, setEditMode }) {
       <img
         className='w-90 h-90 mr-12'
         src={avatarUrl}
-        alt='Candidate Avatar' />
+        alt='Candidate Avatar'
+        title={`${candidateData.firstname} ${candidateData.lastname}`}  
+      />
       <div className='grow font-bold'>
         <div className='flex items-center justify-between'>
-          <h2 className='text-h2'>{candidateData.firstName} {candidateData.lastName}</h2>
+          <h2 className='text-h2 text-black70%'>{candidateData.firstname} {candidateData.lastname}</h2>
           <div className='flex'>
             { renderBullHornIcon(candidateData.role) }
             { renderEditIcon(candidateData, setEditMode) }
@@ -80,8 +82,8 @@ function HeaderContent({ candidateData, setEditMode }) {
 HeaderContent.propTypes = {
   candidateData: PropTypes.shape({
     avatar: PropTypes.string,
-    firstName: PropTypes.string,
-    lastName: PropTypes.string,
+    firstname: PropTypes.string,
+    lastname: PropTypes.string,
     occupationString: PropTypes.string,
     companyName: PropTypes.string,
     address: PropTypes.string,

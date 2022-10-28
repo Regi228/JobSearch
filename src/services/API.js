@@ -282,11 +282,12 @@ export async function getCategories(filterArr) {
 //* USERS
 export async function registerUser(userObject) {
   try {
-    const { data } = await API.post(ROUTES.APIregister, userObject);
+    const url = userObject.role === 'coordinator' ? ROUTES.APIregisterCoordinator : ROUTES.APIregister
+    const { data } = await API.post(url, userObject);
     return normalizeData(data);
   } catch (err) {
     console.log(err);
-    return err;
+    throw err;
   }
 }
 //* UPLOAD RESUME/AVATAR

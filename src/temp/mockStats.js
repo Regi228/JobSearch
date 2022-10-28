@@ -89,6 +89,141 @@ export const mockCandidateStats = {
   },
 }
 
+export const mockCompanyStats = {
+  'Active Career Posts': {
+    'Today': {
+      count: 22,
+      prevCount: 13
+    },
+    'Last 7 Days': {
+      count: 31,
+      prevCount: 22
+    },
+    'Last 14 Days': {
+      count: 43,
+      prevCount: 32
+    },
+    'Last 30 Days': {
+      count: 53,
+      prevCount: 42
+    },
+    'Last 90 Days': {
+      count: 63,
+      prevCount: 72
+    }
+  },
+  'Recommended Candidates': {
+    'Today': {
+      count: 12,
+      prevCount: 13
+    },
+    'Last 7 Days': {
+      count: 24,
+      prevCount: 20
+    },
+    'Last 14 Days': {
+      count: 35,
+      prevCount: 28
+    },
+    'Last 30 Days': {
+      count: 45,
+      prevCount: 54
+    },
+    'Last 90 Days': {
+      count: 64,
+      prevCount: 56
+    }
+  },
+  'Introductions Requests': {
+    'Today': {
+      count: 5,
+      prevCount: 3
+    },
+    'Last 7 Days': {
+      count: 15,
+      prevCount: 14
+    },
+    'Last 14 Days': {
+      count: 26,
+      prevCount: 15
+    },
+    'Last 30 Days': {
+      count: 34,
+      prevCount: 15
+    },
+    'Last 90 Days': {
+      count: 48,
+      prevCount: 34
+    }
+  },
+  'Company Favorites': {
+    'Today': {
+      count: 5,
+      prevCount: 3
+    },
+    'Last 7 Days': {
+      count: 15,
+      prevCount: 12
+    },
+    'Last 14 Days': {
+      count: 30,
+      prevCount: 25
+    },
+    'Last 30 Days': {
+      count: 66,
+      prevCount: 52
+    },
+    'Last 90 Days': {
+      count: 89,
+      prevCount: 72
+    }
+  },
+  'Active Career Post Favorites': {
+    'Today': {
+      count: 332,
+      prevCount: 223
+    },
+    'Last 7 Days': {
+      count: 432,
+      prevCount: 223
+    },
+    'Last 14 Days': {
+      count: 432,
+      prevCount: 257
+    },
+    'Last 30 Days': {
+      count: 357,
+      prevCount: 536
+    },
+    'Last 90 Days': {
+      count: 654,
+      prevCount: 443
+    }
+  },
+  'Application Invitations Sent': {
+    'Today': {
+      count: 22,
+      prevCount: 13
+    },
+    'Last 7 Days': {
+      count: 31,
+      prevCount: 22
+    },
+    'Last 14 Days': {
+      count: 43,
+      prevCount: 32
+    },
+    'Last 30 Days': {
+      count: 53,
+      prevCount: 42
+    },
+    'Last 90 Days': {
+      count: 63,
+      prevCount: 72
+    }
+  }
+}
+
 export const mockCoordinatorStats = {
   'New Companies': {
     'Today': {
