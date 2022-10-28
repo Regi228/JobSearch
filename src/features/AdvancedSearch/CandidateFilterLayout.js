@@ -20,6 +20,7 @@ const dropdownFilters = [
 const checkboxFiltersCoord = [
   'Willing to Relocate',
   'US Authorized',
+  'Actively Looking'
 ];
 const checkboxFilters = [
   'Willing to Relocate',
