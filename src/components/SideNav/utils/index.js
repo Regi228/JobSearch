@@ -7,7 +7,6 @@ import { BsFillTelephoneFill as ContactIcon } from 'react-icons/bs';
 import { FiUserPlus as AddUserIcon } from 'react-icons/fi';
 import {
   MdLogout as LogoutIcon,
-  MdMailOutline as InvitationIcon,
   MdStars as FavoritesIcon
 } from 'react-icons/md';
 import {
@@ -41,11 +40,6 @@ export const choices = {
     label: 'Candidates',
     icon: CandidatesIcon,
     link: ROUTES.candidates,
-  },
-  invitationsToApply: {
-    label: 'Invitations to Apply',
-    icon: InvitationIcon,
-    link: ROUTES.invitationsToApply,
   },
   myApplications: {
     label: 'My Applications',
@@ -83,7 +77,6 @@ export const choices = {
 export const candidateChoices = [
   choices.dashboard,
   choices.profile,
-  choices.invitationsToApply,
   choices.myApplications,
   choices.myFavorites,
   choices.careers,
