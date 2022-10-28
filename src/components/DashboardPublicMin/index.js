@@ -12,8 +12,6 @@ export default function DashboardPublicMin({type}) {
   const buttonStylesRight = buttonStyles + ' rounded-r-lg';
   const active = ' bg-royalBlue';
 
-  console.log(type);
-
   return(
     <div className='py-8 bg-gradient-to-t from-sky-500 via-sky-700 to-sky-700 flex items-center justify-center text-white mb-12 flex-col px-[15%]'>
       <div className='flex items-center justify-between w-full'>
@@ -34,7 +32,7 @@ export default function DashboardPublicMin({type}) {
             <p className='ml-4'>Careers</p>
           </Link>
           <Link
-            className={type === 'companies' ? buttonStylesRight + active : buttonStylesRight }
+            className={type === 'company' ? buttonStylesRight + active : buttonStylesRight }
             to={ROUTES.companies}
           >
             <CompanyIcon />
