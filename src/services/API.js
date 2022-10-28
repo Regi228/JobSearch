@@ -214,13 +214,14 @@ export async function getAppliedJobs(id) {
   return normalizeData(data.jobs);
 }
 
-export async function applyToJob(jobId, candidateId) {
-  const { data } = await API.get(ROUTES.APIjobApply, {
-    params: {
-      job: jobId,
-      candidate: candidateId
+export async function applyToJob(jobId, candidateId, values) {
+  const { data } = await API.put(ROUTES.APIjobApply, 
+    {
+      jobId: jobId,
+      candidateId: candidateId,
+      application: values
     }
-  });
+  );
   return normalizeData(data.result);
 }
 

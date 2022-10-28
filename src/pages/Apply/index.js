@@ -5,21 +5,21 @@ import PhoneInput from 'react-phone-number-input/input'
 import Dropdown from '../../components/UniversalDropdown';
 import { HiOutlineClipboardCheck } from 'react-icons/hi';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
+import { AiFillFilePdf as PDFIcon } from 'react-icons/ai';
+import { BiUpload as UploadIcon } from 'react-icons/bi';
+import FormInput from '../../components/FormInput';
 import { getCandidateById, getJobById, applyToJob } from '../../services/API';
+import { referralChoices, communityChoices } from '../../utils/dbFieldMapping';
 import AuthService from '../../services/auth';
 import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../utils/dbFieldMapping';
 import {
   ethnicityChoices,
-  genderChoices,
-  veteranStatusChoices,
-  disabilityChoices,
-  jobReferralChoices,
   defaultState,
   defaultCareerState,
-  renderUseExistingResumeCheckbox,
   renderButtonOrLoading,
   formatApplicationObject,
-  updateCandidateIfNeeded
+  updateCandidateIfNeeded,
+  Checkbox
 } from './utils';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
@@ -41,12 +41,15 @@ export default function Apply() {
   const [originalObject, setOriginalObject] = useState({});
   const [applicationObject, setApplicationObject] = useState(defaultState);
   const [useExistingResume, setUseExistingResume] = useState(false);
+  const [referralChoice, setReferralChoice] = useState(false);
   const [submissionObject, setSubmissionObject] = useState({
     loading: false,
     success: false,
     error: false,
     errorMessage: ''
   });
+
+  console.log({defaultState, applicationObject})
 
   useEffect(async () => {
     if ( !isLoggedIn ) {
@@ -62,11 +65,6 @@ export default function Apply() {
         getJobById(jobId),
         getCandidateById(user_id),
       ]);
-      if ( candidateData.willRelocate === true ) {
-        candidateData.willRelocate = 'Yes';
-      } else {
-        candidateData.willRelocate = 'No';
-      }
       if ( candidateData.workAuthorized === true ) {
         candidateData.workAuthorized = 'Yes';
       } else {
@@ -123,6 +121,7 @@ export default function Apply() {
   async function submitData() {
     // Format object for API
     const formattedObject = await formatApplicationObject(applicationObject, useExistingResume);
+    console.log({formattedObject})
     if ( isLoggedIn ) {
       // Check if any values have changed, update user with new values if so
       updateCandidateIfNeeded(formattedObject, originalObject);
@@ -137,6 +136,13 @@ export default function Apply() {
     setApplicationObject({ ...applicationObject, [name]: value });
   }
 
+  function handleChange(name, value) {
+    setApplicationObject({
+      ...applicationObject,
+      [name]: value,
+    });
+  }
+
   function handlePhoneInputChange(value) {
     setApplicationObject({ ...applicationObject, phone: value });
   }
@@ -144,6 +150,29 @@ export default function Apply() {
   function handleFileInputChange(e) {
     const { name, files } = e.target;
     setApplicationObject({ ...applicationObject, [name]: files[0] });
+    setUseExistingResume(false)
+  }
+
+  function handleReferralChoice(name, value) {
+    if( value === 'Community Partner') {
+      setReferralChoice(true);
+    }
+    if( value !== 'Community Partner' ) {
+      setReferralChoice(false);
+      setApplicationObject({
+        ...applicationObject,
+        community: ''
+      });
+    }
+    handleChange(name, value);
+  }
+
+  function handleCommunityChoice(name, value) {
+    setApplicationObject({
+      ...applicationObject,
+      referredBy: value
+    })
+    setReferralChoice(false);
   }
 
   const labelStyles = 'w-full';
@@ -228,6 +257,22 @@ export default function Apply() {
           </div>
           <div className='vw-1280:flex gap-12'>
             <label
+              htmlFor='email'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Email</p>
+              <input
+                type='text'
+                name='email'
+                id='email'
+                placeholder='Email'
+                value={applicationObject.email}
+                onChange={handleInputChange}
+                className={inputStyles}
+                required
+              />
+            </label>
+            <label
               htmlFor='phone'
               className={labelStyles}
             >
@@ -241,22 +286,25 @@ export default function Apply() {
                 onChange={handlePhoneInputChange}
                 required/>
             </label>
-            <label
-              htmlFor='willRelocate'
-              className={labelStyles}
-            >
-              <p className={labelTextStyles}>Willing to Relocate?</p>
-              <Dropdown
-                name='willRelocate'
-                choices={['Yes', 'No']}
-                currentChosen={applicationObject.willRelocate}
-                handleChange={ handleInputChange }
-                inputStyles={ inputStyles }
-              />
-            </label>
           </div>
           <div className='vw-1280:flex gap-12'>
             <label
+              htmlFor='city'
+              className={labelStyles + ' w-1/2'}
+            >
+              <p className={labelTextStyles}>City</p>
+              <input
+                type='text'
+                name='city'
+                id='city'
+                placeholder='City'
+                value={applicationObject.city}
+                onChange={handleInputChange}
+                className={inputStyles}
+                required
+              />
+            </label>
+            {/* <label
               htmlFor='referral'
               className={labelStyles}
             >
@@ -268,29 +316,52 @@ export default function Apply() {
                 handleChange={ handleInputChange }
                 inputStyles={ inputStyles }
               />
-            </label>
-            <label
-              htmlFor='newResume'
-              className={labelStyles}
-            >
-              <p className={labelTextStyles}>Resume</p>
-              <input
-                type='file'
-                name='newResume'
-                placeholder='Resume'
-                className={inputStyles}
-                onChange={ handleFileInputChange }
-                disabled={ useExistingResume }
-              />
-              { originalObject.resume && renderUseExistingResumeCheckbox( useExistingResume, setUseExistingResume) }
-            </label>
+            </label> */}
           </div>
         </div>
-        <div className='flex flex-wrap items-center mt-16 mb-1'>
+        <div className="flex flex-col">
+          <span>Are you legally authorized to work in the US on a fulltime basis for any employer?</span>
+          <div className='flex space-x-16'>
+            <Checkbox 
+              name='authorizedInUs'
+              attribute='Yes'
+              setOptionValue={ () => setApplicationObject({...applicationObject, authorizedInUs: 'Yes' }) }
+              optionValue={ applicationObject.authorizedInUs }
+            />
+            <Checkbox 
+              name='authorizedInUs'
+              attribute='No'
+              setOptionValue={ () => setApplicationObject({...applicationObject, authorizedInUs: 'No' }) }
+              optionValue={ applicationObject.authorizedInUs }
+            />
+            <Checkbox 
+              name='authorizedInUs'
+              attribute='In process'
+              setOptionValue={ () => setApplicationObject({...applicationObject, authorizedInUs: 'In process' }) }
+              optionValue={ applicationObject.authorizedInUs }
+            />
+          </div>
+        </div>
+        {/* <div className='flex flex-wrap items-center mt-16 mb-1'>
           <span className='text-lg vw-1280:text-h6 text-royalBlue font-semibold mr-2'>Voluntary</span>
           <span className='text-lg vw-1280:text-h6 text-royalBlue font-semibold'>Self-Identification</span>
-        </div>
+        </div> */}
         <div className='vw-1280:flex flex-col'>
+          <div className='vw-1280:flex gap-12'>
+            <label
+              htmlFor='pronouns'
+              className={labelStyles}
+            >
+              <p className={labelTextStyles}>Pronouns</p>
+              <input
+                type='text'
+                name='pronouns'
+                placeholder='Pronouns'
+                className={inputStyles}
+                onChange={ (e) => setApplicationObject({...applicationObject, pronouns: e.currentTarget.value}) }
+              />
+            </label>
+          </div>
           <div className='vw-1280:flex gap-12'>
             <label
               htmlFor='ethnicity'
@@ -304,65 +375,54 @@ export default function Apply() {
                 handleChange={ handleInputChange }
                 inputStyles={ inputStyles }
               />
-              {/* Bugged */}
-            </label>
-            <label
-              htmlFor='gender'
-              className={labelStyles}
-            >
-              <p className={labelTextStyles}>Gender</p>
-              <Dropdown
-                name='gender'
-                choices={ genderChoices }
-                currentChosen={ applicationObject.gender }
-                handleChange={ handleInputChange }
-                inputStyles={ inputStyles }
-              />
             </label>
           </div>
           <div className='vw-1280:flex gap-12'>
+            <Checkbox
+              name="willingToRelocate"
+              attribute="I'm willing to relocate to Tulsa, OK"
+              setOptionValue={ () => setApplicationObject({...applicationObject, willRelocate: !applicationObject.willRelocate }) }
+              optionValue={ applicationObject.willRelocate }
+            />
+          </div>
+
+          <FormInput
+            type='single-select'
+            name='referredBy'
+            label={`How did you hear about the Talent inTulsa network?`}
+            value={applicationObject.referredBy}
+            onChange={handleReferralChoice}
+            required={true}
+            choices={referralChoices}
+          />
+          { renderCommunity(referralChoice, applicationObject, handleCommunityChoice, communityChoices) }
+          
+          <p className={labelTextStyles}>Upload Resume</p>
+          <p className={'text-xs text-charcoal'}>(2mb max/ Format: pdf,doc,docx,rtf)</p>
+          <div className="flex space-x-4 items-center justify-start">
+            {applicationObject.resume && <div className='border-dashed border-grey300 border-1.5 rounded-lg'>
+              <PDFIcon className='w-100 h-100 fill-royalBlue' />
+            </div>}
+
             <label
-              htmlFor='workAuthorized'
-              className={labelStyles}
+              htmlFor='newResume'
+              className={'flex flex-col rounded-lg items-center justify-center p-4 w-100 h-100 bg-white! border-dashed border-grey300 border-1.5'}
             >
-              <p className={labelTextStyles}>Authorized to work in U.S.</p>
-              <Dropdown
-                name='workAuthorized'
-                choices={ [ 'Yes', 'No' ] }
-                currentChosen={ applicationObject.workAuthorized }
-                handleChange={ handleInputChange }
-                inputStyles={ inputStyles }
+              <input
+                type='file'
+                name='newResume'
+                id="newResume"
+                placeholder='Resume'
+                className='hidden'
+                onChange={ handleFileInputChange }
               />
-            </label>
-            <label
-              htmlFor='veteran'
-              className={labelStyles}
-            >
-              <p className={labelTextStyles}>U.S. Veteran</p>
-              <Dropdown
-                name='veteran'
-                choices={ veteranStatusChoices }
-                currentChosen={ applicationObject.veteran }
-                handleChange={ handleInputChange }
-                inputStyles={ inputStyles }
-              />
+              <UploadIcon className='h-16 w-16 fill-gray-600' />
+              <p>Upload</p>
             </label>
           </div>
-          <div className='vw-1280:flex gap-12'>
-            <label
-              htmlFor='disability'
-              className={labelStyles}
-            >
-              <p className={labelTextStyles}>Disabilities</p>
-              <Dropdown
-                name='disability'
-                choices={ disabilityChoices }
-                currentChosen={ applicationObject.disability }
-                handleChange={ handleInputChange }
-                inputStyles={ inputStyles }
-              />
-            </label>
-          </div>
+
+            
+          {/* { originalObject.resume && renderUseExistingResumeCheckbox( useExistingResume, setUseExistingResume) } */}
         </div>
         <div className='mt-20 flex flex-col vw-1280:flex-row items-center gap-8'>
           { renderButtonOrLoading(submissionObject, 'Submit Application', 'w-full vw-1280:w-90 text-lg bg-royalBlue text-white rounded-xl px-4 py-xs') }
@@ -377,4 +437,21 @@ export default function Apply() {
       </div>
     </form>
   </>)
+}
+
+function renderCommunity (referralChoice, commObj, handleCommunityChoice, communityChoices) {
+
+  if( referralChoice ) {
+    return (<>
+      <FormInput
+        type='single-select'
+        name='community'
+        label='Which Community Partner?'
+        value={commObj.community}
+        onChange={handleCommunityChoice}
+        choices={communityChoices}
+      />
+    </>)
+  }
+  return
 }
