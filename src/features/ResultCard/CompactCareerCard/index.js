@@ -7,7 +7,7 @@ import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { buildCareerAddress, buildSalaryString, calculatePostingAge } from '../../../utils/formatFunctions';
 import AuthService from '../../../services/auth';
 
-export default function CompactCareerCard({ data, active, agoDate }) {
+export default function CompactCareerCard({ data, active, agoDate, isFavoriteOverride = null }) {
   const categoryString = data.category?.name.toUpperCase() || 'CATEGORY N/A';
   const salaryString = buildSalaryString(data.salary, data.salaryUnit)
   const postingAge = calculatePostingAge(agoDate);
@@ -33,12 +33,12 @@ export default function CompactCareerCard({ data, active, agoDate }) {
     >
       <Link
         to={`${ROUTES.careers}/${data.id}`}
-        className='flex px-16 pt-16 h-130 w-130 pb-10 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='flex px-16 pt-16 h-full w-130 pb-10 cursor-pointer bg-white border border-disabledGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
         state={ Boolean(active) }
       >
         {/* Card Image */}
-        <div className='flex flex-col space-y-4'>
+        <div className='flex flex-col space-y-4 h-full'>
           <div className='h-48 w-48 p-4 mr-18 flex justify-center items-center border border-solid border-smokeGray'>
             { renderCardImage(data) }
           </div>
@@ -46,18 +46,19 @@ export default function CompactCareerCard({ data, active, agoDate }) {
 
           {/* Title */}
           <div className='flex'>
-            <h6 className='text-xl overflow-hidden font-spaceGrotesk font-semibold text-royalBlue leading-none'>{data.title}</h6>
+            <h6 className='text-lg overflow-hidden line-clamp-3 font-spaceGrotesk font-semibold text-royalBlue leading-none'>{data.title}</h6>
           </div>
 
           {/* Posting age */}
-          <div className='border-1 border-t border-gray-300 py-4 mt-4'>
+          <div className='border-1 border-t border-gray-300 py-4 mt-4 justify-self-end'>
             <p className='text-grey-700 opacity-50'>Saved {postingAge}</p>
           </div>
         </div>
       </Link>
       <FavoriteButton
         type={'job'}
-        data={data} />
+        data={data}
+        isFavoriteOverride={isFavoriteOverride} />
     </div>
   )
 }
@@ -83,7 +84,8 @@ CompactCareerCard.propTypes = {
   }).isRequired,
   index: PropTypes.number,
   active: PropTypes.bool,
-  agoDate: PropTypes.string
+  agoDate: PropTypes.string,
+  isFavoriteOverride: PropTypes.bool
 }
 
 function renderCardImage(data) {

@@ -6,10 +6,11 @@ import CompanyCard from '../ResultCard/CompanyCard';
 import ViewAllLink from '../../components/ViewAllLink';
 import { pluralizedTypes } from '../../utils/constants';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import CompactCompanyCard from '../ResultCard/CompactCompanyCard';
 
-export default function ResultContainer({results, loading, type, limit, header, active, compact = false, containerClass = undefined}) {
+export default function ResultContainer({results, loading, type, limit, header, active, compact = false, isFavoriteOverride = null, containerClass = undefined}) {
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
-  const baseStyles = "w-full max-w-400 py-5"
+  const baseStyles = 'w-full max-w-400 py-5'
   const resultsContainerStyles = containerClass || 'flex flex-col items-center justify-center ';
 
   console.log({ resultsContainerStyles })
@@ -40,7 +41,7 @@ export default function ResultContainer({results, loading, type, limit, header, 
       { renderHeader() }
       <div
         className={`${baseStyles} ${resultsContainerStyles}`}>
-        { renderResults(results, loading, type, active, compact) }
+        { renderResults(results, loading, type, active, compact, isFavoriteOverride) }
       </div>
       { renderFooter() }
     </div>
@@ -59,10 +60,11 @@ ResultContainer.propTypes = {
   active: PropTypes.bool,
   header: PropTypes.string,
   compact: PropTypes.bool,
-  containerClass: PropTypes.string
+  containerClass: PropTypes.string,
+  isFavoriteOverride: PropTypes.bool
 }
 
-function renderResults(results, loading, type, active, compact = false) {
+function renderResults(results, loading, type, active, compact = false, isFavoriteOverride = null) {
   if ( loading ) {
     return <div className='h-200'>
       <LoadingSpinner />
@@ -84,13 +86,25 @@ function renderResults(results, loading, type, active, compact = false) {
         />
       )
     case 'companies':
-      return results.map((result, index) =>
-        <CompanyCard
-          key={result.id}
-          type={type}
-          data={result}
-          index={index}
-        />
+      return results.map((result, index) => {
+        return compact ? 
+          <CompactCompanyCard
+            key={result.id}
+            type={type}
+            data={result}
+            index={index}
+            agoDate={result.agoDate}
+            active={active}
+            isFavoriteOverride={isFavoriteOverride}
+          /> :
+          <CompanyCard
+            key={result.id}
+            type={type}
+            data={result}
+            index={index}
+          />
+      }
+
       )
     case 'jobs':
     default:
@@ -103,6 +117,7 @@ function renderResults(results, loading, type, active, compact = false) {
             index={index}
             active={active}
             agoDate={result.createdAt}
+            isFavoriteOverride={isFavoriteOverride}
           /> : 
           <CareerCard
             key={result.id}
