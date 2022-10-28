@@ -9,12 +9,15 @@ import * as ROUTES from '../../routes';
 
 export default function DashboardPublic({togglePassState}) {
 
-  const { totalJobsCount } = useGetLandingPageStats({});
+  const { totalJobsCount, totalCompaniesCount } = useGetLandingPageStats({});
   const buttonStyles = 'flex items-center px-8 py-4 border border-white ';
   const buttonStylesLeft = buttonStyles + ' rounded-l-lg';
   const buttonStylesRight = buttonStyles + ' rounded-r-lg';
   const location = useLocation().pathname;
   const active = ' bg-royalBlue';
+
+  const careerTitle = totalJobsCount + ' Open Careers';
+  const companyTitle = totalCompaniesCount  + ' Companies';
 
   return (
     <div className='pt-24 pb-14 bg-gradient-to-t from-sky-500 via-sky-700 to-sky-700 flex items-center justify-center text-white mb-12 flex-col'>
@@ -22,7 +25,7 @@ export default function DashboardPublic({togglePassState}) {
         <div className='bg-blueSquare bg-amber-400 absolute mx-auto left-[-15px] bottom-0 right-0 w-12 h-12' />
         <div className='bg-blueSquare bg-pink-500 absolute mx-auto left-0 right-[-35px] top-[-35px] w-6 h-6' />
       </div>
-      <h1 className='text-[42px] font-spaceGrotesk'>{totalJobsCount} Open Careers</h1>
+      <h1 className='text-[42px] font-spaceGrotesk'>{location === '/careers' ? careerTitle : companyTitle}</h1>
       <div className='flex items-center  mt-12'>
         <div className='flex items-center'>
           <Link
