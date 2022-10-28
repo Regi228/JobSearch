@@ -13,6 +13,7 @@ import useWindowDimensions from '../../hooks/windowDimensions';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import Flag from '../../assets/icons/flag.svg';
 import PageHeader from '../../components/PageHeader';
+import DashboardPublicMin from '../../components/DashboardPublicMin';
 import InviteCandidates from './InviteCandidates';
 
 export default function CareerPage() {
@@ -49,16 +50,19 @@ export default function CareerPage() {
     postingAge,
     role
   }
+  const loggedIn = AuthService.loggedIn();
 
   const source = data.careerData.datasource;
+
+  const containerStyles = 'ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0';
+
   return (<>
-    <PageHeader
-      headerText='Career Details'
-      IconComponent={CareerIcon}
-      dataSource={role === 'coordinator' ? source : null}
-      backButton
+    <RenderHeader
+      loggedIn={loggedIn}
+      role={role}
+      source={source}
     />
-    <div className='ml-10 mr-10 vw-640:ml-20 vw-640:mr-20 vw-1280:ml-0'>
+    <div className={loggedIn ? containerStyles : containerStyles + ' px-[15%]'}>
       { renderNotification(activeData, careerData) }
       {
         isMobile ?
@@ -152,4 +156,28 @@ MailButton.propTypes = {
   company: PropTypes.string,
   id: PropTypes.string,
   add: PropTypes.string
+}
+
+
+function RenderHeader({loggedIn, role, source}) {
+  if( loggedIn ) {
+    return (<>
+      <PageHeader
+        headerText='Career Details'
+        IconComponent={CareerIcon}
+        dataSource={role === 'coordinator' ? source : null}
+        backButton
+      />
+    </>)
+  }
+  return (<>
+    <DashboardPublicMin
+      type='careers'
+    />
+  </>)
+}
+RenderHeader.propTypes = {
+  loggedIn: PropTypes.bool,
+  role: PropTypes.string,
+  source: PropTypes.string
 }

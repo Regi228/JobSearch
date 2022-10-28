@@ -8,7 +8,9 @@ import { buildCandidateAddress } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
 import OtherCareers from '../../features/OtherCareers';
 import DetailsHeader from '../../components/DetailsHeader';
-import InviteCandidates from './InviteCandidates'
+import InviteCandidates from './InviteCandidates';
+import DashboardPublicMin from '../../components/DashboardPublicMin';
+import AuthService from '../../services/auth';
 
 export default function Company() {
   const { id } = useParams();
@@ -42,34 +44,73 @@ export default function Company() {
   companyData.fundingString = companyData.funding === 'not applicable' ? 'Funding N/A' : companyData.funding;
   companyData.description = companyData.getro_description ? companyData.getro_description : companyData.bh_description;
 
+  const loggedIn = AuthService.loggedIn();
+
   if (loading) { return <LoadingSpinner /> }
   return (
-    <div className='vw-1280:pr-12 mx-[5%]'>
-      <DetailsHeader type='company' />
-      <div className='bg-white p-16 mt-8 border-2 border-midGrey border-solid rounded-3xl relative'>
-        {/* Header */}
-        <Header
-          companyData={companyData}
-          handleCompanyUpdate={setCompanyData}
-        />
-        <hr className={stylesObject.hrStyles + 'mt-12'} />
-        {/* Summary */}
-        <div className='p-6'>
-          <h4 className={stylesObject.sectionHeaderStyles}>About {companyData.name}</h4>
-          { renderCompanyDescription(companyData.companyDescription, 'text-md mb-10 leading-[32px]') }
-        </div>
-      </div>
-      <OtherCareers
-        companyId={companyData.id}
-        companyName={companyData.name}
+    <div className={ loggedIn ? 'vw-1280:pr-12 mx-[5%]' : ''}>
+      <RenderHeader
+        type='company'
+        loggedIn={loggedIn}
       />
-
-      <InviteCandidates company={companyData} />
+      <div className={!loggedIn ? 'px-[15%]' : ''}>
+        <div className='bg-white p-16 mt-8 border-2 border-midGrey border-solid rounded-3xl relative'>
+          {/* Header */}
+          <Header
+            companyData={companyData}
+            handleCompanyUpdate={setCompanyData}
+          />
+          <hr className={stylesObject.hrStyles + 'mt-12'} />
+          {/* Summary */}
+          <div className='p-6'>
+            <h4 className={stylesObject.sectionHeaderStyles}>About {companyData.name}</h4>
+            { renderCompanyDescription(companyData.companyDescription, 'text-md mb-10 leading-[32px]') }
+          </div>
+        </div>
+        <div className='mt-12'>
+          <OtherCareers
+            companyId={companyData.id}
+            companyName={companyData.name}
+          />
+        </div>
+        <RenderInvite
+          loggedIn={loggedIn}
+          companyData={companyData}
+        />
+      </div>
     </div>
   )
 }
 Company.propTypes = {
   companyDescription: PropTypes.string
+}
+
+function RenderHeader({type, loggedIn}) {
+  if( loggedIn ) {
+    return(<>
+      <DetailsHeader type='company' />
+    </>)
+  }
+  return (
+    <DashboardPublicMin type={type} />
+  )
+}
+RenderHeader.propTypes = {
+  loggedIn: PropTypes.bool,
+  type: PropTypes.string
+}
+
+function RenderInvite(loggedIn, companyData) {
+  if( !loggedIn ) {
+    return(<>
+      <InviteCandidates company={companyData} />
+    </>)
+  }
+  return null
+}
+RenderInvite.propTypes = {
+  loggedIn: PropTypes.bool,
+  companyData: PropTypes.object
 }
 
 function renderCompanyDescription(description, textStyles) {

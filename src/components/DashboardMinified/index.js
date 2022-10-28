@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import * as ROUTES from '../../routes';
-import leftChevron from '../../assets/icons/chevron-left-white.svg';
 import AuthService from '../../services/auth';
 
 // Images
@@ -42,10 +41,6 @@ function LinkSwap ({ location, loggedIn }) {
       <Link
         className={loggedIn ? 'text-white flex items-center bg-sky-500 rounded-md py-2 px-6' : 'text-white flex items-center'}
         to={ROUTES.careers}>
-        <img
-          className='mr-4 w-4'
-          src={leftChevron}
-        />
         <span className={loggedIn ? '' : 'underline '}>Back</span>
       </Link>
     )
@@ -55,10 +50,6 @@ function LinkSwap ({ location, loggedIn }) {
       <Link
         className='text-white flex items-center'
         to={ROUTES.companies}>
-        <img
-          className='mr-4 w-4'
-          src={leftChevron}
-        />
         <span className='underline'>Back</span>
       </Link>
     )
