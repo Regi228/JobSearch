@@ -35,6 +35,7 @@ JobResults.propTypes = {
 function JobResult({ job }) {
   job.title = urlDecode(job.title);
   const toLink = `${ROUTES.careers}/${job.id}`;
+  console.log({ job})
   return (
     <Link
       to={toLink} 
@@ -43,7 +44,7 @@ function JobResult({ job }) {
       <CareerIcon className='h-20 w-20 ml-2 mr-6 fill-black70%' />
       <div className='flex flex-col font-bold'>
         <p className='font-spaceGrotesk text-royalBlue text-md'>{ job.title }</p>
-        <p className='font-spaceGrotesk text-blue70% text-sm'>{ '{Company Name}' }</p>
+        <p className='font-spaceGrotesk text-blue70% text-sm'>{ job.company_name }</p>
       </div>
     </Link>
   )
@@ -53,5 +54,6 @@ JobResult.propTypes = {
   job: PropTypes.shape({
     id: PropTypes.string,
     title: PropTypes.string,
+    company_name: PropTypes.string,
   }).isRequired,
 }

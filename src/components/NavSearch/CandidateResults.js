@@ -30,7 +30,7 @@ CandidateResults.propTypes = {
 }
 
 function CandidateResult({ candidate }) {
-  const candidateName = candidate.firstname + ' ' + candidate.lastname;
+  const candidateName = candidate.firstName + ' ' + candidate.lastName;
   let occupationString = '';
   if ( !candidate.occupation && !candidate.companyName ) {
     occupationString = 'No Occupation Provided';
@@ -58,8 +58,8 @@ function CandidateResult({ candidate }) {
 CandidateResult.propTypes = {
   candidate: PropTypes.shape({
     id: PropTypes.string,
-    firstname: PropTypes.string,
-    lastname: PropTypes.string,
+    firstName: PropTypes.string,
+    lastName: PropTypes.string,
     occupation: PropTypes.string,
     companyName: PropTypes.string,
   }).isRequired,

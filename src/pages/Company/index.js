@@ -46,6 +46,8 @@ export default function Company() {
 
   const loggedIn = AuthService.loggedIn();
 
+  console.log('companyData', companyData);
+
   if (loading) { return <LoadingSpinner /> }
   return (
     <div className={ loggedIn ? 'vw-1280:pr-12 mx-[5%]' : ''}>

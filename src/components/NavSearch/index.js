@@ -1,7 +1,6 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import debounce from 'lodash/debounce';
 import LoadingSpinner from '../LoadingSpinner';
 import CandidateResults from './CandidateResults';
 import CompanyResults from './CompanyResults';
@@ -9,19 +8,51 @@ import JobResults from './JobResults';
 import searchWhite from '../../assets/images/search-white.webp';
 import searchGray from '../../assets/images/search-gray.svg';
 
-import { getCompanies, getJobs, getCandidates } from '../../services/API';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
+import { useGetJobs } from '../../hooks/queries/useGetJobs';
+import { useGetCompanies } from '../../hooks/queries/useGetCompanies';
+import { useGetCandidates } from '../../hooks/queries/useGetCandidates';
+import AuthService from '../../services/auth';
+
+
+import {
+  defaultJobFilterState,
+  buildSearchFilters,
+  defaultCandidateFilterState
+} from '../../utils/filterObjects';
+
+const NUM_ITEMS_PER_TYPE = 5
 
 export default function NavSearch({ placeholder }) {
   const location = useLocation(); // Used to detect page change to clear state
   const [ searchTerm, setSearchTerm ] = useState('');
-  const [ results, setResults ] = useState({
-    jobs: [],
-    companies: [],
-    candidates: [],
-    loading: false,
-    forceHidden: true
-  });
+  const [forceHidden, setForceHidden] = useState(false);
+  const userType = AuthService.getUserRole();
+
+  const getFiltersByTab = (tab) => {
+    if (tab === 'candidates') {
+      const splitName = searchTerm.split(' ')
+      const modifiedFilterObject = {
+        ...defaultCandidateFilterState,
+        firstname: splitName[0],
+        lastname: splitName?.[1]
+      }
+      delete modifiedFilterObject.title;
+
+      const searchFilters = buildSearchFilters(modifiedFilterObject);
+      return { filtersArr: searchFilters };
+    }
+    else if (tab === 'jobs') {
+      const searchFilters = buildSearchFilters({...defaultJobFilterState, title: searchTerm});
+      return { filtersArr: searchFilters };
+    } else {
+      return { filterKey: 'name', filterValue: searchTerm }
+    }
+  };
+
+  const { jobs, total: totalJobs, isLoading: isLoadingJobs } = useGetJobs({ ...getFiltersByTab('jobs'), count: NUM_ITEMS_PER_TYPE, page: 1});
+  const { companies, total: totalCompanies, isLoading: isLoadingCompanies } = useGetCompanies({ ...getFiltersByTab('companies'), count: NUM_ITEMS_PER_TYPE, page: 1 });
+  const { candidates, total: totalCandidates, isLoading: isLoadingCandidates } = useGetCandidates({ ...getFiltersByTab('candidates'), count: NUM_ITEMS_PER_TYPE, page: 1, enabled: userType === 'coordinator' });
   // State and ref to listen for outside clicks
   const [listening, setListening] = useState(false);
   const menuRef = useRef(null);
@@ -29,40 +60,7 @@ export default function NavSearch({ placeholder }) {
   /* EVENT HANDLERS */
   function handleSearchChange( searchTerm ) {
     setSearchTerm( searchTerm );
-    setResults({ ...results, loading: true, forceHidden: false });
-    debounceSearchTermFunction( searchTerm );
-  }
-
-  /* Debounce functions will wait until user stops typing to send API call */
-  const debounceSearchTermFunction = useCallback(
-    debounce( handleDebounce, 300 ),
-    []
-  );
-
-  async function handleDebounce( searchTerm ) {
-    if ( searchTerm === '' ) {
-      return setResults({
-        jobs: [],
-        companies: [],
-        candidates: []
-      });
-    }
-
-    // TODO: API: Candidates if role === 'company' || 'coordinator'
-    const [jobResults, companyResults, CandidateResults] = await Promise.all([
-      getJobs( searchTerm, 'title', 3 ),
-      getCompanies( searchTerm, 'name', 3 ),
-      getCandidates( searchTerm, 'firstname', 3 )
-    ]);
-
-    const resultsObject = {
-      jobs: jobResults && jobResults.length ? jobResults : [],
-      companies: companyResults && companyResults.length ? companyResults.slice(0, 3) : [], //!!! TODO: Get rid of slice when Donnie has count filter working for companies
-      candidates: CandidateResults && CandidateResults.length ? CandidateResults : [],
-      loading: false,
-    };
-
-    setResults( resultsObject );
+    setForceHidden( false );
   }
 
   /* Clear state on page change */
@@ -72,12 +70,21 @@ export default function NavSearch({ placeholder }) {
 
   /* Close dropdown on any outside clicks */
   const closeDropdown = () => {
-    setResults({ ...results, forceHidden: true });
+    setForceHidden(true);
   };
 
   useEffect(() => {
     listenForOutsideClicks(listening, setListening, menuRef, closeDropdown);
   }, [closeDropdown]);
+
+  const combinedResults = {
+    jobs: jobs || [],
+    companies: companies || [],
+    candidates: candidates || [],
+    loading: isLoadingJobs || isLoadingCompanies || (userType === 'coordinator' && isLoadingCandidates),
+    total: totalJobs + totalCompanies + totalCandidates,
+    forceHidden
+  }
 
   /* STYLES & RENDER */
   const stylesObject = {
@@ -95,7 +102,7 @@ export default function NavSearch({ placeholder }) {
           placeholder={ placeholder }
           alternateStylesObject={ stylesObject } />
       </div>
-      { renderResultsContainer( results, searchTerm ) }
+      { renderResultsContainer( combinedResults, searchTerm ) }
     </div>
   )
 }
@@ -105,6 +112,7 @@ NavSearch.propTypes = {
 }
 
 function renderResultsContainer( results, searchTerm ) {
+  console.log('results', results);
   if ( !searchTerm || results.forceHidden ) { // if no searchTerm, no results to display
     return null;
   }
@@ -125,7 +133,7 @@ function renderResults( results ) {
   }
 
   const { jobs, companies, candidates } = results;
-  if ( !jobs.length && !companies.length && !candidates.length ) {
+  if ( !jobs?.length && !companies?.length && !candidates?.length ) {
     return (
       <div className='text-center text-h6 text-black70% font-bold font-spaceGrotesk'>
         No results found
@@ -134,7 +142,7 @@ function renderResults( results ) {
   }
 
   return (<>
-    <CandidateResults candidates={ candidates } />
+    {candidates && <CandidateResults candidates={ candidates } /> }
     <CompanyResults companies={ companies } />
     <JobResults jobs={ jobs } />
   </>)
