@@ -60,7 +60,10 @@ RenderHeader.propTypes = {
 function RenderAdvancedSearch({loggedIn, toggle}) {
   if( !loggedIn) {
     return (<>
-      <AdvancedSearchPublic disabledTabs toggle={toggle} />
+      <AdvancedSearchPublic
+        disabledTabs
+        toggle={toggle}
+      />
     </>)
   }
   return (<>
