@@ -4,7 +4,7 @@ export default function TabContainer({ tabChoices, activeTab, setActiveTab, isLo
   return (
     <div className='absolute top-0 left-1/2 w-fit flex gap-s vw-768:gap-xxl-2 justify-around bg-[#e7f0f8] border border-royalBlue border-solid rounded-full py-5 px-8 -translate-x-1/2 -translate-y-1/2'>
       { tabChoices.map(choice => {
-        return <TabButton 
+        return <TabButton
           key={choice}
           choice={choice}
           activeTab={activeTab}
@@ -38,12 +38,12 @@ function TabButton({ choice, activeTab, setActiveTab, isLocked }) {
   tabStyles += conditionalStyles(isActiveTab, isLocked);
 
   return (
-    <button 
-      key={choice} 
+    <button
+      key={choice}
       className={tabStyles}
       onClick={() => handleClick(choice)}
     >
-      {titleCasedTab}
+      {titleCasedTab === 'Jobs' ? 'Careers' : titleCasedTab}
     </button>
   );
 }
