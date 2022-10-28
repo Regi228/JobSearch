@@ -28,7 +28,7 @@ export default function Applications() {
 
   return (
     <section>
-      <PageHeader headerText='Your Applications' />
+      <PageHeader headerText='My InTulsa Featured Applications' />
       <ResultContainer
         containerClass={'grid grid-cols-3 gap-16'}
         results={appliedJobsObject.filteredJobs}
