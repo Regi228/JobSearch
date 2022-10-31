@@ -7,8 +7,8 @@ export default function FeaturedCompanies() {
 
   const filtersArr = [
     {
-      key: 'featured',
-      value: true
+      key: 'status',
+      value: 'active'
     }
   ];
 
@@ -24,7 +24,7 @@ export default function FeaturedCompanies() {
             <LoadingSpinner />
             :
             companies.map((company, index) =>
-              <div key={index}>{company.title}</div>
+              <div key={index}>{company.name}</div>
             )
         }
       </div>
