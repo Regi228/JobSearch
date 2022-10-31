@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom';
 import * as ROUTES from '../../routes';
 import intulsaLogo from '../../assets/images/intulsa-logo-white-small.svg';
 import intulsaTalentLogo from '../../assets/images/intulsa-talent-white-small.svg';
 import intulsaBusinessLogo from '../../assets/images/inTulsa-business-logo-web-white.svg';
 
-import intulsaFooter from '../../assets/images/talent-intulsa-white-small.svg';
+import intulsaFooterWhite from '../../assets/images/talent-intulsa-white-small.svg';
+import inTulsaFooter from '../../assets/images/intulsa-talent-network.svg';
 
 // Social Icons
 import linkedin from '../../assets/icons/social/social_linkedin_grey.svg';
@@ -16,9 +18,10 @@ const socialIconStyle = 'w-18 h-18 ml-8';
 
 export default function Footer() {
   return (<>
+    <NavFooter />
     <div className='flex py-24 px-[15%] items-center justify-center bg-royalBlue'>
       <img
-        src={intulsaFooter}
+        src={intulsaFooterWhite}
         className='w-56 h-auto mr-18'
       />
       <a href={ROUTES.linkedin}>
@@ -125,4 +128,104 @@ export default function Footer() {
       </div>
     </div>
   </>)
+}
+
+function NavFooter() {
+
+  const blueLinkStyle = 'text-md text-royalBlue font-spaceGrotesk font-semibold mb-8';
+  const addressLinkStyle = 'text-md text-zinc-700 mb-6';
+  const linkStyle = 'text-md zinc-800 mb-4';
+
+  return(
+    <div className='py-24 px-[15%] flex'>
+      <div className='flex flex-col basis-6/12'>
+        <img
+          src={inTulsaFooter}
+          className='w-[250px] h-auto mb-12'
+        />
+        <Link
+          to={ROUTES.signup}
+          className={blueLinkStyle}
+        >Create Account
+        </Link>
+        <Link
+          to={ROUTES.login}
+          className={blueLinkStyle}
+        >Login
+        </Link>
+        <a
+          href={ROUTES.mailToIntulsa}
+          className={addressLinkStyle}
+        >info@talentintulsa.com
+        </a>
+        <a
+          href={ROUTES.gMapsIntulsa}
+          className={addressLinkStyle}
+        >
+          <p>36 E Cameron St, Tulsa,</p>
+          <p>OK, 74103, USA</p>
+        </a>
+      </div>
+      <div className='flex flex-col basis-3/12'>
+        <Link
+          to={ROUTES.landingPage}
+          className={linkStyle}
+        >Home
+        </Link>
+        <Link
+          to={ROUTES.careers}
+          className={linkStyle}
+        >Find Careers
+        </Link>
+        <Link
+          to={ROUTES.companies}
+          className={linkStyle}
+        >Browse Companies
+        </Link>
+        <Link
+          to={ROUTES.intulsa}
+          className={linkStyle}
+        >Our Website
+        </Link>
+      </div>
+      <div className='flex flex-col basis-3/12'>
+        <a
+          href="/careers"
+          className={linkStyle}
+        >
+          Software & Enginering Job Openings
+        </a>
+        <a
+          href="/careers"
+          className={linkStyle}
+        >
+          Sales & Business Developement Job Openings
+        </a>
+        <a
+          href="/careers"
+          className={linkStyle}
+        >
+          Operations Job Openings
+        </a>
+        <a
+          href="/careers"
+          className={linkStyle}
+        >
+          Marketing Job Openings
+        </a>
+        <a
+          href="/careers"
+          className={linkStyle}
+        >
+          Finance Job Openings
+        </a>
+        <a
+          href="/careers"
+          className={linkStyle}
+        >
+          Tulsa Jobs
+        </a>
+      </div>
+    </div>
+  )
 }
