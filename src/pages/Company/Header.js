@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-import FeaturedTag from '../../components/FeaturedTag';
+// import FeaturedTag from '../../components/FeaturedTag';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
 
@@ -32,15 +32,7 @@ function HeaderContent({ companyData }) {
           <FillerIcon />
           <h4 className={ ( width >= 1280 ) ? headerTitleDesktop : headerTitle }>
             {companyData.name}
-            <FeaturedTag
-              hide={ (width <= 1280 ) ? true : false }
-              addClass='ml-8'
-            />
           </h4>
-          <FeaturedTag
-            hide={ (width >= 1280 ) ? true : false }
-            addClass='mt-8'
-          />
         </div>
         <div>
           { renderBusinessSector(companyData.businessSectorList, 'text-lg font-spaceGrotesk text-royalBlue mb-8') }

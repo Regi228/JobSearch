@@ -30,8 +30,6 @@ export default function DesktopLayout(props) {
   const companyName = careerData.clientCorporation || '{companyName}';
   const skillList = careerData.skillList;
 
-  console.log(careerData);
-
   return (<>
     <section className='relative bg-white px-xxl-3 py-xxl-2 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
       {/* Header */}
