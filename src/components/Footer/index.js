@@ -3,8 +3,55 @@ import intulsaLogo from '../../assets/images/intulsa-logo-white-small.svg';
 import intulsaTalentLogo from '../../assets/images/intulsa-talent-white-small.svg';
 import intulsaBusinessLogo from '../../assets/images/inTulsa-business-logo-web-white.svg';
 
+import intulsaFooter from '../../assets/images/talent-intulsa-white-small.svg';
+
+// Social Icons
+import linkedin from '../../assets/icons/social/social_linkedin_grey.svg';
+import twitter from '../../assets/icons/social/social_twitter.svg';
+import facebook from '../../assets/icons/social/social_facebook.svg';
+import instagram from '../../assets/icons/social/social_instagram.svg';
+import youtube from '../../assets/icons/social/social_youtube.svg';
+
+const socialIconStyle = 'w-18 h-18 ml-8';
+
 export default function Footer() {
-  return (
+  return (<>
+    <div className='flex py-24 px-[15%] items-center justify-center bg-royalBlue'>
+      <img
+        src={intulsaFooter}
+        className='w-56 h-auto mr-18'
+      />
+      <a href={ROUTES.linkedin}>
+        <img
+          src={linkedin}
+          className={socialIconStyle}
+        />
+      </a>
+      <a href={ROUTES.twitter}>
+        <img
+          src={twitter}
+          className={socialIconStyle}
+        />
+      </a>
+      <a href={ROUTES.facebook}>
+        <img
+          src={facebook}
+          className={socialIconStyle}
+        />
+      </a>
+      <a href={ROUTES.instagram}>
+        <img
+          src={instagram}
+          className={socialIconStyle}
+        />
+      </a>
+      <a href={ROUTES.youtube}>
+        <img
+          src={youtube}
+          className={socialIconStyle}
+        />
+      </a>
+    </div>
     <div
       id='footer'
       className='flex flex-col'
@@ -23,7 +70,7 @@ export default function Footer() {
             >
               <img
                 src={intulsaLogo}
-                alt='Intulsa'  
+                alt='Intulsa'
                 className='w-auto h-auto'
               />
             </a>
@@ -34,7 +81,7 @@ export default function Footer() {
             >
               <img
                 src={intulsaTalentLogo}
-                alt='Intulsa Talent'  
+                alt='Intulsa Talent'
                 className='w-auto h-auto'
               />
             </a>
@@ -45,7 +92,7 @@ export default function Footer() {
             >
               <img
                 src={intulsaBusinessLogo}
-                alt='Intulsa Logo'  
+                alt='Intulsa Logo'
                 className='w-auto h-auto'
               />
             </a>
@@ -77,5 +124,5 @@ export default function Footer() {
         </div>
       </div>
     </div>
-  )
+  </>)
 }
