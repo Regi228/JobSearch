@@ -15,7 +15,7 @@ export default function FeaturedCompanies() {
   const { companies, isLoading }= useGetCompanies({ filtersArr, count: ITEMS_PER_PAGE});
 
   return(
-    <div className='py-24 bg-neutral-100'>
+    <div className='py-24'>
       { renderColorShapes() }
       <h2 className='text-lg font-semibold font-spaceGrotesk'>InTulsa Featured Companies</h2>
       <div>

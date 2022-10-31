@@ -1,5 +1,8 @@
+import { Link } from 'react-router-dom';
+import * as ROUTES from '../../routes'
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { useGetJobs } from '../../hooks/queries/useGetJobs';
+import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 
 
 const ITEMS_PER_PAGE = 4;
@@ -15,19 +18,30 @@ export default function FeaturedJobs() {
 
   const { jobs, isLoading }= useGetJobs({ filtersArr, count: ITEMS_PER_PAGE});
 
-
   return(
-    <div className='py-24 bg-neutral-100'>
+    <div className='py-48 bg-neutral-100 flex flex-col items-center '>
       { renderColorShapes() }
-      <h2 className='text-lg font-semibold font-spaceGrotesk'>Featured Opportunities</h2>
-      <div>
+      <h2 className='text-h4 font-semibold font-spaceGrotesk'>Featured Opportunities</h2>
+      <div className='flex mt-12'>
         {
           isLoading ?
             <LoadingSpinner />
             :
-            jobs.map((career, index) =>
-              <div key={index}>{career.title}</div>
-            )
+            jobs.map((career, index) => {
+              const categoryString = career.category?.name.toUpperCase() || 'CATEGORY N/A';
+              return(
+                <Link
+                  to={`${ROUTES.careers}/${career.id}`}
+                  key={index}
+                >
+                  <div className='mx-8 outline outline-1 outline-neutral-300 rounded-xl p-12 w-[275px] h-[316px]'>
+                    { renderImage(career.logo) }
+                    <h5 className='font-spaceGrotesk text-lg mb-6'>{career.title}</h5>
+                    <p className='font-spaceGrotesk text-royalBlue text-sm uppercase'>{categoryString}</p>
+                  </div>
+                </Link>
+              )
+            })
         }
       </div>
     </div>
@@ -36,9 +50,29 @@ export default function FeaturedJobs() {
 
 function renderColorShapes() {
   return(
-    <div className='relative w-full'>
-      <div className='bg-blueSquare bg-amber-400 absolute bottom-[-72px] right-[72px] w-12 h-12' />
-      <div className='bg-blueSquare bg-pink-500 absolute bottom-[-32px] right-[50px] w-6 h-6' />
+    <div className='relative w-24 mb-8'>
+      <div className='bg-indigoSquare w-12 h-12' />
+      <div className='bg-cyanSquare bg-cyan-400 top-[-20px] right-[5px] absolute w-6 h-6' />
+    </div>
+  )
+}
+
+function renderImage(image) {
+  const containerStyles = 'w-48 h-48 mb-6 ';
+  const iconStyles = 'w-full h-full ';
+  if( !image ) {
+    return(<>
+      <div className={ containerStyles + 'outline outline-1 outline-neutral-300 p-8' }>
+        <CareerIcon className={iconStyles + ' fill-royalBlue object-fill'} />
+      </div>
+    </>)
+  }
+  return(
+    <div className={containerStyles}>
+      <img
+        src={image}
+        className={iconStyles}
+      />
     </div>
   )
 }

@@ -25,7 +25,7 @@ function HeaderContent({ companyData }) {
   const headerGroupStylesDesktop = 'flex items-center basis-1/3 my-4';
   const headerTitle = 'text-h4 font-spaceGrotesk font-semibold basis-2/3';
   const headerTitleDesktop = 'text-h4 font-spaceGrotesk font-semibold basis-2/3 flex items-center'
-
+  console.log(companyData);
   return (
     <>
       { renderDesktopLogo(companyData.logo, companyData.name ) }
@@ -52,7 +52,10 @@ function HeaderContent({ companyData }) {
             <CareerIcon
               className={headerIconStyles}
             />
-            <OpenCareers styles={headerRowTextStyles} companyId={companyData.id} />
+            <OpenCareers
+              styles={headerRowTextStyles}
+              companyId={companyData.id}
+            />
           </div>
           <div className={ (width >= 1280) ? headerGroupStylesDesktop : headerGroupStyles }>
             <FaUsers

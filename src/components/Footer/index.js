@@ -182,11 +182,11 @@ function NavFooter() {
           className={linkStyle}
         >Browse Companies
         </Link>
-        <Link
-          to={ROUTES.intulsa}
+        <a
+          href={ROUTES.intulsa}
           className={linkStyle}
         >Our Website
-        </Link>
+        </a>
       </div>
       <div className='flex flex-col basis-3/12'>
         <a
@@ -229,11 +229,11 @@ function NavFooter() {
     </div>
     <div className='text-center'>
       <button
-        className='outline outline-2 focus:outline focus:outline-2 outline-royalBlue rounded-lg text-lg text-royalBlue py-6 px-12 mb-12'
+        className='outline outline-2 focus:outline outline-royalBlue rounded-lg text-lg text-royalBlue py-6 px-12 mb-12'
         onClick={() => {
           window.scrollTo({top: 0, left: 0, behavior: 'smooth'});
         }}>Back to Top
-        </button>
+      </button>
     </div>
   </>)
 }
