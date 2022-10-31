@@ -229,7 +229,7 @@ function NavFooter() {
     </div>
     <div className='text-center'>
       <button
-        className='outline outline-2 outline-royalBlue rounded-lg text-lg text-royalBlue py-6 px-12 mb-12'
+        className='outline outline-2 focus:outline focus:outline-2 outline-royalBlue rounded-lg text-lg text-royalBlue py-6 px-12 mb-12'
         onClick={() => {
           window.scrollTo({top: 0, left: 0, behavior: 'smooth'});
         }}>Back to Top
