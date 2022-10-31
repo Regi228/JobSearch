@@ -297,9 +297,9 @@ export default function RegistrationFormInternal(loggedIn) {
           error={errors.includes('country')}
         />
         <h3 className={titleStyles}>Career profile</h3>
-        {/* Willing to relocate */}
+        {/* Open to Relocation */}
         <div className='my-8'>
-          <label className='block text-textBlack mb-2.5'>Willing to relocate?
+          <label className='block text-textBlack mb-2.5'>Open to Relocation?
           </label>
           <div
             className="md:w-18 md:h-9 w-12 h-8 mt-4 flex items-center bg-lightGrey rounded-full p-1 cursor-pointer border border-solid border-midGrey"

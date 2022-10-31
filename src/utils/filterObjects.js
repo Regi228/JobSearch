@@ -64,7 +64,7 @@ export const candidateFilterObject = {
     'Any',
     ...experienceValues
   ],
-  'Willing to Relocate': [
+  'Open to Relocation': [
     'Any',
     'Yes',
     'No'
@@ -82,7 +82,7 @@ export const candidateFilterObject = {
     'Contract',
     'Contract to Hire',
   ],
-  'US Authorized': [
+  'Authorized to work in the US': [
     'Any',
     'Yes',
     'No'

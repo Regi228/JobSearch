@@ -52,7 +52,7 @@ export default function CareerFilterLayout(props) {
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
           handleSearchClick={handleSearchClick}
-          placeholder='Search Careers'
+          placeholder='Search name, title, active careers'
           width='w-1/2'
         />
         <button
