@@ -44,6 +44,13 @@ export default function FeaturedJobs() {
             })
         }
       </div>
+      <div className='text-center mt-48'>
+        <Link
+          to={ROUTES.careers}
+          className='bg-royalBlue rounded-lg text-lg text-white py-6 px-12'>
+          View all
+        </Link>
+      </div>
     </div>
   )
 }
