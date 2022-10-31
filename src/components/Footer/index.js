@@ -136,7 +136,7 @@ function NavFooter() {
   const addressLinkStyle = 'text-md text-zinc-700 mb-6';
   const linkStyle = 'text-md zinc-800 mb-4';
 
-  return(
+  return(<>
     <div className='py-24 px-[10%] flex'>
       <div className='flex flex-col basis-6/12'>
         <img
@@ -227,5 +227,13 @@ function NavFooter() {
         </a>
       </div>
     </div>
-  )
+    <div className='text-center'>
+      <button
+        className='outline outline-2 outline-royalBlue rounded-lg text-lg text-royalBlue py-6 px-12 mb-12'
+        onClick={() => {
+          window.scrollTo({top: 0, left: 0, behavior: 'smooth'});
+        }}>Back to Top
+        </button>
+    </div>
+  </>)
 }
