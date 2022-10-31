@@ -245,7 +245,7 @@ export default function Apply() {
               htmlFor='willRelocate'
               className={labelStyles}
             >
-              <p className={labelTextStyles}>Willing to Relocate?</p>
+              <p className={labelTextStyles}>Open to Relocation?</p>
               <Dropdown
                 name='willRelocate'
                 choices={['Yes', 'No']}
