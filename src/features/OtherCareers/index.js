@@ -31,6 +31,8 @@ export default function OtherCareers({ companyId, companyName, currentCareerId }
 
   const matchingCareerFound = (jobs && jobs.length > 0) && jobs.some(job => job.externalId === currentCareerId);
   const adjustedTotal = matchingCareerFound ? total - 1 : total || 0;
+
+  console.log({ jobs, total, currentCareerId })
   return (<>
     {isLoading && <LoadingSpinner />}
     {!isLoading && <h4 className='text-h4 font-spaceGrotesk text-charcoal font-semibold mb-xxl-2'>{adjustedTotal} Other Careers open at {companyNameString}</h4>}
