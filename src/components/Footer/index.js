@@ -137,7 +137,7 @@ function NavFooter() {
   const linkStyle = 'text-md zinc-800 mb-4';
 
   return(
-    <div className='py-24 px-[15%] flex'>
+    <div className='py-24 px-[10%] flex'>
       <div className='flex flex-col basis-6/12'>
         <img
           src={inTulsaFooter}

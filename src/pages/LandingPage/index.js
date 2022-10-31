@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import ExploreSearch from '../../components/ExploreSearch';
 import ExploreSearchMobile from '../../components/ExploreSearch';
 import ExpertiseLinks from '../../components/ExpertiseLinks';
+import FeaturedJobs from '../../components/FeaturedJobs';
 import ColorShapes from '../../components/ColorShapes';
 import * as ROUTES from '../../routes';
 import { MdLocationOn } from 'react-icons/md';
@@ -37,6 +38,8 @@ export default function LandingPage() {
       </section>
       {/* Browse Opportunities by Expertise */}
       <ExpertiseLinks />
+      {/* Featured Jobs */}
+      <FeaturedJobs />
       {/* Join Hero and call-to-action */}
       <section className='relative h-300 bg-join-hero bg-cover bg-center'>
         <div className='absolute -bottom-100 flex justify-center w-full px-40'>
