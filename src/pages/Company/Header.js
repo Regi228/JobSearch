@@ -3,6 +3,9 @@ import PropTypes from 'prop-types';
 // import FeaturedTag from '../../components/FeaturedTag';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
+import { useGetJobs } from '../../hooks/queries/useGetJobs';
+import LoadingSpinner from '../../components/LoadingSpinner';
+
 
 // Icons
 import PlacePin from '../../assets/icons/placepin.svg';
@@ -49,7 +52,7 @@ function HeaderContent({ companyData }) {
             <CareerIcon
               className={headerIconStyles}
             />
-            <p className={headerRowTextStyles}>XX Open Careers</p>
+            <OpenCareers styles={headerRowTextStyles} companyId={companyData.id} />
           </div>
           <div className={ (width >= 1280) ? headerGroupStylesDesktop : headerGroupStyles }>
             <FaUsers
@@ -274,4 +277,27 @@ function renderBusinessSector(item, textStyles) {
   return (<>
     <h5 className={textStyles}>{item}</h5>
   </>)
+}
+
+function OpenCareers({styles, companyId}) {
+
+  const filtersArr = [
+    {
+      key: 'status',
+      value: ['Active', 'Open']
+    },
+    {
+      key: 'companyId',
+      value: companyId
+    }
+  ];
+  const {total, isLoading} = useGetJobs({filtersArr});
+
+  return (<>
+    <p className={styles}>{isLoading ? <LoadingSpinner /> : total} Open Careers</p>
+  </>)
+}
+OpenCareers.propTypes = {
+  styles: PropTypes.string,
+  companyId: PropTypes.string
 }
