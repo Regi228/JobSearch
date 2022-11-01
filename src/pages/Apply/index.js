@@ -292,18 +292,6 @@ export default function Apply() {
               htmlFor='city'
               className={labelStyles + ' w-1/2'}
             >
-<<<<<<< HEAD
-              <p className={labelTextStyles}>City</p>
-              <input
-                type='text'
-                name='city'
-                id='city'
-                placeholder='City'
-                value={applicationObject.city}
-                onChange={handleInputChange}
-                className={inputStyles}
-                required
-=======
               <p className={labelTextStyles}>Open to Relocation?</p>
               <Dropdown
                 name='willRelocate'
@@ -311,7 +299,6 @@ export default function Apply() {
                 currentChosen={applicationObject.willRelocate}
                 handleChange={ handleInputChange }
                 inputStyles={ inputStyles }
->>>>>>> dev
               />
             </label>
             {/* <label
