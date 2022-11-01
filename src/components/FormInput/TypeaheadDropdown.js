@@ -8,6 +8,7 @@ export default function TypeaheadDropdown(props) {
   const {
     type, 
     dropdownType, 
+    disabled,
     name, 
     label,
     required,
@@ -73,6 +74,7 @@ export default function TypeaheadDropdown(props) {
         onClick={handleListClick}
         onChange={handleInputChange}
         onKeyDown={handleKeyDown}
+        disabled={disabled}
       />
       { renderDropdown(dropdownType, dropdownOpen, filteredChoices, currentChosen, handleChoiceClick) }
     </div>
@@ -90,7 +92,8 @@ TypeaheadDropdown.propTypes = {
   currentChosen: PropTypes.array.isRequired,
   onChange: PropTypes.func.isRequired,
   baseStyles: PropTypes.string.isRequired,
-  inputHeight: PropTypes.string.isRequired
+  inputHeight: PropTypes.string.isRequired,
+  disabled: PropTypes.bool,
 }
 
 function renderLabel(name, label, required) {

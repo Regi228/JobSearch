@@ -23,6 +23,7 @@ export default function FormInput(props) {
     choices,
     choiceObject,
     error,
+    disabled
   } = props;
 
   const componentStyles = inputStyles + (error ? errorBorder : regularBorder);
@@ -45,6 +46,7 @@ export default function FormInput(props) {
         required={required}
         onChange={onChange}
         baseStyles={componentStyles + inputHeight}
+        disabled={disabled}
       />
     case 'single-select': // fall through
     case 'multi-select':
@@ -60,6 +62,7 @@ export default function FormInput(props) {
         choiceObject={choiceObject}
         stylesObject={stylesObject}
         showDropdownArrow={true}
+        disabled={disabled}
       />
     case 'typeahead':
       return <TypeaheadDropdown
@@ -74,6 +77,7 @@ export default function FormInput(props) {
         choices={choices}
         baseStyles={componentStyles}
         inputHeight={inputHeight}
+        disabled={disabled}
       />
     case 'password': // fall through to default
     default: // type == 'text' || 'password'
@@ -86,6 +90,7 @@ export default function FormInput(props) {
         value={value}
         onChange={onChange}
         baseStyles={componentStyles + inputHeight}
+        disabled={disabled}
       />
   }
 }
@@ -105,5 +110,6 @@ FormInput.propTypes = {
   onChange: PropTypes.func,
   choices: PropTypes.array,
   choiceObject: PropTypes.object,
-  error: PropTypes.bool
+  error: PropTypes.bool,
+  disabled: PropTypes.bool
 }

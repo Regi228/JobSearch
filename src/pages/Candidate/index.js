@@ -11,6 +11,9 @@ import { PreferenceItem } from './PreferenceItem';
 import { useCandidateContext } from '../../services/CandidateContext';
 import Dropdown from '../../components/UniversalDropdown';
 import FormInput from '../../components/FormInput';
+import { FiEdit } from 'react-icons/fi';
+import * as ROUTES from '../../routes';
+import API from '../../services/API';
 import {
   ethnicityChoices,
   Checkbox,
@@ -144,7 +147,6 @@ export default function Candidate() {
         </div>
       }
       <div className='border rounded-xl bg-white p-15'>
-        <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>Carrer Profile Info</h3>
         <Header
           candidateData={candidateData}
           handleCandidateUpdate={handleCandidateUpdate} />
@@ -160,9 +162,61 @@ export default function Candidate() {
       <PersonalInfo
         candidateData={candidateData}
         handleCandidateUpdate={handleCandidateUpdate} />
+
+      <div className='flex flex-col space-y-8 mb-9 border rounded-xl bg-white p-12'>
+        <h3 className='text-xl'>Password</h3>
+        <PasswordResetButton candidateData={candidateData} />
+      </div>
     </div>
   )
 }
+
+const PasswordResetButton = ({candidateData}) => {
+  const [response, setResponse] = useState('');
+  const [condition, setCondition] = useState('');
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const { email } = candidateData;
+    const res = await API.post(ROUTES.APIaccountRecovery, {
+      email: email
+    });
+
+    if ( res.data.result ) {
+      setType('Please check your email for instructions', true);
+    } else {
+      setType(res.data.error, false);
+    }
+  };
+  function setType(response, condition) {
+    setCondition(condition);
+    setResponse(response);
+  }
+
+  function renderResponse () {
+    const successStyle = 'mb-4 text-success';
+    const errorStyle = 'mb-4 text-error';
+    if( response ) {
+      return ( <div className={condition ? successStyle : errorStyle}>{response}</div> )
+    }
+  }
+  return (
+    <div className='flex flex-col space-y-8'>
+      <button
+        className='h-20 w-150 bg-royalBlue text-center text-white text-md px-12 rounded-lg'
+        onClick={handleSubmit}
+      >
+          Request Password Reset
+      </button>
+      
+      {renderResponse()}
+    </div>
+  )
+}
+
+PasswordResetButton.propTypes = {
+  candidateData: PropTypes.object.isRequired
+};
 
 const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
   const [formData, setFormData] = useState({
@@ -178,6 +232,8 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
     address: candidateData.address1,
     country: candidateData.country,
   })
+
+  const [editMode, setEditMode] = useState(false);
 
   console.log({ candidateData})
 
@@ -221,20 +277,27 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
     setFormData({ ...formData, phone: value });
   }
 
+  const disabled = !editMode;
   
   const labelStyles = 'w-full';
   const labelTextStyles = 'text-xs vw-768:text-base text-charcoal leading-8 mt-8 ';
-  const inputStyles = 'block w-full bg-lightGrey leading-8 text-sm vw-768:text-base border border-solid border-charcoal rounded-xl px-4 py-s mt-2 cursor-pointer disabled:bg-midGrey disabled:cursor-not-allowed ';
+  const inputStyles = 'disabled:disabled disabled:cursor-not-allowed block w-full bg-lightGrey leading-8 text-sm vw-768:text-base border border-solid border-charcoal rounded-xl px-4 py-s mt-2 cursor-pointer disabled:bg-midGrey disabled:cursor-not-allowed ';
 
   async function submitData() {
     handleCandidateUpdate(formData);
   }
 
+  function onSubmit(e) {
+    e.preventDefault();
+  }
 
   return (
     <div className='mb-9 border rounded-xl bg-white p-12'>
-      <form>
-        <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>Personal Info</h3>
+      <form onSubmit={onSubmit}>
+        <div className='flex justify-between items-center'>
+          <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>Personal Info</h3>
+          { !editMode && renderEditIcon(candidateData, setEditMode)}
+        </div>
         
         <div className='w-full px-l'>
           <div className='vw-1280:flex flex-col'>
@@ -253,6 +316,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   onChange={handleInputChange}
                   className={inputStyles}
                   required
+                  disabled={disabled}
                 />
               </label>
               <label
@@ -269,6 +333,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   onChange={handleInputChange}
                   className={inputStyles}
                   required
+                  disabled={disabled}
                 />
               </label>
             </div>
@@ -287,6 +352,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   onChange={handleInputChange}
                   className={inputStyles}
                   required
+                  disabled={disabled}
                 />
               </label>
               <label
@@ -301,6 +367,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   className={inputStyles}
                   value={formData.phone}
                   onChange={handlePhoneInputChange}
+                  disabled={disabled}
                   required/>
               </label>
             </div>
@@ -319,6 +386,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   onChange={handleInputChange}
                   className={inputStyles}
                   required
+                  disabled={disabled}
                 />
               </label>
               <label
@@ -335,6 +403,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   onChange={handleInputChange}
                   className={inputStyles}
                   required
+                  disabled={disabled}
                 />
               </label>
             </div>
@@ -353,6 +422,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   onChange={handleInputChange}
                   className={inputStyles}
                   required
+                  disabled={disabled}
                 />
               </label>
               <label
@@ -369,6 +439,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   onChange={handleInputChange}
                   className={inputStyles}
                   required
+                  disabled={disabled}
                 />
               </label>
             </div>
@@ -378,18 +449,21 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
             <div className='flex space-x-16'>
               <Checkbox 
                 name='authorizedInUs'
+                disabled={disabled}
                 attribute='Yes'
                 setOptionValue={ () => setFormData({...formData, authorizedInUs: 'Yes' }) }
                 optionValue={ formData.authorizedInUs }
               />
               <Checkbox 
                 name='authorizedInUs'
+                disabled={disabled}
                 attribute='No'
                 setOptionValue={ () => setFormData({...formData, authorizedInUs: 'No' }) }
                 optionValue={ formData.authorizedInUs }
               />
               <Checkbox 
                 name='authorizedInUs'
+                disabled={disabled}
                 attribute='In process'
                 setOptionValue={ () => setFormData({...formData, authorizedInUs: 'In process' }) }
                 optionValue={ formData.authorizedInUs }
@@ -404,6 +478,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
             onChange={handleReferralChoice}
             required={true}
             choices={referralChoices}
+            disabled={disabled}
           />
           { renderCommunity(referralChoice, formData, handleCommunityChoice, communityChoices) }
           <div className='vw-1280:flex flex-col'>
@@ -420,6 +495,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   currentChosen={ formData.gender }
                   handleChange={ handleInputChange }
                   inputStyles={ inputStyles }
+                  disabled={ disabled }
                 />
               </label>
             </div>
@@ -435,6 +511,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   currentChosen={ formData.ethnicity }
                   handleChange={ handleInputChange }
                   inputStyles={ inputStyles }
+                  disabled={ disabled }
                 />
               </label>
             </div>
@@ -451,14 +528,15 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
                   currentChosen={ formData.veteran }
                   handleChange={ handleInputChange }
                   inputStyles={ inputStyles }
+                  disabled={ disabled }
                 />
               </label>
             </div>
           </div>
         </div>
-        <div className='w-full flex justify-between mt-16'>
+        {editMode && <div className='w-full flex justify-between mt-16'>
           <button 
-            onClick={() => ({})} 
+            onClick={() => setEditMode(false)} 
             className='bg-white text-blue-500 border-blue-500 border-1.5 text-lg  rounded-md px-4 py-2'>Cancel</button>
           <button 
             className='bg-blue-500 text-white text-lg rounded-md px-4 py-2 flex justify-center items-center'
@@ -466,7 +544,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
           >
             <span>Save</span>
           </button>
-        </div>
+        </div>}
       </form>
     </div>
   )
@@ -494,4 +572,23 @@ function renderCommunity (referralChoice, commObj, handleCommunityChoice, commun
 PersonalInfo.propTypes = {
   candidateData: PropTypes.object.isRequired,
   handleCandidateUpdate: PropTypes.func.isRequired,
+}
+
+function renderEditIcon(candidateData, setEditMode) {
+  const handleClick = () => {
+    setEditMode(true);
+  }
+  const isProfileOwner = candidateData.id === AuthService.getProfile().user_id;
+  const isCoordinator = AuthService.getProfile().role === 'coordinator';
+  if ( !isProfileOwner && !isCoordinator ) {
+    return null;
+  }
+  return (
+    <button  
+      className='flex space-x-2 text-xl leading-none py-4 justify-center items-center text-royalBlue border-1.5 rounded-lg px-4 pr-6 border-solid border-royalBlue'
+      onClick={handleClick}>
+      <FiEdit className='h-[3rem] w-[3rem] ml-4 stroke-royalBlue cursor-pointer' />
+      <span>Edit</span>
+    </button>
+  )
 }

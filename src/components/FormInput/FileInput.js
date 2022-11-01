@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import PropTypes from 'prop-types';
 
-export default function FileInput({type, name, label, placeholder, required, value, onChange, baseStyles}) {
+export default function FileInput({type, name, label, placeholder, required, value, onChange, baseStyles, disabled}) {
   const inputRef = useRef(null);
 
   function handleKeyDown(e) {
@@ -15,12 +15,13 @@ export default function FileInput({type, name, label, placeholder, required, val
     <div>
       { renderLabel( name, label, value, placeholder, required, handleKeyDown, baseStyles ) }
       <input 
-        className='hidden'
+        className={`hidden ${disabled ? 'disabled cursor-not-allowed' : ''}`}
         type={type}
         id={name}
         name={name}
         onChange={(e) => onChange(name, e.target.files[0])}
         ref={inputRef}
+        disabled={disabled}
       />
     </div>
   )
@@ -39,7 +40,8 @@ FileInput.propTypes = {
   required: PropTypes.bool,
   value: PropTypes.object.isRequired,
   onChange: PropTypes.func.isRequired,
-  baseStyles: PropTypes.string.isRequired
+  baseStyles: PropTypes.string.isRequired,
+  disabled: PropTypes.bool
 }
 
 function renderLabel( name, label, value, placeholder, required, handleKeyDown, baseStyles ) {

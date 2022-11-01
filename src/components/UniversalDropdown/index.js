@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-export default function UniversalDropdown({ inputStyles, optionStyles, name, choices, currentChosen, handleChange, multiselect, noDefault }) { 
+export default function UniversalDropdown({ inputStyles, optionStyles, name, choices, currentChosen, handleChange, multiselect, noDefault, disabled }) { 
   return (
     <select 
       className={ inputStyles + ' cursor-pointer ' }
@@ -9,6 +9,7 @@ export default function UniversalDropdown({ inputStyles, optionStyles, name, cho
       onChange={ handleChange }
       multiple={ !!multiselect }
       required
+      disabled={ disabled }
     >
       {/* Placeholder Option */}
       { renderPlaceholder(noDefault, currentChosen) }
@@ -41,7 +42,8 @@ UniversalDropdown.propTypes = {
   currentChosen: PropTypes.string.isRequired,
   handleChange: PropTypes.func.isRequired,
   multiselect: PropTypes.bool,
-  noDefault: PropTypes.bool
+  noDefault: PropTypes.bool,
+  disabled: PropTypes.bool
 }
 
 function renderPlaceholder(noDefault, currentChosen) {
