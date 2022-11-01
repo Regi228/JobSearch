@@ -28,7 +28,6 @@ Header.propTypes = {
   handleCandidateUpdate: PropTypes.func.isRequired
 }
 
-
 function HeaderContent({ candidateData, setEditMode }) {
   const avatarUrl = appendPathToBaseUrl(candidateData.avatar);
   return (
@@ -95,16 +94,13 @@ HeaderContent.propTypes = {
   setEditMode: PropTypes.func.isRequired
 }
 function renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) {
-  if (editMode) {
-    return <EditHeaderForm
-      candidateData={candidateData}
-      handleCandidateUpdate={handleCandidateUpdate}
-      setEditMode={setEditMode}
-      iconStyles={iconStyles} />
-  }
-  return <HeaderContent
+  return <EditHeaderForm
     candidateData={candidateData}
-    setEditMode={setEditMode} />
+    handleCandidateUpdate={handleCandidateUpdate}
+    setEditMode={setEditMode}
+    iconStyles={iconStyles}
+    editMode={editMode}
+  />
 }
 
 function renderBullHornIcon() {

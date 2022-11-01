@@ -62,7 +62,7 @@ export function renderUseExistingResumeCheckbox(useExistingResume, setUseExistin
   )
 }
 
-export function Checkbox({attribute, name, optionValue, setOptionValue}) {
+export function Checkbox({attribute, name, optionValue, setOptionValue, disabled}) {
   function handleChange(e) {
     setOptionValue(e.target.checked);
   }
@@ -79,6 +79,7 @@ export function Checkbox({attribute, name, optionValue, setOptionValue}) {
         className='h-8 w-8 ml-2'
         checked={ optionValue === true || optionValue === attribute }
         onChange={ handleChange }
+        disabled={ disabled }
       />
       <p className='text-md ml-2'>{attribute}</p>
     </label>
@@ -90,6 +91,7 @@ Checkbox.propTypes = {
   optionValue: PropTypes.bool,
   setOptionValue: PropTypes.func.isRequired,
   name: PropTypes.string.isRequired,
+  disabled: PropTypes.bool
 }
 
 export function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {

@@ -19,6 +19,7 @@ export default function AccessibleDropdown(props) {
     currentChosen, 
     stylesObject,
     showDropdownArrow,
+    disabled,
   } = props;
 
   function handleSelection(choice) {
@@ -44,11 +45,13 @@ export default function AccessibleDropdown(props) {
     <div>
       { renderLabel(name, label, required) }
       <Wrapper
-        className={ containerStyles }
+        className={ `${containerStyles} ${disabled ? 'disabled cursor-not-allowed' : ''}`}
         onSelection={ handleSelection }
         closeOnSelection={ closeMenuOnSelect }
       >
-        <Button className={ buttonStyles }>
+        <Button
+          className={ `${buttonStyles} ${disabled ? 'disabled cursor-not-allowed' : ''}` }
+          disabled={disabled}>
           <span>{ buttonText(name, placeholder, currentChosen) }</span>
           { renderDropdownArrow(showDropdownArrow) }
         </Button>
@@ -91,6 +94,7 @@ AccessibleDropdown.propTypes = {
     listItemStyles: PropTypes.string,
   }).isRequired,
   showDropdownArrow: PropTypes.bool,
+  disabled: PropTypes.bool,
 }
 
 function buildButtonStyles(stylesObject, currentChosen, type) {

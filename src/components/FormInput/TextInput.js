@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import PhoneInput from 'react-phone-number-input/input';
 
-export default function TextInput({type, name, placeholder, label, value, required, onChange, baseStyles}) {
+export default function TextInput({type, name, placeholder, label, value, required, onChange, baseStyles, disabled}) {
   function handleChange(e) {
     if ( name !== 'phone' ) {
       onChange(name, e.target.value);
@@ -13,7 +13,7 @@ export default function TextInput({type, name, placeholder, label, value, requir
   return (
     <div className='w-full'>
       { renderLabel( label, required, name ) }
-      { renderInput( name, type, baseStyles, placeholder, value, onChange, handleChange ) }
+      { renderInput( name, type, baseStyles, placeholder, value, onChange, handleChange, disabled ) }
     </div>
   )
 }
@@ -26,7 +26,8 @@ TextInput.propTypes = {
   value: PropTypes.string,
   required: PropTypes.bool,
   onChange: PropTypes.func,
-  baseStyles: PropTypes.string.isRequired
+  baseStyles: PropTypes.string.isRequired,
+  disabled: PropTypes.bool
 }
 
 function renderLabel( label, required, name ) {
@@ -37,7 +38,7 @@ function renderLabel( label, required, name ) {
   const labelString = label && required ? `${label} *` : label;
   return (
     <label
-      className='block text-charcoal text-xs vw-640:text-base ml-xxs mb-xs'
+      className={`block text-charcoal text-xs vw-640:text-base ml-xxs mb-xs`}
       htmlFor={ name }
     >
       {labelString}
@@ -45,17 +46,18 @@ function renderLabel( label, required, name ) {
   )
 }
 
-function renderInput (name, type, baseStyles, placeholder, value, onChange, handleChange) {
+function renderInput (name, type, baseStyles, placeholder, value, onChange, handleChange, disabled) {
   if ( name !== 'phone' ) {
     return (
       <input 
         id={ name }
         type={ type }
         name={ name }
-        className={ baseStyles }
+        className={ `${baseStyles} ${disabled ? 'disabled cursor-not-allowed' : ''}` }
         placeholder={ placeholder || '' }
         value={ value || undefined }
         onChange={ onChange ? handleChange : null }
+        disabled={ disabled }
       />
     )
   } else {
@@ -71,6 +73,7 @@ function renderInput (name, type, baseStyles, placeholder, value, onChange, hand
         country="US"
         international
         withCountryCallingCode
+        disabled={ disabled }
       />
     )
   }
