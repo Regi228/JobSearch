@@ -25,7 +25,7 @@ import PropTypes from 'prop-types';
 
 
 const PREFERENCE_ITEMS = {
-  activeLooking: 'I’m actively looking for a job',
+  activelyLooking: 'I’m actively looking for a job',
   openToGetIntro: 'I\'m open to getting introductions from companies',
   willRelocate: 'I’m willing to relocate to Tulsa OK',
   willReceiveNotification: 'Receive emails about relevant opportunities based on your profile'
@@ -127,13 +127,18 @@ export default function Candidate() {
   const hrStyles = 'mb-12 ';
   const baseHeaderStyles = 'text-h4 font-bold text-black70% ';
   const headerStyles = baseHeaderStyles + 'mb-12';
-  
+
   if (loading) { return <LoadingSpinner /> }
   return (
     <div className='flex flex-col space-y-16'>
       {isProfilePage &&
         <div className='border rounded-xl bg-white p-12'>
           <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>My Preferences</h3>
+          <PreferenceItem
+            toggled={candidateData.activelyLooking}
+            fieldName='activelyLooking'
+            label={PREFERENCE_ITEMS.activelyLooking}
+            onUpdate={handleCandidateUpdate} />
           <PreferenceItem
             toggled={candidateData.willRelocate}
             fieldName='willRelocate'
