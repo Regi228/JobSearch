@@ -8,7 +8,7 @@ import useWindowDimensions from '../../../hooks/windowDimensions';
 
 const VALID_TYPES = ['job', 'company', 'candidate'];
 
-export default function FavoriteButton({ type, data, addClass }) {
+export default function FavoriteButton({ type, data, addClass, isFavoriteOverride = null }) {
   const role = AuthService.getUserRole();
   if ( !AuthService.loggedIn() || role === 'coordinator' ) {
     return null;
@@ -16,7 +16,7 @@ export default function FavoriteButton({ type, data, addClass }) {
   // Return conditions
   const invalidType = !VALID_TYPES.includes(type);
   const isInactiveJob = (type === 'job' && data.status !== 'Active');
-  if ( invalidType || isInactiveJob ) {
+  if ( !isFavoriteOverride && (invalidType || isInactiveJob) ) {
     return null;
   }
 
@@ -24,7 +24,7 @@ export default function FavoriteButton({ type, data, addClass }) {
   const savedItems = getItemsByType(type);
   const isSaved = savedItems.includes(item_id);
   const { user_id } = AuthService.getProfile();
-  const [isFavorite, setIsFavorite] = useState(isSaved);
+  const [isFavorite, setIsFavorite] = useState(isFavoriteOverride ?? isSaved);
   const { width } = useWindowDimensions();
   const isMobile = width < 768;
 
@@ -58,6 +58,7 @@ FavoriteButton.propTypes = {
     candidate: PropTypes.string,
     status: PropTypes.string,
   }).isRequired,
+  isFavoriteOverride: PropTypes.bool,
 }
 
 function getIdByType(type, data) {

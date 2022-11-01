@@ -10,6 +10,7 @@ import linkedinIcon from '../../../assets/icons/linkedin-circle.svg';
 import websiteIcon from '../../../assets/icons/globe.svg';
 import { buildCompanyAddress } from '../../../utils/formatFunctions';
 import useWindowDimensions from '../../../hooks/windowDimensions';
+import { useGetJobs } from '../../../hooks/queries/useGetJobs';
 
 export default function CompanyCard({ data }) {
   // Format state if not state code. 'Oklahoma' -> 'OK'
@@ -28,11 +29,11 @@ export default function CompanyCard({ data }) {
     )
   }
   return (
-    <div 
+    <div
       className='relative w-full'
       key={data.id}
     >
-      <Link 
+      <Link
         to={`${ROUTES.companies}/${data.id}`}
         className='h-92 w-full flex mb-10 px-xxl-3 pt-xxl-3 cursor-pointer bg-white border border-midGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
@@ -51,16 +52,12 @@ export default function CompanyCard({ data }) {
           <div className='w-full flex items-center mt-12'>
             {/* Location */}
             <div className='w-1/3 flex items-center'>
-              <img 
+              <img
                 src={locationIcon}
                 className='h-8 mr-6 ml-1' />
               <p className='text-textBlack'>{addressString}</p>
             </div>
-            {/* Number of Open Careers */}
-            <div className='w-1/3 flex items-center'>
-              <CareerIcon className='fill-midGrey h-11 w-12 mr-6' />
-              <p className='text-textBlack'>{`{12} Open Careers`}</p>
-            </div>
+            <OpenCareers companyId={data.id} />
             {/* Number of Employees */}
             <div className='w-1/3 flex items-center'>
               <EmployeesIcon className='fill-midGrey h-11 w-12 mr-6' />
@@ -71,7 +68,7 @@ export default function CompanyCard({ data }) {
           <div className='flex items-center mt-12'>
             {/* Linkedin */}
             <div className='w-1/3 flex items-center'>
-              <img 
+              <img
                 src={linkedinIcon}
                 className='h-8 mr-5' />
               <a
@@ -83,7 +80,7 @@ export default function CompanyCard({ data }) {
             </div>
             {/* Website */}
             <div className='w-1/3 flex items-center'>
-              <img 
+              <img
                 src={websiteIcon}
                 className='h-8 mr-5 ml-1' />
               <a
@@ -131,11 +128,11 @@ function renderCardImage(data) {
 
 function MobileCard({ data, addressString, employeeString }) {
   return (
-    <div 
+    <div
       className='relative w-full'
       key={data.id}
     >
-      <Link 
+      <Link
         to={`${ROUTES.companies}/${data.id}`}
         className='w-full flex mb-10 px-xl pt-[25px] pb-[20px] cursor-pointer bg-white border border-midGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
@@ -151,7 +148,7 @@ function MobileCard({ data, addressString, employeeString }) {
           <div className='w-full flex items-center mt-m'>
             {/* Location */}
             <div className='w-1/3 flex items-center'>
-              <img 
+              <img
                 src={locationIcon}
                 className='h-8 mr-s ml-1' />
               <p className='text-textBlack text-xs'>{addressString}</p>
@@ -176,3 +173,29 @@ MobileCard.propTypes = {
   addressString: PropTypes.string.isRequired,
   employeeString: PropTypes.string.isRequired,
 };
+
+function OpenCareers({companyId}) {
+
+  const filtersArr = [
+    {
+      key: 'status',
+      value: ['Active', 'Open']
+    },
+    {
+      key: 'companyId',
+      value: companyId
+    }
+  ];
+  const {total} = useGetJobs({filtersArr});
+
+  return(<>
+    {/* Number of Open Careers */}
+    <div className='w-1/3 flex items-center'>
+      <CareerIcon className='fill-midGrey h-11 w-12 mr-6' />
+      <p className='text-textBlack'>{total} Open Careers</p>
+    </div>
+  </>)
+}
+OpenCareers.propTypes = {
+  companyId: PropTypes.string
+}

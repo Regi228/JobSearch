@@ -20,7 +20,7 @@ export default function OtherCareers({ companyId, companyName, currentCareerId }
     }
   ];
 
-  const { jobs, total, isLoading }= useGetJobs({ filtersArr, count: ITEMS_PER_PAGE, page});
+  const { careers, total, isLoading }= useGetJobs({ filtersArr, count: ITEMS_PER_PAGE, page});
   const prefetchFunc = (page) => {
     prefetchJobs({ filtersArr, count: ITEMS_PER_PAGE, page })
   }
@@ -29,15 +29,16 @@ export default function OtherCareers({ companyId, companyName, currentCareerId }
 
   const companyNameString = companyName || '{companyName}';
 
-  const matchingCareerFound = (jobs && jobs.length > 0) && jobs.some(job => job.externalId === currentCareerId);
-  const adjustedTotal = matchingCareerFound ? total - 1 : total;
+  const matchingCareerFound = (careers && careers.length > 0) && careers.some(job => job.externalId === currentCareerId);
+  const adjustedTotal = matchingCareerFound ? total - 1 : total || 0;
+
+  console.log({ jobs: careers, total, currentCareerId })
   return (<>
-    <h4 className='text-h4 font-spaceGrotesk text-charcoal font-semibold mb-xxl-2'>{adjustedTotal} Other Careers open at {companyNameString}</h4>
-    {
-      isLoading ?
-        <LoadingSpinner />
-        :
-        jobs.map((career, index) => {
+    {isLoading && <LoadingSpinner />}
+    {!isLoading && <h4 className='text-h4 font-spaceGrotesk text-charcoal font-semibold mb-xxl-2'>{adjustedTotal} Other Careers open at {companyNameString}</h4>}
+    {careers && careers.length > 0 && (
+      <>  
+        {careers.map((career, index) => {
           if (career.externalId === currentCareerId) { // Don't show the current career
             return null;
           }
@@ -46,9 +47,11 @@ export default function OtherCareers({ companyId, companyName, currentCareerId }
             data={career}
           />
         })
-    }
-    {/* Only show Pagination if total is greater than the amount we render on a single page */}
-    { total > ITEMS_PER_PAGE && <PaginatedControls /> }
+        }
+        {/* Only show Pagination if total is greater than the amount we render on a single page */}
+        { total > ITEMS_PER_PAGE && <PaginatedControls /> }
+      </>
+    )}
   </>)
 }
 

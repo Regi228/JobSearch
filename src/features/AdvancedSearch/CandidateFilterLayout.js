@@ -18,12 +18,13 @@ const dropdownFilters = [
   'Employment Type',
 ];
 const checkboxFiltersCoord = [
-  'Willing to Relocate',
-  'US Authorized',
+  'Authorized to work in the US',
+  'Open to Relocation',
+  'Actively Looking'
 ];
 const checkboxFilters = [
-  'Willing to Relocate',
-  'US Authorized',
+  'Authorized to work in the US',
+  'Open to Relocation',
   'Actively Looking',
 ];
 

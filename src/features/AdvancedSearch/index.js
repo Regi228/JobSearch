@@ -24,10 +24,10 @@ const useActiveTabState = createPersistedState('activeTab');
 const ITEMS_PER_PAGE = 5;
 
 const availableTabChoicesByUserType = {
-  coordinator: ['candidates', 'jobs', 'companies'],
-  company: ['candidates', 'jobs'],
-  candidate: ['jobs', 'companies'],
-  guest: ['jobs', 'companies'],
+  coordinator: ['candidates', 'careers', 'companies'],
+  company: ['careers', 'candidates' ],
+  candidate: ['careers', 'companies'],
+  guest: ['careers', 'companies'],
 }
 
 function useTabState(disabledTabs, userType, pathname) {
@@ -39,10 +39,10 @@ function useTabState(disabledTabs, userType, pathname) {
         return useState('companies');
       case '/careers':
       default:
-        return useState('jobs');
+        return useState('careers');
     }
   }
-  return useActiveTabState(userType === 'candidate' ? 'jobs' : 'candidates');
+  return useActiveTabState(userType === 'candidate' ? 'careers' : 'candidates');
 }
 
 export default function AdvancedSearch({ disabledTabs }) {
@@ -50,7 +50,7 @@ export default function AdvancedSearch({ disabledTabs }) {
   const { pathname, state } = useLocation();
   const [activeTab, setActiveTab] = useTabState(disabledTabs, userType, pathname);
 
-  const initialFilterState = activeTab === 'jobs' ? defaultJobFilterState : { ...defaultCandidateFilterState, title: '' };
+  const initialFilterState = activeTab === 'careers' ? defaultJobFilterState : { ...defaultCandidateFilterState, title: '' };
   if (state && state.expertise) {
     initialFilterState.Expertise = state.expertise
   }
@@ -70,7 +70,7 @@ export default function AdvancedSearch({ disabledTabs }) {
       const searchFilters = buildSearchFilters(modifiedFilterObject);
       return { filtersArr: searchFilters };
 
-    } else if (tab === 'jobs') {
+    } else if (tab === 'careers') {
       const searchFilters = buildSearchFilters(filterObject);
       return { filtersArr: searchFilters };
     } else {
@@ -79,7 +79,7 @@ export default function AdvancedSearch({ disabledTabs }) {
   };
 
 
-  const { jobs, total: totalJobs, isLoading: isLoadingJobs } = useGetJobs({ ...getFiltersByTab('jobs'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'jobs' });
+  const { careers, total: totalJobs, isLoading: isLoadingJobs } = useGetJobs({ ...getFiltersByTab('careers'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'careers' });
   const { companies, total: totalCompanies, isLoading: isLoadingCompanies } = useGetCompanies({ ...getFiltersByTab('companies'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'companies' });
   const { candidates, total: totalCandidates, isLoading: isLoadingCandidates } = useGetCandidates({ ...getFiltersByTab('candidates'), count: ITEMS_PER_PAGE, page, enabled: activeTab === 'candidates' });
 
@@ -106,7 +106,7 @@ export default function AdvancedSearch({ disabledTabs }) {
   }
 
   function handleTabChange(tabChoice) {
-    if (tabChoice === 'jobs') {
+    if (tabChoice === 'careers') {
       setFilterObject(defaultJobFilterState);
     } else if (tabChoice === 'candidates') {
       setFilterObject(defaultCandidateFilterState);
@@ -121,12 +121,12 @@ export default function AdvancedSearch({ disabledTabs }) {
   }
 
   const propsByTab = {
-    jobs: {
+    careers: {
       filterTemplate: jobFilterObject,
-      activeResults: jobs,
+      activeResults: careers,
       totalResults: totalJobs,
       isLoading: isLoadingJobs,
-      prefetchFunc: (page) => prefetchJobs({ ...getFiltersByTab('jobs'), count: ITEMS_PER_PAGE, page })
+      prefetchFunc: (page) => prefetchJobs({ ...getFiltersByTab('careers'), count: ITEMS_PER_PAGE, page })
     },
     candidates: {
       filterTemplate: candidateFilterObject,
@@ -197,7 +197,7 @@ function FilterLayout({ activeTab, filterProps }) {
   switch (activeTab) {
     case 'candidates':
       return <CandidateFilterLayout {...filterProps} />
-    case 'jobs':
+    case 'careers':
       return <CareerFilterLayout {...filterProps} />
     case 'companies':
       return <CompanyFilterLayout {...filterProps} />

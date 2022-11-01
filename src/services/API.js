@@ -39,7 +39,14 @@ export async function getCandidates(filtersArr, count, page) {
 }
 
 export async function getCandidatesFull(filtersArr, count, page, fields = null) {
-  const formattedFilters = formatCandidateFilters(filtersArr);
+  const formattedFilters = formatCandidateFilters(filtersArr)
+    .filter(filter => {
+      if (['workAuthorized', 'willRelocate', 'activelyLooking'].includes(filter.key) && !filter.value) {
+        return false
+      }
+      return true
+    });
+
   const { data } = await API.post(ROUTES.APIcandidates, {
     'filters': formattedFilters,
     'count': count,
@@ -91,13 +98,13 @@ export async function addUser(userObject) {
   try {
     const { data } = await API.post(ROUTES.APIaddUser, userObject);
     return normalizeData(data);
-  } catch(err) {
+  } catch (err) {
     console.log(err);
     return err;
   }
 }
 
-export async function updateJob({ id, status, featured}) {
+export async function updateJob({ id, status, featured }) {
   const { data } = await API.patch(ROUTES.APIjobBase, {
     id,
     status,
@@ -148,10 +155,14 @@ export async function saveCompany(candidateId, companyId) {
   return normalizeData(data);
 }
 
-export async function getSavedCompanies(id) {
+export async function getSavedCompanies(id, count = null, page = null) {
   const params = id ? { candidate: id } : {}; // If no id is passed, will default to logged in user
   const { data } = await API.get(ROUTES.APIsavedCompanies, {
-    params
+    params: {
+      count,
+      page,
+      ...params
+    }
   });
   return normalizeData(data.companies);
 }
@@ -324,24 +335,31 @@ function formatCandidateFilters(filtersArr) {
   const truthyFilters = filtersArr.filter(filter => {
     return !!filter.value;
   });
-  
+
   // Format filters
   const formattedFilters = truthyFilters.map(filter => {
     switch (filter.key) {
       case 'experience': {
         return filter
       }
-      case 'willing to relocate': {
+      case 'open to relocation': {
         const choiceBoolean = filter.value === 'No' ? false : true;
         return {
           key: 'willRelocate',
           value: choiceBoolean
         }
       }
-      case 'us authorized': {
+      case 'authorized to work in the us': {
         const choiceBoolean = filter.value === 'No' ? false : true;
         return {
           key: 'workAuthorized',
+          value: choiceBoolean
+        }
+      }
+      case 'actively looking': {
+        const choiceBoolean = filter.value === 'No' ? false : true;
+        return {
+          key: 'activelyLooking',
           value: choiceBoolean
         }
       }
@@ -396,17 +414,17 @@ function formatCandidateFilters(filtersArr) {
   return formattedFilters;
 }
 
-export const sendJobsToCandidates = async ({candidateIds, jobIds}) => {
-  const response = await API.post(ROUTES.APIsendJobsToCandidates, {candidateIds, jobIds});
-  if(response.result === false){
+export const sendJobsToCandidates = async ({ candidateIds, jobIds }) => {
+  const response = await API.post(ROUTES.APIsendJobsToCandidates, { candidateIds, jobIds });
+  if (response.result === false) {
     throw new Error(response.error);
   }
   return response.data;
 }
 
-export const sendCandidatesToCompanies = async({candidateIds, companyIds}) => {
-  const response = await API.post(ROUTES.APIsendCandidatesToCompanies, {candidateIds, companyIds});
-  if(response.result === false){
+export const sendCandidatesToCompanies = async ({ candidateIds, companyIds }) => {
+  const response = await API.post(ROUTES.APIsendCandidatesToCompanies, { candidateIds, companyIds });
+  if (response.result === false) {
     throw new Error(response.error);
   }
   return response.data;

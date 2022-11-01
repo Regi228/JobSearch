@@ -34,7 +34,7 @@ export default function DesktopLayout(props) {
     <section className='relative bg-white px-xxl-3 py-xxl-2 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
       {/* Header */}
       <div className='flex items-start'>
-        <div className='test'>
+        <div>
           { renderLogo(careerData.company_logo) }
           <sub className='text-xxs text-zinc-700 font-roboto'>{ careerData.clientCorporation }</sub>
         </div>
@@ -114,33 +114,7 @@ export default function DesktopLayout(props) {
         )
       }
     </section>
-    <section className='bg-white p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
-      {/* Job Description */}
-      <h4 className={sectionHeaderStyles}>Job Description</h4>
-      <p
-        className='font-spaceGrotesk text-textBlack text-md mb-10'
-        dangerouslySetInnerHTML={{ __html: careerData.description }}
-      />
-      { renderSkillsSection(skillList) }
-      { renderAboutCompanySection(careerData, companyName) }
-      {/* Apply */}
-      { role === 'candidate' && (
-        <div className='flex mt-xxl-4'>
-          <Link
-            to={`${applyRoute}/${careerData.id}`}
-            className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg'
-          >
-          Apply
-          </Link>
-          <button
-            className='text-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg ml-10'
-            onClick={() => navigate(-1)}
-          >
-          Back
-          </button>
-        </div>
-      )}
-    </section>
+    { renderDescription(role, navigate, companyName, skillList, careerData) }
     <OtherCareers
       companyId={careerData.companyId}
       companyName={careerData.clientCorporation}
@@ -182,6 +156,42 @@ function renderAboutCompanySection(careerData, companyName) {
       className='font-spaceGrotesk text-textBlack text-md mb-5'
       dangerouslySetInnerHTML={{ __html: careerData.description }}
     />
+  </>)
+}
+
+function renderDescription(role, navigate, companyName, skillList, careerData) {
+
+  if(role === 'coordinator' ) {
+    return null;
+  }
+  return(<>
+    <section className='bg-white p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
+      {/* Job Description */}
+      <h4 className={sectionHeaderStyles}>Job Description</h4>
+      <p
+        className='font-spaceGrotesk text-textBlack text-md mb-10'
+        dangerouslySetInnerHTML={{ __html: careerData.description }}
+      />
+      { renderSkillsSection(skillList) }
+      { renderAboutCompanySection(careerData, companyName) }
+      {/* Apply */}
+      { role === 'candidate' && (
+        <div className='flex mt-xxl-4'>
+          <Link
+            to={`${applyRoute}/${careerData.id}`}
+            className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg'
+          >
+          Apply
+          </Link>
+          <button
+            className='text-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg ml-10'
+            onClick={() => navigate(-1)}
+          >
+          Back
+          </button>
+        </div>
+      )}
+    </section>
   </>)
 }
 

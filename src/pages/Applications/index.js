@@ -14,8 +14,13 @@ export default function Applications() {
 
   useEffect( async () => {
     const appliedJobs = await getAppliedJobs(profile.user_id);
+    const appliedJobsWithDate = appliedJobs.map(job => {
+      return {
+        ...job,
+        agoDate: job.appliedDate
+      }});
     setAppliedJobsObject({
-      jobs: appliedJobs,
+      jobs: appliedJobsWithDate,
       filteredJobs: appliedJobs,
       loading: false
     });
@@ -23,11 +28,15 @@ export default function Applications() {
 
   return (
     <section>
-      <PageHeader headerText='Your Applications' />
+      <PageHeader headerText='My InTulsa Featured Applications' />
       <ResultContainer
+        containerClass={'grid grid-cols-3 gap-16'}
         results={appliedJobsObject.filteredJobs}
         loading={appliedJobsObject.loading}
-        type='job' />
+        type='job'
+        compact={true}
+        agoText={'Applied'}
+      />
     </section>
   )
 }
