@@ -2,6 +2,7 @@ import { updateCandidate, uploadFile } from '../../../services/API';
 import { ethnicityMap, genderMap, veteranStatusMap, disabilityMap } from '../../../utils/dbFieldMapping';
 import { MdCheckCircle } from 'react-icons/md';
 import LoadingSpinner from '../../../components/LoadingSpinner';
+import PropTypes from 'prop-types';
 
 export const ethnicityChoices = Object.values(ethnicityMap);
 export const genderChoices = Object.values(genderMap);
@@ -28,7 +29,7 @@ export const defaultState = {
   firstname: '',
   lastname: '',
   phone: '',
-  willRelocate: 'Yes',
+  willRelocate: true,
   referral: '',
   resume: '',
   newResume: {},
@@ -59,6 +60,36 @@ export function renderUseExistingResumeCheckbox(useExistingResume, setUseExistin
       <p className='text-md ml-2'>Use existing resume</p>
     </label>
   )
+}
+
+export function Checkbox({attribute, name, optionValue, setOptionValue}) {
+  function handleChange(e) {
+    setOptionValue(e.target.checked);
+  }
+
+  return (
+    <label
+      htmlFor={`${name}-${attribute}`}
+      className='mt-4 mb-5 flex items-center text-black'
+    >
+      <input
+        type='checkbox'
+        name={`${name}-${attribute}`}
+        id={`${name}-${attribute}`}
+        className='h-8 w-8 ml-2'
+        checked={ optionValue === true || optionValue === attribute }
+        onChange={ handleChange }
+      />
+      <p className='text-md ml-2'>{attribute}</p>
+    </label>
+  )
+}
+
+Checkbox.propTypes = {
+  attribute: PropTypes.string.isRequired,
+  optionValue: PropTypes.bool,
+  setOptionValue: PropTypes.func.isRequired,
+  name: PropTypes.string.isRequired,
 }
 
 export function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
@@ -96,13 +127,13 @@ export async function formatApplicationObject( applicationObject, useExistingRes
   const formattedObject = {};
   delete formattedObject.loading;
   // Adjust relocation property to correct format
-  if ( applicationObject.willRelocate === 'Yes' ) {
+  if ( applicationObject.willRelocate === 'Yes' || applicationObject.willRelocate === true ) {
     formattedObject.willRelocate = true;
   } else {
     formattedObject.willRelocate = false;
   }
   // Adjust workAuthorized property to correct format
-  if ( applicationObject.workAuthorized === 'Yes' ) {
+  if ( applicationObject.workAuthorized === 'Yes' || applicationObject.workAuthorized === true ) {
     formattedObject.workAuthorized = true;
   } else {
     formattedObject.workAuthorized = false;
