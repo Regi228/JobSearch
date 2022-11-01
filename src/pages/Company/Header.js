@@ -1,8 +1,11 @@
 import PropTypes from 'prop-types';
 
-import FeaturedTag from '../../components/FeaturedTag';
+// import FeaturedTag from '../../components/FeaturedTag';
 import useWindowDimensions from '../../hooks/windowDimensions';
 import FavoriteButton from '../../features/ResultCard/FavoriteButton';
+import { useGetJobs } from '../../hooks/queries/useGetJobs';
+import LoadingSpinner from '../../components/LoadingSpinner';
+
 
 // Icons
 import PlacePin from '../../assets/icons/placepin.svg';
@@ -22,7 +25,7 @@ function HeaderContent({ companyData }) {
   const headerGroupStylesDesktop = 'flex items-center basis-1/3 my-4';
   const headerTitle = 'text-h4 font-spaceGrotesk font-semibold basis-2/3';
   const headerTitleDesktop = 'text-h4 font-spaceGrotesk font-semibold basis-2/3 flex items-center'
-
+  console.log(companyData);
   return (
     <>
       { renderDesktopLogo(companyData.logo, companyData.name ) }
@@ -32,15 +35,7 @@ function HeaderContent({ companyData }) {
           <FillerIcon />
           <h4 className={ ( width >= 1280 ) ? headerTitleDesktop : headerTitle }>
             {companyData.name}
-            <FeaturedTag
-              hide={ (width <= 1280 ) ? true : false }
-              addClass='ml-8'
-            />
           </h4>
-          <FeaturedTag
-            hide={ (width >= 1280 ) ? true : false }
-            addClass='mt-8'
-          />
         </div>
         <div>
           { renderBusinessSector(companyData.businessSectorList, 'text-lg font-spaceGrotesk text-royalBlue mb-8') }
@@ -57,7 +52,10 @@ function HeaderContent({ companyData }) {
             <CareerIcon
               className={headerIconStyles}
             />
-            <p className={headerRowTextStyles}>XX Open Careers</p>
+            <OpenCareers
+              styles={headerRowTextStyles}
+              companyId={companyData.id}
+            />
           </div>
           <div className={ (width >= 1280) ? headerGroupStylesDesktop : headerGroupStyles }>
             <FaUsers
@@ -282,4 +280,27 @@ function renderBusinessSector(item, textStyles) {
   return (<>
     <h5 className={textStyles}>{item}</h5>
   </>)
+}
+
+function OpenCareers({styles, companyId}) {
+
+  const filtersArr = [
+    {
+      key: 'status',
+      value: ['Active', 'Open']
+    },
+    {
+      key: 'companyId',
+      value: companyId
+    }
+  ];
+  const {total, isLoading} = useGetJobs({filtersArr});
+
+  return (<>
+    <p className={styles}>{isLoading ? <LoadingSpinner /> : total} Open Careers</p>
+  </>)
+}
+OpenCareers.propTypes = {
+  styles: PropTypes.string,
+  companyId: PropTypes.string
 }
