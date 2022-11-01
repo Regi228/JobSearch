@@ -316,7 +316,7 @@ export default function Apply() {
             </label> */}
           </div>
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col pt-16">
           <span>Are you legally authorized to work in the US on a fulltime basis for any employer?</span>
           <div className='flex space-x-16'>
             <Checkbox 
@@ -403,7 +403,7 @@ export default function Apply() {
 
             <label
               htmlFor='newResume'
-              className={'flex flex-col rounded-lg items-center justify-center p-4 w-100 h-100 bg-white! border-dashed border-grey300 border-1.5'}
+              className={'cursor-pointer flex flex-col rounded-lg items-center justify-center p-4 w-100 h-100 bg-white! border-dashed border-grey300 border-1.5'}
             >
               <input
                 type='file'
