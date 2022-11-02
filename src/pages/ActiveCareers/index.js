@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import PageHeader from '../../components/PageHeader';
+import ResultsHeader from '../../components/ResultsHeader';
 import { useLocation } from 'react-router-dom';
-import SearchBar from '../../components/SearchBar';
-import Filters from '../../features/Filters';
+import FilterSearch from '../../components/FilterSearch';
+import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import ResultContainer from '../../features/ResultContainer';
 import { prefetchJobs, useGetJobs } from '../../hooks/queries/useGetJobs';
 import { usePaginatedControls } from '../../hooks/usePaginatedControls';
 import {
-  jobFilterObject,
   defaultJobFilterState,
   buildSearchFilters
 } from '../../utils/filterObjects';
 
-const PLACE_HOLDER = 'Search Active Careers...';
+const PLACE_HOLDER = 'Search active job title';
 const RESULT_CONTAINER_TYPE = 'job';
 const ITEMS_PER_PAGE = 5;
 
@@ -42,29 +42,25 @@ export default function ActiveCareers() {
 
   const { PaginatedControls } = usePaginatedControls({ total, page, setPage, itemsPerPage: ITEMS_PER_PAGE, isLoading, prefetchFunc });
 
-  function handleFilterChange(filterType, choice) {
-    filterType = filterType.replace(' ', '');
-    filterType = filterType.charAt(0).toLowerCase() + filterType.slice(1);
-    setFilterObject({
-      ...filterObject,
-      [filterType]: choice
-    });
-    setPage(1);
-  }
-
   return (
     <section>
-      <PageHeader headerText='Active Careers' />
-      <div className='flex mt-16'>
-        <SearchBar
-          handleSearchChange={handleSearchChange}
-          placeholder={ PLACE_HOLDER }
-          additionalStyles='mr-14 mt-2' />
-      </div>
-      <Filters
-        handleFilterChange={handleFilterChange}
-        filterObject={filterObject}
-        defaultFilterObject={jobFilterObject} />
+      <PageHeader
+        headerText='Active Careers'
+        IconComponent={CareerIcon}
+        classOverride='h-18 w-18'
+        backButton
+      />
+      <FilterSearch
+        searchTerm={filterObject.title}
+        setSearchTerm={handleSearchChange}
+        placeholder={PLACE_HOLDER}
+        additionalClasses='w-180'
+      />
+      <ResultsHeader
+        total={total}
+        loading={isLoading}
+        resultType={RESULT_CONTAINER_TYPE}
+      />
       <ResultContainer
         results={jobs}
         loading={isLoading}
