@@ -99,7 +99,7 @@ export default function MobileLayout(props) {
       </div>
       <hr className={hrStyles} />
       {/* Job Description */}
-      <h4 className={sectionHeaderStyles}>Job Description</h4>
+      <h4 className={sectionHeaderStyles}>Career Description</h4>
       <p
         className='font-spaceGrotesk text-textBlack text-md mb-6'
         dangerouslySetInnerHTML={{ __html: careerData.description }}
