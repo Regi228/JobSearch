@@ -86,9 +86,7 @@ export async function saveCandidate(userId, candidateId) {
     'candidate': candidateId,
   });
 
-  console.log('data.message:', data.message);
-  console.log('data.message === "saved candidate"?', data.messsage === 'saved candidate')
-  if (data.messsage === 'saved candidate') {
+  if (data.message === 'saved candidate') {
     console.log('save');
     AuthService.toggleSavedCandidate(candidateId, 'save');
   } else {
