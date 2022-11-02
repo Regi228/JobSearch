@@ -94,6 +94,9 @@ HeaderContent.propTypes = {
   setEditMode: PropTypes.func.isRequired
 }
 function renderHeaderContent(candidateData, handleCandidateUpdate, editMode, setEditMode) {
+  if ( candidateData.experience && !isNaN(candidateData.experience) ) {
+    candidateData.experience = candidateData.experience.toString();
+  }
   return <EditHeaderForm
     candidateData={candidateData}
     handleCandidateUpdate={handleCandidateUpdate}
