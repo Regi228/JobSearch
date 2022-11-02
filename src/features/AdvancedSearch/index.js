@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import ResultContainer from '../../features/ResultContainer';
+import ResultsHeader from '../../components/ResultsHeader';
 import TabContainer from '../../components/TabContainer';
 import CandidateFilterLayout from './CandidateFilterLayout';
 import CompanyFilterLayout from './CompanyFilterLayout';
@@ -209,19 +210,4 @@ function FilterLayout({ activeTab, filterProps }) {
 FilterLayout.propTypes = {
   activeTab: PropTypes.string.isRequired,
   filterProps: PropTypes.object.isRequired
-}
-
-function ResultsHeader({ total, type, loading }) {
-  if (loading || loading === undefined) { // loading === undefined is for the initial render
-    return null;
-  }
-  return (
-    <h4 className='mt-22 text-h4 text-charcoal font-semibold font-spaceGrotesk'>{`Search ${total} ${type}`}</h4>
-  );
-}
-
-ResultsHeader.propTypes = {
-  total: PropTypes.number.isRequired,
-  type: PropTypes.string.isRequired,
-  loading: PropTypes.bool
 }
