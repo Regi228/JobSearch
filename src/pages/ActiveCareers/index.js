@@ -16,8 +16,7 @@ const RESULT_CONTAINER_TYPE = 'active careers';
 const ITEMS_PER_PAGE = 5;
 
 export default function ActiveCareers() {
-  const company = AuthService.getProfile();
-  console.log('company', company);
+  const { companyId } = AuthService.getProfile();
   const [page, setPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -27,7 +26,7 @@ export default function ActiveCareers() {
     setPage(1);
   }
 
-  const filtersArr = buildSearchFilters({ title: searchTerm });
+  const filtersArr = buildSearchFilters({ title: searchTerm, companyId, status: ['Active', 'Open'] });
 
   const { jobs, total, isLoading }= useGetJobs({ filtersArr, count: ITEMS_PER_PAGE, page});
 
