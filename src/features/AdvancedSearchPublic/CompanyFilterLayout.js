@@ -17,7 +17,7 @@ export default function CompanyFilterLayout(props) {
           setSearchTerm={setSearchTerm}
           handleSearchClick={handleSearchClick}
           placeholder='Search Companies'
-          width='w-1/2'
+          additionalClasses='w-1/2'
         />
         <button
           className='text-white text-sm whitespace-nowrap'
