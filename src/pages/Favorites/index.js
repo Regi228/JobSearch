@@ -24,7 +24,6 @@ function renderTabs(role, activeTab, setActiveTab) {
 
 export default function Favorites() {
   const { user_id, role } = AuthService.getProfile();
-  console.log('role', role);
 
   const {savedJobs, isLoading: isLoadingJobs, total: totalJobs} = useGetSavedJobs({userId: user_id});
   const {savedCompanies, isLoading: isLoadingCompanies, total: totalCompanies} = useGetSavedCompanies({userId: user_id});
@@ -52,12 +51,12 @@ export default function Favorites() {
 
   return (
     <section className='mr-20'>
-      <PageHeader headerText='Your Favorites' />
+      <PageHeader headerText='My Favorites' />
 
       { renderTabs(role, activeTab, setActiveTab) }
 
       <ResultContainer
-        containerClass={'grid grid-cols-3 gap-16'}
+        containerClass={role === 'candidate' ? 'grid grid-cols-3 gap-16' : undefined}
         results={results}
         loading={loading}
         type={type}
