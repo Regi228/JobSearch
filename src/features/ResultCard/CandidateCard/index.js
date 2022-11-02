@@ -27,7 +27,7 @@ export default function CandidateCard({ data }) {
       key={data.id}
     >
       <Link 
-        to={data.user ? `${ROUTES.candidates}/${data.user.id}` : ''}
+        to={data.user ? `${ROUTES.candidates}/${data.user.id}` : `${ROUTES.candidates}/${data.id}`}
         className='w-full flex mb-xl px-xxl-2 py-xxl-3 cursor-pointer bg-white border border-disabled border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >

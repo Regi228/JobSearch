@@ -6,15 +6,12 @@ import {
   Candidate,
   Candidates,
   Dashboard,
+  Favorites,
   Logout,
   Profile,
-  SavedCareers,
-  SavedCompanies,
-  SavedCandidates
 } from './pages';
 import AuthService from './services/auth';
 import * as ROUTES from './routes';
-import Favorites from './pages/Favorites';
 
 
 export default function Auth() {
@@ -42,17 +39,8 @@ export default function Auth() {
           path={ROUTES.applications}
           element={<Applications />} />
         <Route
-          path={ROUTES.savedCareers}
-          element={<SavedCareers />} />
-        <Route
           path={ROUTES.favorites}
           element={<Favorites />} />
-        <Route
-          path={ROUTES.savedCompanies}
-          element={<SavedCompanies />} />
-        <Route
-          path={ROUTES.savedCandidates}
-          element={<SavedCandidates />} />
         <Route
           path={ROUTES.activeCareers}
           element={<ActiveCareers />} />
