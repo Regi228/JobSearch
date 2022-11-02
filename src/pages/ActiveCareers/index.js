@@ -1,38 +1,33 @@
 import { useState } from 'react';
 import PageHeader from '../../components/PageHeader';
 import ResultsHeader from '../../components/ResultsHeader';
-import { useLocation } from 'react-router-dom';
 import FilterSearch from '../../components/FilterSearch';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import ResultContainer from '../../features/ResultContainer';
 import { prefetchJobs, useGetJobs } from '../../hooks/queries/useGetJobs';
 import { usePaginatedControls } from '../../hooks/usePaginatedControls';
 import {
-  defaultJobFilterState,
   buildSearchFilters
 } from '../../utils/filterObjects';
+import AuthService from '../../services/auth';
 
 const PLACE_HOLDER = 'Search active job title';
-const RESULT_CONTAINER_TYPE = 'job';
+const RESULT_CONTAINER_TYPE = 'active careers';
 const ITEMS_PER_PAGE = 5;
 
 export default function ActiveCareers() {
-  // Get location state and add any existing filters to the initial filter state
-  const { state } = useLocation();
-  const initialState = (state && Object.keys(state).length > 0) ? { ...defaultJobFilterState, ...state} : defaultJobFilterState;
+  const company = AuthService.getProfile();
+  console.log('company', company);
   const [page, setPage] = useState(1);
-  const [filterObject, setFilterObject] = useState(initialState);
+  const [searchTerm, setSearchTerm] = useState('');
 
   /* EVENT HANDLERS */
   function handleSearchChange( searchTerm ) {
-    setFilterObject({
-      ...filterObject,
-      title: searchTerm
-    })
+    setSearchTerm(searchTerm);
     setPage(1);
   }
 
-  const filtersArr = buildSearchFilters(filterObject)
+  const filtersArr = buildSearchFilters({ title: searchTerm });
 
   const { jobs, total, isLoading }= useGetJobs({ filtersArr, count: ITEMS_PER_PAGE, page});
 
@@ -51,15 +46,15 @@ export default function ActiveCareers() {
         backButton
       />
       <FilterSearch
-        searchTerm={filterObject.title}
+        searchTerm={searchTerm}
         setSearchTerm={handleSearchChange}
         placeholder={PLACE_HOLDER}
-        additionalClasses='w-180'
+        additionalClasses='w-180 mt-30'
       />
       <ResultsHeader
         total={total}
         loading={isLoading}
-        resultType={RESULT_CONTAINER_TYPE}
+        type={RESULT_CONTAINER_TYPE}
       />
       <ResultContainer
         results={jobs}
