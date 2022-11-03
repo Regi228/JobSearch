@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useLocation, Navigate } from 'react-router-dom';
 import Header from './Header';
-import PageHeader from '../../components/PageHeader';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import PageHeader from '../../components/PageHeader';
+import CandidateCard from '../../features/ResultCard/CandidateCard';
 import PhoneInput from 'react-phone-number-input/input'
 import { getCandidateById, updateCandidate } from '../../services/API';
 import AuthService from '../../services/auth';
@@ -98,6 +99,12 @@ export default function Candidate() {
         backButton
       />
       {/* Candidate Card (Company and Coordinator) */}
+      {role !== 'candidate' && 
+        <CandidateCard
+          data={candidateData}
+          disableLink
+        />
+      }
       {/* My Preferences (Candidate Only) */}
       {isProfilePage &&
         <div className='border rounded-xl bg-white p-12'>
