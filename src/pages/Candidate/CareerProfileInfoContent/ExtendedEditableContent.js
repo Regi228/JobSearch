@@ -11,8 +11,7 @@ import { experienceMap } from '../../../utils/dbFieldMapping';
 import { BiUpload as UploadIcon } from 'react-icons/bi';
 import { AiFillFilePdf as PDFIcon } from 'react-icons/ai';
 
-
-export default function ExtendedEditableContent({ candidateData, handleCandidateUpdate, setEditMode, editMode, iconStyles }) {
+export default function ExtendedEditableContent({ candidateData, handleCandidateUpdate, setEditMode, editMode }) {
   const [formData, setFormData] = useState({
     id: candidateData.id,
     avatar: candidateData.avatar || '',
@@ -35,11 +34,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
     resume: candidateData?.resume || '',
   });
 
-  console.log({ candidateData })
-
   const {categories} = useContext(CategoryContext);
-  const [useExistingResume, setUseExistingResume] = useState(false);
-  console.log({ useExistingResume })
 
   function handleChange(name, value) {
     setFormData({
@@ -67,12 +62,9 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
     setEditMode(false);
   }
 
-  console.log({ handleCancel, handleSubmit, iconStyles})
-
   function handleFileInputChange(e) {
     const { name, files } = e.target;
     setFormData({ ...formData, [name]: files[0] });
-    setUseExistingResume(false)
   }
 
   const disabled = !editMode
