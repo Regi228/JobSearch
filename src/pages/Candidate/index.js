@@ -26,9 +26,9 @@ import PropTypes from 'prop-types';
 
 
 const PREFERENCE_ITEMS = {
-  activelyLooking: 'I’m actively looking for a job',
+  activelyLooking: 'I\'m actively looking for a job',
   openToGetIntro: 'I\'m open to getting introductions from companies',
-  willRelocate: 'I’m willing to relocate to Tulsa OK',
+  willRelocate: 'I\'m willing to relocate to Tulsa OK',
   willReceiveNotification: 'Receive emails about relevant opportunities based on your profile'
 }
 
