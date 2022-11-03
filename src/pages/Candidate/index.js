@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useLocation, Navigate } from 'react-router-dom';
 import Header from './Header';
-import PhoneInput from 'react-phone-number-input/input'
-import History from '../../components/History';
+import PageHeader from '../../components/PageHeader';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import PhoneInput from 'react-phone-number-input/input'
 import { getCandidateById, updateCandidate } from '../../services/API';
 import AuthService from '../../services/auth';
 import { formatCandidateData } from '../../utils/formatFunctions';
@@ -12,6 +12,7 @@ import { useCandidateContext } from '../../services/CandidateContext';
 import Dropdown from '../../components/UniversalDropdown';
 import FormInput from '../../components/FormInput';
 import { FiEdit } from 'react-icons/fi';
+import { RiFolderUserLine as CandidatesIcon } from 'react-icons/ri';
 import * as ROUTES from '../../routes';
 import API from '../../services/API';
 import {
@@ -83,13 +84,18 @@ export default function Candidate() {
     }
   }
 
-  const hrStyles = 'mb-12 ';
-  const baseHeaderStyles = 'text-h4 font-bold text-black70% ';
-  const headerStyles = baseHeaderStyles + 'mb-12';
+  const headerText = role === 'candidate' ? 'My Profile' : 'Candidate Profile';
 
   if (loading) { return <LoadingSpinner /> }
   return (
     <div className='flex flex-col space-y-16'>
+      <PageHeader
+        headerText={headerText}
+        IconComponent={CandidatesIcon}
+        classOverride='h-18 w-18'
+        containerClassOverride='pt-2'
+        backButton
+      />
       {isProfilePage &&
         <div className='border rounded-xl bg-white p-12'>
           <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>My Preferences</h3>
@@ -114,13 +120,6 @@ export default function Candidate() {
         <Header
           candidateData={candidateData}
           handleCandidateUpdate={handleCandidateUpdate} />
-        <hr className={hrStyles} />
-        <History
-          historyArr={candidateData.history}
-          id={id}
-          headerStyles={headerStyles}
-          hrStyles={hrStyles}
-        />
       </div>
 
       <PersonalInfo
