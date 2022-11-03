@@ -81,11 +81,13 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
         alt='Candidate Avatar' 
         title={`${formData.firstname} ${formData.lastname}`}  
       />
-      {editMode && <div className='mt-4'>
+      {editMode && <div className='mb-4 flex flex-col'>
+        <label htmlFor='avatar'>Upload new profile image</label>
         <input 
           className={inputStyles + 'w-100 py-2'}
           type='file'
           name='avatar'
+          accept='image/png, image/jpeg, image/jpg'
           onChange={handleInputChange}
           disabled={disabled}
         />
