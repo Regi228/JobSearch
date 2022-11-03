@@ -119,6 +119,7 @@ CandidateCard.propTypes = {
   disableLink: PropTypes.bool,
 }
 
+// Disables link and interactivity if disableLink is true
 function LinkWrapper({ children, link, disableLink }) {
   const baseStyles = 'w-full flex mb-xl px-xxl-2 py-xxl-3 bg-white border border-disabled border-solid rounded-3xl remove-outline ';
   if ( disableLink ) {
@@ -128,10 +129,12 @@ function LinkWrapper({ children, link, disableLink }) {
       </div>
     );
   }
+
+  const linkStyles = baseStyles + 'cursor-pointer hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
   return (
     <Link 
       to={link}
-      className={baseStyles + 'cursor-pointer hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'}
+      className={linkStyles}
       tabIndex='0'
     >
       {children}
