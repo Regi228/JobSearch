@@ -82,7 +82,10 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
         title={`${formData.firstname} ${formData.lastname}`}  
       />
       {editMode && <div className='mb-4 flex flex-col'>
-        <label htmlFor='avatar'>Upload new profile image</label>
+        <label
+          htmlFor='avatar'
+          className='text-black70% mb-1'
+        >Upload new profile image</label>
         <input 
           className={inputStyles + 'w-100 py-2'}
           type='file'
@@ -93,8 +96,11 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
         />
       </div>}
     </div>
-    <div className='grow font-bold w-full'>
-      <label htmlFor='summary'>
+    <div className='grow text-black70% w-full'>
+      <label 
+        htmlFor='summary'
+        className='block my-10'
+      >
         <p>My Summary</p>
         <textarea
           className={`${inputStyles} h-60 w-full bg-gray-100`}
@@ -203,7 +209,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
       </div>
 
 
-      {editMode && <div className='w-full flex justify-between mt-16'>
+      {editMode && <div className='w-full flex justify-end gap-l mt-16'>
         <button 
           onClick={handleCancel} 
           className='bg-white text-blue-500 border-blue-500 border-1.5 text-lg  rounded-md px-4 py-2'>Cancel</button>
