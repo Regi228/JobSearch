@@ -71,7 +71,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
   const disabledStyles = disabled ? 'disabled cursor-not-allowed opacity-50' : '';
   
   const avatarUrl = appendPathToBaseUrl(formData.avatar);
-  const inputStyles = `border-lightGrey border-solid border-2 rounded-2xl pl-4 ${disabledStyles}`;
+  const inputStyles = `border-midGrey border-solid border rounded-2xl pl-4 ${disabledStyles} `;
   return (<>
     <div className='flex flex-col mr-12'>
       {/* Avatar */}
@@ -87,7 +87,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
           className='text-black70% mb-1'
         >Upload new profile image</label>
         <input 
-          className={inputStyles + 'w-100 py-2'}
+          className={inputStyles + 'bg-lightGrey h-24 w-100 py-6'}
           type='file'
           name='avatar'
           accept='image/png, image/jpeg, image/jpg'
@@ -103,7 +103,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
       >
         <p>My Summary</p>
         <textarea
-          className={`${inputStyles} h-60 w-full bg-gray-100`}
+          className={`${inputStyles} h-60 w-full bg-lightGrey`}
           name='summary'
           value={formData.summary}
           onChange={handleInputChange}

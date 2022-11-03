@@ -98,7 +98,7 @@ AccessibleDropdown.propTypes = {
 }
 
 function buildButtonStyles(stylesObject) {
-  let buttonStyles = 'mb-0 text-black70% flex justify-between items-center cursor-pointer ';
+  let buttonStyles = 'mb-0 text-black70% flex justify-between items-center ';
   buttonStyles += stylesObject.baseStyles + stylesObject.inputHeight + stylesObject.inputWidth;
 
   return buttonStyles
@@ -109,7 +109,11 @@ function buttonText(name, placeholder, currentChosen) {
     return currentChosen;
   }
   if ( name === 'experience' && currentChosen ) { // Grab value from experienceMap
-    return experienceMap[currentChosen] + ' years' || placeholder;
+    if ( isNaN(currentChosen) ) {
+      return currentChosen + 'years';
+    }
+    const experience = isNaN(currentChosen) ? currentChosen : experienceMap[currentChosen];
+    return experience ? experience + ' years' : placeholder;
   }
 
   let buttonString = placeholder;
