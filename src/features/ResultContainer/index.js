@@ -88,7 +88,7 @@ function renderResults(results, loading, type, active, compact = false, isFavori
       )
     case 'companies':
       return results.map((result, index) => {
-        return compact ? 
+        return compact ?
           <CompactCompanyCard
             key={result.id}
             type={type}
@@ -111,7 +111,7 @@ function renderResults(results, loading, type, active, compact = false, isFavori
     case 'jobs':
     default:
       return results.map((result, index) => {
-        return compact ?      
+        return compact ?
           <CompactCareerCard
             key={result.id}
             type={type}
@@ -121,7 +121,7 @@ function renderResults(results, loading, type, active, compact = false, isFavori
             agoDate={result.createdAt}
             isFavoriteOverride={isFavoriteOverride}
             agoText={agoText}
-          /> : 
+          /> :
           <CareerCard
             key={result.id}
             type={type}
