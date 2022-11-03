@@ -549,14 +549,17 @@ PersonalInfo.propTypes = {
 }
 
 function renderEditIcon(candidateData, setEditMode) {
-  const handleClick = () => {
-    setEditMode(true);
-  }
   const isProfileOwner = candidateData.id === AuthService.getProfile().user_id;
   const isCoordinator = AuthService.getProfile().role === 'coordinator';
+  // Only show component if user is profile owner or coordinator
   if ( !isProfileOwner && !isCoordinator ) {
     return null;
   }
+
+  const handleClick = () => {
+    setEditMode(true);
+  }
+
   return (
     <button  
       className='flex space-x-2 text-xl leading-none py-4 justify-center items-center text-royalBlue border-1.5 rounded-lg px-4 pr-6 border-solid border-royalBlue'
