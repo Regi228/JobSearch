@@ -107,7 +107,7 @@ export default function Candidate() {
       }
       {/* My Preferences (Candidate Only) */}
       {isProfilePage &&
-        <div className='border rounded-xl bg-white p-12'>
+        <div className='border rounded-2xl bg-white p-12'>
           <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>My Preferences</h3>
           <PreferenceItem
             toggled={candidateData.activelyLooking}
@@ -127,7 +127,7 @@ export default function Candidate() {
         </div>
       }
       {/* Career Profile Info (Only editable for Coordinators and Candidate) */}
-      <div className='border rounded-xl bg-white p-15'>
+      <div className='border rounded-2xl bg-white p-15'>
         <Header
           candidateData={candidateData}
           handleCandidateUpdate={handleCandidateUpdate} />
@@ -137,7 +137,7 @@ export default function Candidate() {
         candidateData={candidateData}
         handleCandidateUpdate={handleCandidateUpdate} />
       {/* Password Reset (Candidate and Coordinator) */}
-      <div className='flex flex-col space-y-8 mb-9 border rounded-xl bg-white p-12'>
+      <div className='flex flex-col space-y-8 mb-9 border rounded-2xl bg-white p-12'>
         <h3 className='text-xl'>Password</h3>
         <PasswordResetButton candidateData={candidateData} />
       </div>
@@ -266,7 +266,7 @@ const PersonalInfo = ({candidateData, handleCandidateUpdate}) => {
   }
 
   return (
-    <div className='mb-9 border rounded-xl bg-white p-12'>
+    <div className='mb-9 border rounded-2xl bg-white p-12'>
       <form onSubmit={onSubmit}>
         <div className='flex justify-between items-center'>
           <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>Personal Info</h3>
