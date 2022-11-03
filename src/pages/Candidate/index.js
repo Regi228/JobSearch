@@ -89,6 +89,7 @@ export default function Candidate() {
   if (loading) { return <LoadingSpinner /> }
   return (
     <div className='flex flex-col space-y-16'>
+      {/* "My Profile"/"Candidate Profile" Header */}
       <PageHeader
         headerText={headerText}
         IconComponent={CandidatesIcon}
@@ -96,6 +97,8 @@ export default function Candidate() {
         containerClassOverride='pt-2'
         backButton
       />
+      {/* Candidate Card (Company and Coordinator) */}
+      {/* My Preferences (Candidate Only) */}
       {isProfilePage &&
         <div className='border rounded-xl bg-white p-12'>
           <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>My Preferences</h3>
@@ -116,16 +119,17 @@ export default function Candidate() {
             onUpdate={handleCandidateUpdate} />
         </div>
       }
+      {/* Career Profile Info (Only editable for Coordinators and Candidate) */}
       <div className='border rounded-xl bg-white p-15'>
         <Header
           candidateData={candidateData}
           handleCandidateUpdate={handleCandidateUpdate} />
       </div>
-
+      {/* Personal Info (Candidate and Coordinator) */}
       <PersonalInfo
         candidateData={candidateData}
         handleCandidateUpdate={handleCandidateUpdate} />
-
+      {/* Password Reset (Candidate and Coordinator) */}
       <div className='flex flex-col space-y-8 mb-9 border rounded-xl bg-white p-12'>
         <h3 className='text-xl'>Password</h3>
         <PasswordResetButton candidateData={candidateData} />
