@@ -12,12 +12,19 @@ import { appendPathToBaseUrl } from '../../services/API';
 const iconStyles = 'w-12 h-12 mr-5 ';
 const subtextStyles = 'text-black70% text-xl ';
 
-export default function CareerProfileInfo({ candidateData, handleCandidateUpdate }) {
+export default function CareerProfileInfo({ candidateData, handleCandidateUpdate, role }) {
   const [editMode, setEditMode] = useState(false);
   return (
     <>
       <section className='flex w-full mb-10'>
-        { renderCareerProfileInfoContent(candidateData, handleCandidateUpdate, editMode, setEditMode) }
+        <EditCareerProfileInfoForm
+          candidateData={candidateData}
+          handleCandidateUpdate={handleCandidateUpdate}
+          setEditMode={setEditMode}
+          iconStyles={iconStyles}
+          editMode={editMode}
+          role={role}
+        />
       </section>
     </>
   )
@@ -25,7 +32,8 @@ export default function CareerProfileInfo({ candidateData, handleCandidateUpdate
 
 CareerProfileInfo.propTypes = {
   candidateData: PropTypes.object.isRequired,
-  handleCandidateUpdate: PropTypes.func.isRequired
+  handleCandidateUpdate: PropTypes.func.isRequired,
+  role: PropTypes.string.isRequired
 }
 
 function CareerProfileInfoContent({ candidateData, setEditMode }) {
@@ -92,18 +100,6 @@ CareerProfileInfoContent.propTypes = {
     role: PropTypes.string
   }),
   setEditMode: PropTypes.func.isRequired
-}
-function renderCareerProfileInfoContent(candidateData, handleCandidateUpdate, editMode, setEditMode) {
-  if ( candidateData.experience && !isNaN(candidateData.experience) ) {
-    candidateData.experience = candidateData.experience.toString();
-  }
-  return <EditCareerProfileInfoForm
-    candidateData={candidateData}
-    handleCandidateUpdate={handleCandidateUpdate}
-    setEditMode={setEditMode}
-    iconStyles={iconStyles}
-    editMode={editMode}
-  />
 }
 
 function renderBullHornIcon() {

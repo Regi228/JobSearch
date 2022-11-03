@@ -18,6 +18,10 @@ export function formatCandidateData(candidateData) {
   formattedData.phone = formatPhoneNumber(candidateData.phone);
   formattedData.expertise = candidateData.expertise || 'No Expertise Chosen';
   formattedData.skills = candidateData.skills || 'No Skills Chosen';
+  // If Candidate experience is a string, no need to map it
+  if ( candidateData.experience && !isNaN(candidateData.experience) ) {
+    formattedData.experience = candidateData.experience.toString();
+  }
   // User table has firstname and lastname, Candidate table has firstName and lastName, make sure both exist until we normalize the tables
   if ( candidateData.firstName && !candidateData.firstname ) formattedData.firstname = candidateData.firstName;
   if ( candidateData.lastName && !candidateData.lastname ) formattedData.lastname = candidateData.lastName;
