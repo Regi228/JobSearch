@@ -1,18 +1,18 @@
 import { useState, useContext } from 'react';
-import { CategoryContext } from '../../services/CategoryContext';
+import { CategoryContext } from '../../../services/CategoryContext';
 import PropTypes from 'prop-types';
-import { uploadFile, appendPathToBaseUrl } from '../../services/API';
-import FormInput from '../../components/FormInput';
+import { uploadFile, appendPathToBaseUrl } from '../../../services/API';
+import FormInput from '../../../components/FormInput';
 import {
   skills as skillChoices,
   roles as roleChoices,
-} from '../../utils/skillHierarchyMap';
-import { experienceMap } from '../../utils/dbFieldMapping';
+} from '../../../utils/skillHierarchyMap';
+import { experienceMap } from '../../../utils/dbFieldMapping';
 import { BiUpload as UploadIcon } from 'react-icons/bi';
 import { AiFillFilePdf as PDFIcon } from 'react-icons/ai';
 
 
-export default function EditCareerProfileInfoForm({ candidateData, handleCandidateUpdate, setEditMode, editMode, iconStyles }) {
+export default function ExtendedEditableContent({ candidateData, handleCandidateUpdate, setEditMode, editMode, iconStyles }) {
   const [formData, setFormData] = useState({
     id: candidateData.id,
     avatar: candidateData.avatar || '',
@@ -224,7 +224,7 @@ export default function EditCareerProfileInfoForm({ candidateData, handleCandida
   </>)
 }
 
-EditCareerProfileInfoForm.propTypes = {
+ExtendedEditableContent.propTypes = {
   candidateData: PropTypes.shape({
     id: PropTypes.string,
     avatar: PropTypes.string,
