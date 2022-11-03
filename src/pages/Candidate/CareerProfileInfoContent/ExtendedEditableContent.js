@@ -68,10 +68,10 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
   }
 
   const disabled = !editMode
-  const disabledStyles = disabled ? 'disabled cursor-not-allowed opacity-50' : '';
+  const disabledStyles = disabled ? 'disabled cursor-not-allowed bg-grey300' : '';
   
   const avatarUrl = appendPathToBaseUrl(formData.avatar);
-  const inputStyles = `border-midGrey border-solid border rounded-2xl pl-4 ${disabledStyles} `;
+  const inputStyles = `border-midGrey border-solid border rounded-2xl pl-4 bg-lightGrey ${disabledStyles} `;
   return (<>
     <div className='flex flex-col mr-12'>
       {/* Avatar */}
@@ -103,7 +103,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
       >
         <p>My Summary</p>
         <textarea
-          className={`${inputStyles} h-60 w-full bg-lightGrey`}
+          className={`${inputStyles} h-60 w-full`}
           name='summary'
           value={formData.summary}
           onChange={handleInputChange}
