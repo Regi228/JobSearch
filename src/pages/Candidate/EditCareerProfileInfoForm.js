@@ -14,7 +14,7 @@ import { FiEdit } from 'react-icons/fi';
 import AuthService from '../../services/auth';
 
 
-export default function EditHeaderForm({ candidateData, handleCandidateUpdate, setEditMode, editMode, iconStyles }) {
+export default function EditCareerProfileInfoForm({ candidateData, handleCandidateUpdate, setEditMode, editMode, iconStyles }) {
   const [formData, setFormData] = useState({
     id: candidateData.id,
     avatar: candidateData.avatar || '',
@@ -232,7 +232,7 @@ export default function EditHeaderForm({ candidateData, handleCandidateUpdate, s
   )
 }
 
-EditHeaderForm.propTypes = {
+EditCareerProfileInfoForm.propTypes = {
   candidateData: PropTypes.shape({
     id: PropTypes.string,
     avatar: PropTypes.string,

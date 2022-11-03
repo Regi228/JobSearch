@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation, Navigate } from 'react-router-dom';
-import Header from './Header';
+import CareerProfileInfo from './CareerProfileInfo';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import PageHeader from '../../components/PageHeader';
 import CandidateCard from '../../features/ResultCard/CandidateCard';
@@ -128,7 +128,8 @@ export default function Candidate() {
       }
       {/* Career Profile Info (Only editable for Coordinators and Candidate) */}
       <div className='border rounded-2xl bg-white p-15'>
-        <Header
+        <CareerProfileInfo
+          role={role}
           candidateData={candidateData}
           handleCandidateUpdate={handleCandidateUpdate} />
       </div>
