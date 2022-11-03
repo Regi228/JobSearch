@@ -2,6 +2,8 @@ import PropTypes from 'prop-types';
 import Stats from '../../../features/Stats';
 import Home from '../../../assets/icons/home.svg';
 import AdvancedSearch from '../../../features/AdvancedSearch';
+import CareerFavorite from '../../../components/CareerFavorite';
+import CompanyFavorite from '../../../components/CompanyFavorite';
 
 export default function CandidateDashboard({userType}) {
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-royalBlue ';
@@ -18,6 +20,8 @@ export default function CandidateDashboard({userType}) {
         headerStyles={headerStyles}
         userType={userType}
       />
+      <CareerFavorite />
+      <CompanyFavorite />
       <h1 className={headerStyles}>Search</h1>
       <AdvancedSearch />
     </>
