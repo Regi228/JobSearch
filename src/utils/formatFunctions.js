@@ -18,6 +18,11 @@ export function formatCandidateData(candidateData) {
   formattedData.phone = formatPhoneNumber(candidateData.phone);
   formattedData.expertise = candidateData.expertise || 'No Expertise Chosen';
   formattedData.skills = candidateData.skills || 'No Skills Chosen';
+  // User table has firstname and lastname, Candidate table has firstName and lastName, make sure both exist until we normalize the tables
+  if ( candidateData.firstName && !candidateData.firstname ) formattedData.firstname = candidateData.firstName;
+  if ( candidateData.lastName && !candidateData.lastname ) formattedData.lastname = candidateData.lastName;
+  if ( candidateData.firstname && !candidateData.firstName ) formattedData.firstName = candidateData.firstname;
+  if ( candidateData.lastname && !candidateData.lastName ) formattedData.lastName = candidateData.lastname;
 
   return formattedData;
 }
