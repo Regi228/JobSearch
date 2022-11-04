@@ -38,7 +38,7 @@ export default function AccessibleDropdown(props) {
   containerStyles += stylesObject.marginBottom ? stylesObject.marginBottom : 'mb-16 ';
   let buttonStyles = buildButtonStyles(stylesObject, currentChosen, type);
   let listStyles = 'absolute top-full w-full max-h-140 overflow-y-auto ';
-  listStyles += stylesObject.listStyles ? stylesObject.listStyles : 'bg-white text-royalBlue font-bold px-10 py-8 z-10 shadow-resultCardShadow ';
+  listStyles += stylesObject.listStyles ? stylesObject.listStyles : 'bg-white font-bold px-10 py-8 z-10 shadow-resultCardShadow ';
   
   const closeMenuOnSelect = type === MULTI_SELECT ? false : true;
   return (
@@ -97,18 +97,9 @@ AccessibleDropdown.propTypes = {
   disabled: PropTypes.bool,
 }
 
-function buildButtonStyles(stylesObject, currentChosen, type) {
-  let buttonStyles = 'mb-0 flex justify-between items-center cursor-pointer ';
+function buildButtonStyles(stylesObject) {
+  let buttonStyles = 'mb-0 text-black70% flex justify-between items-center ';
   buttonStyles += stylesObject.baseStyles + stylesObject.inputHeight + stylesObject.inputWidth;
-
-  // Set text to blue if placeholder, black if user-provided value
-  if ( type === MULTI_SELECT && currentChosen.length == 0 ) {
-    buttonStyles += ' text-royalBlue';
-  } else if ( currentChosen === '' ) {
-    buttonStyles += ' text-royalBlue';
-  } else {
-    buttonStyles += ' text-black70%';
-  }
 
   return buttonStyles
 }
@@ -118,7 +109,11 @@ function buttonText(name, placeholder, currentChosen) {
     return currentChosen;
   }
   if ( name === 'experience' && currentChosen ) { // Grab value from experienceMap
-    return experienceMap[currentChosen] + ' years' || placeholder;
+    if ( isNaN(currentChosen) ) {
+      return currentChosen + 'years';
+    }
+    const experience = isNaN(currentChosen) ? currentChosen : experienceMap[currentChosen];
+    return experience ? experience + ' years' : placeholder;
   }
 
   let buttonString = placeholder;

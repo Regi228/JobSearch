@@ -19,6 +19,7 @@ PageHeader.propTypes = {
   icon: PropTypes.string,
   IconComponent: PropTypes.elementType,
   classOverride: PropTypes.string,
+  containerClassOverride: PropTypes.string,
   colorizeStroke: PropTypes.bool,
   backButton: PropTypes.bool
 }

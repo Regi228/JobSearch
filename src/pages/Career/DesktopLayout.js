@@ -106,7 +106,7 @@ export default function DesktopLayout(props) {
 
       {/* Coordinator Status */}
       {
-        role === 'coordinator' && (
+        (role === 'coordinator' && careerData.datasource === 'bullhorn') && (
           <div className='flex flex-col space-y-8'>
             <UpdateJobStatus job={careerData} />
             <UpdateJobFeatured job={careerData} />
@@ -167,7 +167,7 @@ function renderDescription(role, navigate, companyName, skillList, careerData) {
   return(<>
     <section className='bg-white p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
       {/* Job Description */}
-      <h4 className={sectionHeaderStyles}>Job Description</h4>
+      <h4 className={sectionHeaderStyles}>Career Description</h4>
       <p
         className='font-spaceGrotesk text-textBlack text-md mb-10'
         dangerouslySetInnerHTML={{ __html: careerData.description }}

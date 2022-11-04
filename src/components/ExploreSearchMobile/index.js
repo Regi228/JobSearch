@@ -61,7 +61,7 @@ export default function ExploreSearchMobile({ totalJobs, totalCompanies, loading
   }
   return (
     <div className={containerStyles}>
-    <h1 className='text-center'>Test</h1>
+      <h1 className='text-center'>Test</h1>
       <h5 className='text-[3rem] text-white font-spaceGrotesk font-semibold text-center mt-18 mb-16'>
         {`Search from ${totalJobs} Opportunities from ${totalCompanies} Companies`}
       </h5>
@@ -70,7 +70,7 @@ export default function ExploreSearchMobile({ totalJobs, totalCompanies, loading
         setSearchTerm={ handleSearchChange }
         handleSearchClick={ handleSearchClick }
         placeholder='Job title or keywords'
-        width='w-[523px]'
+        additionalClasses='w-[523px]'
       />
       <h1>Test</h1>
     </div>
