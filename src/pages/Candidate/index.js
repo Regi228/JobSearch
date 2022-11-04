@@ -9,11 +9,9 @@ import AuthService from '../../services/auth';
 import { formatCandidateData } from '../../utils/formatFunctions';
 import { PreferenceItem } from './PreferenceItem';
 import PersonalInfo from './PersonalInfo';
+import PasswordReset from './PasswordReset';
 import { useCandidateContext } from '../../services/CandidateContext';
 import { RiFolderUserLine as CandidatesIcon } from 'react-icons/ri';
-import * as ROUTES from '../../routes';
-import API from '../../services/API';
-import PropTypes from 'prop-types';
 
 
 const PREFERENCE_ITEMS = {
@@ -129,64 +127,10 @@ export default function Candidate() {
         candidateData={candidateData}
         handleCandidateUpdate={handleCandidateUpdate} />
       {/* Password Reset (Candidate and Coordinator) */}
-      <PasswordResetButton
+      <PasswordReset
         role={role}
         candidateData={candidateData}
       />
     </div>
   )
 }
-
-const PasswordResetButton = ({role, candidateData}) => {
-  if ( role === 'company' ) {
-    return null;
-  }
-  const [response, setResponse] = useState('');
-  const [condition, setCondition] = useState('');
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const { email } = candidateData;
-    const res = await API.post(ROUTES.APIaccountRecovery, {
-      email: email
-    });
-
-    if ( res.data.result ) {
-      setType('Please check your email for instructions', true);
-    } else {
-      setType(res.data.error, false);
-    }
-  };
-  function setType(response, condition) {
-    setCondition(condition);
-    setResponse(response);
-  }
-
-  function renderResponse () {
-    const successStyle = 'mb-4 text-success';
-    const errorStyle = 'mb-4 text-error';
-    if( response ) {
-      return ( <div className={condition ? successStyle : errorStyle}>{response}</div> )
-    }
-  }
-  return (
-    <div className='flex flex-col space-y-8 mb-9 border rounded-2xl bg-white p-12'>
-      <h3 className='text-xl'>Password</h3>
-      <div className='flex flex-col space-y-8'>
-        <button
-          className='h-20 w-150 bg-royalBlue text-center text-white text-md px-12 rounded-lg'
-          onClick={handleSubmit}
-        >
-          Request Password Reset
-        </button>
-      
-        {renderResponse()}
-      </div>
-    </div>
-  )
-}
-
-PasswordResetButton.propTypes = {
-  role: PropTypes.string,
-  candidateData: PropTypes.object.isRequired
-};
