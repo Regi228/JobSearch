@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import TimeframeFilter from '../../components/TimeframeFilter';
 import { BsArrowUpSquare, BsArrowDownSquare } from 'react-icons/bs';
-import { mockCandidateStats, mockCoordinatorStats, mockCompanyStats } from '../../temp/mockStats';
+import { mockCoordinatorStats, mockCompanyStats } from '../../temp/mockStats';
 
 const statFilterChoices = [
   'Today',
@@ -29,14 +29,6 @@ export default function Stats({ userType }) {
         'Company Favorites': { ...mockCompanyStats['Company Favorites'][timeframe] },
         'Active Career Post Favorites': { ...mockCompanyStats['Active Career Post Favorites'][timeframe] },
         'Application Invitations Sent': { ...mockCompanyStats['Application Invitations Sent'][timeframe] }                
-      })
-    }
-    if (userType === 'candidate') {
-      setStats({
-        'Applications': { ...mockCandidateStats.Applications[timeframe] },
-        'Invitations': { ...mockCandidateStats.Invitations[timeframe] },
-        'Jobs Saved': { ...mockCandidateStats['Jobs Saved'][timeframe] },
-        'Companies Saved': { ...mockCandidateStats['Companies Saved'][timeframe] },
       })
     }
     if( userType === 'coordinator' ) {
