@@ -393,9 +393,9 @@ function formatCandidateFilters(filtersArr) {
       case 'employment type': {
         return {
           key: 'employmentPreference',
-          value: {
-            hasSome: filter.value
-          }
+          value: 
+            filter.value
+          
         }
       }
       default:
