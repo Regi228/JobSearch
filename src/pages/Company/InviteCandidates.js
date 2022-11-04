@@ -47,7 +47,7 @@ export default function InviteCandidates({ company }) {
   }
 
   const valueRenderer = () => {
-    return <div>Select Candidates</div>
+    return <div>{isLoading ? 'Loading Candidates' : 'Select Candidates'}</div>
   }
   
   return (

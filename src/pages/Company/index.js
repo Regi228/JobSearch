@@ -103,7 +103,8 @@ RenderHeader.propTypes = {
 }
 
 function RenderInvite(loggedIn, companyData) {
-  if( !loggedIn ) {
+  const role = AuthService.getUserRole();
+  if( loggedIn && role === 'coordinator' ) {
     return(<>
       <InviteCandidates company={companyData} />
     </>)

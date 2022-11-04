@@ -80,17 +80,14 @@ export async function getSavedCandidates() {
 }
 
 export async function saveCandidate(userId, candidateId) {
-  console.log('saveCandidate', userId, candidateId);
   const { data } = await API.put(ROUTES.APItoggleSaveCandidate, {
     'company': userId,
     'candidate': candidateId,
   });
 
-  if (data.message === 'saved candidate') {
-    console.log('save');
+  if (data.messsage === 'saved candidate') {
     AuthService.toggleSavedCandidate(candidateId, 'save');
   } else {
-    console.log('unsave');
     AuthService.toggleSavedCandidate(candidateId, 'unsave');
   }
   return normalizeData(data);
