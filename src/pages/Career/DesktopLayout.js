@@ -92,14 +92,11 @@ export default function DesktopLayout(props) {
             </div>
           </div>
           { role === 'candidate' && (
-            <div className='flex align-end justify-end'>
-              <Link
-                to={`${applyRoute}/${careerData.id}`}
-                className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-12 py-5 rounded-lg'
-              >
-              Apply
-              </Link>
-            </div>
+            <ApplyButton
+              datasource={careerData.datasource}
+              careerId={careerData.id}
+              applicationUrl={careerData.application_path || careerData.url}
+            />
           )}
         </div>
       </div>
@@ -176,20 +173,11 @@ function renderDescription(role, navigate, companyName, skillList, careerData) {
       { renderAboutCompanySection(careerData, companyName) }
       {/* Apply */}
       { role === 'candidate' && (
-        <div className='flex mt-xxl-4'>
-          <Link
-            to={`${applyRoute}/${careerData.id}`}
-            className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg'
-          >
-          Apply
-          </Link>
-          <button
-            className='text-royalBlue text-lg border border-royalBlue border-solid px-14 py-6 rounded-lg ml-10'
-            onClick={() => navigate(-1)}
-          >
-          Back
-          </button>
-        </div>
+        <ApplyButton
+          datasource={careerData.datasource}
+          careerId={careerData.id}
+          applicationUrl={careerData.application_path || careerData.url}
+        />
       )}
     </section>
   </>)
@@ -238,4 +226,37 @@ function renderFeaturedIcon(role, isFeatured) {
       </div>
     )
   }
+}
+
+function ApplyButton({datasource, careerId, applicationUrl}) {
+  if (datasource === 'getro' || datasource === 'main') {
+    return (
+      <div className='flex align-end justify-end'>
+        <a
+          href={applicationUrl}
+          target='_blank'
+          rel='noreferrer noopener'
+          className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-12 py-5 rounded-lg'
+        >
+          Apply
+        </a>
+      </div>
+    )
+  }
+  return (
+    <div className='flex align-end justify-end'>
+      <Link
+        to={`${applyRoute}/${careerId}`}
+        className='text-white bg-royalBlue text-lg border border-royalBlue border-solid px-12 py-5 rounded-lg'
+      >
+        Apply
+      </Link>
+    </div>
+  )
+}
+
+ApplyButton.propTypes = {
+  datasource: PropTypes.string.isRequired,
+  careerId: PropTypes.string.isRequired,
+  applicationUrl: PropTypes.string
 }
