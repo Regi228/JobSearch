@@ -106,7 +106,7 @@ export default function DesktopLayout(props) {
 
       {/* Coordinator Status */}
       {
-        role === 'coordinator' && (
+        (role === 'coordinator' && careerData.datasource === 'bullhorn') && (
           <div className='flex flex-col space-y-8'>
             <UpdateJobStatus job={careerData} />
             <UpdateJobFeatured job={careerData} />
