@@ -8,6 +8,7 @@ export default function DesktopHeader(props) {
     icon,
     IconComponent,
     classOverride,
+    containerClassOverride,
     colorizeStroke,
     dataSource,
     backButton
@@ -17,8 +18,11 @@ export default function DesktopHeader(props) {
   let addOnIconClasses = '';
   addOnIconClasses += colorizeStroke ? ' stroke-royalBlue ' : ' fill-royalBlue ';
   if ( classOverride ) addOnIconClasses += classOverride;
+  let containerClasses = 'mb-10 pt-18 ';
+  if ( containerClassOverride ) containerClasses += containerClassOverride;
+  
   return (
-    <div className='mb-10 pt-18'>
+    <div className={containerClasses}>
       <div className='flex gap-8 items-center'>
         { icon && (
           <img
@@ -54,6 +58,7 @@ DesktopHeader.propTypes = {
   icon: PropTypes.string,
   IconComponent: PropTypes.elementType,
   classOverride: PropTypes.string,
+  containerClassOverride: PropTypes.string,
   colorizeStroke: PropTypes.bool,
   dataSource: PropTypes.string,
   backButton: PropTypes.bool

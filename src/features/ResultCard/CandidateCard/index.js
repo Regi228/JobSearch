@@ -13,23 +13,23 @@ import {
   buildOccupationString,
 } from '../../../utils/formatFunctions';
 
-export default function CandidateCard({ data }) {
+export default function CandidateCard({ data, disableLink }) {
   const avatarUrl = formatAvatarUrl(data.avatar, data.firstName, data.lastName);
   const nameString = data.user ? `${data.user.firstname} ${data.user.lastname}` : data.firstName + ' ' + data.lastName;
   const experienceString = formatYearsExperience(data.experienceYears, data.experience);
   const addressString = buildCandidateAddress(data);
   const expertiseString = data.expertise ? data.expertise : 'No expertise listed';
   const occupationString = buildOccupationString(data.occupation, data.companyName);
+  const link = data.user ? `${ROUTES.candidates}/${data.user.id}` : `${ROUTES.candidates}/${data.id}`
 
   return (
     <div
       className='relative w-full'
       key={data.id}
     >
-      <Link 
-        to={data.user ? `${ROUTES.candidates}/${data.user.id}` : `${ROUTES.candidates}/${data.id}`}
-        className='w-full flex mb-xl px-xxl-2 py-xxl-3 cursor-pointer bg-white border border-disabled border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
-        tabIndex='0'
+      <LinkWrapper 
+        link={link}
+        disableLink={disableLink}
       >
         {/* Card Image and New Lead Label */}
         <div className='flex flex-col items-center gap-m mr-20'>
@@ -88,7 +88,7 @@ export default function CandidateCard({ data }) {
             { renderSkills(data.skills) }
           </div>
         </div>
-      </Link>
+      </LinkWrapper>
       <FavoriteButton
         type={'candidate'}
         data={data} />
@@ -116,7 +116,36 @@ CandidateCard.propTypes = {
     willRelocate: PropTypes.bool,
     user: PropTypes.object,
   }).isRequired,
-  index: PropTypes.number,
+  disableLink: PropTypes.bool,
+}
+
+// Disables link and interactivity if disableLink is true
+function LinkWrapper({ children, link, disableLink }) {
+  const baseStyles = 'w-full flex mb-xl px-xxl-2 py-xxl-3 bg-white border border-disabled border-solid rounded-2xl remove-outline ';
+  if ( disableLink ) {
+    return (
+      <div className={baseStyles}>
+        {children}
+      </div>
+    );
+  }
+
+  const linkStyles = baseStyles + 'cursor-pointer hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+  return (
+    <Link 
+      to={link}
+      className={linkStyles}
+      tabIndex='0'
+    >
+      {children}
+    </Link>
+  )
+}
+
+LinkWrapper.propTypes = {
+  children: PropTypes.node.isRequired,
+  link: PropTypes.string.isRequired,
+  disableLink: PropTypes.bool,
 }
 
 function renderActiveStatus(status) {
