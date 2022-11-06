@@ -39,7 +39,7 @@ UniversalDropdown.propTypes = {
   optionStyles: PropTypes.string,
   name: PropTypes.string.isRequired,
   choices: PropTypes.array.isRequired,
-  currentChosen: PropTypes.string.isRequired,
+  currentChosen: PropTypes.string,
   handleChange: PropTypes.func.isRequired,
   multiselect: PropTypes.bool,
   noDefault: PropTypes.bool,
@@ -53,7 +53,7 @@ function renderPlaceholder(noDefault, currentChosen) {
   return (
     <option
       defaultValue=''
-      value={ currentChosen === '' }
+      value={ currentChosen ? currentChosen : '' }
       disabled={true}
     >
       Choose One...

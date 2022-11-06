@@ -38,9 +38,8 @@ export const PreferenceItem = ({ toggled, label, fieldName, onUpdate }) => {
 }
 
 PreferenceItem.propTypes = {
-  userId: PropTypes.object.isRequired,
-  toggled: PropTypes.object.isRequired,
-  fieldName: PropTypes.object.isRequired,
-  label: PropTypes.object.isRequired,
-  onUpdate: PropTypes.object.isRequired,
+  toggled: PropTypes.bool.isRequired,
+  fieldName: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+  onUpdate: PropTypes.func.isRequired,
 }
