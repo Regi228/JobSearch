@@ -9,7 +9,7 @@ import {
 } from '../../../utils/skillHierarchyMap';
 import { experienceMap } from '../../../utils/dbFieldMapping';
 import { BiUpload as UploadIcon } from 'react-icons/bi';
-import { AiFillFilePdf as PDFIcon } from 'react-icons/ai';
+import ResumePreview from './ResumePreview';
 
 export default function ExtendedEditableContent({ candidateData, handleCandidateUpdate, setEditMode, editMode }) {
   const [formData, setFormData] = useState({
@@ -71,6 +71,8 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
   const disabledStyles = disabled ? 'disabled cursor-not-allowed bg-grey300' : '';
   
   const avatarUrl = appendPathToBaseUrl(formData.avatar);
+  console.log(formData.resume);
+  const resumeUrl = formData.resume ? appendPathToBaseUrl(formData.resume) : null;
   const inputStyles = `border-midGrey border-solid border rounded-2xl pl-4 bg-lightGrey ${disabledStyles} `;
   return (<>
     <div className='flex flex-col mr-12'>
@@ -187,7 +189,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
       <p className={'text-xs text-charcoal'}>(2mb max/ Format: pdf,doc,docx,rtf)</p>
       <div className="flex space-x-4 items-center justify-start">
         {formData.resume && <div className='border-dashed border-grey300 border-1.5 rounded-lg'>
-          <PDFIcon className='w-100 h-100 fill-royalBlue' />
+          <ResumePreview resumeUrl={resumeUrl} /> 
         </div>}
 
         {editMode && <label
