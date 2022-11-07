@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import TimeframeFilter from '../../components/TimeframeFilter';
 import { BsArrowUpSquare, BsArrowDownSquare } from 'react-icons/bs';
-import { mockCoordinatorStats, mockCompanyStats } from '../../temp/mockStats';
+import { getCompanyQuickStats, getCoordinatorQuickStats } from '../../services/API';
 
 const statFilterChoices = [
   'Today',
@@ -20,24 +20,42 @@ export default function Stats({ userType }) {
     setTimeframe(choice);
   }
 
-  useEffect(() => {
-    if( userType === 'company' ) {
+  function getDuration(timeFrame) {
+    switch (timeFrame) {
+      case 'Today':
+        return 1;
+      case 'Last 7 Days':
+        return 7;
+      case 'Last 14 Days':
+        return 14;
+      case 'Last 90 Days':
+        return 90;
+      default:
+        return 30
+    }
+  }
+
+  useEffect(async() => {
+    const duration = getDuration(timeframe)
+    if (userType === 'company') {
+      const result = await getCompanyQuickStats(duration);
       setStats({
-        'Active Careers Posts': { ...mockCompanyStats['Active Career Posts'][timeframe] },
-        'Recommended Candidates': { ...mockCompanyStats['Recommended Candidates'][timeframe] },
-        'Introductions Requests': { ...mockCompanyStats['Introductions Requests'][timeframe] },
-        'Company Favorites': { ...mockCompanyStats['Company Favorites'][timeframe] },
-        'Active Career Post Favorites': { ...mockCompanyStats['Active Career Post Favorites'][timeframe] },
-        'Application Invitations Sent': { ...mockCompanyStats['Application Invitations Sent'][timeframe] }                
+        'Active Careers Posts': { ...result.activeCareersPosts },
+        'Recommended Candidates': { ...result.recommendedCandidates },
+        'Introductions Requests': { ...result.introductionsRequests },
+        'Company Favorites': { ...result.companyFavorites },
+        'Active Career Post Favorites': { ...result.activeCareerPostFavorites },
+        'Application Invitations Sent': { ...result.applicationInvitationsSent }                
       })
     }
-    if( userType === 'coordinator' ) {
+    if (userType === 'coordinator') {
+      const result = await getCoordinatorQuickStats(duration);
       setStats({
-        'New Companies': { ...mockCoordinatorStats['New Companies'][timeframe] },
-        'New Users': { ...mockCoordinatorStats['New Users'][timeframe] },
-        'Total Careers': { ...mockCoordinatorStats['Total Careers'][timeframe] },
-        'Total New Careers': { ...mockCoordinatorStats['Total New Careers'][timeframe] },
-        'Alert Subscriptions': { ...mockCoordinatorStats['Alert Subscriptions'][timeframe] },
+        'Total Companies': { ...result.totalCompanies },
+        'Total Open Jobs': { ...result.totalOpenJobs },
+        'Total Candidates': { ...result.totalCandidates },
+        'Applications Submitted': { ...result.applicationsSubmitted },
+        'Company Request Introductions': { ...result.companyRequestIntroductions },          
       })
     }
   }, [timeframe])
@@ -78,7 +96,7 @@ Stats.propTypes = {
 }
 
 function StatCard({ stat, value }) {
-  const deviationPercentage = Math.trunc((value.count - value.prevCount) / value.prevCount * 100);
+  const deviationPercentage = Math.trunc(value.compare);
 
   let numberStyles = 'text-h2 font-medium font-spaceGrotesk leading-tight';
   if (deviationPercentage > 0) {
@@ -97,7 +115,7 @@ function StatCard({ stat, value }) {
         <h2 className={numberStyles}>{value.count}</h2>
         <p className='text-md text-charcoal'>{stat}</p>
       </div>
-      { renderDeviation(deviationPercentage) }
+      {renderDeviation(deviationPercentage)}
     </div>
   )
 }
@@ -106,26 +124,26 @@ StatCard.propTypes = {
   stat: PropTypes.string.isRequired,
   value: PropTypes.shape({
     count: PropTypes.number.isRequired,
-    prevCount: PropTypes.number.isRequired
+    compare: PropTypes.number.isRequired
   }).isRequired
 }
 
 function renderDeviation(deviationPercentage) {
   return (
     <div className='flex items-center '>
-      { renderStyledDeviation(deviationPercentage) }
+      {renderStyledDeviation(deviationPercentage)}
     </div>
   )
 }
 
 function renderStyledDeviation(deviationPercentage) {
   const textStyles = 'font-spaceGrotesk font-semibold text-md mr-2 ';
-  if ( deviationPercentage > 0 ) {
+  if (deviationPercentage > 0) {
     return (<>
       <BsArrowUpSquare className='w-6 h-6 mr-2 fill-success' />
       <p className={textStyles + 'text-success'}>{Math.abs(deviationPercentage)}%</p>
     </>)
-  } else if ( deviationPercentage === 0 ) {
+  } else if (deviationPercentage === 0) {
     return (<>
       <p className={textStyles + 'text-midGrey'}>N/A</p>
     </>)

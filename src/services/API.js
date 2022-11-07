@@ -4,9 +4,9 @@ import fixStringNulls from '../utils/fixStringNulls';
 import * as ROUTES from '../routes';
 import { ACTIVE_STATUSES } from '../utils/filterObjects';
 
-// 'https://intulsadev.com:5000'
 const API = axios.create({
   baseURL: 'https://intulsadev.com:5000',
+  // baseURL: 'http://localhost:3001',
 });
 
 // Adds Bearer token to every request when it exists (i.e. user is logged in)
@@ -427,6 +427,24 @@ export const sendCandidatesToCompanies = async ({ candidateIds, companyIds }) =>
     throw new Error(response.error);
   }
   return response.data;
+}
+
+export async function getCompanyQuickStats(duration) {
+  const { data } = await API.get(ROUTES.companyQuickStats, {
+    params: {
+      duration
+    }
+  });
+  return data.data;
+}
+
+export async function getCoordinatorQuickStats(duration) {
+  const { data } = await API.get(ROUTES.coordinatorQuickStats, {
+    params: {
+      duration
+    }
+  });
+  return data.data;
 }
 
 function filtersArrToObj(filtersArr) {
