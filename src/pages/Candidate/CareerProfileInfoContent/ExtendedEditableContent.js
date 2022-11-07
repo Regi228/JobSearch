@@ -185,29 +185,36 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
         />
       </div>
 
-      <p>Upload Resume</p>
-      <p className={'text-xs text-charcoal'}>(2mb max/ Format: pdf,doc,docx,rtf)</p>
       <div className="flex space-x-4 items-center justify-start">
-        {formData.resume && <div className='border-dashed border-grey300 border-1.5 rounded-lg'>
-          <ResumePreview resumeUrl={resumeUrl} /> 
-        </div>}
+        {(formData.resume && !editMode) && (
+          <div>
+            <p>Resume</p>
+            <ResumePreview resumeUrl={resumeUrl} /> 
+          </div>
+        )}
 
-        {editMode && <label
-          htmlFor='newResume'
-          className={'cursor-pointer flex flex-col rounded-lg items-center justify-center p-4 w-100 h-100 bg-white! border-dashed border-grey300 border-1.5'}
-        >
-          <input
-            type='file'
-            name='newResume'
-            id="newResume"
-            placeholder='Resume'
-            className='hidden'
-            onChange={ handleFileInputChange }
-            disabled={disabled}
-          />
-          <UploadIcon className='h-16 w-16 fill-gray-600' />
-          <p>Upload</p>
-        </label>}
+        {editMode && (
+          <div className='flex flex-col'>
+            <p>Upload New Resume</p>
+            <p className={'text-xs text-charcoal'}>(2mb max/ Format: pdf,doc,docx,rtf)</p>
+            <label
+              htmlFor='newResume'
+              className={'cursor-pointer flex flex-col rounded-lg items-center justify-center p-4 w-100 h-100 bg-white! border-dashed border-grey300 border-1.5'}
+            >
+              <input
+                type='file'
+                name='newResume'
+                id="newResume"
+                placeholder='Resume'
+                className='hidden'
+                onChange={ handleFileInputChange }
+                disabled={disabled}
+              />
+              <UploadIcon className='h-16 w-16 fill-gray-600' />
+              <p>Upload</p>
+            </label>
+          </div>
+        )}
       </div>
 
 

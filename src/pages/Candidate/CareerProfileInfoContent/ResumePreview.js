@@ -1,36 +1,52 @@
 import { useState, useRef } from 'react';
 import { usePdf } from '@mikecousins/react-pdf';
 import PropTypes from 'prop-types';
+import {
+  FiChevronLeft as BackIcon,
+  FiChevronRight as NextIcon,
+} from 'react-icons/fi';
+import LoadingSpinner from '../../../components/LoadingSpinner';
 
 const ResumePreview = ({ resumeUrl }) => {
   const [page, setPage] = useState(1);
   const canvasRef = useRef(null);
 
-  const { pdfDocument, pdfPage } = usePdf({
+  const { pdfDocument } = usePdf({
     file: resumeUrl,
     page,
     canvasRef,
   });
 
-  console.log(pdfPage)
+  const buttonStyles = 'w-15 h-15 ';
+  const buttonStylesDisabled = 'w-15 h-15 opacity-50';
+  const prevButtonDisabled = page === 1;
+  const nextButtonDisabled = page === pdfDocument?.numPages;
+
   return (
-    <div>
-      {!pdfDocument && <span>Loading...</span>}
-      <canvas ref={canvasRef} />
+    <div className='border border-grey300 border-2 rounded-lg'>
+      {!pdfDocument && <LoadingSpinner />}
+      <canvas
+        ref={canvasRef}
+        className='rounded-lg'
+      />
       {Boolean(pdfDocument && pdfDocument.numPages) && (
         <nav>
-          <ul className="pager">
+          <ul className="flex justify-between">
             <li className="previous">
-              <button disabled={page === 1} onClick={() => setPage(page - 1)}>
-                Previous
+              <button
+                disabled={prevButtonDisabled}
+                onClick={() => setPage(page - 1)}
+              >
+                <BackIcon className={prevButtonDisabled ? buttonStylesDisabled : buttonStyles} />
               </button>
             </li>
+            <li>Page {page} of {pdfDocument.numPages}</li>
             <li className="next">
               <button
-                disabled={page === pdfDocument.numPages}
+                disabled={nextButtonDisabled}
                 onClick={() => setPage(page + 1)}
               >
-                Next
+                <NextIcon className={nextButtonDisabled ? buttonStylesDisabled : buttonStyles} />
               </button>
             </li>
           </ul>
