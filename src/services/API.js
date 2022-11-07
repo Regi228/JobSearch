@@ -364,7 +364,7 @@ function formatCandidateFilters(filtersArr) {
       }
       case 'category': {
         const categories = JSON.parse(localStorage.getItem('categories'));
-        const categoryId = categories.find(category => category.name === filter.value).externalID;
+        const categoryId = categories.find(category => category.name === filter.value).id;
         return {
           key: 'categoryId',
           value: categoryId
