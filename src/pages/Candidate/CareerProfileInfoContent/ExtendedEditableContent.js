@@ -9,7 +9,7 @@ import {
 } from '../../../utils/skillHierarchyMap';
 import { experienceMap } from '../../../utils/dbFieldMapping';
 import { BiUpload as UploadIcon } from 'react-icons/bi';
-import { AiFillFilePdf as PDFIcon } from 'react-icons/ai';
+import ResumePreview from './ResumePreview';
 
 export default function ExtendedEditableContent({ candidateData, handleCandidateUpdate, setEditMode, editMode }) {
   const [formData, setFormData] = useState({
@@ -71,6 +71,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
   const disabledStyles = disabled ? 'disabled cursor-not-allowed bg-grey300' : '';
   
   const avatarUrl = appendPathToBaseUrl(formData.avatar);
+  const resumeUrl = formData.resume ? appendPathToBaseUrl(formData.resume) : null;
   const inputStyles = `border-midGrey border-solid border rounded-2xl pl-4 bg-lightGrey ${disabledStyles} `;
   return (<>
     <div className='flex flex-col mr-12'>
@@ -183,29 +184,36 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
         />
       </div>
 
-      <p>Upload Resume</p>
-      <p className={'text-xs text-charcoal'}>(2mb max/ Format: pdf,doc,docx,rtf)</p>
       <div className="flex space-x-4 items-center justify-start">
-        {formData.resume && <div className='border-dashed border-grey300 border-1.5 rounded-lg'>
-          <PDFIcon className='w-100 h-100 fill-royalBlue' />
-        </div>}
+        {(formData.resume && !editMode) && (
+          <div>
+            <p>Resume</p>
+            <ResumePreview resumeUrl={resumeUrl} /> 
+          </div>
+        )}
 
-        {editMode && <label
-          htmlFor='newResume'
-          className={'cursor-pointer flex flex-col rounded-lg items-center justify-center p-4 w-100 h-100 bg-white! border-dashed border-grey300 border-1.5'}
-        >
-          <input
-            type='file'
-            name='newResume'
-            id="newResume"
-            placeholder='Resume'
-            className='hidden'
-            onChange={ handleFileInputChange }
-            disabled={disabled}
-          />
-          <UploadIcon className='h-16 w-16 fill-gray-600' />
-          <p>Upload</p>
-        </label>}
+        {editMode && (
+          <div className='flex flex-col'>
+            <p>Upload New Resume</p>
+            <p className={'text-xs text-charcoal'}>(2mb max/ Format: pdf,doc,docx,rtf)</p>
+            <label
+              htmlFor='newResume'
+              className={'cursor-pointer flex flex-col rounded-lg items-center justify-center p-4 w-100 h-100 bg-white! border-dashed border-grey300 border-1.5'}
+            >
+              <input
+                type='file'
+                name='newResume'
+                id="newResume"
+                placeholder='Resume'
+                className='hidden'
+                onChange={ handleFileInputChange }
+                disabled={disabled}
+              />
+              <UploadIcon className='h-16 w-16 fill-gray-600' />
+              <p>Upload</p>
+            </label>
+          </div>
+        )}
       </div>
 
 

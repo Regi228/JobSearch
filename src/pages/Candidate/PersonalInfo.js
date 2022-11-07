@@ -19,22 +19,20 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
     return null;
   }
   const [formData, setFormData] = useState({
-    firstname: candidateData.firstname,
-    lastname: candidateData.lastname,
-    email: candidateData.email,
-    phone: candidateData.phone,
+    firstname: candidateData.firstname || '',
+    lastname: candidateData.lastname || '',
+    email: candidateData.email || '',
+    phone: candidateData.phone || '',
     willRelocate: candidateData.willRelocate,
     authorizedInUs: candidateData.authorizedInUs,
     pronouns: candidateData.pronouns,
-    zip: candidateData.zip,
-    city: candidateData.city,
-    address: candidateData.address1,
-    country: candidateData.country,
+    zip: candidateData.zip || '',
+    city: candidateData.city || '',
+    address: candidateData.address1 || '',
+    country: candidateData.country || '',
   })
 
   const [editMode, setEditMode] = useState(false);
-
-  console.log({ candidateData})
 
   const [referralChoice, setReferralChoice] = useState(false);
 

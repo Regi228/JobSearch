@@ -98,17 +98,17 @@ export default function Candidate() {
         <div className='border rounded-2xl bg-white p-12'>
           <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>My Preferences</h3>
           <PreferenceItem
-            toggled={candidateData.activelyLooking}
+            toggled={!!candidateData.activelyLooking}
             fieldName='activelyLooking'
             label={PREFERENCE_ITEMS.activelyLooking}
             onUpdate={handleCandidateUpdate} />
           <PreferenceItem
-            toggled={candidateData.willRelocate}
+            toggled={!!candidateData.willRelocate}
             fieldName='willRelocate'
             label={PREFERENCE_ITEMS.willRelocate}
             onUpdate={handleCandidateUpdate} />
           <PreferenceItem
-            toggled={candidateData.willReceiveNotification}
+            toggled={!!candidateData.willReceiveNotification}
             fieldName='willReceiveNotification'
             label={PREFERENCE_ITEMS.willReceiveNotification}
             onUpdate={handleCandidateUpdate} />
