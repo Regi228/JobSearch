@@ -71,7 +71,6 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
   const disabledStyles = disabled ? 'disabled cursor-not-allowed bg-grey300' : '';
   
   const avatarUrl = appendPathToBaseUrl(formData.avatar);
-  console.log(formData.resume);
   const resumeUrl = formData.resume ? appendPathToBaseUrl(formData.resume) : null;
   const inputStyles = `border-midGrey border-solid border rounded-2xl pl-4 bg-lightGrey ${disabledStyles} `;
   return (<>
