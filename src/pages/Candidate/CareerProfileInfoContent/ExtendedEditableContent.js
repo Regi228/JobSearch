@@ -26,13 +26,14 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
     zip: candidateData.zip || '',
     phone: candidateData.phone || '',
     expertise: candidateData.expertise || '',
-    summary: candidateData?.summary || '',
+    summary: candidateData.summary || '',
     workspace: candidateData?.workspace || '',
     experience: candidateData?.experience || '',
-    skills: candidateData?.skills?.split(',') || [],
+    skills: Array.isArray(candidateData.skills) ? candidateData.skills : (candidateData?.skills?.split(', ') || []),
     linkedin: candidateData?.linkedin || '',
     resume: candidateData?.resume || '',
   });
+  console.log('formData', formData);
 
   const {categories} = useContext(CategoryContext);
 
@@ -250,7 +251,7 @@ ExtendedEditableContent.propTypes = {
     summary: PropTypes.string,
     workspace: PropTypes.string,
     experience: PropTypes.string,
-    skills: PropTypes.string,
+    skills: PropTypes.oneOfType([PropTypes.array, PropTypes.string]),
     linkedin: PropTypes.string,
     resume: PropTypes.string,
   }).isRequired,
