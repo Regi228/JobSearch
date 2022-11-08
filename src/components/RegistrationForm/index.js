@@ -62,7 +62,6 @@ export default function RegistrationForm(loggedIn) {
 
   const navigate = useNavigate();
   const location = useLocation();
-  console.log('______ categories: ', categories);
 
   // Who is adding the user; IF path is `/add-user`, then it's a coordinator adding a user
   const addType = location.pathname === '/add-user' ? 'coordinator' : 'candidate';
@@ -72,7 +71,6 @@ export default function RegistrationForm(loggedIn) {
     if ( submissionObject.loading ) {
       // Validation
       const newErrors = inputValidation(formObj);
-      console.log('----- form: ', formObj, newErrors);
       // Return and Re-render with errors if any are found
       if ( newErrors.length > 0 ) {
         setErrors(newErrors);
@@ -288,7 +286,7 @@ export default function RegistrationForm(loggedIn) {
           <hr className={hrStyles} />
           {/* Open to Relocation */}
           <div className='my-8'>
-            <label className='block text-textBlack mb-2.5'>Open to Relocation?
+            <label className='block text-textBlack mb-2.5'>Open to Relocation? *
             </label>
             <div
               className="md:w-18 md:h-9 w-12 h-8 mt-4 flex items-center bg-lightGrey rounded-full p-1 cursor-pointer border border-solid border-midGrey"
