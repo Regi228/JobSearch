@@ -24,7 +24,6 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
     email: candidateData.email || '',
     phone: candidateData.phone || '',
     authorizedInUs: candidateData.authorizedInUs,
-    pronouns: candidateData.pronouns,
     zip: candidateData.zip || '',
     city: candidateData.city || '',
     address: candidateData.address1 || '',
