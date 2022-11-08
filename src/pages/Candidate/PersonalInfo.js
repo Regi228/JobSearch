@@ -256,13 +256,6 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
                 setOptionValue={ () => setFormData({...formData, authorizedInUs: 'No' }) }
                 optionValue={ formData.authorizedInUs }
               />
-              <Checkbox 
-                name='authorizedInUs'
-                disabled={disabled}
-                attribute='In process'
-                setOptionValue={ () => setFormData({...formData, authorizedInUs: 'In process' }) }
-                optionValue={ formData.authorizedInUs }
-              />
             </div>
           </div>
           <FormInput
