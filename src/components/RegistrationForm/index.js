@@ -25,12 +25,12 @@ import { experienceMap } from '../../utils/dbFieldMapping';
 const defaultState = {
   phone: '',
   expertise: '',
-  address: '',
+  address1: '',
   city: '',
   state: '',
   zip: '',
   country: '',
-  willingToRelocate: false,
+  willRelocate: false,
   roles: [],
   skills: [],
   experience: '',
@@ -143,7 +143,7 @@ export default function RegistrationForm(loggedIn) {
       firstName: firstName.value,
       lastName: lastName.value,
       email: email.value,
-      willingToRelocate: relocate,
+      willRelocate: relocate,
       linkedin: linkedin.value,
       password: password.value,
       verifyPassword: verifyPassword.value,
@@ -240,12 +240,12 @@ export default function RegistrationForm(loggedIn) {
           <hr className={hrStyles} />
           <FormInput
             type='text'
-            name='address'
+            name='address1'
             label='Address'
             required={true}
-            value={formObj.address}
+            value={formObj.address1}
             onChange={handleChange}
-            error={errors.includes('address')}
+            error={errors.includes('address1')}
           />
           <FormInput
             type='text'
@@ -286,7 +286,7 @@ export default function RegistrationForm(loggedIn) {
           <hr className={hrStyles} />
           {/* Open to Relocation */}
           <div className='my-8'>
-            <label className='block text-textBlack mb-2.5'>Open to Relocation?
+            <label className='block text-textBlack mb-2.5'>Open to Relocation? *
             </label>
             <div
               className="md:w-18 md:h-9 w-12 h-8 mt-4 flex items-center bg-lightGrey rounded-full p-1 cursor-pointer border border-solid border-midGrey"
