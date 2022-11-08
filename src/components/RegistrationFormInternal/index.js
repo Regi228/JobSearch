@@ -25,12 +25,12 @@ import { experienceMap } from '../../utils/dbFieldMapping';
 const defaultState = {
   phone: '',
   expertise: '',
-  address: '',
+  address1: '',
   city: '',
   state: '',
   zip: '',
   country: '',
-  willingToRelocate: false,
+  willRelocate: false,
   roles: [],
   skills: [],
   experience: '',
@@ -143,7 +143,7 @@ export default function RegistrationFormInternal(loggedIn) {
       firstName: firstName.value,
       lastName: lastName.value,
       email: email.value,
-      willingToRelocate: relocate,
+      willRelocate: relocate,
       linkedin: linkedin.value,
       password: password.value,
       verifyPassword: verifyPassword.value,
@@ -248,12 +248,12 @@ export default function RegistrationFormInternal(loggedIn) {
         <div className={twocol}>
           <FormInput
             type='text'
-            name='address'
+            name='address1'
             label='Address'
             required={true}
-            value={formObj.address}
+            value={formObj.address1}
             onChange={handleChange}
-            error={errors.includes('address')}
+            error={errors.includes('address1')}
           />
           <div className={spacer}></div>
           <FormInput

@@ -25,12 +25,12 @@ import { experienceMap } from '../../utils/dbFieldMapping';
 const defaultState = {
   phone: '',
   expertise: '',
-  address: '',
+  address1: '',
   city: '',
   state: '',
   zip: '',
   country: '',
-  willingToRelocate: false,
+  willRelocate: false,
   roles: [],
   skills: [],
   experience: '',
@@ -62,6 +62,7 @@ export default function RegistrationForm(loggedIn) {
 
   const navigate = useNavigate();
   const location = useLocation();
+  console.log('______ categories: ', categories);
 
   // Who is adding the user; IF path is `/add-user`, then it's a coordinator adding a user
   const addType = location.pathname === '/add-user' ? 'coordinator' : 'candidate';
@@ -71,6 +72,7 @@ export default function RegistrationForm(loggedIn) {
     if ( submissionObject.loading ) {
       // Validation
       const newErrors = inputValidation(formObj);
+      console.log('----- form: ', formObj, newErrors);
       // Return and Re-render with errors if any are found
       if ( newErrors.length > 0 ) {
         setErrors(newErrors);
@@ -143,7 +145,7 @@ export default function RegistrationForm(loggedIn) {
       firstName: firstName.value,
       lastName: lastName.value,
       email: email.value,
-      willingToRelocate: relocate,
+      willRelocate: relocate,
       linkedin: linkedin.value,
       password: password.value,
       verifyPassword: verifyPassword.value,
@@ -240,12 +242,12 @@ export default function RegistrationForm(loggedIn) {
           <hr className={hrStyles} />
           <FormInput
             type='text'
-            name='address'
+            name='address1'
             label='Address'
             required={true}
-            value={formObj.address}
+            value={formObj.address1}
             onChange={handleChange}
-            error={errors.includes('address')}
+            error={errors.includes('address1')}
           />
           <FormInput
             type='text'

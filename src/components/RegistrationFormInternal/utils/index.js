@@ -119,7 +119,7 @@ export function formatFormObj(formObj, categoriesArray) {
   newFormObj.role = 'candidate';
 
   const categoryObjectFromName = categoriesArray.find(category => category.name === newFormObj.expertise);
-  newFormObj.category = categoryObjectFromName.id;
+  newFormObj.categoryId = categoryObjectFromName.id;
   delete newFormObj.expertise;
 
   for(let [key, value] of Object.entries(experienceMap)) {
