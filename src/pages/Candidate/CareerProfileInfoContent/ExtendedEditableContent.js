@@ -12,6 +12,8 @@ import { BiUpload as UploadIcon } from 'react-icons/bi';
 import ResumePreview from './ResumePreview';
 
 export default function ExtendedEditableContent({ candidateData, handleCandidateUpdate, setEditMode, editMode }) {
+  const {categories} = useContext(CategoryContext);
+
   const [formData, setFormData] = useState({
     id: candidateData.id,
     avatar: candidateData.avatar || '',
@@ -25,8 +27,10 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
     state: candidateData.state || '',
     zip: candidateData.zip || '',
     phone: candidateData.phone || '',
-    expertise: candidateData.expertise || '',
-    summary: candidateData.summary || '',
+    categoryId: candidateData.categoryId || null,
+    expertise: categories.find(category => category.id === candidateData.categoryId).name || '',
+    roles: Array.isArray(candidateData.roles) ? candidateData.roles : (candidateData?.roles?.split(', ') || []),
+    description: candidateData.description || '',
     workspace: candidateData?.workspace || '',
     experience: candidateData?.experience || '',
     skills: Array.isArray(candidateData.skills) ? candidateData.skills : (candidateData?.skills?.split(', ') || []),
@@ -34,8 +38,6 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
     resume: candidateData?.resume || '',
   });
   console.log('formData', formData);
-
-  const {categories} = useContext(CategoryContext);
 
   function handleChange(name, value) {
     setFormData({
@@ -46,9 +48,10 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
 
   const handleInputChange = async (event) => {
     const { name, value } = event.target;
-    if ( name === 'avatar' ) {
-      const imageToUpload = event.target.files[0];
-      const newPath = await uploadFile('avatars', imageToUpload);
+    if ( name === 'avatar' || name === 'resume' ) {
+      const fileToUpload = event.target.files[0];
+      const pluralizedFolderName = name + 's';
+      const newPath = await uploadFile(pluralizedFolderName, fileToUpload);
       console.log(newPath);
       return setFormData({ ...formData, [name]: newPath });
     }
@@ -59,13 +62,14 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
     setEditMode(false);
   }
   const handleSubmit = () => {
-    handleCandidateUpdate(formData);
-    setEditMode(false);
-  }
+    const dataToSubmit = {...formData};
+    dataToSubmit.skills = formData.skills.join(', ');
+    dataToSubmit.roles = formData.roles.join(', ');
+    dataToSubmit.categoryId = categories.find(category => category.name === formData.expertise).id;
+    delete dataToSubmit.expertise;
 
-  function handleFileInputChange(e) {
-    const { name, files } = e.target;
-    setFormData({ ...formData, [name]: files[0] });
+    handleCandidateUpdate(dataToSubmit);
+    setEditMode(false);
   }
 
   const disabled = !editMode
@@ -100,14 +104,14 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
     </div>
     <div className='grow text-black70% w-full'>
       <label 
-        htmlFor='summary'
+        htmlFor='description'
         className='block my-10'
       >
         <p>My Summary</p>
         <textarea
           className={`${inputStyles} h-60 w-full`}
-          name='summary'
-          value={formData.summary}
+          name='description'
+          value={formData.description}
           onChange={handleInputChange}
           disabled={disabled}
         />
@@ -160,20 +164,14 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
         choices={['Any', 'Remote', 'On Site', 'Hybrid']}
         disabled={disabled}
       />
-
-      <FormInput
-        type='typeahead'
-        dropdownType='tags'
-        name='skills'
-        label='Skills (3 Minimum)'
-        placeholder='Select all that apply'
-        required={true}
-        value={formData.skills || []}
+      
+      <SkillsInput
+        value={formData.skills}
         onChange={handleChange}
         choices={skillChoices || []}
         disabled={disabled}
       />
-        
+
       <div className='pt-16'>
         <FormInput
           type='text'
@@ -198,16 +196,16 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
             <p>Upload New Resume</p>
             <p className={'text-xs text-charcoal'}>(2mb max/ Format: pdf,doc,docx,rtf)</p>
             <label
-              htmlFor='newResume'
+              htmlFor='resume'
               className={'cursor-pointer flex flex-col rounded-lg items-center justify-center p-4 w-100 h-100 bg-white! border-dashed border-grey300 border-1.5'}
             >
               <input
                 type='file'
-                name='newResume'
-                id="newResume"
+                name='resume'
+                id="resume"
                 placeholder='Resume'
                 className='hidden'
-                onChange={ handleFileInputChange }
+                onChange={ handleInputChange }
                 disabled={disabled}
               />
               <UploadIcon className='h-16 w-16 fill-gray-600' />
@@ -247,8 +245,10 @@ ExtendedEditableContent.propTypes = {
     state: PropTypes.string,
     zip: PropTypes.string,
     phone: PropTypes.string,
+    categoryId: PropTypes.number,
     expertise: PropTypes.string,
-    summary: PropTypes.string,
+    roles: PropTypes.oneOfType([PropTypes.array, PropTypes.string]),
+    description: PropTypes.string,
     workspace: PropTypes.string,
     experience: PropTypes.string,
     skills: PropTypes.oneOfType([PropTypes.array, PropTypes.string]),
@@ -259,4 +259,38 @@ ExtendedEditableContent.propTypes = {
   setEditMode: PropTypes.func.isRequired,
   iconStyles: PropTypes.string.isRequired,
   editMode: PropTypes.bool.isRequired,
+}
+
+function SkillsInput({ value, onChange, choices, disabled }) {
+  if (disabled) {
+    return <FormInput
+      type='text'
+      name='skills'
+      value={value.join(', ')}
+      onChange={onChange}
+      label='Skills (3 Minimum)'
+      disabled={disabled}
+    />
+  }
+  return (
+    <FormInput
+      type='typeahead'
+      dropdownType='tags'
+      name='skills'
+      label='Skills (3 Minimum)'
+      placeholder='Select all that apply'
+      required={true}
+      value={value}
+      onChange={onChange}
+      choices={choices}
+      disabled={disabled}
+    />
+  )
+}
+
+SkillsInput.propTypes = {
+  value: PropTypes.array,
+  onChange: PropTypes.func,
+  choices: PropTypes.array,
+  disabled: PropTypes.bool,
 }
