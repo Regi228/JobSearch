@@ -23,7 +23,6 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
     lastname: candidateData.lastname || '',
     email: candidateData.email || '',
     phone: candidateData.phone || '',
-    willRelocate: candidateData.willRelocate,
     authorizedInUs: candidateData.authorizedInUs,
     pronouns: candidateData.pronouns,
     zip: candidateData.zip || '',
