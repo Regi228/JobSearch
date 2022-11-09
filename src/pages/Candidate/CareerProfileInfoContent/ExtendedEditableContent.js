@@ -108,13 +108,21 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
         className='block my-10'
       >
         <p>My Summary</p>
-        <textarea
-          className={`${inputStyles} h-60 w-full`}
-          name='description'
-          value={formData.description}
-          onChange={handleInputChange}
-          disabled={disabled}
-        />
+        {
+          editMode ? 
+            <textarea
+              className={`${inputStyles} h-60 w-full`}
+              name='description'
+              value={formData.description}
+              onChange={handleInputChange}
+              disabled={disabled}
+            />
+            :
+            <div
+              dangerouslySetInnerHTML={{__html: formData.description}}
+              className={`${inputStyles} text-black70%`}
+            />
+        }
       </label>
 
       <FormInput
