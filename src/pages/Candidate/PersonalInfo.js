@@ -23,9 +23,7 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
     lastname: candidateData.lastname || '',
     email: candidateData.email || '',
     phone: candidateData.phone || '',
-    willRelocate: candidateData.willRelocate,
     authorizedInUs: candidateData.authorizedInUs,
-    pronouns: candidateData.pronouns,
     zip: candidateData.zip || '',
     city: candidateData.city || '',
     address: candidateData.address1 || '',
@@ -256,13 +254,6 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
                 disabled={disabled}
                 attribute='No'
                 setOptionValue={ () => setFormData({...formData, authorizedInUs: 'No' }) }
-                optionValue={ formData.authorizedInUs }
-              />
-              <Checkbox 
-                name='authorizedInUs'
-                disabled={disabled}
-                attribute='In process'
-                setOptionValue={ () => setFormData({...formData, authorizedInUs: 'In process' }) }
                 optionValue={ formData.authorizedInUs }
               />
             </div>
