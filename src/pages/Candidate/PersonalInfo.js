@@ -21,6 +21,7 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
   if ( role === 'company' ) {
     return null;
   }
+  console.log('candidateData', candidateData);
   const [formData, setFormData] = useState({
     firstname: candidateData.firstname || '',
     lastname: candidateData.lastname || '',
@@ -30,6 +31,7 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
     zip: candidateData.zip || '',
     city: candidateData.city || '',
     address1: candidateData.address1 || '',
+    referredBy: candidateData.referredBy || '',
   })
 
   const [editMode, setEditMode] = useState(false);
