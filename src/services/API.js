@@ -141,6 +141,17 @@ export async function getCompanyById(id) {
   return normalizeData(companies[0]);
 }
 
+export async function getClientContacts(filterValue, filterKey, count) {
+  const { data } = await API.post(ROUTES.APIclientContacts, {
+    'filters': {
+      [filterKey || 'clientCorporation']: filterValue || '',
+    },
+    'count': count
+  });
+  return normalizeData(data.clientContacts)
+}
+
+
 export async function saveCompany(candidateId, companyId) {
   const { data } = await API.put(ROUTES.APItoggleSaveCompany, {
     'company': companyId,
