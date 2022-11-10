@@ -48,11 +48,10 @@ export default function Apply() {
   const [submissionObject, setSubmissionObject] = useState({
     loading: false,
     success: false,
+    applied: false,
     error: false,
     errorMessage: ''
   });
-
-  console.log({defaultState, applicationObject})
 
   useEffect(async () => {
     if ( !isLoggedIn ) {
@@ -122,6 +121,7 @@ export default function Apply() {
         setSubmissionObject({
           loading: false,
           success: false,
+          applied: true,
           errors: {},
         });
       }, 2000);
