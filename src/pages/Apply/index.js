@@ -124,7 +124,6 @@ export default function Apply() {
           success: false,
           errors: {},
         });
-        navigate('/applications')
       }, 2000);
     }
   }, [submissionObject.success]);
