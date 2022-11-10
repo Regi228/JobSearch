@@ -358,7 +358,8 @@ export default function Apply() {
           <span className='text-lg vw-1280:text-h6 text-royalBlue font-semibold'>Self-Identification</span>
         </div> */}
         <div className='vw-1280:flex flex-col'>
-          <div className='vw-1280:flex gap-12'>
+          {/* Pronouns (Version 2) */}
+          {/* <div className='vw-1280:flex gap-12'>
             <label
               htmlFor='pronouns'
               className={labelStyles}
@@ -372,7 +373,7 @@ export default function Apply() {
                 onChange={ (e) => setApplicationObject({...applicationObject, pronouns: e.currentTarget.value}) }
               />
             </label>
-          </div>
+          </div> */}
           <div className='vw-1280:flex gap-12'>
             <label
               htmlFor='ethnicity'
