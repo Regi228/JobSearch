@@ -1,3 +1,4 @@
+import { Navigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import CandidateDashboard from './CandidateDashboard';
 import CompanyDashboard from './CompanyDashboard';
@@ -21,6 +22,8 @@ function DashboardType({ userType }) {
     return <CompanyDashboard userType={userType} />
   } else if (userType === 'coordinator') {
     return <CoordinatorDashboard userType={userType} />
+  } else {
+    return <Navigate to='/login' />
   }
 }
 
