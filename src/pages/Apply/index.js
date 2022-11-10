@@ -52,8 +52,6 @@ export default function Apply() {
     errorMessage: ''
   });
 
-  console.log({defaultState, applicationObject})
-
   useEffect(async () => {
     if ( !isLoggedIn ) {
       const careerData = await getJobById(jobId);
@@ -125,6 +123,7 @@ export default function Apply() {
           errors: {},
         });
       }, 2000);
+      navigate('/applications');
     }
   }, [submissionObject.success]);
 
