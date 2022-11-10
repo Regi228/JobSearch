@@ -25,7 +25,10 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 
 const renderError = (error) => {
   if ( error ) {
-    return ( <div className='text-error mb-4'>{error}</div> )
+    return ( <div className='text-error mt-4'>
+      <p>{error.toUpperCase()}</p>
+      <a href="mailto:talentnetwork@intulsa.com">Your application has failed. Please try again later, or reach out to us for support.</a>
+    </div> )
   } else {
     return null;
   }
@@ -112,6 +115,18 @@ export default function Apply() {
       }
     }
   }, [submissionObject.loading]);
+
+  useEffect(() => {
+    if (submissionObject.success) {
+      setTimeout(() => {
+        setSubmissionObject({
+          loading: false,
+          success: false,
+          errors: {},
+        });
+      }, 2000);
+    }
+  }, [submissionObject.success]);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -429,6 +444,8 @@ export default function Apply() {
           >
           Back
           </button>
+        </div>
+        <div className='text-error'>
           { renderError( submissionObject.errorMessage ) }
         </div>
       </div>

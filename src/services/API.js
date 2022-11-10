@@ -243,7 +243,7 @@ export async function applyToJob(jobId, candidateId) {
       candidate: candidateId
     }
   });
-  return normalizeData(data.result);
+  return normalizeData(data);
 }
 
 export async function saveJob(candidateId, jobId) {
