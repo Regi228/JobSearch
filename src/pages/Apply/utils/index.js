@@ -54,15 +54,15 @@ export function renderUseExistingResumeCheckbox(useExistingResume, setUseExistin
         type='checkbox'
         name='useExistingResume'
         className='h-8 w-8 ml-2'
-        checked={ useExistingResume }
-        onChange={ handleChange }
+        checked={useExistingResume}
+        onChange={handleChange}
       />
       <p className='text-md ml-2'>Use existing resume</p>
     </label>
   )
 }
 
-export function Checkbox({attribute, name, optionValue, setOptionValue, disabled}) {
+export function Checkbox({ attribute, name, optionValue, setOptionValue, disabled }) {
   function handleChange(e) {
     setOptionValue(e.target.checked);
   }
@@ -77,9 +77,9 @@ export function Checkbox({attribute, name, optionValue, setOptionValue, disabled
         name={`${name}-${attribute}`}
         id={`${name}-${attribute}`}
         className='h-8 w-8 ml-2'
-        checked={ optionValue === true || optionValue === attribute }
-        onChange={ handleChange }
-        disabled={ disabled }
+        checked={optionValue === true || optionValue === attribute}
+        onChange={handleChange}
+        disabled={disabled}
       />
       <p className='text-md ml-2'>{attribute}</p>
     </label>
@@ -95,10 +95,10 @@ Checkbox.propTypes = {
 }
 
 export function renderButtonOrLoading(submissionObject, buttonString, buttonStyles) {
-  if ( submissionObject.loading ) {
-    return <LoadingSpinner />
+  if (submissionObject.loading) {
+    return <LoadingSpinner height='50' width='50' />
   }
-  if ( submissionObject.success ) {
+  if (submissionObject.success) {
     return <MdCheckCircle className='w-30 h-30 fill-emerald-500' />
   }
   return (
@@ -110,14 +110,14 @@ export function renderButtonOrLoading(submissionObject, buttonString, buttonStyl
   )
 }
 
-export function updateCandidateIfNeeded( applicationObject, originalObject ) {
+export function updateCandidateIfNeeded(applicationObject, originalObject) {
   const valuesToUpdate = {};
-  for ( let key in applicationObject ) {
-    if ( applicationObject[key] !== originalObject[key] ) {
+  for (let key in applicationObject) {
+    if (applicationObject[key] !== originalObject[key]) {
       valuesToUpdate[key] = applicationObject[key];
     }
   }
-  if ( Object.keys(valuesToUpdate).length > 0 ) {
+  if (Object.keys(valuesToUpdate).length > 0) {
     console.log('Updating user with new values:', valuesToUpdate);
     updateCandidate(valuesToUpdate) // Using .then vs await since the response isn't needed for functionality, no need to wait for it
       .then(res => console.log('Updated user: ', res));
@@ -125,17 +125,17 @@ export function updateCandidateIfNeeded( applicationObject, originalObject ) {
   return;
 }
 
-export async function formatApplicationObject( applicationObject, useExistingResume ) {
+export async function formatApplicationObject(applicationObject, useExistingResume) {
   const formattedObject = {};
   delete formattedObject.loading;
   // Adjust relocation property to correct format
-  if ( applicationObject.willRelocate === 'Yes' || applicationObject.willRelocate === true ) {
+  if (applicationObject.willRelocate === 'Yes' || applicationObject.willRelocate === true) {
     formattedObject.willRelocate = true;
   } else {
     formattedObject.willRelocate = false;
   }
   // Adjust workAuthorized property to correct format
-  if ( applicationObject.workAuthorized === 'Yes' || applicationObject.workAuthorized === true ) {
+  if (applicationObject.workAuthorized === 'Yes' || applicationObject.workAuthorized === true) {
     formattedObject.workAuthorized = true;
   } else {
     formattedObject.workAuthorized = false;
@@ -150,7 +150,7 @@ export async function formatApplicationObject( applicationObject, useExistingRes
   // Get correct ID for disability
   formattedObject.disability = Object.keys(disabilityMap).find(key => disabilityMap[key] === applicationObject.disability);
   // Upload new resume if useExistingResume is false
-  if ( !useExistingResume ) {
+  if (!useExistingResume) {
     const newResumePath = await uploadFile('resumes', applicationObject.newResume);
     formattedObject.resume = newResumePath;
   }
