@@ -309,7 +309,13 @@ export async function uploadFile(folderType, file) {
     formData.append('type', folderType);
     formData.append('file', file);
 
-    const data = await API.post(ROUTES.APIupload, formData);
+    const config = {
+      headers: {
+        'content-type': 'multipart/form-data',
+      },
+    }
+
+    const data = await API.post(ROUTES.APIupload, formData, config);
     return normalizeData(data.data.file);
   } catch (err) {
     console.log('Resume Upload Error: ', err);
