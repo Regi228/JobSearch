@@ -21,16 +21,6 @@ const PREFERENCE_ITEMS = {
   willReceiveNotification: 'Receive emails about relevant opportunities based on your profile'
 }
 
-// Mock date generator
-const dateArr = [];
-for (let i = 0; i < 6; i++) {
-  const date = new Date();
-  if (i === 1) { date.setHours(date.getHours() - 2); }
-  else if (i === 2) { date.setDate(date.getDate() - 1); }
-  else { date.setMonth(date.getMonth() - i); }
-  dateArr.push(date);
-}
-
 export default function Candidate() {
   // Redirect if userRole is 'candidate' unless it's their profile, candidates should not be able to see other candidates
   const role = AuthService.getUserRole();
