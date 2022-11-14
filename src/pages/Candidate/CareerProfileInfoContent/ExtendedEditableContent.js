@@ -13,6 +13,7 @@ import ResumePreview from './ResumePreview';
 
 export default function ExtendedEditableContent({ candidateData, handleCandidateUpdate, setEditMode, editMode }) {
   const {categories} = useContext(CategoryContext);
+  const isSourceUserTable = candidateData.sourceTable === 'User';
 
   const [formData, setFormData] = useState({
     id: candidateData.id,
@@ -78,8 +79,8 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
   const resumeUrl = formData.resume ? appendPathToBaseUrl(formData.resume) : null;
   const inputStyles = `border-midGrey border-solid border rounded-2xl pl-4 bg-lightGrey ${disabledStyles} `;
   return (<>
-    <div className='flex flex-col mr-12'>
-      {/* Avatar */}
+    {/* Avatar */}
+    {isSourceUserTable && <div className='flex flex-col mr-12'>
       <img
         className='w-64 h-64 mb-16'
         src={avatarUrl}
@@ -100,7 +101,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
           disabled={disabled}
         />
       </div>}
-    </div>
+    </div>}
     <div className='grow text-black70% w-full'>
       <label 
         htmlFor='description'
@@ -118,35 +119,37 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
             />
             :
             <div
-              dangerouslySetInnerHTML={{__html: formData.description}}
-              className={`${inputStyles} text-black70%`}
+              dangerouslySetInnerHTML={{__html: formData.description || '<p>No summary provided</p>'}}
+              className={`${inputStyles} text-black70% p-6`}
             />
         }
       </label>
 
-      <FormInput
-        type='single-select'
-        name='expertise'
-        label='Expertise'
-        required={true}
-        placeholder='Select'
-        value={formData.expertise}
-        onChange={(_, choice) => setFormData({ ...formData, expertise: choice })}
-        choices={categories}
-        disabled={disabled}
-      />
+      {isSourceUserTable && <>
+        <FormInput
+          type='single-select'
+          name='expertise'
+          label='Expertise'
+          required={true}
+          placeholder='Select'
+          value={formData.expertise}
+          onChange={(_, choice) => setFormData({ ...formData, expertise: choice })}
+          choices={categories}
+          disabled={disabled}
+        />
 
-      <FormInput
-        type='multi-select'
-        name='roles'
-        label={`What roles are you interested in?`}
-        required={true}
-        placeholder='Select'
-        value={formData.roles || []}
-        onChange={handleChange}
-        choices={formData.expertise ? roleChoices[formData.expertise] : []}
-        disabled={disabled}
-      />
+        <FormInput
+          type='multi-select'
+          name='roles'
+          label={`What roles are you interested in?`}
+          required={true}
+          placeholder='Select'
+          value={formData.roles || []}
+          onChange={handleChange}
+          choices={formData.expertise ? roleChoices[formData.expertise] : []}
+          disabled={disabled}
+        />
+      </>}
 
       <FormInput
         type='single-select'
@@ -160,67 +163,69 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
         disabled={disabled}
       />
 
-      <FormInput
-        type='single-select'
-        name='workspace'
-        label='Work Setting Preference'
-        required={true}
-        placeholder='Select'
-        value={formData.workspace}
-        onChange={handleChange}
-        choices={['Any', 'Remote', 'On Site', 'Hybrid']}
-        disabled={disabled}
-      />
-      
-      <SkillsInput
-        value={formData.skills}
-        onChange={handleChange}
-        choices={skillChoices || []}
-        disabled={disabled}
-      />
-
-      <div className='pt-16'>
+      {isSourceUserTable && <>
         <FormInput
-          type='text'
-          name='linkedin'
-          value={formData.linkedin}
+          type='single-select'
+          name='workspace'
+          label='Work Setting Preference'
+          required={true}
+          placeholder='Select'
+          value={formData.workspace}
           onChange={handleChange}
-          label='LinkedIn Profile link with https:// prefix'
+          choices={['Any', 'Remote', 'On Site', 'Hybrid']}
           disabled={disabled}
         />
-      </div>
+      
+        <SkillsInput
+          value={formData.skills}
+          onChange={handleChange}
+          choices={skillChoices || []}
+          disabled={disabled}
+        />
 
-      <div className="flex space-x-4 items-center justify-start">
-        {(formData.resume && !editMode) && (
-          <div>
-            <p>Resume</p>
-            <ResumePreview resumeUrl={resumeUrl} /> 
-          </div>
-        )}
+        <div className='pt-16'>
+          <FormInput
+            type='text'
+            name='linkedin'
+            value={formData.linkedin}
+            onChange={handleChange}
+            label='LinkedIn Profile link with https:// prefix'
+            disabled={disabled}
+          />
+        </div>
 
-        {editMode && (
-          <div className='flex flex-col'>
-            <p>Upload New Resume</p>
-            <p className={'text-xs text-charcoal'}>(2mb max/ Format: pdf,doc,docx,rtf)</p>
-            <label
-              htmlFor='resume'
-              className={'cursor-pointer flex flex-col rounded-lg items-center justify-center p-4 w-100 h-100 bg-white! border-dashed border-grey300 border-1.5'}
-            >
-              <input
-                type='file'
-                name='resume'
-                id="resume"
-                placeholder='Resume'
-                className='hidden'
-                onChange={ handleInputChange }
-                disabled={disabled}
-              />
-              <UploadIcon className='h-16 w-16 fill-gray-600' />
-              <p>Upload</p>
-            </label>
-          </div>
-        )}
-      </div>
+        <div className="flex space-x-4 items-center justify-start">
+          {(formData.resume && !editMode) && (
+            <div>
+              <p>Resume</p>
+              <ResumePreview resumeUrl={resumeUrl} /> 
+            </div>
+          )}
+
+          {editMode && (
+            <div className='flex flex-col'>
+              <p>Upload New Resume</p>
+              <p className={'text-xs text-charcoal'}>(2mb max/ Format: pdf,doc,docx,rtf)</p>
+              <label
+                htmlFor='resume'
+                className={'cursor-pointer flex flex-col rounded-lg items-center justify-center p-4 w-100 h-100 bg-white! border-dashed border-grey300 border-1.5'}
+              >
+                <input
+                  type='file'
+                  name='resume'
+                  id="resume"
+                  placeholder='Resume'
+                  className='hidden'
+                  onChange={ handleInputChange }
+                  disabled={disabled}
+                />
+                <UploadIcon className='h-16 w-16 fill-gray-600' />
+                <p>Upload</p>
+              </label>
+            </div>
+          )}
+        </div>
+      </>}
 
 
       {editMode && <div className='w-full flex justify-end gap-l mt-16'>
@@ -261,6 +266,7 @@ ExtendedEditableContent.propTypes = {
     skills: PropTypes.oneOfType([PropTypes.array, PropTypes.string]),
     linkedin: PropTypes.string,
     resume: PropTypes.string,
+    sourceTable: PropTypes.string,
   }).isRequired,
   handleCandidateUpdate: PropTypes.func.isRequired,
   setEditMode: PropTypes.func.isRequired,
