@@ -117,7 +117,6 @@ NavSearch.propTypes = {
 }
 
 function renderResultsContainer( results, searchTerm ) {
-  console.log('results', results);
   if ( !searchTerm || results.forceHidden ) { // if no searchTerm, no results to display
     return null;
   }

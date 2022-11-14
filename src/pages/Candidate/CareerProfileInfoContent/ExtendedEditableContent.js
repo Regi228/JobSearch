@@ -13,7 +13,6 @@ import ResumePreview from './ResumePreview';
 
 export default function ExtendedEditableContent({ candidateData, handleCandidateUpdate, setEditMode, editMode }) {
   const {categories} = useContext(CategoryContext);
-  console.log('candidateData.categoryId', candidateData.categoryId);
 
   const [formData, setFormData] = useState({
     id: candidateData.id,
