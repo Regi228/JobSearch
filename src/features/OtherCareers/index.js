@@ -27,15 +27,13 @@ export default function OtherCareers({ companyId, companyName, currentCareerId }
 
   const { PaginatedControls } = usePaginatedControls({ total, page, setPage, itemsPerPage: ITEMS_PER_PAGE, isLoading, prefetchFunc });
 
-  const companyNameString = companyName || '{companyName}';
-
   const matchingCareerFound = (careers && careers.length > 0) && careers.some(job => job.externalId === currentCareerId);
   const adjustedTotal = matchingCareerFound ? total - 1 : total || 0;
+  const headerString = adjustedTotal + (companyName ? ` Other Careers open at ${companyName}` : ' Other open careers');
 
-  console.log({ jobs: careers, total, currentCareerId })
   return (<>
     {isLoading && <LoadingSpinner />}
-    {!isLoading && <h4 className='text-h4 font-spaceGrotesk text-charcoal font-semibold mb-xxl-2'>{adjustedTotal} Other Careers open at {companyNameString}</h4>}
+    {!isLoading && <h4 className='text-h4 font-spaceGrotesk text-charcoal font-semibold mb-xxl-2'>{headerString}</h4>}
     {careers && careers.length > 0 && (
       <>  
         {careers.map((career, index) => {

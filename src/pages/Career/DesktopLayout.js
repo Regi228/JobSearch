@@ -27,7 +27,6 @@ export default function DesktopLayout(props) {
   } = props.data;
   const navigate = useNavigate();
 
-  const companyName = careerData.clientCorporation || '{companyName}';
   const skillList = careerData.skillList;
 
   return (<>
@@ -91,7 +90,7 @@ export default function DesktopLayout(props) {
               <p className='text-textBlack'>{salaryString}</p>
             </div>
           </div>
-          { role === 'candidate' && (
+          { (role === 'candidate' || role === 'guest') && (
             <ApplyButton
               datasource={careerData.datasource}
               careerId={careerData.id}
@@ -111,7 +110,7 @@ export default function DesktopLayout(props) {
         )
       }
     </section>
-    { renderDescription(role, navigate, companyName, skillList, careerData) }
+    { renderDescription(role, navigate, careerData.clientCorporation, skillList, careerData) }
     <OtherCareers
       companyId={careerData.companyId}
       companyName={careerData.clientCorporation}
@@ -144,6 +143,9 @@ function renderLogo( logo ) {
 }
 
 function renderAboutCompanySection(careerData, companyName) {
+  if (!companyName) {
+    return null;
+  }
   const headerString = `About ${companyName}`;
   return (<>
     <hr className={hrStyles} />
@@ -161,18 +163,19 @@ function renderDescription(role, navigate, companyName, skillList, careerData) {
   if(role === 'coordinator' ) {
     return null;
   }
+  console.log('role', role);
   return(<>
     <section className='bg-white p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Career Description</h4>
       <p
         className='font-spaceGrotesk text-textBlack text-md mb-10'
-        dangerouslySetInnerHTML={{ __html: careerData.description }}
+        dangerouslySetInnerHTML={{ __html: careerData.description || 'No description listed' }}
       />
       { renderSkillsSection(skillList) }
       { renderAboutCompanySection(careerData, companyName) }
       {/* Apply */}
-      { role === 'candidate' && (
+      { (role === 'candidate' || role=== 'guest') && (
         <ApplyButton
           datasource={careerData.datasource}
           careerId={careerData.id}
@@ -195,9 +198,7 @@ function SkillsList({items}) {
   if( !items ) {
     return (
       <ul className='list-disc ml-8 mb-20'>
-        <li>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</li>
-        <li>Lorem Ipsum has been the industries standard dummy text ever since the 1500s</li>
-        <li>when an unknown printer took a galley of type and scrambled it to make a type specimen book.</li>
+        <li>No skills listed.</li>
       </ul>
     )
   }
