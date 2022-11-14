@@ -21,7 +21,6 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
   if ( role === 'company' ) {
     return null;
   }
-  console.log('candidateData', candidateData);
   const [formData, setFormData] = useState({
     firstname: candidateData.firstname || '',
     lastname: candidateData.lastname || '',
@@ -91,7 +90,6 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
     e.preventDefault();
   }
 
-  console.log('formData', formData);
   return (
     <div className='mb-9 border rounded-2xl bg-white p-12'>
       <form onSubmit={onSubmit}>

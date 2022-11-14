@@ -63,16 +63,12 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
   }
   const handleSubmit = () => {
     let dataToSubmit = {};
-    if (candidateData.sourceTable === 'Candidate') {
-      dataToSubmit.description = formData.description;
-      dataToSubmit.experience = parseInt(dataToSubmit.experience);
-    } else {
-      dataToSubmit = {...formData};
-      dataToSubmit.skills = formData.skills.join(', ');
-      dataToSubmit.roles = formData.roles.join(', ');
-      dataToSubmit.categoryId = categories.find(category => category.name === formData.expertise).id;
-      delete dataToSubmit.expertise;
-    }
+    dataToSubmit = {...formData};
+    dataToSubmit.skills = formData.skills.join(', ');
+    dataToSubmit.roles = formData.roles.join(', ');
+    dataToSubmit.categoryId = categories.find(category => category.name === formData.expertise).id;
+    delete dataToSubmit.expertise;
+    
     handleCandidateUpdate(dataToSubmit);
     setEditMode(false);
   }

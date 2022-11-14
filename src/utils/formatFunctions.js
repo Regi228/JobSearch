@@ -39,6 +39,38 @@ export function formatCandidateData(candidateData) {
   return formattedData;
 }
 
+export function convertUserToCandidate(user) {
+  const candidate = {
+    id: user.id,
+    firstName: user.firstname || '',
+    lastName: user.lastname || '',
+    name: formatCandidateName(user.firstname, user.lastname),
+    email: user.email,
+    phone: user.phone,
+    description: user.description,
+    experience: user.experience?.parseInt() || 1,
+    address_address1: user.address1 || '',
+    address_address2: user.address2 || '',
+    address_city: user.city || '',
+    address_state: user.state || '',
+    address_zip: user.zip || '',
+    workAuthorized: user.workAuthorized || false,
+    referredBy: user.referredBy || '',
+    gender: user.gender || '',
+    ethnicity: user.ethnicity || '',
+    veteran: user.veteran || '',
+    disability: user.disability || '',
+  };
+  return candidate;
+}
+
+export function formatCandidateName(firstName, lastName) {
+  if ( !firstName && !lastName ) return '';
+  if ( !firstName ) return lastName;
+  if ( !lastName ) return firstName;
+  return `${firstName} ${lastName}`;
+}
+
 export function formatAvatarUrl(avatarUrl, firstName = 'A', lastName = 'A') {
   if ( avatarUrl ) {
     return avatarUrl;

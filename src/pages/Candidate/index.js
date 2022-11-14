@@ -4,9 +4,9 @@ import CareerProfileInfo from './CareerProfileInfo';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import PageHeader from '../../components/PageHeader';
 import CandidateCard from '../../features/ResultCard/CandidateCard';
-import { getCandidateById, updateCandidate } from '../../services/API';
+import { getCandidateById, updateUser, updateCandidate } from '../../services/API';
 import AuthService from '../../services/auth';
-import { formatCandidateData } from '../../utils/formatFunctions';
+import { formatCandidateData, convertUserToCandidate } from '../../utils/formatFunctions';
 import { PreferenceItem } from './PreferenceItem';
 import PersonalInfo from './PersonalInfo';
 import PasswordReset from './PasswordReset';
@@ -56,12 +56,18 @@ export default function Candidate() {
     });
     const formatUserObjectForRender = formatCandidateData({ ...candidateData, ...updateObject });
     setCandidateData(formatUserObjectForRender);
-    const response = await updateCandidate(formattedUpdateObject, candidateData.id);
-    if (isProfilePage) {
-      setCurrentUser({...response.data})
+    let updateResponse = null;
+    if (candidateData.sourceTable === 'Candidate') {
+      const convertedCandidateObject = convertUserToCandidate(updateObject);
+      updateResponse = await updateCandidate(id, convertedCandidateObject);
+    } else {
+      updateResponse = await updateUser(id, formattedUpdateObject);
     }
-    if (response.result === false) {
-      console.log('Error updating candidate: ', response.error);
+    if (isProfilePage) {
+      setCurrentUser({...updateResponse.data})
+    }
+    if (updateResponse.result === false) {
+      console.log('Error updating candidate: ', updateResponse.error);
     }
   }
 
