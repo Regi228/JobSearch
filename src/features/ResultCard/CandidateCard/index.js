@@ -15,7 +15,7 @@ import {
 
 export default function CandidateCard({ data, disableLink }) {
   const avatarUrl = formatAvatarUrl(data.avatar, data.firstName, data.lastName);
-  const nameString = data.user ? `${data.user.firstname} ${data.user.lastname}` : data.firstName + ' ' + data.lastName;
+  const nameString = data.firstName + ' ' + data.lastName;
   const experienceString = formatYearsExperience(data.experienceYears, data.experience);
   const addressString = buildCandidateAddress(data);
   const expertiseString = data.expertise ? data.expertise : 'No expertise listed';
@@ -46,7 +46,7 @@ export default function CandidateCard({ data, disableLink }) {
           {/* Name and Active Status */}
           <div className='flex gap-s items-center'>
             <h5 className='text-h5 font-spaceGrotesk font-semibold text-charcoal leading-none'>{nameString}</h5>
-            { renderActiveStatus(data.status) }
+            { renderActiveStatus(data) }
           </div>
           {/* Occupation */}
           <p className='text-charcoal mt-l'>{occupationString}</p>
@@ -148,8 +148,8 @@ LinkWrapper.propTypes = {
   disableLink: PropTypes.bool,
 }
 
-function renderActiveStatus(status) {
-  if (status === 'Active') {
+function renderActiveStatus(candidate) {
+  if (candidate.activelyLooking || candidate.user?.activelyLooking) {
     return (
       <div className='flex items-center gap-[10px] px-s py-xxs bg-success rounded-full'>
         <img
