@@ -89,13 +89,21 @@ export default function AdvancedSearchPublic({ disabledTabs, toggle }) {
   const isMount = useIsMount();
   useEffect(() => {
     if (isMount) {
-      console.log('isMount');
       return;
     }
-    console.log('!isMount');
     setFilterObject({ ...filterObject, title: '' });
     setPage(1);
   }, [activeTab]);
+
+  useEffect(() => {
+    const newState = { ...initialFilterState, ...state };
+    if (state) {
+      newState.title = state.title;
+      newState.Expertise = state.Expertise;
+      newState['On-Site/Remote'] = state['On-Site/Remote'];
+    }
+    setFilterObject(newState);
+  }, [state]);
 
   function handleFilterChange(filterType, choice) {
     setFilterObject({
