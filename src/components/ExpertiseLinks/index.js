@@ -21,7 +21,7 @@ export default function ExpertiseLinks() {
         <Link
           to={ROUTES.careers}
           className={linkStyles}
-          state={{ expertise: 'Software & Engineering' }}
+          state={{ Expertise: 'Software & Engineering' }}
         >
           <img
             src={softwareEngineeringIcon}
@@ -35,7 +35,7 @@ export default function ExpertiseLinks() {
         <Link
           to={ROUTES.careers}
           className={linkStyles}
-          state={{ expertise: 'Sales & Biz Dev' }}
+          state={{ Expertise: 'Sales & Biz Dev' }}
         >
           <img
             src={salesAndBizDevIcon}
@@ -49,7 +49,7 @@ export default function ExpertiseLinks() {
         <Link
           to={ROUTES.careers}
           className={linkStyles}
-          state={{ expertise: 'Marketing' }}
+          state={{ Expertise: 'Marketing' }}
         >
           <img
             src={marketingIcon}
@@ -62,7 +62,7 @@ export default function ExpertiseLinks() {
         <Link
           to={ROUTES.careers}
           className={linkStyles}
-          state={{ expertise: 'Operations' }}
+          state={{ Expertise: 'Operations' }}
         >
           <img
             src={operationsIcon}
@@ -75,7 +75,7 @@ export default function ExpertiseLinks() {
         <Link
           to={ROUTES.careers}
           className={linkStyles}
-          state={{ expertise: 'Finance' }}
+          state={{ Expertise: 'Finance' }}
         >
           <img
             src={financeIcon}
