@@ -2,29 +2,13 @@ import { Link } from 'react-router-dom';
 import * as ROUTES from '../../../routes';
 import PropTypes from 'prop-types';
 import FavoriteButton from '../FavoriteButton';
+import Checkbox from '../Checkbox';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 // import featuredIcon from '../../../assets/icons/pyramid.svg';
-import { buildCareerAddress, buildSalaryString, calculatePostingAge } from '../../../utils/formatFunctions';
-import AuthService from '../../../services/auth';
+import { calculatePostingAge } from '../../../utils/formatFunctions';
 
-export default function CompactCareerCard({ data, active, agoDate, isFavoriteOverride = null, agoText = 'Saved' }) {
-  const categoryString = data.category?.name.toUpperCase() || 'CATEGORY N/A';
-  const salaryString = buildSalaryString(data.salary, data.salaryUnit)
+export default function CompactCareerCard({ data, active, agoDate, isFavoriteOverride = null, agoText = 'Saved', selectableProps = null }) {
   const postingAge = calculatePostingAge(agoDate);
-  const addressString = buildCareerAddress(data.city, data.state);
-  const role = AuthService.getUserRole();
-
-
-  const dataObj = {
-    data,
-    categoryString,
-    addressString,
-    salaryString,
-    postingAge,
-    role
-  };
-
-  console.log(dataObj);
 
   return (
     <div
@@ -55,10 +39,19 @@ export default function CompactCareerCard({ data, active, agoDate, isFavoriteOve
           </div>
         </div>
       </Link>
-      <FavoriteButton
-        type={'job'}
-        data={data}
-        isFavoriteOverride={isFavoriteOverride} />
+      {
+        selectableProps && selectableProps.selectable ?
+          <Checkbox
+            id={data.id}
+            checked={selectableProps.selected?.includes(data.id)}
+            onChange={selectableProps.handleClick}
+          />
+          : 
+          <FavoriteButton
+            type={'job'}
+            data={data}
+            isFavoriteOverride={isFavoriteOverride} />
+      }
     </div>
   )
 }
@@ -86,7 +79,12 @@ CompactCareerCard.propTypes = {
   active: PropTypes.bool,
   agoDate: PropTypes.string,
   isFavoriteOverride: PropTypes.bool,
-  agoText: PropTypes.string
+  agoText: PropTypes.string,
+  selectableProps: PropTypes.shape({
+    selectable: PropTypes.bool,
+    selected: PropTypes.arrayOf(PropTypes.string),
+    setSelected: PropTypes.func
+  })
 }
 
 function renderCardImage(data) {
