@@ -4,9 +4,9 @@ import CareerProfileInfo from './CareerProfileInfo';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import PageHeader from '../../components/PageHeader';
 import CandidateCard from '../../features/ResultCard/CandidateCard';
-import { getCandidateById, updateCandidate } from '../../services/API';
+import { getCandidateById, updateUser, updateCandidate } from '../../services/API';
 import AuthService from '../../services/auth';
-import { formatCandidateData } from '../../utils/formatFunctions';
+import { formatCandidateData, convertUserToCandidate } from '../../utils/formatFunctions';
 import { PreferenceItem } from './PreferenceItem';
 import PersonalInfo from './PersonalInfo';
 import PasswordReset from './PasswordReset';
@@ -21,19 +21,9 @@ const PREFERENCE_ITEMS = {
   willReceiveNotification: 'Receive emails about relevant opportunities based on your profile'
 }
 
-// Mock date generator
-const dateArr = [];
-for (let i = 0; i < 6; i++) {
-  const date = new Date();
-  if (i === 1) { date.setHours(date.getHours() - 2); }
-  else if (i === 2) { date.setDate(date.getDate() - 1); }
-  else { date.setMonth(date.getMonth() - i); }
-  dateArr.push(date);
-}
-
 export default function Candidate() {
   // Redirect if userRole is 'candidate' unless it's their profile, candidates should not be able to see other candidates
-  const { role } = AuthService.getProfile();
+  const role = AuthService.getUserRole();
   const { setCurrentUser } = useCandidateContext()
   const path = useLocation().pathname;
   const isProfilePage = path === '/profile';
@@ -64,14 +54,27 @@ export default function Candidate() {
         formattedUpdateObject[key] = updateObject[key];
       }
     });
-    const formatUserObjectForRender = formatCandidateData({ ...candidateData, ...updateObject });
+
+    const updatedDisplayObject = candidateData.sourceTable === 'Candidate' ? {
+      ...updateObject,
+      firstName: updateObject.firstname || candidateData.firstname,
+      lastName: updateObject.lastname || candidateData.lastname,
+    } : updateObject;
+
+    const formatUserObjectForRender = formatCandidateData({ ...candidateData, ...updatedDisplayObject });
     setCandidateData(formatUserObjectForRender);
-    const response = await updateCandidate(formattedUpdateObject, candidateData.id);
-    if (isProfilePage) {
-      setCurrentUser({...response.data})
+    let updateResponse = null;
+    if (candidateData.sourceTable === 'Candidate') {
+      const convertedCandidateObject = convertUserToCandidate(updateObject);
+      updateResponse = await updateCandidate(convertedCandidateObject, id);
+    } else {
+      updateResponse = await updateUser(formattedUpdateObject, id);
     }
-    if (response.result === false) {
-      console.log('Error updating candidate: ', response.error);
+    if (isProfilePage) {
+      setCurrentUser({...updateResponse.data})
+    }
+    if (updateResponse.result === false) {
+      console.log('Error updating candidate: ', updateResponse.error);
     }
   }
 
