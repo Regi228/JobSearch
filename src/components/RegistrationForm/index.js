@@ -274,15 +274,6 @@ export default function RegistrationForm(loggedIn) {
             onChange={handleChange}
             error={errors.includes('zip')}
           />
-          <FormInput
-            type='text'
-            name='country'
-            label='Country'
-            required={true}
-            value={formObj.country}
-            onChange={handleChange}
-            error={errors.includes('country')}
-          />
           <hr className={hrStyles} />
           {/* Open to Relocation */}
           <div className='my-8'>
