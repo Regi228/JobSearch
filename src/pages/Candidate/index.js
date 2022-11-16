@@ -12,6 +12,7 @@ import PersonalInfo from './PersonalInfo';
 import PasswordReset from './PasswordReset';
 import { useCandidateContext } from '../../services/CandidateContext';
 import { RiFolderUserLine as CandidatesIcon } from 'react-icons/ri';
+import InviteToCareer from '../Career/InviteToCareer';
 
 
 const PREFERENCE_ITEMS = {
@@ -126,6 +127,9 @@ export default function Candidate() {
           candidateData={candidateData}
           handleCandidateUpdate={handleCandidateUpdate} />
       </div>
+      {role === 'coordinator' && 
+        <InviteToCareer candidate={candidateData} />
+      }
       {/* Personal Info (Candidate and Coordinator) */}
       <PersonalInfo
         role={role}
