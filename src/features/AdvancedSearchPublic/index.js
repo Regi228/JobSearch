@@ -119,9 +119,11 @@ export default function AdvancedSearchPublic({ disabledTabs, toggle }) {
     setPage(1);
   }
 
+  // eslint-disable-next-line no-unused-vars
+  const { Status, ...publicDropdownFilters } = jobFilterObject;
   const propsByTab = {
     jobs: {
-      filterTemplate: jobFilterObject,
+      filterTemplate: publicDropdownFilters,
       activeResults: jobs,
       totalResults: totalJobs,
       isLoading: isLoadingJobs,
@@ -152,7 +154,7 @@ export default function AdvancedSearchPublic({ disabledTabs, toggle }) {
     searchTerm: filterObject.title,
     setSearchTerm: handleSearchChange,
     handleSearchClick: handleSearchClick,
-    clearFilters: clearFilters
+    clearFilters: clearFilters,
   };
   const { PaginatedControls } = usePaginatedControls({ page, setPage, total: totalResults, itemsPerPage: ITEMS_PER_PAGE, prefetchFunc });
   return (
