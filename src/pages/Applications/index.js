@@ -7,11 +7,13 @@ import AuthService from '../../services/auth';
 
 export default function Applications() {
   const profile = AuthService.getProfile();
+  const hiddenApplications = JSON.parse(localStorage.getItem('hiddenApplications')) || [];
   const [appliedJobsObject, setAppliedJobsObject] = useState({
     jobs: [],
     filteredJobs: [],
     loading: true
   });
+  const [selectedApplications, setSelectedApplications] = useState([]);
 
   useEffect( async () => {
     const appliedJobs = await getAppliedJobs(profile.user_id);
@@ -20,12 +22,32 @@ export default function Applications() {
         ...job,
         agoDate: job.appliedDate
       }});
+    const filteredJobsByUnhidden = appliedJobsWithDate.filter(job => !hiddenApplications.includes(job.id));
     setAppliedJobsObject({
       jobs: appliedJobsWithDate,
-      filteredJobs: appliedJobs,
+      filteredJobs: filteredJobsByUnhidden,
       loading: false
     });
   }, []);
+
+  function handleCheckClick(careerId) {
+    if (selectedApplications.includes(careerId)) {
+      setSelectedApplications(selectedApplications.filter(id => id !== careerId));
+    } else {
+      setSelectedApplications([...selectedApplications, careerId]);
+    }
+  }
+
+  function removeSelectedApplications() {
+    const currentHiddenApplications = JSON.parse(localStorage.getItem('hiddenApplications')) || [];
+    const newHiddenApplications = [...currentHiddenApplications, ...selectedApplications];
+    localStorage.setItem('hiddenApplications', JSON.stringify(newHiddenApplications));
+    setSelectedApplications([]);
+    setAppliedJobsObject({
+      ...appliedJobsObject,
+      filteredJobs: appliedJobsObject.jobs.filter(job => !newHiddenApplications.includes(job.id))
+    });
+  }
 
   return (
     <section>
@@ -33,7 +55,15 @@ export default function Applications() {
         headerText='My InTulsa Featured Applications'
         IconComponent={BsClipboardCheck}
       />
-      <p className='text-charcoal'>Please note: Only InTulsa Featured Career postings applications can be shown (Sent or Closed status).</p>
+      <p className='Desktop-Body-textBody-paragraph-2 text-charcoal my-m'>
+        Please note: Only InTulsa Featured Career postings applications can be shown (Sent or Closed status).
+      </p>
+      <button
+        className='text-royalBlue underline'
+        onClick={removeSelectedApplications}
+      >
+        Remove Selections
+      </button>
       <ResultContainer
         containerClass={'grid grid-cols-3 gap-16'}
         results={appliedJobsObject.filteredJobs}
@@ -41,6 +71,11 @@ export default function Applications() {
         type='job'
         compact={true}
         agoText={'Applied'}
+        selectableProps={{
+          selectable: true,
+          selected: selectedApplications,
+          handleClick: handleCheckClick
+        }}
       />
     </section>
   )

@@ -8,7 +8,20 @@ import { pluralizedTypes } from '../../utils/constants';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import CompactCompanyCard from '../ResultCard/CompactCompanyCard';
 
-export default function ResultContainer({results, loading, type, limit, header, active, compact = false, isFavoriteOverride = null, agoText = null, containerClass = undefined}) {
+export default function ResultContainer(props) {
+  const {
+    results,
+    loading,
+    type,
+    limit,
+    header, 
+    active,
+    compact = false,
+    isFavoriteOverride = null,
+    agoText = null,
+    containerClass = undefined,
+    selectableProps = null,
+  } = props;
   const resultsHeaderStyles = 'font-bold w-full text-xl mb-8 ';
   const baseStyles = 'w-full max-w-400 py-5'
   const resultsContainerStyles = containerClass || 'flex flex-col items-center justify-center ';
@@ -40,7 +53,7 @@ export default function ResultContainer({results, loading, type, limit, header, 
       { renderHeader() }
       <div
         className={`${baseStyles} ${resultsContainerStyles}`}>
-        { renderResults(results, loading, type, active, compact, isFavoriteOverride, agoText) }
+        { renderResults(results, loading, type, active, compact, isFavoriteOverride, agoText, selectableProps) }
       </div>
       { renderFooter() }
     </div>
@@ -61,10 +74,15 @@ ResultContainer.propTypes = {
   compact: PropTypes.bool,
   containerClass: PropTypes.string,
   isFavoriteOverride: PropTypes.bool,
-  agoText: PropTypes.string
+  agoText: PropTypes.string,
+  selectableProps: PropTypes.shape({
+    selectable: PropTypes.bool,
+    selected: PropTypes.arrayOf(PropTypes.string),
+    handleClick: PropTypes.func
+  })
 }
 
-function renderResults(results, loading, type, active, compact = false, isFavoriteOverride = null, agoText = null) {
+function renderResults(results, loading, type, active, compact = false, isFavoriteOverride = null, agoText = null, selectableProps = null) {
   if ( loading ) {
     return <div className='h-200'>
       <LoadingSpinner />
@@ -97,6 +115,7 @@ function renderResults(results, loading, type, active, compact = false, isFavori
             active={active}
             isFavoriteOverride={isFavoriteOverride}
             agoText={agoText}
+            selectableProps={selectableProps}
           /> :
           <CompanyCard
             key={result.id}
@@ -120,6 +139,7 @@ function renderResults(results, loading, type, active, compact = false, isFavori
             agoDate={result.createdAt}
             isFavoriteOverride={isFavoriteOverride}
             agoText={agoText}
+            selectableProps={selectableProps}
           /> :
           <CareerCard
             key={result.id}
