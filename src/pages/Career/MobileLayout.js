@@ -108,7 +108,7 @@ export default function MobileLayout(props) {
       { renderAboutCompanySection(careerData, role) }
       {/* Apply */}
       <div className='flex mt-6'>
-        { role === 'candidate' && 
+        { (role === 'candidate' || role === 'guest') && 
           <ApplyButton
             datasource={careerData.datasource}
             careerId={careerData.id}
@@ -154,18 +154,18 @@ function renderLogo( logo ) {
   />
 }
 
-function renderAboutCompanySection(careerData, role) {
-  if (role !== 'candidate' || !careerData.company_description) {
+function renderAboutCompanySection(careerData) {
+  if (!careerData.company) {
     return null;
   }
-  const headerString = `About ${careerData.clientCorporation}`;
+  const headerString = `About ${careerData.company.name}`;
   return (<>
     <hr className={hrStyles} />
     {/* About Company */}
     <h4 className={sectionHeaderStyles}>{headerString}</h4>
     <p
       className='font-spaceGrotesk text-textBlack text-md mb-10'
-      dangerouslySetInnerHTML={{ __html: careerData.description }}
+      dangerouslySetInnerHTML={{ __html: careerData.company.description || 'No Company Description Available' }}
     />
     <hr className={hrStyles} />
   </>)
