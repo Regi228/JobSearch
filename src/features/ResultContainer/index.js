@@ -13,7 +13,6 @@ export default function ResultContainer({results, loading, type, limit, header, 
   const baseStyles = 'w-full max-w-400 py-5'
   const resultsContainerStyles = containerClass || 'flex flex-col items-center justify-center ';
 
-  console.log({ resultsContainerStyles })
   function renderHeader() {
     if ( !header ) {
       return null;
