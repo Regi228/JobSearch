@@ -145,7 +145,8 @@ export default function AdvancedSearch({ disabledTabs }) {
     }
   }
 
-  const { filterTemplate, activeResults, totalResults, isLoading, prefetchFunc } = propsByTab[activeTab];
+  const validActiveTab = activeTab === 'jobs' ? 'careers' : activeTab;
+  const { filterTemplate, activeResults, totalResults, isLoading, prefetchFunc } = propsByTab[validActiveTab];
 
   const filterProps = {
     handleFilterChange: handleFilterChange,
