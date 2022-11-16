@@ -68,8 +68,15 @@ export async function getCandidateById(id) {
   return normalizeData(data.candidate);
 }
 
-export async function updateCandidate(newData, id) { // id is optional, if no id is passed it will update the user attached to the auth token
+export async function updateUser(newData, id) { // id is optional, if no id is passed it will update the user attached to the auth token
   const body = id ? { id, ...newData } : newData;
+  const { data } = await API.post(ROUTES.APIuserUpdate, body);
+  return normalizeData(data);
+}
+
+export async function updateCandidate(newData, id) {
+  console.log({ newData, id })
+  const body = { ...newData, id };
   const { data } = await API.post(ROUTES.APIcandidateUpdate, body);
   return normalizeData(data);
 }
@@ -135,10 +142,18 @@ export async function getCompaniesFull(filterValue, filterKey, count, page) {
   }
 }
 
+export async function getIndividualCompany(id) {
+  const {data} = await API.get(ROUTES.APIcompanies, {
+    params: {
+      id
+    }
+  });
+  return data.company
+}
+
 export async function getCompanyById(id) {
-  // const key = id.slice(0, 3) === 'bl-' ? 'bh_id' : 'id';
-  const companies = await getCompanies(id, 'id', 1);
-  return normalizeData(companies[0]);
+  const company = await getIndividualCompany(id);
+  return company;
 }
 
 export async function getClientContacts(filterValue, filterKey, count) {

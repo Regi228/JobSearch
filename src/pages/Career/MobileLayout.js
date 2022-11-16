@@ -108,7 +108,7 @@ export default function MobileLayout(props) {
       { renderAboutCompanySection(careerData, role) }
       {/* Apply */}
       <div className='flex mt-6'>
-        { role === 'candidate' && 
+        { (role === 'candidate' || role === 'guest') && 
           <ApplyButton
             datasource={careerData.datasource}
             careerId={careerData.id}
@@ -154,18 +154,18 @@ function renderLogo( logo ) {
   />
 }
 
-function renderAboutCompanySection(careerData, role) {
-  if (role !== 'candidate' || !careerData.company_description) {
+function renderAboutCompanySection(careerData) {
+  if (!careerData.company) {
     return null;
   }
-  const headerString = `About ${careerData.clientCorporation}`;
+  const headerString = `About ${careerData.company.name}`;
   return (<>
     <hr className={hrStyles} />
     {/* About Company */}
     <h4 className={sectionHeaderStyles}>{headerString}</h4>
     <p
       className='font-spaceGrotesk text-textBlack text-md mb-10'
-      dangerouslySetInnerHTML={{ __html: careerData.description }}
+      dangerouslySetInnerHTML={{ __html: careerData.company.description || 'No Company Description Available' }}
     />
     <hr className={hrStyles} />
   </>)
@@ -182,11 +182,9 @@ function renderSkillsSection({skillList}) {
 function SkillsList({items}) {
   if( !items ) {
     return (
-      <ul className='list-disc ml-8 mb-20'>
-        <li>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</li>
-        <li>Lorem Ipsum has been the industries standard dummy text ever since the 1500s</li>
-        <li>when an unknown printer took a galley of type and scrambled it to make a type specimen book.</li>
-      </ul>
+      <p className='font-spaceGrotesk text-textBlack text-md mb-10'>
+        n/a
+      </p>
     )
   }
   return (

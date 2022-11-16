@@ -3,16 +3,19 @@ import PropTypes from 'prop-types';
 import PhoneInput from 'react-phone-number-input/input'
 import Dropdown from '../../components/UniversalDropdown';
 import FormInput from '../../components/FormInput';
+import { SwitchButton } from './PreferenceItem';
 import { FiEdit } from 'react-icons/fi';
 import {
   ethnicityChoices,
-  Checkbox,
   genderChoices,
   veteranStatusChoices
 } from '../Apply/utils';
 import { referralChoices, communityChoices } from '../../utils/dbFieldMapping';
 import AuthService from '../../services/auth';
 
+const PREFERENCE_ITEMS = {
+  workAuthorized: 'Are you legally authorized to work in the US on a fulltime basis for any employer?',
+}
 
 export default function PersonalInfo({role, candidateData, handleCandidateUpdate}) {
   if ( role === 'company' ) {
@@ -23,11 +26,12 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
     lastname: candidateData.lastname || '',
     email: candidateData.email || '',
     phone: candidateData.phone || '',
-    authorizedInUs: candidateData.authorizedInUs,
+    workAuthorized: candidateData.workAuthorized,
     zip: candidateData.zip || '',
     city: candidateData.city || '',
-    address: candidateData.address1 || '',
-    country: candidateData.country || '',
+    address1: candidateData.address1 || '',
+    referredBy: candidateData.referredBy || '',
+    gender: candidateData.gender || '',
   })
 
   const [editMode, setEditMode] = useState(false);
@@ -79,12 +83,17 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
   const inputStyles = 'disabled:disabled disabled:cursor-not-allowed block w-full bg-lightGrey leading-8 text-sm vw-768:text-base border border-solid border-charcoal rounded-xl px-4 py-s mt-2 cursor-pointer disabled:bg-grey300 disabled:cursor-not-allowed ';
 
   async function submitData() {
-    handleCandidateUpdate(formData);
+    handleCandidateUpdate(formData)
+    setEditMode(false);
   }
 
   function onSubmit(e) {
     e.preventDefault();
   }
+
+  const isSourceUserTable = candidateData.sourceTable
+
+  console.log({ isSourceUserTable })
 
   return (
     <div className='mb-9 border rounded-2xl bg-white p-12'>
@@ -147,7 +156,7 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
                   onChange={handleInputChange}
                   className={inputStyles}
                   required
-                  disabled={disabled}
+                  disabled
                 />
               </label>
               <label
@@ -168,33 +177,16 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
             </div>
             <div className='vw-1280:flex gap-12'>
               <label
-                htmlFor='address'
+                htmlFor='address1'
                 className={labelStyles}
               >
                 <p className={labelTextStyles}>Address</p>
                 <input
                   type='text'
-                  name='address'
-                  id='address'
+                  name='address1'
+                  id='address1'
                   placeholder='Address'
-                  value={formData.address}
-                  onChange={handleInputChange}
-                  className={inputStyles}
-                  required
-                  disabled={disabled}
-                />
-              </label>
-              <label
-                htmlFor='country'
-                className={labelStyles}
-              >
-                <p className={labelTextStyles}>Country</p>
-                <input
-                  type='text'
-                  name='country'
-                  id='country'
-                  placeholder='Country'
-                  value={formData.country}
+                  value={formData.address1}
                   onChange={handleInputChange}
                   className={inputStyles}
                   required
@@ -239,23 +231,17 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
               </label>
             </div>
           </div>
-          <div className="flex flex-col pt-16">
+          <div className="flex flex-col gap-xxs py-10">
             <span>Are you legally authorized to work in the US on a fulltime basis for any employer?</span>
-            <div className='flex space-x-16'>
-              <Checkbox 
-                name='authorizedInUs'
+            <div className='flex items-center gap-s'>
+              <SwitchButton
+                toggled={!!formData.workAuthorized}
+                fieldName='workAuthorized'
+                label={PREFERENCE_ITEMS.workAuthorized}
+                onToggle={handleInputChange}
                 disabled={disabled}
-                attribute='Yes'
-                setOptionValue={ () => setFormData({...formData, authorizedInUs: 'Yes' }) }
-                optionValue={ formData.authorizedInUs }
               />
-              <Checkbox 
-                name='authorizedInUs'
-                disabled={disabled}
-                attribute='No'
-                setOptionValue={ () => setFormData({...formData, authorizedInUs: 'No' }) }
-                optionValue={ formData.authorizedInUs }
-              />
+              <span className='text-md font-semibold'>{formData.workAuthorized ? 'Yes' : 'No'}</span>
             </div>
           </div>
           <FormInput
@@ -269,58 +255,60 @@ export default function PersonalInfo({role, candidateData, handleCandidateUpdate
             disabled={disabled}
           />
           { renderCommunity(referralChoice, formData, handleCommunityChoice, communityChoices) }
-          <div className='vw-1280:flex flex-col'>
-            <h3 className='text-xl'>Equal Opportunity Employer Voluntary Self-Identification Form</h3>
-            <div className='vw-1280:flex gap-12'>
-              <label
-                htmlFor='gender'
-                className={labelStyles}
-              >
-                <p className={labelTextStyles}>Voluntary Self-ID of Gender</p>
-                <Dropdown
-                  name='gender'
-                  choices={ genderChoices }
-                  currentChosen={ formData.gender }
-                  handleChange={ handleInputChange }
-                  inputStyles={ inputStyles }
-                  disabled={ disabled }
-                />
-              </label>
-            </div>
-            <div className='vw-1280:flex gap-12'>
-              <label
-                htmlFor='ethnicity'
-                className={labelStyles}
-              >
-                <p className={labelTextStyles}>Voluntary Self-ID of Ethnicity and Race</p>
-                <Dropdown
-                  name='ethnicity'
-                  choices={ ethnicityChoices }
-                  currentChosen={ formData.ethnicity }
-                  handleChange={ handleInputChange }
-                  inputStyles={ inputStyles }
-                  disabled={ disabled }
-                />
-              </label>
-            </div>
+          { isSourceUserTable !== 'Candidate' && (
+            <div className='vw-1280:flex flex-col'>
+              <h3 className='text-xl'>Equal Opportunity Employer Voluntary Self-Identification Form</h3>
+              <div className='vw-1280:flex gap-12'>
+                <label
+                  htmlFor='gender'
+                  className={labelStyles}
+                >
+                  <p className={labelTextStyles}>Voluntary Self-ID of Gender</p>
+                  <Dropdown
+                    name='gender'
+                    choices={ genderChoices }
+                    currentChosen={ formData.gender }
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                    disabled={ disabled }
+                  />
+                </label>
+              </div>
+              <div className='vw-1280:flex gap-12'>
+                <label
+                  htmlFor='ethnicity'
+                  className={labelStyles}
+                >
+                  <p className={labelTextStyles}>Voluntary Self-ID of Ethnicity and Race</p>
+                  <Dropdown
+                    name='ethnicity'
+                    choices={ ethnicityChoices }
+                    currentChosen={ formData.ethnicity }
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                    disabled={ disabled }
+                  />
+                </label>
+              </div>
 
-            <div className='vw-1280:flex gap-12'>
-              <label
-                htmlFor='ethnicity'
-                className={labelStyles}
-              >
-                <p className={labelTextStyles}>Voluntary Self-ID of Veteran Status</p>
-                <Dropdown
-                  name='veteran'
-                  choices={ veteranStatusChoices }
-                  currentChosen={ formData.veteran }
-                  handleChange={ handleInputChange }
-                  inputStyles={ inputStyles }
-                  disabled={ disabled }
-                />
-              </label>
+              <div className='vw-1280:flex gap-12'>
+                <label
+                  htmlFor='ethnicity'
+                  className={labelStyles}
+                >
+                  <p className={labelTextStyles}>Voluntary Self-ID of Veteran Status</p>
+                  <Dropdown
+                    name='veteran'
+                    choices={ veteranStatusChoices }
+                    currentChosen={ formData.veteran }
+                    handleChange={ handleInputChange }
+                    inputStyles={ inputStyles }
+                    disabled={ disabled }
+                  />
+                </label>
+              </div>
             </div>
-          </div>
+          )}
         </div>
         {editMode && <div className='w-full flex justify-end gap-l mt-16'>
           <button 

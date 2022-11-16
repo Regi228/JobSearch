@@ -22,20 +22,14 @@ export default function ExploreSearch({ totalJobs, totalCompanies, loading }) {
   const [filterState, setFilterState] = useState({
     title: '',
     'On-Site/Remote': 'Any Work Setting',
-    expertise: 'Any Expertise',
+    'Expertise': 'Any Expertise',
   });
 
   function handleSearchClick() {
     const params = {};
-    if (filterState.title) {
-      params.title = filterState.title;
-    }
-    if (filterState['On-Site/Remote'] !== 'Any Work Setting') {
-      params['On-Site/Remote'] = filterState['On-Site/Remote'];
-    }
-    if (filterState.expertise !== 'Any Expertise') {
-      params.expertise = filterState.expertise;
-    }
+    params.title = filterState.title ? filterState.title : '';
+    params['On-Site/Remote'] = filterState['On-Site/Remote'] !== 'Any Work Setting' ? filterState['On-Site/Remote'] : 'Any';
+    params.Expertise = filterState.Expertise !== 'Any Expertise' ? filterState.Expertise : 'Any';
     navigate(ROUTES.careers, { state: { ...params } });
   }
 
@@ -74,7 +68,7 @@ export default function ExploreSearch({ totalJobs, totalCompanies, loading }) {
       <div className='flex items-center mt-22'>
         <AccessibleDropdown
           type='single-select'
-          name='remote'
+          name='On-Site/Remote'
           choices={filterObject['On-Site/Remote']}
           currentChosen={filterState['On-Site/Remote']}
           onChange={handleFilterChange}
@@ -90,9 +84,9 @@ export default function ExploreSearch({ totalJobs, totalCompanies, loading }) {
         />
         <AccessibleDropdown
           type='single-select'
-          name='expertise'
-          choices={filterObject.expertise}
-          currentChosen={filterState.expertise}
+          name='Expertise'
+          choices={filterObject['Expertise']}
+          currentChosen={filterState['Expertise']}
           onChange={handleFilterChange}
           stylesObject={{
             baseStyles: 'bg-white text-midGrey tracking-wide border-midGrey border-y-2 border-solid pl-10 pr-6 ',

@@ -5,6 +5,14 @@ import { stateCodeMap } from './constants';
 export function formatCandidateData(candidateData) {
   const formattedData = fixStringNulls(candidateData);
 
+  formattedData.sourceTable = candidateData.id.startsWith('bl-') ? 'Candidate' : 'User'; // Some features are only available to candidates who have been added to the platform (Users)
+  if (formattedData.sourceTable === 'Candidate') {
+    formattedData.address1 = candidateData.address_address1 || '';
+    formattedData.address2 = candidateData.address_address2 || '';
+    formattedData.city = candidateData.address_city || '';
+    formattedData.state = candidateData.address_state || '';
+    formattedData.zip = candidateData.address_zip || '';
+  }
   formattedData.address = buildCandidateAddress(candidateData);
   formattedData.avatar = formatAvatarUrl(candidateData.avatar, candidateData.firstname, candidateData.lastname);
   if ( !candidateData.occupation && !candidateData.companyName ) {
@@ -29,6 +37,38 @@ export function formatCandidateData(candidateData) {
   if ( candidateData.lastname && !candidateData.lastName ) formattedData.lastName = candidateData.lastname;
 
   return formattedData;
+}
+
+export function convertUserToCandidate(user) {
+  const candidate = {
+    id: user.id,
+    firstName: user.firstname || '',
+    lastName: user.lastname || '',
+    name: formatCandidateName(user.firstname, user.lastname),
+    email: user.email,
+    phone: user.phone,
+    description: user.description,
+    experience: user.experience?.parseInt() || 1,
+    address_address1: user.address1 || '',
+    address_address2: user.address2 || '',
+    address_city: user.city || '',
+    address_state: user.state || '',
+    address_zip: user.zip || '',
+    workAuthorized: user.workAuthorized || false,
+    referredBy: user.referredBy || '',
+    gender: user.gender || '',
+    ethnicity: user.ethnicity || '',
+    veteran: user.veteran || '',
+    disability: user.disability || '',
+  };
+  return candidate;
+}
+
+export function formatCandidateName(firstName, lastName) {
+  if ( !firstName && !lastName ) return '';
+  if ( !firstName ) return lastName;
+  if ( !lastName ) return firstName;
+  return `${firstName} ${lastName}`;
 }
 
 export function formatAvatarUrl(avatarUrl, firstName = 'A', lastName = 'A') {

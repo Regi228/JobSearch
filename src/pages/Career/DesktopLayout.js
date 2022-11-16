@@ -27,7 +27,6 @@ export default function DesktopLayout(props) {
   } = props.data;
   const navigate = useNavigate();
 
-  const companyName = careerData.clientCorporation || '{companyName}';
   const skillList = careerData.skillList;
 
   return (<>
@@ -35,14 +34,14 @@ export default function DesktopLayout(props) {
       {/* Header */}
       <div className='flex items-start'>
         <div>
-          { renderLogo(careerData.company_logo) }
-          <sub className='text-xxs text-zinc-700 font-roboto'>{ careerData.clientCorporation }</sub>
+          {renderLogo(careerData.company_logo)}
+          <sub className='text-xxs text-zinc-700 font-roboto'>{careerData.clientCorporation}</sub>
         </div>
         <div className='relative grow'>
           {/* Title */}
           <div className='flex gap-xl items-center'>
             <h4 className='text-xl text-charcoal font-spaceGrotesk font-semibold leading-none'>{careerData.title}</h4>
-            { renderFeaturedIcon(role ,careerData?.featured) /* TODO: Switch to pass in careerData.isFeatured when back-end supports it */ }
+            {renderFeaturedIcon(role, careerData?.featured) /* TODO: Switch to pass in careerData.isFeatured when back-end supports it */}
             <FavoriteButton
               type='job'
               data={careerData}
@@ -91,7 +90,7 @@ export default function DesktopLayout(props) {
               <p className='text-textBlack'>{salaryString}</p>
             </div>
           </div>
-          { role === 'candidate' && (
+          { (role === 'candidate' || role === 'guest') && (
             <ApplyButton
               datasource={careerData.datasource}
               careerId={careerData.id}
@@ -111,7 +110,7 @@ export default function DesktopLayout(props) {
         )
       }
     </section>
-    { renderDescription(role, navigate, companyName, skillList, careerData) }
+    { renderDescription(role, navigate, careerData.clientCorporation, skillList, careerData) }
     <OtherCareers
       companyId={careerData.companyId}
       companyName={careerData.clientCorporation}
@@ -131,8 +130,8 @@ DesktopLayout.propTypes = {
   }).isRequired
 }
 
-function renderLogo( logo ) {
-  if ( !logo ) {
+function renderLogo(logo) {
+  if (!logo) {
     return <div className='w-48 h-48 flex justify-center items-center border border-smokeGray border-solid object-contain mr-10'>
       <CareerIcon className='w-30 h-30 fill-royalBlue' />
     </div>
@@ -144,6 +143,9 @@ function renderLogo( logo ) {
 }
 
 function renderAboutCompanySection(careerData, companyName) {
+  if (!companyName) {
+    return null;
+  }
   const headerString = `About ${companyName}`;
   return (<>
     <hr className={hrStyles} />
@@ -151,28 +153,28 @@ function renderAboutCompanySection(careerData, companyName) {
     <h4 className={sectionHeaderStyles}>{headerString}</h4>
     <p
       className='font-spaceGrotesk text-textBlack text-md mb-5'
-      dangerouslySetInnerHTML={{ __html: careerData.description }}
+      dangerouslySetInnerHTML={{ __html: careerData.company?.description || 'No Company Description Available' }}
     />
   </>)
 }
 
 function renderDescription(role, navigate, companyName, skillList, careerData) {
 
-  if(role === 'coordinator' ) {
+  if (role === 'coordinator') {
     return null;
   }
-  return(<>
+  return (<>
     <section className='bg-white p-xxl-4 border-2 border-disabled border-solid rounded-3xl mb-xxl-4'>
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Career Description</h4>
       <p
         className='font-spaceGrotesk text-textBlack text-md mb-10'
-        dangerouslySetInnerHTML={{ __html: careerData.description }}
+        dangerouslySetInnerHTML={{ __html: careerData.description || 'No description listed' }}
       />
-      { renderSkillsSection(skillList) }
-      { renderAboutCompanySection(careerData, companyName) }
+      {renderSkillsSection(skillList)}
+      {renderAboutCompanySection(careerData, companyName)}
       {/* Apply */}
-      { role === 'candidate' && (
+      { (role === 'candidate' || role=== 'guest') && (
         <ApplyButton
           datasource={careerData.datasource}
           careerId={careerData.id}
@@ -183,21 +185,19 @@ function renderDescription(role, navigate, companyName, skillList, careerData) {
   </>)
 }
 
-function renderSkillsSection({skillList}) {
-  return(<>
+function renderSkillsSection({ skillList }) {
+  return (<>
     <hr className={hrStyles} />
     {/* Skills Required */}
     <h4 className={sectionHeaderStyles}>Skills Required</h4>
     <SkillsList items={skillList} />
   </>)
 }
-function SkillsList({items}) {
-  if( !items ) {
+function SkillsList({ items }) {
+  if (!items) {
     return (
       <ul className='list-disc ml-8 mb-20'>
-        <li>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</li>
-        <li>Lorem Ipsum has been the industries standard dummy text ever since the 1500s</li>
-        <li>when an unknown printer took a galley of type and scrambled it to make a type specimen book.</li>
+        <li>No skills listed.</li>
       </ul>
     )
   }
@@ -228,7 +228,7 @@ function renderFeaturedIcon(role, isFeatured) {
   }
 }
 
-function ApplyButton({datasource, careerId, applicationUrl}) {
+function ApplyButton({ datasource, careerId, applicationUrl }) {
   if (datasource === 'getro' || datasource === 'main') {
     return (
       <div className='flex align-end justify-end'>

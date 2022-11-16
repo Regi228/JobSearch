@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader';
 import PhoneInput from 'react-phone-number-input/input'
-import Dropdown from '../../components/UniversalDropdown';
 import { HiOutlineClipboardCheck } from 'react-icons/hi';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { AiFillFilePdf as PDFIcon } from 'react-icons/ai';
@@ -26,7 +25,7 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 const renderError = (error) => {
   if ( error ) {
     return ( <div className='text-error mt-4'>
-      <p>{error.toUpperCase()}</p>
+      <p>{typeof error === 'string' ? error.toUpperCase() : 'An error has occurred when trying to process your request'}</p>
       <a href="mailto:talentnetwork@intulsa.com">Your application has failed. Please try again later, or reach out to us for support.</a>
     </div> )
   } else {
@@ -135,7 +134,6 @@ export default function Apply() {
   async function submitData() {
     // Format object for API
     const formattedObject = await formatApplicationObject(applicationObject, useExistingResume);
-    console.log({formattedObject})
     if ( isLoggedIn ) {
       // Check if any values have changed, update user with new values if so
       updateCandidateIfNeeded(formattedObject, originalObject);
@@ -196,7 +194,6 @@ export default function Apply() {
   if ( career.loading || applicationObject.loading ) {
     return <LoadingSpinner viewportCentered />
   }
-
 
   return (<>
     <PageHeader
@@ -293,8 +290,7 @@ export default function Apply() {
               <p className={labelTextStyles}>Phone</p>
               <PhoneInput
                 name='phone'
-                international
-                withCountryCallingCode
+                country='US'
                 className={inputStyles}
                 value={applicationObject.phone}
                 onChange={handlePhoneInputChange}
@@ -302,19 +298,6 @@ export default function Apply() {
             </label>
           </div>
           <div className='vw-1280:flex gap-12'>
-            <label
-              htmlFor='city'
-              className={labelStyles + ' w-1/2'}
-            >
-              <p className={labelTextStyles}>Open to Relocation?</p>
-              <Dropdown
-                name='willRelocate'
-                choices={['Yes', 'No']}
-                currentChosen={applicationObject.willRelocate}
-                handleChange={ handleInputChange }
-                inputStyles={ inputStyles }
-              />
-            </label>
             {/* <label
               htmlFor='referral'
               className={labelStyles}
@@ -336,20 +319,14 @@ export default function Apply() {
             <Checkbox 
               name='authorizedInUs'
               attribute='Yes'
-              setOptionValue={ () => setApplicationObject({...applicationObject, authorizedInUs: 'Yes' }) }
+              setOptionValue={ () => setApplicationObject({...applicationObject, authorizedInUs: true }) }
               optionValue={ applicationObject.authorizedInUs }
             />
             <Checkbox 
               name='authorizedInUs'
               attribute='No'
-              setOptionValue={ () => setApplicationObject({...applicationObject, authorizedInUs: 'No' }) }
-              optionValue={ applicationObject.authorizedInUs }
-            />
-            <Checkbox 
-              name='authorizedInUs'
-              attribute='In process'
-              setOptionValue={ () => setApplicationObject({...applicationObject, authorizedInUs: 'In process' }) }
-              optionValue={ applicationObject.authorizedInUs }
+              setOptionValue={ () => setApplicationObject({...applicationObject, authorizedInUs: false }) }
+              optionValue={ !applicationObject.authorizedInUs }
             />
           </div>
         </div>
@@ -375,19 +352,14 @@ export default function Apply() {
             </label>
           </div> */}
           <div className='vw-1280:flex gap-12'>
-            <label
-              htmlFor='ethnicity'
-              className={labelStyles}
-            >
-              <p className={labelTextStyles}>Race / Ethnicity</p>
-              <Dropdown
-                name='ethnicity'
-                choices={ ethnicityChoices }
-                currentChosen={ applicationObject.ethnicity }
-                handleChange={ handleInputChange }
-                inputStyles={ inputStyles }
-              />
-            </label>
+            <FormInput
+              type='single-select'
+              name='ethnicity'
+              label={`Race / Ethnicity`}
+              value={applicationObject.ethnicity}
+              onChange={handleReferralChoice}
+              choices={ethnicityChoices}
+            />
           </div>
           <div className='vw-1280:flex gap-12'>
             <Checkbox
@@ -404,7 +376,6 @@ export default function Apply() {
             label={`How did you hear about the Talent inTulsa network?`}
             value={applicationObject.referredBy}
             onChange={handleReferralChoice}
-            required={true}
             choices={referralChoices}
           />
           { renderCommunity(referralChoice, applicationObject, handleCommunityChoice, communityChoices) }

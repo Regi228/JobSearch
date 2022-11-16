@@ -2,29 +2,14 @@ import { Link } from 'react-router-dom';
 import * as ROUTES from '../../../routes';
 import PropTypes from 'prop-types';
 import FavoriteButton from '../FavoriteButton';
+import Checkbox from '../Checkbox';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
+import {BsClipboardCheck} from 'react-icons/bs';
 // import featuredIcon from '../../../assets/icons/pyramid.svg';
-import { buildCareerAddress, buildSalaryString, calculatePostingAge } from '../../../utils/formatFunctions';
-import AuthService from '../../../services/auth';
+import { calculatePostingAge } from '../../../utils/formatFunctions';
 
-export default function CompactCareerCard({ data, active, agoDate, isFavoriteOverride = null, agoText = 'Saved' }) {
-  const categoryString = data.category?.name.toUpperCase() || 'CATEGORY N/A';
-  const salaryString = buildSalaryString(data.salary, data.salaryUnit)
+export default function CompactCareerCard({ data, active, agoDate, isFavoriteOverride = null, selectableProps = null }) {
   const postingAge = calculatePostingAge(agoDate);
-  const addressString = buildCareerAddress(data.city, data.state);
-  const role = AuthService.getUserRole();
-
-
-  const dataObj = {
-    data,
-    categoryString,
-    addressString,
-    salaryString,
-    postingAge,
-    role
-  };
-
-  console.log(dataObj);
 
   return (
     <div
@@ -42,23 +27,36 @@ export default function CompactCareerCard({ data, active, agoDate, isFavoriteOve
           <div className='h-48 w-48 p-4 mr-18 flex justify-center items-center border border-solid border-smokeGray'>
             { renderCardImage(data) }
           </div>
-          <p className='text-sm text-zinc-700 font-roboto mt-8'>{ data.clientCorporation }</p>
+          <p className='text-sm text-zinc-700 font-roboto mt-8'>{ data.company?.name }</p>
 
           {/* Title */}
-          <div className='flex'>
+          <div className='flex grow'>
             <h6 className='text-lg overflow-hidden line-clamp-3 font-spaceGrotesk font-semibold text-royalBlue leading-none'>{data.title}</h6>
           </div>
 
           {/* Posting age */}
-          <div className='border-1 border-t border-gray-300 py-4 mt-4 justify-self-end'>
-            <p className='text-grey-700 opacity-50'>{agoText} {postingAge}</p>
+          <div className='flex items-center gap-xs border-1 border-t border-gray-300 py-4 mt-4 justify-self-end'>
+            <BsClipboardCheck className='fill-midGrey h-14 w-12' />
+            <div>
+              <p className='text-midGrey'>Application Sent</p>
+              <p className='text-midGrey text-xs'>{postingAge}</p>
+            </div>
           </div>
         </div>
       </Link>
-      <FavoriteButton
-        type={'job'}
-        data={data}
-        isFavoriteOverride={isFavoriteOverride} />
+      {
+        selectableProps && selectableProps.selectable ?
+          <Checkbox
+            id={data.id}
+            checked={selectableProps.selected?.includes(data.id)}
+            onChange={selectableProps.handleClick}
+          />
+          : 
+          <FavoriteButton
+            type={'job'}
+            data={data}
+            isFavoriteOverride={isFavoriteOverride} />
+      }
     </div>
   )
 }
@@ -68,8 +66,10 @@ CompactCareerCard.propTypes = {
     id: PropTypes.string,
     city: PropTypes.string,
     state: PropTypes.string,
-    clientCorporation: PropTypes.string,
-    company_logo: PropTypes.string,
+    company: PropTypes.shape({
+      name: PropTypes.string,
+      logo: PropTypes.string
+    }),
     role: PropTypes.string,
     title: PropTypes.string,
     employmentType: PropTypes.string,
@@ -86,16 +86,20 @@ CompactCareerCard.propTypes = {
   active: PropTypes.bool,
   agoDate: PropTypes.string,
   isFavoriteOverride: PropTypes.bool,
-  agoText: PropTypes.string
+  selectableProps: PropTypes.shape({
+    selectable: PropTypes.bool,
+    selected: PropTypes.arrayOf(PropTypes.string),
+    setSelected: PropTypes.func
+  })
 }
 
 function renderCardImage(data) {
-  if ( !data.company_logo ) {
+  if ( !data.company?.logo ) {
     return <CareerIcon className='h-28 w-full fill-royalBlue' />
   } else {
     return <img
       className=''
-      src={data.company_logo}
+      src={data.company?.logo}
     />
   }
 }
