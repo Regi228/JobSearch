@@ -66,8 +66,10 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
     dataToSubmit = {...formData};
     dataToSubmit.skills = formData.skills.join(', ');
     dataToSubmit.roles = formData.roles.join(', ');
-    dataToSubmit.categoryId = categories.find(category => category.name === formData.expertise).id;
-    delete dataToSubmit.expertise;
+    if (formData.expertise) {
+      dataToSubmit.categoryId = categories.find(category => category.name === formData.expertise).id;
+      delete dataToSubmit.expertise;
+    }
     
     handleCandidateUpdate(dataToSubmit);
     setEditMode(false);
