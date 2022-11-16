@@ -75,7 +75,8 @@ export async function updateUser(newData, id) { // id is optional, if no id is p
 }
 
 export async function updateCandidate(newData, id) {
-  const body = { id, ...newData };
+  console.log({ newData, id })
+  const body = { ...newData, id };
   const { data } = await API.post(ROUTES.APIcandidateUpdate, body);
   return normalizeData(data);
 }

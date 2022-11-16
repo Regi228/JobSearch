@@ -54,14 +54,21 @@ export default function Candidate() {
         formattedUpdateObject[key] = updateObject[key];
       }
     });
-    const formatUserObjectForRender = formatCandidateData({ ...candidateData, ...updateObject });
+
+    const updatedDisplayObject = candidateData.sourceTable === 'Candidate' ? {
+      ...updateObject,
+      firstName: updateObject.firstname || candidateData.firstname,
+      lastName: updateObject.lastname || candidateData.lastname,
+    } : updateObject;
+
+    const formatUserObjectForRender = formatCandidateData({ ...candidateData, ...updatedDisplayObject });
     setCandidateData(formatUserObjectForRender);
     let updateResponse = null;
     if (candidateData.sourceTable === 'Candidate') {
       const convertedCandidateObject = convertUserToCandidate(updateObject);
-      updateResponse = await updateCandidate(id, convertedCandidateObject);
+      updateResponse = await updateCandidate(convertedCandidateObject, id);
     } else {
-      updateResponse = await updateUser(id, formattedUpdateObject);
+      updateResponse = await updateUser(formattedUpdateObject, id);
     }
     if (isProfilePage) {
       setCurrentUser({...updateResponse.data})
