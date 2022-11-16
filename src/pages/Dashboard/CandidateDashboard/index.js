@@ -3,6 +3,7 @@ import Home from '../../../assets/icons/home.svg';
 import AdvancedSearch from '../../../features/AdvancedSearch';
 import CareerFavorite from '../../../components/CareerFavorite';
 import CompanyFavorite from '../../../components/CompanyFavorite';
+import PendingApplications from '../../../components/PendingApplications';
 
 export default function CandidateDashboard() {
   const headerStyles = 'font-spaceGrotesk font-bold text-h1 text-royalBlue ';
@@ -15,6 +16,7 @@ export default function CandidateDashboard() {
         />
         <h1 className='ml-8 text-royalBlue text-lg vw-1280:text-[32px] font-spaceGrotesk'>My Dashboard</h1>
       </div>
+      <PendingApplications />
       <CareerFavorite />
       <CompanyFavorite />
       <h1 className={headerStyles}>Search</h1>
