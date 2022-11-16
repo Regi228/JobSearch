@@ -135,10 +135,18 @@ export async function getCompaniesFull(filterValue, filterKey, count, page) {
   }
 }
 
+export async function getIndividualCompany(id) {
+  const {data} = await API.get(ROUTES.APIcompanies, {
+    params: {
+      id
+    }
+  });
+  return data.company
+}
+
 export async function getCompanyById(id) {
-  // const key = id.slice(0, 3) === 'bl-' ? 'bh_id' : 'id';
-  const companies = await getCompanies(id, 'id', 1);
-  return normalizeData(companies[0]);
+  const company = await getIndividualCompany(id);
+  return company;
 }
 
 export async function getClientContacts(filterValue, filterKey, count) {
