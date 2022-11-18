@@ -167,11 +167,11 @@ export function buildCareerAddress(city, state) {
 }
 
 export function buildSalaryString(salary, salaryUnit) {
-  if ( !salary ) {
+  if ( !salary || salary === '0' ) {
     return 'Not Posted';
   }
 
-  const unit = salaryUnit ? salaryUnit : '$';
+  const currency = '$';
 
   let formattedSalary = salary.toString();
   if ( formattedSalary.length > 6 ) {
@@ -181,7 +181,13 @@ export function buildSalaryString(salary, salaryUnit) {
     formattedSalary = formattedSalary.slice(0, -3) + ',' + formattedSalary.slice(-3);
   }
 
-  return `${unit}${formattedSalary}`;
+  if (salaryUnit) {
+    formattedSalary = `${currency}${formattedSalary} ${salaryUnit}`;
+  } else {
+    formattedSalary = `${currency}${formattedSalary}`;
+  }
+
+  return formattedSalary;
 }
 
 // Location data could be either from Bullhorn or Getro. Default to Bullhorn data if exists, fall back to Getro if it doesn't
