@@ -94,7 +94,7 @@ export default function AddCompanyUser() {
 }
 
 
-function ExternalLink ({text, link, addClass}) {
+function ExternalLink ({text, href, addClass}) {
 
   let defaultClass = 'bg-white border-solid border border-sky-700 remove-outline rounded-xl font-roboto text-royalBlue py-4 px-8 text-xs vw-900:text-md ';
   if( addClass ) {
@@ -102,7 +102,7 @@ function ExternalLink ({text, link, addClass}) {
   }
   return (<>
     <a
-      href={link}
+      href={href}
       className={defaultClass}
     >
       {text}
@@ -111,6 +111,6 @@ function ExternalLink ({text, link, addClass}) {
 }
 ExternalLink.propTypes = {
   text: PropTypes.string.isRequired,
-  link: PropTypes.string.isRequired,
+  href: PropTypes.string.isRequired,
   addClass: PropTypes.string
 }
