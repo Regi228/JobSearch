@@ -3,7 +3,7 @@ import * as ROUTES from '../../../routes';
 import PropTypes from 'prop-types';
 import FavoriteButton from '../FavoriteButton';
 import Checkbox from '../Checkbox';
-import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
+import { BsBuilding as CompanyIcon } from 'react-icons/bs';
 // import featuredIcon from '../../../assets/icons/pyramid.svg';
 import {  calculatePostingAge } from '../../../utils/formatFunctions';
 
@@ -76,7 +76,7 @@ CompactCompanyCard.propTypes = {
 
 function renderCardImage(data) {
   if ( !data.company_logo ) {
-    return <CareerIcon className='h-28 w-full fill-royalBlue' />
+    return <CompanyIcon className='h-28 w-full fill-royalBlue' />
   } else {
     return <img
       className=''
