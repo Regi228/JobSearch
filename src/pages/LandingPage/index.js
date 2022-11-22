@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import ExploreSearch from '../../components/ExploreSearch';
-import ExploreSearchMobile from '../../components/ExploreSearch';
+import ExploreSearchMobile from '../../components/ExploreSearchMobile';
 import ExpertiseLinks from '../../components/ExpertiseLinks';
+import ExpertiseLinksMobile from '../../components/ExpertiseLinksMobile';
+import JoinTalentNetwork from '../../components/JoinTalentNetwork';
 import FeaturedJobs from '../../components/FeaturedJobs';
 import FeaturedCompanies from '../../components/FeaturedCompanies';
 import ColorShapes from '../../components/ColorShapes';
@@ -15,7 +17,6 @@ const heroStyles = 'relative flex flex-col items-center h-screen vw-480:h-110 vw
 
 export default function LandingPage() {
   const { width } = useWindowDimensions();
-
   let linkStyle = 'flex items-center justify-center h-24 bg-buttonLightBlue mt-12 px-16 rounded-lg';
   let linkStyleMobile = 'flex items-center justify-center h-24 bg-buttonLightBlue mt-44 px-16 rounded-lg';
 
@@ -28,44 +29,18 @@ export default function LandingPage() {
           { renderLocation() }
           <p className='text-white font-spaceGrotesk font-semibold text-[52px] vw-990:text-[72px] text-center'>{'Find a Career You\'ll Love'}</p>
           { renderColorShapes() }
-          <Link
-            to={ROUTES.signup}
-            className={width >= 990 ? linkStyle : linkStyleMobile}
-          >
-            <span className='text-white text-ml'>Join the InTulsa Talent Network</span>
-          </Link>
+          { renderJoinTalent( linkStyle, linkStyleMobile ) }
         </div>
         { renderSearch() }
       </section>
       {/* Browse Opportunities by Expertise */}
-      <ExpertiseLinks />
+      { renderExpertiseLinks() }
+      { width <= 990 && <JoinTalentNetwork /> }
       {/* Featured Jobs */}
       <FeaturedJobs />
       {/* Featured Companies */}
       <FeaturedCompanies />
-      {/* Join Hero and call-to-action */}
-      <section className='relative h-300 bg-join-hero bg-cover bg-center'>
-        <div className='absolute -bottom-100 flex justify-center w-full px-40'>
-          <div className='h-240 w-230 px-24 mr-18 flex flex-col rounded-3xl bg-royalBlue'>
-            <h1 className='mt-22 text-h1 font-spaceGrotesk font-semibold text-softWhite'>
-              Join the InTulsa Talent Network
-            </h1>
-            <p className='text-ml text-softWhite mt-18'>
-              Build your profile with the type of opportunity you want to attract and next exclusively with our network. Receive email alerts that make you first to know about relevant new opportunities, based on your preferences.
-            </p>
-            <Link
-              to={ROUTES.signup}
-              className='flex items-center justify-center h-28 w-112 bg-buttonLightBlue mt-22 px-18 rounded-lg'
-            >
-              <span className='text-softWhite text-ml'>Create an account</span>
-            </Link>
-          </div>
-          <div className='w-210 mt-150 ml-18'>
-            <h6 className='text-h6 font-spaceGrotesk font-semibold text-slateGray'>Get Connected in Tulsa</h6>
-            <p className='text-slateGray text-ml mt-10 font-light leading-[3.6rem]'>By signing up, you will be able to connect and support you with top companies ready to help you take the next step in your career in Tulsa.</p>
-          </div>
-        </div>
-      </section>
+      { width >= 990 && <JoinTalentNetwork /> }
       <section className='mt-150 h-360 bg-tulsa-hero bg-cover bg-center'>
         <div className='relative w-240 max-w-240 h-full bg-orangeHeroOverlay/90 pl-40 pr-30 pt-56 '>
           <p className='text-white font-spaceGrotesk font-semibold text-[7.2rem] leading-tight'>Business is Booming.</p>
@@ -133,4 +108,42 @@ function renderColorShapes()  {
       </div>
     )
   }
+}
+
+function renderJoinTalent(linkStyle, linkStyleMobile) {
+  const { width } = useWindowDimensions();
+
+  if( width >= 990 ) {
+    return (<>
+      <Link
+        to={ROUTES.signup}
+        className={width >= 990 ? linkStyle : linkStyleMobile}
+      >
+        <span className='text-white text-ml'>Join the InTulsa Talent Network</span>
+      </Link>
+    </>)
+  }
+  return(
+    <div className='flex justify-end w-full pr-8'>
+      <Link
+        to={ROUTES.signup}
+        className={width >= 990 ? linkStyle : linkStyleMobile}
+      >
+        <span className='text-white text-ml'>Join our Talent Network</span>
+      </Link>
+    </div>
+  )
+}
+
+function renderExpertiseLinks() {
+  const { width } = useWindowDimensions();
+
+  if( width >= 990 ) {
+    return(<>
+      <ExpertiseLinks />
+    </>)
+  }
+  return(<>
+    <ExpertiseLinksMobile />
+  </>)
 }
