@@ -90,7 +90,7 @@ export default function DesktopLayout(props) {
               <p className='text-textBlack'>{salaryString}</p>
             </div>
           </div>
-          { (role === 'candidate' || role === 'guest') && (
+          {(role === 'candidate' || role === 'guest') && (
             <ApplyButton
               datasource={careerData.datasource}
               careerId={careerData.id}
@@ -102,15 +102,15 @@ export default function DesktopLayout(props) {
 
       {/* Coordinator Status */}
       {
-        (role === 'coordinator' && careerData.datasource === 'bullhorn') && (
+        role === 'coordinator' && (
           <div className='flex flex-col space-y-8'>
             <UpdateJobStatus job={careerData} />
-            <UpdateJobFeatured job={careerData} />
+            {careerData.datasource === 'bullhorn' && <UpdateJobFeatured job={careerData} />}
           </div>
         )
       }
     </section>
-    { renderDescription(role, navigate, careerData.clientCorporation, skillList, careerData) }
+    {renderDescription(role, navigate, careerData.clientCorporation, skillList, careerData)}
     <OtherCareers
       companyId={careerData.companyId}
       companyName={careerData.clientCorporation}
@@ -174,7 +174,7 @@ function renderDescription(role, navigate, companyName, skillList, careerData) {
       {renderSkillsSection(skillList)}
       {renderAboutCompanySection(careerData, companyName)}
       {/* Apply */}
-      { (role === 'candidate' || role=== 'guest') && (
+      {(role === 'candidate' || role === 'guest') && (
         <ApplyButton
           datasource={careerData.datasource}
           careerId={careerData.id}
