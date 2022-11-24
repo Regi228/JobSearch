@@ -189,7 +189,7 @@ export default function RegistrationForm(loggedIn) {
   const buttonString = addType === 'candidate' ? 'Join' : 'Add Candidate';
 
   // Conditional styles
-  const userRegisterStyles = 'flex flex-col items-center w-3/4 vw-768:w-70% max-w-208 font-spaceGrotesk vw-768:py-16 vw-1024:py-24'
+  const userRegisterStyles = 'flex flex-col items-center w-full max-w-208 font-spaceGrotesk vw-768:py-16 vw-1024:py-24'
   const addCandidateStyles = 'flex flex-col items-center w-full font-spaceGrotesk'
   const containerStyles = addType === 'candidate' ? userRegisterStyles : addCandidateStyles;
   const midpointFlex = addType === 'candidate' ? 'w-full' : 'vw-900:flex justify-evenly w-full';
