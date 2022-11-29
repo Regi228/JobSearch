@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import searchIcon from '../../assets/images/search-icon.svg';
+import useWindowDimensions from '../../hooks/windowDimensions';
 
 export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchClick, placeholder, additionalClasses }) {
   function handleChange(e) {
@@ -18,6 +19,7 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
     containerStyles += additionalClasses;
   }
   const placeholderString = placeholder || 'Keywords';
+  const { width } = useWindowDimensions();
   return (
     <div 
       className={ containerStyles }
@@ -31,15 +33,15 @@ export default function FilterSearch({ searchTerm, setSearchTerm, handleSearchCl
         onChange={ handleChange }
       />
       <button 
-        className='h-full bg-searchGreen flex items-center text-white text-ml rounded-r-2xl pl-8 pr-14 tracking-wide'
+        className={ width >= 990 ? 'h-full bg-searchGreen flex items-center text-white text-ml rounded-r-2xl pl-8 pr-14 tracking-wide' : 'h-full bg-searchGreen flex items-center text-white text-ml rounded-r-2xl px-4 tracking-wide'}
         onClick={ handleSearchClick }
       >
         <img
           src={ searchIcon }
           alt='search'
-          className='v-8 vw-768:w-10 h-8 vw-768:h-10 mr-3 vw-768:mr-5'
+          className={ width >= 990 ? 'v-8 vw-768:w-10 h-8 vw-768:h-10 mr-3 vw-768:mr-5' : 'h-12' }
         />
-        <span>Search</span>
+        <RenderText />
       </button>
     </div>
   )
@@ -51,4 +53,15 @@ FilterSearch.propTypes = {
   handleSearchClick: PropTypes.func,
   placeholder: PropTypes.string,
   additionalClasses: PropTypes.string,
+}
+
+function RenderText() {
+  const { width } = useWindowDimensions();
+
+  if( width <= 990 ) {
+    return null;
+  }
+  return(<>
+    <span>Search</span>
+  </>)
 }

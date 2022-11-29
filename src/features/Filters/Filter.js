@@ -5,8 +5,11 @@ import downChevron from '../../assets/icons/chevron-down-gray.svg';
 import { MdLocationOn } from 'react-icons/md';
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import Dropdown from '../../components/FilterDropdown';
+import useWindowDimensions from '../../hooks/windowDimensions';
+
 
 export default function Filter({ filterType, choices, chosen, handleFilterChange }) {
+  const { width } = useWindowDimensions();
   const formattedFilterType = filterType === 'On-Site/Remote' ? filterType : startCase(filterType);
   const initialValue = chosen && chosen !== 'Any' ? chosen : formattedFilterType;
   const [showDropdown, setShowDropdown] = useState(false);
@@ -36,11 +39,12 @@ export default function Filter({ filterType, choices, chosen, handleFilterChange
 
   const dropdownBorder = showDropdown ? ' border-2 rounded-t-lg' : ' border-2 rounded-lg';
   const filterStyles = 'flex justify-between items-center pl-[18px] pr-s py-[9px] border-lightGrey bg-white cursor-pointer w-full ' + dropdownBorder;
-
+  const containerStyles = 'relative grow flex-[1_1_30%]';
+  const containerStylesMobile = 'relative grow flex-[1_1_100%]';
   return (
     <div
       ref={menuRef}
-      className='relative grow flex-[1_1_30%]'>
+      className={ width >= 990 ? containerStyles : containerStylesMobile}>
       <div
         id='title-wrapper'
         onClick={handleContainerClick}

@@ -176,7 +176,8 @@ DesktopCard.propTypes = {
 }
 
 function MobileCard({ dataObj, active }) {
-  const { data, salaryString, postingAge } = dataObj;
+  const { data } = dataObj;
+  const categoryString = data.category?.name.toUpperCase() || 'CATEGORY N/A';
   return (
     <Link
       to={`${ROUTES.careers}/${data.id}`}
@@ -191,42 +192,12 @@ function MobileCard({ dataObj, active }) {
         </div>
         <p className='text-xxs text-zinc-700 font-roboto mt-4'>{ data.clientCorporation }</p>
       </div>
-      <div className='grow'>
+      <div className='flex flex-col items-start justify-center '>
         {/* Title */}
-        <h6 className='text-md font-spaceGrotesk font-semibold text-charcoal leading-none mt-2'>{data.title}</h6>
-        <p className='mt-2 text-sm'></p>
+        <h6 className='text-[1.7rem] font-spaceGrotesk font-semibold text-charcoal leading-none mt-2'>{data.title}</h6>
         {/* First row icons */}
-        <div className='w-full flex items-center mt-5'>
-          {/* Posting age */}
-          <div className='w-1/2 flex items-center pr-4'>
-            <img
-              src={postingAgeIcon}
-              className='h-8 mr-5' />
-            <p className='text-textBlack text-xxs'>{postingAge}</p>
-          </div>
-          {/* Remote/Onsite/Hybrid */}
-          <div className='w-1/2 flex items-center pr-4'>
-            <LaptopIcon
-              className='fill-midGrey h-8 w-8 mr-5' />
-            <p className='text-textBlack text-xxs'>{data.onSite}</p>
-          </div>
-        </div>
-        {/* Second row icons */}
-        <div className='w-full flex items-center mt-5'>
-          {/* Employment Type */}
-          <div className='w-1/2 flex items-center pr-4'>
-            <img
-              src={clockIcon}
-              className='h-8 mr-5' />
-            <p className='text-textBlack text-xxs'>{data.employmentType}</p>
-          </div>
-          {/* Salary */}
-          <div className='w-1/2 flex items-center pr-4'>
-            <img
-              src={salaryIcon}
-              className='h-8 mr-5' />
-            <p className='text-textBlack text-xxs'>{salaryString}</p>
-          </div>
+        <div className='w-full flex items-center'>
+          <p className='text-[1.5rem] text-royalBlue font-spaceGrotesk font-semibold mt-2'>{categoryString}</p>
         </div>
       </div>
     </Link>

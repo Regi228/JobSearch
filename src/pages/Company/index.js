@@ -11,8 +11,10 @@ import DetailsHeader from '../../components/DetailsHeader';
 import InviteCandidates from './InviteCandidates';
 import DashboardPublicMin from '../../components/DashboardPublicMin';
 import AuthService from '../../services/auth';
+import useWindowDimensions from '../../hooks/windowDimensions';
 
 export default function Company() {
+  const { width } = useWindowDimensions();
   const { id } = useParams();
   const [companyData, setCompanyData] = useState({});
   const [loading, setLoading] = useState(true);
@@ -55,7 +57,11 @@ export default function Company() {
         type='company'
         loggedIn={loggedIn}
       />
-      <div className={!loggedIn ? 'px-[15%]' : ''}>
+      <div 
+        className={ width <= 990 ? 'px-[5%]'
+          : !loggedIn ? 'px-[15%]' 
+            : ''}
+      >
         <div className='bg-white p-16 mt-8 border-2 border-midGrey border-solid rounded-3xl relative'>
           {/* Header */}
           <Header

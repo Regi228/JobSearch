@@ -127,6 +127,7 @@ function renderCardImage(data) {
 }
 
 function MobileCard({ data, addressString, employeeString }) {
+  console.log(data);
   return (
     <div
       className='relative w-full'
@@ -134,14 +135,14 @@ function MobileCard({ data, addressString, employeeString }) {
     >
       <Link
         to={`${ROUTES.companies}/${data.id}`}
-        className='w-full flex mb-10 px-xl pt-[25px] pb-[20px] cursor-pointer bg-white border border-midGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
+        className='w-full flex flex-row flex-wrap mb-10 px-xl pt-[25px] pb-[20px] cursor-pointer bg-white border border-midGrey border-solid rounded-3xl remove-outline hover:border-royalBlue focus:border-cyan active:border-cyan hover:border-3 focus:border-3 active:border-3'
         tabIndex='0'
       >
         {/* Card Image */}
-        <div className='h-36 w-36 p-4 mr-m flex justify-center items-center border border-solid border-smokeGray'>
+        <div className=' basis-1/3 h-36 p-4 flex justify-center items-center border border-solid border-smokeGray'>
           { renderCardImage(data) }
         </div>
-        <div className='grow'>
+        <div className='basis-2/3 pl-6'>
           {/* Title */}
           <p className='text-[2.1rem] font-spaceGrotesk font-semibold text-charcoal leading-none mt-xs'>{data.name}</p>
           {/* First row icons */}
@@ -159,6 +160,9 @@ function MobileCard({ data, addressString, employeeString }) {
               <p className='text-textBlack text-xs'>{employeeString}</p>
             </div>
           </div>
+        </div>
+        <div className="w-full basis-full mt-8">
+          <p>{ data.companyDescription }</p>
         </div>
       </Link>
       <FavoriteButton

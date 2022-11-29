@@ -6,11 +6,13 @@ import AdvancedSearchPublic from '../../features/AdvancedSearchPublic';
 import { VscBriefcase as CareerIcon } from 'react-icons/vsc';
 import { MdSearch as SearchIcon } from 'react-icons/md';
 import Dashboard from '../../components/DashboardPublic';
+import useWindowDimensions from '../../hooks/windowDimensions';
 
 import AuthService from '../../services/auth';
 
 
 export default function Careers() {
+  const { width } = useWindowDimensions();
   let userType = AuthService.getUserRole();
   const loggedIn = AuthService.loggedIn();
   const [toggle, setToggle] = useState(false);
@@ -20,6 +22,7 @@ export default function Careers() {
   function togglePassState() {
     setToggle(toggle => !toggle);
   }
+  
 
   return (
     <section className={ loggedIn ? sectionStylesLog : sectionStyles }>
@@ -28,7 +31,10 @@ export default function Careers() {
         userType={userType}
         togglePassState={togglePassState}
       />
-      <div className={!loggedIn ? 'px-[15%]' : ''}>
+      <div className={ width <= 990 ? 'px-[5%]' 
+        : !loggedIn ? 'px-[15%]' 
+        : ''
+      }>
         <RenderAdvancedSearch
           loggedIn={loggedIn}
           toggle={toggle}

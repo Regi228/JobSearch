@@ -49,13 +49,13 @@ export default function MobileLayout(props) {
               <img
                 src={locationIcon}
                 className='h-8 mr-5' />
-              <p className='text-textBlack'>{addressString}</p>
+              <p className='text-textBlack text-xs'>{addressString}</p>
             </div>
             {/* Remote/Onsite/Hybrid */}
             <div className='flex w-1/2 items-center'>
               <LaptopIcon
                 className='fill-midGrey h-8 w-8 mr-5' />
-              <p className='text-textBlack'>{careerData.onSite}</p>
+              <p className='text-textBlack text-xs'>{careerData.onSite}</p>
             </div>
           </div>
           {/* Second row icons */}
@@ -65,14 +65,14 @@ export default function MobileLayout(props) {
               <img
                 src={postingAgeIcon}
                 className='h-11 mr-5' />
-              <p className='text-textBlack'>{postingAge}</p>
+              <p className='text-textBlack text-xs'>{postingAge}</p>
             </div>
             {/* Employement Type */}
             <div className='w-1/2 flex items-center'>
               <img
                 src={clockIcon}
                 className='h-8 mr-5' />
-              <p className='text-textBlack'>{careerData.employmentType}</p>
+              <p className='text-textBlack text-xs'>{careerData.employmentType}</p>
             </div>
           </div>
           {/* Third row icons */}
@@ -82,7 +82,7 @@ export default function MobileLayout(props) {
               <img
                 src={salaryIcon}
                 className='h-11 mr-5' />
-              <p className='text-textBlack'>{salaryString}</p>
+              <p className='text-textBlack text-xs'>{salaryString}</p>
             </div>
           </div>
         </div>

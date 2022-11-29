@@ -2,6 +2,8 @@ import PropTypes from 'prop-types';
 import { renderDropdownFilters } from '../Filters';
 import FilterSearch from '../../components/FilterSearch';
 import AuthService from '../../services/auth';
+import useWindowDimensions from '../../hooks/windowDimensions';
+
 
 const dropdownFilters = [
   'Expertise',
@@ -18,7 +20,7 @@ const dropDownFiltersCandidate = [
 
 export default function CareerFilterLayout(props) {
   let userType = AuthService.getUserRole();
-
+  const { width } = useWindowDimensions();
   const {
     defaultFilterObject,
     filterObject,
@@ -47,13 +49,13 @@ export default function CareerFilterLayout(props) {
       <div className='flex flex-wrap gap-xxl-4'>
         { renderDropdownFilters(defaultFilterObject, dropdownFilterObject, handleFilterChange) }
       </div>
-      <div className='flex items-center gap-[65px]'>
+      <div className={ width >= 990 ? 'flex items-center gap-[65px]' : 'flex flex-col items-center gap-[65px]'}>
         <FilterSearch
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
           handleSearchClick={handleSearchClick}
           placeholder='Search Careers'
-          additionalClasses='w-1/2'
+          additionalClasses={ width >= 990 ? 'w-1/2' : 'w-full'}
         />
         <button
           className={userType === 'candidate' && location.pathname === '/careers' ? buttonStylesCareer : buttonStyles }
