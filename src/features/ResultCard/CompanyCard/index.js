@@ -161,9 +161,6 @@ function MobileCard({ data, addressString, employeeString }) {
             </div>
           </div>
         </div>
-        <div className="w-full basis-full mt-8">
-          <p>{ data.companyDescription }</p>
-        </div>
       </Link>
       <FavoriteButton
         type={'company'}
