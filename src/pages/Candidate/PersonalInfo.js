@@ -5,6 +5,7 @@ import Dropdown from '../../components/UniversalDropdown';
 import FormInput from '../../components/FormInput';
 import { SwitchButton } from './PreferenceItem';
 import { FiEdit } from 'react-icons/fi';
+import useWindowDimensions from '../../hooks/windowDimensions';
 import {
   ethnicityChoices,
   genderChoices,
@@ -360,7 +361,18 @@ function renderEditIcon(candidateData, setEditMode) {
   const handleClick = () => {
     setEditMode(true);
   }
-
+  const { width } = useWindowDimensions();
+  if( width <= 990 ) {
+    return (
+      <button 
+        className='testspace-x-2 text-xl leading-none py-4 justify-center items-center text-royalBlue absolute top-0 right-0 px-4 pr-6 border-solid border-royalBlue'
+        onClick={handleClick}>
+        <FiEdit
+          className='h-[3rem] w-[3rem] ml-4 stroke-royalBlue cursor-pointer'
+        />
+      </button>
+    )
+  }
   return (
     <button  
       className='flex space-x-2 text-xl leading-none py-4 justify-center items-center text-royalBlue border-1.5 rounded-lg px-4 pr-6 border-solid border-royalBlue'

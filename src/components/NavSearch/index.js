@@ -5,9 +5,8 @@ import LoadingSpinner from '../LoadingSpinner';
 import CandidateResults from './CandidateResults';
 import CompanyResults from './CompanyResults';
 import JobResults from './JobResults';
-import { VscClose as CloseIcon } from 'react-icons/vsc';
-import searchGray from '../../assets/images/search-gray.svg';
 import searchWhite from '../../assets/images/search-white.webp';
+import searchGray from '../../assets/images/search-gray.svg';
 
 import listenForOutsideClicks from '../../hooks/outsideClickWrapper';
 import { useGetJobs } from '../../hooks/queries/useGetJobs';
@@ -91,13 +90,13 @@ export default function NavSearch({ placeholder }) {
 
   /* STYLES & RENDER */
   const stylesObject = {
-    containerStyles: 'flex flex-row-reverse items-center justify-evenly bg-white border-solid border-2 border-lightGrey rounded-lg mr-4 ',
-    searchIconStyles: 'h-16 px-2 bg-gray-200 text-neutral-400 text-[3.5rem] flex justify-center items-center rounded-lg',
-    inputStyles: 'flex-1 h-24 rounded-l-lg pl-4'
+    containerStyles: 'flex flex-row-reverse items-center justify-evenly pl-6 bg-white border-solid border-2 border-lightGrey rounded-lg ',
+    searchIconStyles: 'h-12 px-8 ml-6 bg-searchGreen text-white flex justify-center items-center rounded-r-lg rounded',
+    inputStyles: 'flex-1 h-5/6 vw-1280:w-96 vw-480:placeholder:text-sm vw-1024:placeholder:text-base'
   }
 
   return (
-    <div>
+    <div className='relative'>
       <div ref={menuRef} >
         <NavSearchBar
           searchTerm={ searchTerm }
@@ -155,8 +154,8 @@ function renderResults( results ) {
 
 const defaultStylesObject = {
   containerStyles: 'flex items-center justify-evenly p-4 h-24 vw-480:w-160 vw-1024:h-36 vw-1024:w-210 bg-white border-solid border-2 border-lightGrey rounded-2xl ',
-  searchIconStyles: 'h-24 w-24 vw-1024:h-24 vw-1024:w-24 vw-480:ml-6 mr-10 bg-royalBlue flex justify-center items-center',
-  inputStyles: ''
+  searchIconStyles: 'h-16 w-16 vw-1024:h-24 vw-1024:w-24 vw-480:ml-6 mr-10 bg-royalBlue flex justify-center items-center',
+  inputStyles: 'flex-1 h-8 bg-lightGrey vw-480:placeholder:text-md vw-1024:placeholder:text-xl px-5'
 }
 
 
@@ -191,26 +190,20 @@ function NavSearchBar({ searchTerm, setSearchTerm, placeholder, marginBottom, al
         className={ !isOpen ? offObject.searchIconStyles : styleObject.searchIconStyles }
         onClick={ handleClick }
       >
-      { !isOpen ? <RenderSearchIcon /> : <CloseIcon />}
+        <img
+          src={ !isOpen ? searchGray : searchWhite }
+          alt='search icon'
+          className={ !isOpen ? 'w-12 mr-6' : 'w-6 mr-2'}
+        />
+        { !isOpen ? '' : 'Search'}
       </div>
-      <div className={ !isOpen ? 'hidden' : 'absolute top-[6.5rem] w-screen left-0 z-10 bg-sky-600 py-16' }>
-        <div className='w-3/4 mx-auto  flex items-center'>
-          <input
-            type='text'
-            id={ placeholder }
-            placeholder={ !isOpen ? '' : placeholderText  }
-            value={ searchTerm }
-            onChange={ handleChange }
-            className={ !isOpen ? offObject.inputStyles : styleObject.inputStyles } />
-            <div className='bg-searchGreen p-4 rounded-r-lg text-white'>
-              <img
-                src={ searchWhite }
-                alt='search icon'
-                className={'h-auto'}
-              />
-          </div>
-        </div>
-      </div>
+      <input
+        type='text'
+        id={ placeholder }
+        placeholder={ !isOpen ? '' : placeholderText  }
+        value={ searchTerm }
+        onChange={ handleChange }
+        className={ !isOpen ? offObject.inputStyles : styleObject.inputStyles } />
     </label>
   )
 }
@@ -223,14 +216,4 @@ NavSearchBar.propTypes = {
   alternateStylesObject: PropTypes.object,
   isOpen: PropTypes.bool,
   setIsOpen: PropTypes.func
-}
-
-function RenderSearchIcon() {
-  return(<>
-    <img
-      src={ searchGray }
-      alt='search icon'
-      className={'w-12 mr-6'}
-    />
-  </>)
 }

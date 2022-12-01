@@ -7,6 +7,7 @@ import { useGetSavedCompanies } from '../../hooks/queries/useGetSavedCompanies';
 import { useGetSavedCandidates } from '../../hooks/queries/useGetSavedCandidates';
 import ResultContainer from '../../features/ResultContainer';
 import TabContainer from '../../components/TabContainer';
+import useWindowDimensions from '../../hooks/windowDimensions';
 
 function renderTabs(role, activeTab, setActiveTab) {
   if (role !== 'candidate') {
@@ -48,23 +49,28 @@ export default function Favorites() {
     total = totalCompanies;
     type = 'companies';
   }
+  const { width } = useWindowDimensions();
 
   return (
-    <section className='mr-20'>
+    <section className={ width >= 990 ? 'mr-20' : ''}>
       <PageHeader headerText='My Favorites' />
 
-      { renderTabs(role, activeTab, setActiveTab) }
-
-      <ResultContainer
-        containerClass={role === 'candidate' ? 'grid grid-cols-3 gap-16' : undefined}
-        results={results}
-        loading={loading}
-        type={type}
-        limit={total}
-        active={true}
-        compact={true}
-        isFavoriteOverride={true}
-      />
+      <div className={width <= 990 ? 'px-8' : '' }>
+        { renderTabs(role, activeTab, setActiveTab) }
+        <ResultContainer
+          containerClass={ width <= 990 && role === 'candidate' ? 'flex flex-wrap flex-col gap-[15px]' 
+            : role === 'candidate' ? 'grid grid-cols-3 gap-16' 
+              : undefined
+          }
+          results={results}
+          loading={loading}
+          type={type}
+          limit={total}
+          active={true}
+          compact={true}
+          isFavoriteOverride={true}
+        />
+      </div>
     </section>
   )
 }

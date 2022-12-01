@@ -10,6 +10,7 @@ import { useGetJobs, prefetchJobs } from '../../hooks/queries/useGetJobs';
 import { useGetCompanies, prefetchCompanies } from '../../hooks/queries/useGetCompanies';
 import { useGetCandidates, prefetchCandidates } from '../../hooks/queries/useGetCandidates';
 import { usePaginatedControls } from '../../hooks/usePaginatedControls';
+import useWindowDimensions from '../../hooks/windowDimensions';
 import {
   candidateFilterObject,
   jobFilterObject,
@@ -161,9 +162,9 @@ export default function AdvancedSearch({ disabledTabs }) {
 
   const containerStyles = 'relative w-full max-w-400 bg-grey rounded-2xl border border-disabledGrey pt-28 px-xxl-4 pb-xxl';
   const containerStylesCandidate = 'relative w-full max-w-400 bg-sky-600 text-white rounded-2xl border border-disabledGrey pt-28 px-xxl-4 pb-xxl';
-
+  const { width } = useWindowDimensions();
   return (
-    <div className='w-full pt-14'>
+    <div className={ width >= 990 ? 'w-full pt-14' : 'w-full pt-14 px-8'}>
       <div className={userType === 'candidate' && location.pathname === '/careers' ? containerStylesCandidate : containerStyles }>
         <TabContainer
           tabChoices={availableTabChoicesByUserType[userType]}
@@ -176,17 +177,19 @@ export default function AdvancedSearch({ disabledTabs }) {
           filterProps={filterProps}
         />
       </div>
-      <ResultsHeader
-        total={totalResults}
-        type={activeTab}
-        loading={isLoading}
-      />
-      <ResultContainer
-        key={activeResults}
-        results={activeResults}
-        type={activeTab}
-        loading={isLoading} />
-      <PaginatedControls />
+      <div className={ width >= 990 ? 'vw-990:px-0' : 'px-[5%] vw-990:px-0'}>
+        <ResultsHeader
+          total={totalResults}
+          type={activeTab}
+          loading={isLoading}
+        />
+        <ResultContainer
+          key={activeResults}
+          results={activeResults}
+          type={activeTab}
+          loading={isLoading} />
+        <PaginatedControls />
+      </div>
     </div>
   )
 }
