@@ -38,7 +38,7 @@ export default function ExploreSearchMobile({ totalJobs, totalCompanies, loading
     handleFilterChange('title', searchTerm);
   }
 
-  const containerStyles = '  flex w-11/12 px-8 py-2 flex-col items-center w-380 bg-gradient-to-b from-royalBlue to-aquaBlue rounded-2xl absolute bottom-[-10%]';
+  const containerStyles = ' flex w-11/12 px-8 py-2 flex-col items-center w-380 bg-gradient-to-b from-aquaBlue to-royalBlue rounded-2xl absolute top-[90%]';
 
   if ( loading ) {
     return (
@@ -49,7 +49,7 @@ export default function ExploreSearchMobile({ totalJobs, totalCompanies, loading
   }
   return (
     <div className={containerStyles}>
-      <h5 className='text-[2rem] text-white font-roboto text-center mt-8 mb-8'>
+      <h5 className='text-md text-white font-roboto text-center mt-8 mb-8'>
         {`Search from ${totalJobs} Opportunities from ${totalCompanies} Companies near Tulsa, OK`}
       </h5>
       <FilterSearch

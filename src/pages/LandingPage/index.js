@@ -16,35 +16,35 @@ import { useGetLandingPageStats } from '../../hooks/queries/useGetLandingPageSta
 import useWindowDimensions from '../../hooks/windowDimensions';
 
 // Styles
-const heroStyles = 'relative flex flex-col items-center h-screen vw-480:h-110 vw-768:h-120 vw-1024:h-180 vw-1280:h-280 relative -mt-18 z-10 bg-cover bg-center bg-explore-tulsa ';
+const heroStyles = 'relative flex flex-col items-center h-135 vw-1024:h-280 vw-1280:h-280 relative z-10 bg-cover bg-center bg-explore-tulsa ';
 
 export default function LandingPage() {
   const { width } = useWindowDimensions();
-  let linkStyle = 'flex items-center justify-center h-24 bg-buttonLightBlue mt-12 px-16 rounded-lg';
-  let linkStyleMobile = 'flex items-center justify-center h-24 bg-buttonLightBlue mt-44 px-16 rounded-lg';
+  const isMobile = width < 1024;
+  const isDesktop = width >= 1024;
 
   return (
     <main className='bg-white'>
       {/* Hero */}
       <section className={heroStyles}>
         {/* Header */}
-        <div className=' mt-60 flex flex-col items-center'>
+        <div className='mt-34 vw-1024:mt-60 flex flex-col items-center'>
           { renderLocation() }
-          <p className='text-white font-spaceGrotesk font-semibold text-[52px] vw-990:text-[72px] text-center'>{'Find a Career You\'ll Love'}</p>
+          <p className='text-white font-spaceGrotesk font-semibold w-2/3 vw-1024:w-full text-[35.2px] vw-1024:text-[72px] text-center'>{'Find a Career You\'ll Love'}</p>
           { renderColorShapes() }
-          { renderJoinTalent( linkStyle, linkStyleMobile ) }
+          { renderJoinTalent() }
         </div>
         { renderSearch() }
       </section>
       {/* Browse Opportunities by Expertise */}
       { renderExpertiseLinks() }
-      { width <= 990 && <JoinTalentNetwork /> }
+      { isMobile && <JoinTalentNetwork /> }
       {/* Featured Jobs */}
       <FeaturedJobs />
       {/* Featured Companies */}
-      { width >= 990 ? <FeaturedCompanies /> : <FeaturedCompaniesMobile />}
-      { width >= 990 && <JoinTalentNetwork /> }
-      { width >= 990 ? <BusinessBooming /> : <BusinessBoomingMobile />}
+      { isDesktop ? <FeaturedCompanies /> : <FeaturedCompaniesMobile />}
+      { isDesktop && <JoinTalentNetwork /> }
+      { isDesktop ? <BusinessBooming /> : <BusinessBoomingMobile />}
     </main>
   )
 }
@@ -53,7 +53,7 @@ function renderSearch() {
   const { width } = useWindowDimensions();
   const { totalCompaniesCount, totalJobsCount, isLoading } = useGetLandingPageStats({});
 
-  if( width <= 990 ) {
+  if( width <= 1024 ) {
     return (<>
       <ExploreSearchMobile
         totalJobs={totalJobsCount}
@@ -74,7 +74,7 @@ function renderSearch() {
 function renderLocation() {
   const { width } = useWindowDimensions();
 
-  if( width >= 990 ) {
+  if( width >= 1024 ) {
     return (
       <div className='flex items-center'>
         <MdLocationOn className='fill-white h-11 w-10 mr-1' />
@@ -87,7 +87,7 @@ function renderLocation() {
 function renderColorShapes()  {
   const { width } = useWindowDimensions();
 
-  if( width < 990 ) {
+  if( width < 0 ) {
     return (
       <div className='w-full'>
         <ColorShapes />
@@ -96,35 +96,23 @@ function renderColorShapes()  {
   }
 }
 
-function renderJoinTalent(linkStyle, linkStyleMobile) {
-  const { width } = useWindowDimensions();
+function renderJoinTalent() {
+  let linkStyle = 'flex items-center justify-center h-18 vw-1024:h-24 bg-buttonLightBlue mt-12 px-16 rounded-lg';
 
-  if( width >= 990 ) {
-    return (<>
-      <Link
-        to={ROUTES.signup}
-        className={width >= 990 ? linkStyle : linkStyleMobile}
-      >
-        <span className='text-white text-ml'>Join the InTulsa Talent Network</span>
-      </Link>
-    </>)
-  }
   return(
-    <div className='flex justify-end w-full pr-8'>
-      <Link
-        to={ROUTES.signup}
-        className={width >= 990 ? linkStyle : linkStyleMobile}
-      >
-        <span className='text-white text-ml'>Join our Talent Network</span>
-      </Link>
-    </div>
+    <Link
+      to={ROUTES.signup}
+      className={linkStyle}
+    >
+      <span className='text-white text-ml'>Join the InTulsa Talent Network</span>
+    </Link>
   )
 }
 
 function renderExpertiseLinks() {
   const { width } = useWindowDimensions();
 
-  if( width >= 990 ) {
+  if( width >= 1024 ) {
     return(<>
       <ExpertiseLinks />
     </>)
