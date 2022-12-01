@@ -165,7 +165,6 @@ function renderCompanyDescription(description, textStyles) {
 function renderSectorList(companyData, width , stylesObject) {
 
   const business = companyData.businessSectorList; 
-  console.log(business);
   if( business == '' ) {
     return;
   }
