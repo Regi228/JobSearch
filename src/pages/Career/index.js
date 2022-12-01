@@ -17,10 +17,10 @@ import DashboardPublicMin from '../../components/DashboardPublicMin';
 import InviteCandidates from './InviteCandidates';
 
 export default function CareerPage() {
+  const { width } = useWindowDimensions();
   const location = useLocation();
   const activeData = location.state;
 
-  const { width } = useWindowDimensions();
   const isMobile = width < 768;
   const role = AuthService.getUserRole();
   /* STATE */
@@ -62,7 +62,11 @@ export default function CareerPage() {
       role={role}
       source={source}
     />
-    <div className={loggedIn ? containerStyles : containerStyles + ' px-[15%]'}>
+    <div 
+      className={ width <= 990 ? containerStyles
+        : loggedIn ? containerStyles 
+          : containerStyles + ' px-[15%]'}
+    >
       { renderNotification(activeData, careerData) }
       {
         isMobile ?

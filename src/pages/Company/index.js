@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Header from './Header';
+import HeaderMobile from './HeaderMobile';
 import { getCompanyById } from '../../services/API';
 import { buildCandidateAddress } from '../../utils/formatFunctions';
 import urlDecode from '../../utils/urlDecode';
@@ -11,8 +12,11 @@ import DetailsHeader from '../../components/DetailsHeader';
 import InviteCandidates from './InviteCandidates';
 import DashboardPublicMin from '../../components/DashboardPublicMin';
 import AuthService from '../../services/auth';
+import useWindowDimensions from '../../hooks/windowDimensions';
+
 
 export default function Company() {
+  const { width } = useWindowDimensions();
   const { id } = useParams();
   const [companyData, setCompanyData] = useState({});
   const [loading, setLoading] = useState(true);
@@ -28,6 +32,7 @@ export default function Company() {
     headerIconStyles: 'h-12 w-12 mr-3',
     headerRowTextStyles: 'text-xl font-bold text-black70%',
     sectionHeaderStyles: 'font-bold text-h4 text-black70% mb-12 ',
+    sectionHeaderStylesMobile: 'font-bold text-[3rem] text-black70% mb-2 ',
     hrStyles: 'mb-16 '
   }
 
@@ -46,7 +51,7 @@ export default function Company() {
 
   const loggedIn = AuthService.loggedIn();
 
-  console.log('companyData', companyData);
+  const navigate = useNavigate();
 
   if (loading) { return <LoadingSpinner /> }
   return (
@@ -55,25 +60,50 @@ export default function Company() {
         type='company'
         loggedIn={loggedIn}
       />
-      <div className={!loggedIn ? 'px-[15%]' : ''}>
-        <div className='bg-white p-16 mt-8 border-2 border-midGrey border-solid rounded-3xl relative'>
+      <div 
+        className={ width <= 990 ? 'px-[5%]'
+          : !loggedIn ? 'px-[15%]' 
+            : ''}
+      >
+        <div className={ width >= 990 ? 'bg-white p-16 mt-8 border-2 border-midGrey border-solid rounded-3xl relative' : 'bg-white p-4 mt-8 border-2 border-midGrey border-solid rounded-3xl relative'}>
           {/* Header */}
-          <Header
-            companyData={companyData}
-            handleCompanyUpdate={setCompanyData}
-          />
-          <hr className={stylesObject.hrStyles + 'mt-12'} />
+          { width >= 990 ?
+            <Header
+              companyData={companyData}
+              handleCompanyUpdate={setCompanyData}
+            />
+            : <HeaderMobile
+              companyData={companyData}
+              handleCompanyUpdate={setCompanyData}
+            />
+          }
+          <hr className={stylesObject.hrStyles + 'mt-4'} />
           {/* Summary */}
           <div className='p-6'>
-            <h4 className={stylesObject.sectionHeaderStyles}>About {companyData.name}</h4>
+            <h4 className={ width >= 990 ? stylesObject.sectionHeaderStyles : stylesObject.sectionHeaderStylesMobile }>About {companyData.name}</h4>
             { renderCompanyDescription(companyData.companyDescription, 'text-md mb-10 leading-[32px]') }
           </div>
+          { renderSectorList(companyData, width, stylesObject) } 
+          <hr className={stylesObject.hrStyles + 'mt-4'} />
+          {/* Funding */}
+          <div className='p-6'>
+            <h4 className={ width >= 990 ? stylesObject.sectionHeaderStyles : stylesObject.sectionHeaderStylesMobile }>Funding</h4>
+            { renderCompanyDescription(companyData.funding, 'text-md mb-10 leading-[32px]') }
+          </div>          
         </div>
         <div className='mt-12'>
           <OtherCareers
             companyId={companyData.id}
             companyName={companyData.name}
           />
+        </div>
+        <div className='mt-12'>
+          <button
+            className='border border-2 border-royalBlue text-royalBlue py-6 px-20 text-lg rounded-xl mb-12'
+            onClick={() => navigate(-1)}
+          >
+          Back
+          </button>
         </div>
         <RenderInvite
           loggedIn={loggedIn}
@@ -129,5 +159,52 @@ function renderCompanyDescription(description, textStyles) {
     <div className={textStyles}>
       {description}
     </div>
+  )
+}
+
+function renderSectorList(companyData, width , stylesObject) {
+
+  const business = companyData.businessSectorList; 
+  if( business == '' ) {
+    return;
+  }
+  if( business == Array ) {
+    return(<>
+      <hr className={stylesObject.hrStyles + 'mt-4'} />
+      {/* Business Sector */}
+      <div className='p-6'>
+        <h4 className={ width >= 990 ? stylesObject.sectionHeaderStyles : stylesObject.sectionHeaderStylesMobile }>Business Sectors</h4>
+        <ul>
+          {
+            business.map((sector, index) =>
+              <li key={index}>{sector}</li>
+            )
+          }
+        </ul>
+      </div>   
+    </>
+    )
+  }
+  return(<>
+    { renderSectorsSplit(business, width, stylesObject) }
+  </>)
+}
+
+function renderSectorsSplit(business, width, stylesObject) {
+  const sectors = business.split(',');
+  return(<>
+    <hr className={stylesObject.hrStyles + 'mt-4'} />
+    {/* Business Sector */}
+    <div className='p-6'>
+      <h4 className={ width >= 990 ? stylesObject.sectionHeaderStyles : stylesObject.sectionHeaderStylesMobile }>Business Sectors</h4>
+      <ul>
+        {
+          sectors.map((sector, index) =>
+            <li key={index}>{sector}</li>
+          )
+        }
+      </ul>
+    </div>   
+  </>
   )
 }

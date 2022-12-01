@@ -1,24 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
-import FilterSearch from '../FilterSearch';
-import AccessibleDropdown from '../AccessibleDropdown';
+import FilterSearch from '../FilterSearchLanding';
 import LoadingSpinner from '../LoadingSpinner';
-import { jobFilterObject } from '../../utils/filterObjects';
 import * as ROUTES from '../../routes';
-
-function adjustJobFilterObject() {
-  const adjustedJobFilterObject = { ...jobFilterObject };
-
-  adjustedJobFilterObject['On-Site/Remote'][0] = 'Any Work Setting';
-  adjustedJobFilterObject['Expertise'][0] = 'Any Expertise';
-
-  return adjustedJobFilterObject;
-}
 
 export default function ExploreSearchMobile({ totalJobs, totalCompanies, loading }) {
   const navigate = useNavigate();
-  const filterObject = adjustJobFilterObject();
   const [filterState, setFilterState] = useState({
     title: '',
     'On-Site/Remote': 'Any Work Setting',
@@ -50,7 +38,7 @@ export default function ExploreSearchMobile({ totalJobs, totalCompanies, loading
     handleFilterChange('title', searchTerm);
   }
 
-  const containerStyles = ' absolute -bottom-76 h-144 flex flex-col items-center w-380 bg-gradient-to-b from-royalBlue to-aquaBlue rounded-2xl';
+  const containerStyles = ' flex w-11/12 px-8 py-2 flex-col items-center w-380 bg-gradient-to-b from-aquaBlue to-royalBlue rounded-2xl absolute top-[90%]';
 
   if ( loading ) {
     return (
@@ -61,23 +49,21 @@ export default function ExploreSearchMobile({ totalJobs, totalCompanies, loading
   }
   return (
     <div className={containerStyles}>
-      <h1 className='text-center'>Test</h1>
-      <h5 className='text-[3rem] text-white font-spaceGrotesk font-semibold text-center mt-18 mb-16'>
-        {`Search from ${totalJobs} Opportunities from ${totalCompanies} Companies`}
+      <h5 className='text-md text-white font-roboto text-center mt-8 mb-8'>
+        {`Search from ${totalJobs} Opportunities from ${totalCompanies} Companies near Tulsa, OK`}
       </h5>
       <FilterSearch
         searchTerm={ filterState.title }
         setSearchTerm={ handleSearchChange }
         handleSearchClick={ handleSearchClick }
-        placeholder='Job title or keywords'
-        additionalClasses='w-[523px]'
+        placeholder='Search careers or companies'
+        additionalClasses='mb-8'
       />
-      <h1>Test</h1>
     </div>
   )
 }
 
-ExploreSearch.propTypes = {
+ExploreSearchMobile.propTypes = {
   totalJobs: PropTypes.number,
   totalCompanies: PropTypes.number,
   loading: PropTypes.bool,

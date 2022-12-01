@@ -30,18 +30,21 @@ export default function MobileLayout(props) {
   return (<>
     <section className='relative bg-white max-w-400 px-xl py-xxl border-2 border-disabled border-solid rounded-3xl mb-26'>
       {/* Header */}
-      <div className='flex flex-col items-start'>
-        { renderLogo(careerData.company_logo) }
-        <FavoriteButton
-          type='job'
-          data={careerData}
-        />
-        <p className='text-xxs text-zinc-700 font-roboto mt-6'>{ careerData.clientCorporation }</p>
-        <div className='w-full'>
+      <div className='flex flex-row flex-wrap items-start'>
+        <div className='basis-2/6'>
+          { renderLogo(careerData.company_logo) }
+          <FavoriteButton
+            type='job'
+            data={careerData}
+          />      
+        </div>
+        <div className='basis-4/6 pl-8 flex flex-col items-start justify-end'>
           {/* Title */}
-          <h6 className='grow text-xl text-legal-bg font-spaceGrotesk font-semibold leading-none my-2'>{careerData.title}</h6>
+          <h6 className='grow text-md text-legal-bg font-spaceGrotesk font-semibold leading-none my-2'>{careerData.title}</h6>
           {/* Expertise */}
           <p className='text-royalBlue font-spaceGrotesk font-semibold mt-s'>{categoryString}</p>
+        </div>
+        <div className='basis-full'>
           {/* First row icons */}
           <div className='w-full flex items-center mt-xxl mb-m'>
             {/* Location */}
@@ -49,13 +52,13 @@ export default function MobileLayout(props) {
               <img
                 src={locationIcon}
                 className='h-8 mr-5' />
-              <p className='text-textBlack'>{addressString}</p>
+              <p className='text-textBlack text-xs'>{addressString}</p>
             </div>
             {/* Remote/Onsite/Hybrid */}
             <div className='flex w-1/2 items-center'>
               <LaptopIcon
                 className='fill-midGrey h-8 w-8 mr-5' />
-              <p className='text-textBlack'>{careerData.onSite}</p>
+              <p className='text-textBlack text-xs'>{careerData.onSite}</p>
             </div>
           </div>
           {/* Second row icons */}
@@ -65,14 +68,14 @@ export default function MobileLayout(props) {
               <img
                 src={postingAgeIcon}
                 className='h-11 mr-5' />
-              <p className='text-textBlack'>{postingAge}</p>
+              <p className='text-textBlack text-xs'>{postingAge}</p>
             </div>
             {/* Employement Type */}
             <div className='w-1/2 flex items-center'>
               <img
                 src={clockIcon}
                 className='h-8 mr-5' />
-              <p className='text-textBlack'>{careerData.employmentType}</p>
+              <p className='text-textBlack text-xs'>{careerData.employmentType}</p>
             </div>
           </div>
           {/* Third row icons */}
@@ -82,7 +85,7 @@ export default function MobileLayout(props) {
               <img
                 src={salaryIcon}
                 className='h-11 mr-5' />
-              <p className='text-textBlack'>{salaryString}</p>
+              <p className='text-textBlack text-xs'>{salaryString}</p>
             </div>
           </div>
         </div>
@@ -101,7 +104,7 @@ export default function MobileLayout(props) {
       {/* Job Description */}
       <h4 className={sectionHeaderStyles}>Career Description</h4>
       <p
-        className='font-spaceGrotesk text-textBlack text-md mb-6'
+        className='font-spaceGrotesk text-textBlack text-sm mb-6'
         dangerouslySetInnerHTML={{ __html: careerData.description }}
       />
       { renderSkillsSection(skillList) }
@@ -164,7 +167,7 @@ function renderAboutCompanySection(careerData) {
     {/* About Company */}
     <h4 className={sectionHeaderStyles}>{headerString}</h4>
     <p
-      className='font-spaceGrotesk text-textBlack text-md mb-10'
+      className='font-spaceGrotesk text-textBlack text-sm mb-10'
       dangerouslySetInnerHTML={{ __html: careerData.company.description || 'No Company Description Available' }}
     />
     <hr className={hrStyles} />
@@ -182,7 +185,7 @@ function renderSkillsSection({skillList}) {
 function SkillsList({items}) {
   if( !items ) {
     return (
-      <p className='font-spaceGrotesk text-textBlack text-md mb-10'>
+      <p className='font-spaceGrotesk text-textBlack text-sm mb-10'>
         n/a
       </p>
     )
