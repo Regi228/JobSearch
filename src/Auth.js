@@ -20,7 +20,7 @@ export default function Auth() {
   }
 
   return ( 
-    <div className='pl-10 pr-10 vw-640:pl-20 vw-640:pr-20 vw-1280:pl-0'>
+    <div className='vw-640:pl-20 vw-640:pr-20 vw-1280:pl-0'>
       <Routes>
         <Route
           path='/'

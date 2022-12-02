@@ -18,14 +18,14 @@ import AuthService from './services/auth';
 
 function App() {
   let userRole = AuthService.getUserRole();
-  const loggedIn = AuthService.loggedIn();
 
   return (
     <div className="App overflow-hidden">
       <NavBar />
       <main className='bg-lightGrey pt-30 vw-1280:pt-44 vw-1280:flex'>
         <SideNav userType={userRole} />
-        <div className={!loggedIn ? 'grow min-h-280' : 'grow min-h-280 pb-18 mt-12'}>
+        <div 
+          className='grow min-h-280 pb-18'>
           <Routes>
             <Route
               path={ROUTES.signup}

@@ -13,6 +13,8 @@ import PasswordReset from './PasswordReset';
 import { useCandidateContext } from '../../services/CandidateContext';
 import { RiFolderUserLine as CandidatesIcon } from 'react-icons/ri';
 import InviteToCareer from '../Career/InviteToCareer';
+import useWindowDimensions from '../../hooks/windowDimensions';
+
 
 
 const PREFERENCE_ITEMS = {
@@ -27,6 +29,7 @@ export default function Candidate() {
   const role = AuthService.getUserRole();
   const { setCurrentUser } = useCandidateContext()
   const path = useLocation().pathname;
+  const { width } = useWindowDimensions();
   const isProfilePage = path === '/profile';
   if (role === 'candidate' && !isProfilePage) {
     return <Navigate to='/' />
@@ -101,45 +104,49 @@ export default function Candidate() {
       }
       {/* My Preferences (Candidate Only) */}
       {isProfilePage &&
-        <div className='border rounded-2xl bg-white p-12'>
-          <h3 className='text-h5 font-medium mb-15 text-black70% font-spaceGrotesk'>My Preferences</h3>
-          <PreferenceItem
-            toggled={!!candidateData.activelyLooking}
-            fieldName='activelyLooking'
-            label={PREFERENCE_ITEMS.activelyLooking}
-            onUpdate={handleCandidateUpdate} />
-          <PreferenceItem
-            toggled={!!candidateData.willRelocate}
-            fieldName='willRelocate'
-            label={PREFERENCE_ITEMS.willRelocate}
-            onUpdate={handleCandidateUpdate} />
-          <PreferenceItem
-            toggled={!!candidateData.willReceiveNotification}
-            fieldName='willReceiveNotification'
-            label={PREFERENCE_ITEMS.willReceiveNotification}
-            onUpdate={handleCandidateUpdate} />
+        <div className='px-4'>
+          <div className='border rounded-2xl bg-white p-12'>
+            <h3 className={ width >= 990 ? 'text-h5 font-medium mb-15 text-black70% font-spaceGrotesk' : 'text-[2.5rem] font-medium mb-15 text-black70% font-spaceGrotesk'}>My Preferences</h3>
+            <PreferenceItem
+              toggled={!!candidateData.activelyLooking}
+              fieldName='activelyLooking'
+              label={PREFERENCE_ITEMS.activelyLooking}
+              onUpdate={handleCandidateUpdate} />
+            <PreferenceItem
+              toggled={!!candidateData.willRelocate}
+              fieldName='willRelocate'
+              label={PREFERENCE_ITEMS.willRelocate}
+              onUpdate={handleCandidateUpdate} />
+            <PreferenceItem
+              toggled={!!candidateData.willReceiveNotification}
+              fieldName='willReceiveNotification'
+              label={PREFERENCE_ITEMS.willReceiveNotification}
+              onUpdate={handleCandidateUpdate} />
+          </div>
         </div>
       }
       {/* Career Profile Info (Only editable for Coordinators and Candidate) */}
-      <div className='border rounded-2xl bg-white p-15'>
-        <CareerProfileInfo
+      <div className='px-4'>
+        <div className='border rounded-2xl bg-white p-15 relative'>
+          <CareerProfileInfo
+            role={role}
+            candidateData={candidateData}
+            handleCandidateUpdate={handleCandidateUpdate} />
+        </div>
+        {role === 'coordinator' && 
+          <InviteToCareer candidate={candidateData} />
+        }
+        {/* Personal Info (Candidate and Coordinator) */}
+        <PersonalInfo
           role={role}
           candidateData={candidateData}
           handleCandidateUpdate={handleCandidateUpdate} />
+        {/* Password Reset (Candidate and Coordinator) */}
+        <PasswordReset
+          role={role}
+          candidateData={candidateData}
+        />
       </div>
-      {role === 'coordinator' && 
-        <InviteToCareer candidate={candidateData} />
-      }
-      {/* Personal Info (Candidate and Coordinator) */}
-      <PersonalInfo
-        role={role}
-        candidateData={candidateData}
-        handleCandidateUpdate={handleCandidateUpdate} />
-      {/* Password Reset (Candidate and Coordinator) */}
-      <PasswordReset
-        role={role}
-        candidateData={candidateData}
-      />
     </div>
   )
 }

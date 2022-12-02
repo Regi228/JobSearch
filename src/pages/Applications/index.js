@@ -4,6 +4,8 @@ import {BsClipboardCheck} from 'react-icons/bs';
 import ResultContainer from '../../features/ResultContainer';
 import { getAppliedJobs } from '../../services/API';
 import AuthService from '../../services/auth';
+import useWindowDimensions from '../../hooks/windowDimensions';
+
 
 export default function Applications() {
   const profile = AuthService.getProfile();
@@ -49,34 +51,37 @@ export default function Applications() {
     });
   }
 
+  const { width } = useWindowDimensions();
   return (
     <section>
       <PageHeader
         headerText='My InTulsa Featured Applications'
         IconComponent={BsClipboardCheck}
       />
-      <p className='Desktop-Body-textBody-paragraph-2 text-charcoal my-m'>
-        Please note: Only InTulsa Featured Career postings applications can be shown (Sent or Closed status).
-      </p>
-      <button
-        className='text-royalBlue underline'
-        onClick={removeSelectedApplications}
-      >
-        Remove Selections
-      </button>
-      <ResultContainer
-        containerClass={'grid grid-cols-3 gap-16'}
-        results={appliedJobsObject.filteredJobs}
-        loading={appliedJobsObject.loading}
-        type='job'
-        compact={true}
-        agoText={'Applied'}
-        selectableProps={{
-          selectable: true,
-          selected: selectedApplications,
-          handleClick: handleCheckClick
-        }}
-      />
+      <div className='px-8'>
+        <p className='Desktop-Body-textBody-paragraph-2 text-charcoal my-m'>
+          Please note: Only InTulsa Featured Career postings applications can be shown (Sent or Closed status).
+        </p>
+        <button
+          className='text-royalBlue underline'
+          onClick={removeSelectedApplications}
+        >
+          Remove Selections
+        </button>
+        <ResultContainer
+          containerClass={ width >= 990 ? 'grid grid-cols-3 gap-16' : 'flex flex-wrap flex-col gap-[15px]'}
+          results={appliedJobsObject.filteredJobs}
+          loading={appliedJobsObject.loading}
+          type='job'
+          compact={true}
+          agoText={'Applied'}
+          selectableProps={{
+            selectable: true,
+            selected: selectedApplications,
+            handleClick: handleCheckClick
+          }}
+        />
+      </div>
     </section>
   )
 }
