@@ -15,12 +15,13 @@ import {
 } from './pages';
 import { NavBar, Footer, SideNav } from './components';
 import AuthService from './services/auth';
-import useWindowDimensions from './hooks/windowDimensions';
 
 function App() {
   let userRole = AuthService.getUserRole();
   const loggedIn = AuthService.loggedIn();
-  const { width } = useWindowDimensions();
+
+  let routeContainerStyles = 'grow min-h-280 pb-18 ';
+  if (loggedIn) routeContainerStyles += 'mt-4';
 
   return (
     <div className="App overflow-hidden">
@@ -28,9 +29,7 @@ function App() {
       <main className='bg-lightGrey pt-30 vw-1280:pt-44 vw-1280:flex'>
         <SideNav userType={userRole} />
         <div 
-          className={ width <= 990 ? 'grow min-h-280 pb-18'
-            : !loggedIn ? 'grow min-h-280' 
-              : 'grow min-h-280 pb-18 mt-4'}>
+          className={routeContainerStyles}>
           <Routes>
             <Route
               path={ROUTES.signup}
