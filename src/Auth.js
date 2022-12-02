@@ -12,16 +12,15 @@ import {
 } from './pages';
 import AuthService from './services/auth';
 import * as ROUTES from './routes';
-import useWindowDimensions from './hooks/windowDimensions';
 
 
 export default function Auth() {
   if (!AuthService.loggedIn()) {
     return <Navigate to={ROUTES.landingPage} />
   }
-  const { width } = useWindowDimensions();
+
   return ( 
-    <div className={ width >= 990 ? 'pl-10 pr-10 vw-640:pl-20 vw-640:pr-20 vw-1280:pl-0' : 'vw-640:pl-20 vw-640:pr-20 vw-1280:pl-0'}>
+    <div className='pl-10 pr-10 vw-640:pl-20 vw-640:pr-20 vw-1280:pl-0'>
       <Routes>
         <Route
           path='/'
