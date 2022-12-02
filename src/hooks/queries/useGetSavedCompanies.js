@@ -12,8 +12,6 @@ export const useGetSavedCompanies = ({ count, page, userId, enabled = true }) =>
     { enabled }
   );
 
-  console.log({ data })
-
   return { savedCompanies: data, total: data?.total || 0, error, isLoading };
 }
 

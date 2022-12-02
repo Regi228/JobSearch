@@ -12,8 +12,6 @@ export const useGetSavedJobs = ({ count, page, userId, enabled = true }) => {
     { enabled }
   );
 
-  console.log({ data })
-
   return { savedJobs: data, total: data?.total || 0, error, isLoading };
 }
 

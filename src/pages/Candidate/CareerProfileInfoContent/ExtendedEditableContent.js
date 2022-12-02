@@ -12,7 +12,7 @@ import { BiUpload as UploadIcon } from 'react-icons/bi';
 import ResumePreview from './ResumePreview';
 
 export default function ExtendedEditableContent({ candidateData, handleCandidateUpdate, setEditMode, editMode }) {
-  const {categories} = useContext(CategoryContext);
+  const { categories } = useContext(CategoryContext);
   const isSourceUserTable = candidateData.sourceTable === 'User';
 
   const [formData, setFormData] = useState({
@@ -48,7 +48,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
 
   const handleInputChange = async (event) => {
     const { name, value } = event.target;
-    if ( name === 'avatar' || name === 'resume' ) {
+    if (name === 'avatar' || name === 'resume') {
       const fileToUpload = event.target.files[0];
       const pluralizedFolderName = name + 's';
       const newPath = await uploadFile(pluralizedFolderName, fileToUpload);
@@ -63,21 +63,21 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
   }
   const handleSubmit = () => {
     let dataToSubmit = {};
-    dataToSubmit = {...formData};
+    dataToSubmit = { ...formData };
     dataToSubmit.skills = formData.skills.join(', ');
     dataToSubmit.roles = formData.roles.join(', ');
     if (formData.expertise) {
       dataToSubmit.categoryId = categories.find(category => category.name === formData.expertise).id;
       delete dataToSubmit.expertise;
     }
-    
+
     handleCandidateUpdate(dataToSubmit);
     setEditMode(false);
   }
 
   const disabled = !editMode
   const disabledStyles = disabled ? 'disabled cursor-not-allowed bg-grey300' : '';
-  
+
   const avatarUrl = appendPathToBaseUrl(formData.avatar);
   const resumeUrl = formData.resume ? appendPathToBaseUrl(formData.resume) : null;
   const inputStyles = `border-midGrey border-solid border rounded-2xl pl-4 bg-lightGrey ${disabledStyles} `;
@@ -87,15 +87,15 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
       <img
         className='w-64 h-64 mb-16'
         src={avatarUrl}
-        alt='Candidate Avatar' 
-        title={`${formData.firstname} ${formData.lastname}`}  
+        alt='Candidate Avatar'
+        title={`${formData.firstname} ${formData.lastname}`}
       />
       {editMode && <div className='mb-4 flex flex-col'>
         <label
           htmlFor='avatar'
           className='text-black70% mb-1'
         >Upload new profile image</label>
-        <input 
+        <input
           className={inputStyles + 'bg-lightGrey h-24 w-100 py-6'}
           type='file'
           name='avatar'
@@ -106,13 +106,13 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
       </div>}
     </div>}
     <div className='grow text-black70% w-full'>
-      <label 
+      <label
         htmlFor='description'
         className='block my-10'
       >
         <p>My Summary</p>
         {
-          editMode ? 
+          editMode ?
             <textarea
               className={`${inputStyles} h-60 w-full`}
               name='description'
@@ -122,7 +122,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
             />
             :
             <div
-              dangerouslySetInnerHTML={{__html: formData.description || '<p>No summary provided</p>'}}
+              dangerouslySetInnerHTML={{ __html: formData.description || '<p>No summary provided</p>' }}
               className={`${inputStyles} text-black70% p-6`}
             />
         }
@@ -178,7 +178,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
           choices={['Any', 'Remote', 'On Site', 'Hybrid']}
           disabled={disabled}
         />
-      
+
         <SkillsInput
           value={formData.skills}
           onChange={handleChange}
@@ -187,6 +187,23 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
         />
 
         <div className='pt-16'>
+          <FormInput
+            type='text'
+            name='companyName'
+            value={formData.companyName}
+            onChange={handleChange}
+            label='Company Name'
+            disabled={disabled}
+          />
+
+          <FormInput
+            type='text'
+            name='occupation'
+            value={formData.occupation}
+            onChange={handleChange}
+            label='Occupation'
+            disabled={disabled}
+          />
           <FormInput
             type='text'
             name='linkedin'
@@ -201,7 +218,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
           {(formData.resume && !editMode) && (
             <div>
               <p>Resume</p>
-              <ResumePreview resumeUrl={resumeUrl} /> 
+              <ResumePreview resumeUrl={resumeUrl} />
             </div>
           )}
 
@@ -219,7 +236,7 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
                   id="resume"
                   placeholder='Resume'
                   className='hidden'
-                  onChange={ handleInputChange }
+                  onChange={handleInputChange}
                   disabled={disabled}
                 />
                 <UploadIcon className='h-16 w-16 fill-gray-600' />
@@ -232,10 +249,10 @@ export default function ExtendedEditableContent({ candidateData, handleCandidate
 
 
       {editMode && <div className='w-full flex justify-end gap-l mt-16'>
-        <button 
-          onClick={handleCancel} 
+        <button
+          onClick={handleCancel}
           className='bg-white text-blue-500 border-blue-500 border-1.5 text-lg  rounded-md px-4 py-2'>Cancel</button>
-        <button 
+        <button
           className='bg-blue-500 text-white text-lg rounded-md px-4 py-2 flex justify-center items-center'
           onClick={handleSubmit}
         >

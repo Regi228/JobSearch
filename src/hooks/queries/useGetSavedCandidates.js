@@ -12,8 +12,6 @@ export const useGetSavedCandidates = ({ count, page, userId, enabled = true }) =
     { enabled }
   );
 
-  console.log({ data })
-
   return { savedCandidates: data, total: data?.total || 0, error, isLoading };
 }
 

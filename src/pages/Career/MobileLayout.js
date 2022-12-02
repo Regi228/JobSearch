@@ -167,7 +167,7 @@ function renderAboutCompanySection(careerData) {
     {/* About Company */}
     <h4 className={sectionHeaderStyles}>{headerString}</h4>
     <p
-      className='font-spaceGrotesk text-textBlack text-s, mb-10'
+      className='font-spaceGrotesk text-textBlack text-sm mb-10'
       dangerouslySetInnerHTML={{ __html: careerData.company.description || 'No Company Description Available' }}
     />
     <hr className={hrStyles} />

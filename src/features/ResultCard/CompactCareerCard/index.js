@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import * as ROUTES from '../../../routes';
 import PropTypes from 'prop-types';
 import FavoriteButton from '../FavoriteButton';
@@ -11,6 +11,8 @@ import { calculatePostingAge } from '../../../utils/formatFunctions';
 export default function CompactCareerCard({ data, active, agoDate, isFavoriteOverride = null, selectableProps = null }) {
   const postingAge = calculatePostingAge(agoDate);
 
+  const isApplicationPage = useLocation().pathname === ROUTES.applications;
+  const applicationAge = data.applications && data.applications.length > 0 ? calculatePostingAge(data.applications[0].createdAt) : 'N/A';
   return (
     <div
       className='relative'
@@ -34,13 +36,20 @@ export default function CompactCareerCard({ data, active, agoDate, isFavoriteOve
             <h6 className='text-lg overflow-hidden line-clamp-3 font-spaceGrotesk font-semibold text-royalBlue leading-none'>{data.title}</h6>
           </div>
 
-          {/* Posting age */}
+          {/* Posting/Application age */}
           <div className='flex items-center gap-xs border-1 border-t border-gray-300 py-4 mt-4 justify-self-end'>
             <BsClipboardCheck className='fill-midGrey h-14 w-12' />
-            <div>
-              <p className='text-midGrey'>Application Sent</p>
-              <p className='text-midGrey text-xs'>{postingAge}</p>
-            </div>
+            { isApplicationPage ?
+              <div>
+                <p className='text-midGrey'>Applied</p>
+                <p className='text-midGrey text-xs'>{applicationAge}</p>
+              </div>
+              :
+              <div>
+                <p className='text-midGrey'>Posting Age</p>
+                <p className='text-midGrey text-xs'>{postingAge}</p>
+              </div>
+            }
           </div>
         </div>
       </Link>
@@ -70,6 +79,9 @@ CompactCareerCard.propTypes = {
       name: PropTypes.string,
       logo: PropTypes.string
     }),
+    applications: PropTypes.arrayOf(PropTypes.shape({
+      createdAt: PropTypes.string
+    })),
     role: PropTypes.string,
     title: PropTypes.string,
     employmentType: PropTypes.string,

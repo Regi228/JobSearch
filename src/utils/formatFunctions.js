@@ -234,12 +234,17 @@ export function calculatePostingAge(postingDate) {
 
   if ( days < 1 ) {
     return 'Today';
-  } else if ( days < 31 ) {
-    return `${days} days ago`;
-  } else if ( days < 365 ) {
-    return `${days} months ago`;
-  } else if ( days >= 365 ) {
-    return `${days} years ago`;
+  } else if ( days < 31 ) { // Days
+    const plurality = days === 1 ? '' : 's';
+    return `${days} day${plurality} ago`;
+  } else if ( days < 365 ) { // Months
+    const months = Math.floor(days / 31);
+    const plurality = months === 1 ? '' : 's';
+    return `${months} month${plurality} ago`;
+  } else if ( days >= 365 ) { // Years
+    const years = Math.floor(days / 365);
+    const plurality = years === 1 ? '' : 's';
+    return `${years} year${plurality} ago`;
   } else {
     return 'N/A';
   }
