@@ -2,13 +2,16 @@ import PropTypes from 'prop-types';
 import { renderDropdownFilters, renderCheckboxFilters } from '../Filters';
 import FilterSearch from '../../components/FilterSearch';
 import AuthService from '../../services/auth';
+import { skills } from '../../utils/skillHierarchyMap';
+import FormInput from '../../components/FormInput';
 
 const dropdownFiltersCoord = [
   'Category',
   'Experience',
   'Remote Availability',
   'Employment Type',
-  'Status'
+  'Status',
+  'Skills'
 ];
 
 const dropdownFilters = [
@@ -42,7 +45,7 @@ export default function CandidateFilterLayout(props) {
 
   const dropdownFilterObject = {};
   const checkboxFilterObject = {};
-  if( userRole === 'coordinator' ) {
+  if (userRole === 'coordinator') {
     dropdownFiltersCoord.forEach(filter => {
       dropdownFilterObject[filter] = filterObject[filter];
     });
@@ -58,14 +61,34 @@ export default function CandidateFilterLayout(props) {
     });
   }
 
+  const toggleSkills = (skill) => {
+    const skills = filterObject.skills ?? []
+    if (skills.includes(skill)) {
+      handleFilterChange('skills', skills.filter(s => s !== skill))
+    } else {
+      handleFilterChange('skills', [...skills, skill])
+    }
+  }
+  console.log(filterObject)
 
   return (
     <div className='flex flex-col gap-xxl-4'>
       <div className='flex flex-wrap gap-xxl-4'>
-        { renderDropdownFilters(defaultFilterObject, dropdownFilterObject, handleFilterChange) }
+        {renderDropdownFilters(defaultFilterObject, dropdownFilterObject, handleFilterChange)}
+        <FormInput
+          type='typeahead'
+          dropdownType='tags'
+          name='skills'
+          label='Your skills (select at least 3)'
+          placeholder='Select all that apply'
+          required={true}
+          value={filterObject.skills}
+          onChange={toggleSkills}
+          choices={skills}
+        />
       </div>
       <div className='flex flex-wrap gap-xxl-4'>
-        { renderCheckboxFilters(defaultFilterObject, checkboxFilterObject, handleFilterChange) }
+        {renderCheckboxFilters(defaultFilterObject, checkboxFilterObject, handleFilterChange)}
       </div>
       <div className='flex justify-between items-center gap-[65px]'>
         <FilterSearch
